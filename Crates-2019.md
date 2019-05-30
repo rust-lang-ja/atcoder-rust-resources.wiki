@@ -11,7 +11,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | スライスの強化 | [superslice][superslice-crate] | 未定 | | C++の`lower_bound`, `upper_bound`に相当する機能を提供 |
 | イテレータの強化 | [itertools][itertools-crate] | 未定 | | |
 | RNG 擬似乱数 | [rand][rand-crate] | 未定 | 0.7では`small_rng`featureが必要？（[Slackでのコメント][slack-small-ring]）|
-| 高速なハッシュ関数 | [rustc-hash][rustc-hash-crate] | 未定 | | デフォルトのSipHashより速いのはもちろん、FNVより速いらしい |
+| 高速なハッシュ関数 | [rustc-hash][rustc-hash-crate] | 未定 | | デフォルトのSipHashより速いのはもちろん、FNVより速いらしい（[hatooさんのツイート][twitter-rustc-hash-perf]） |
 | 多バイト長整数、複素数 | [num][num-crate] | 未定 | | |
 | 正規表現 | [regex][regex-crate] | 未定 | | |
 
@@ -26,3 +26,4 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 
 [qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
 [slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
+[twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
