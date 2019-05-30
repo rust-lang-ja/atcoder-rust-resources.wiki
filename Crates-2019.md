@@ -1,1 +1,28 @@
 # 利用可能なクレート（案）
+
+AtCoderの2019年言語アップデート以降に利用できるクレート（案）です。（このページは誰でも編集できます）
+
+| 機能 | クレート名 | バージョン | オプション（`features`など） | 補足情報 |
+|:--|:--|:--|:--|:--|
+| 競プロ用ユーティリティ集 | これから作成？ | 未定 | | [競プロの入力をスッキリ記述するマクロ][qiita-tanakh-read-macros] など |
+| `f64`の`Ord`/`Eq`実装 | [ordered-float][ordered-float-crate] | 未定 | | |
+| ビットセット | 探し中（mosh）| 未定 | | C++の`bitset`に相当 |
+| Permutation生成 | [permutohedron][permutohedron-crate] | 未定 | | C++の`next_permutation`に相当する機能を提供 | 
+| スライスの強化 | [superslice][superslice-crate] | 未定 | | C++の`lower_bound`, `upper_bound`に相当する機能を提供 |
+| イテレータの強化 | [itertools][itertools-crate] | 未定 | | |
+| RNG 擬似乱数 | [rand][rand-crate] | 未定 | 0.7では`small_rng`featureが必要？（[Slackでのコメント][slack-small-ring]）|
+| 高速なハッシュ関数 | [rustc-hash][rustc-hash-crate] | 未定 | | デフォルトのSipHashより速いのはもちろん、FNVより速いらしい |
+| 多バイト長整数、複素数 | [num][num-crate] | 未定 | | |
+| 正規表現 | [regex][regex-crate] | 未定 | | |
+
+[ordered-float-crate]: https://crates.io/crates/ordered-float
+[permutohedron-crate]: https://crates.io/crates/permutohedron
+[superslice-crate]: https://crates.io/crates/superslice
+[itertools-crate]: https://crates.io/crates/itertools
+[rand-crate]: https://crates.io/crates/rand
+[rustc-hash-crate]: https://crates.io/crates/rustc-hash
+[num-crate]: https://crates.io/crates/num
+[regex-crate]: https://crates.io/crates/regex
+
+[qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
+[slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
