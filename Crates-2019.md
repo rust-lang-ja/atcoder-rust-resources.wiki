@@ -4,9 +4,9 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 
 | 機能 | クレート名 | バージョン | オプション（`features`など） | 補足情報 |
 |:--|:--|:--|:--|:--|
-| 競プロ用ユーティリティ集 | これから作成？ | 未定 | | [競プロの入力をスッキリ記述するマクロ][qiita-tanakh-read-macros] など |
+| 競プロ用ユーティリティ集 | 入力関連: [proconio][proconio-crate] | 未定 | | [競プロの入力をスッキリ記述するマクロ][qiita-tanakh-read-macros] など |
 | `f64`の`Ord`/`Eq`実装 | [ordered-float][ordered-float-crate] | 未定 | | |
-| ビットセット | 探し中（mosh）| 未定 | | C++の`bitset`に相当 |
+| BitSet | [bitset-fixed][bitset-fixed-crate] | 未定 | | C++の`bitset`に相当 |
 | Permutation生成 | [permutohedron][permutohedron-crate] | 未定 | | C++の`next_permutation`に相当する機能を提供 | 
 | スライスの強化 | [superslice][superslice-crate] | 未定 | | C++の`lower_bound`, `upper_bound`に相当する機能を提供 |
 | イテレータの強化 | [itertools][itertools-crate] | 未定 | | |
@@ -15,7 +15,9 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | 多バイト長整数、複素数 | [num][num-crate] | 未定 | | |
 | 正規表現 | [regex][regex-crate] | 未定 | | |
 
+[proconio-crate]: https://github.com/statiolake/proconio-rs
 [ordered-float-crate]: https://crates.io/crates/ordered-float
+[bitset-fixed-crate]: https://github.com/hatoo/bitset-fixed
 [permutohedron-crate]: https://crates.io/crates/permutohedron
 [superslice-crate]: https://crates.io/crates/superslice
 [itertools-crate]: https://crates.io/crates/itertools
