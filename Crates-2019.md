@@ -11,7 +11,8 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | スライスの強化 | [superslice][superslice-crate] | 未定 | | C++の`lower_bound`, `upper_bound`に相当する機能を提供 |
 | イテレータの強化 | [itertools][itertools-crate] | 未定 | | |
 | RNG 擬似乱数 | [rand][rand-crate] | 未定 | 0.7では`small_rng`featureが必要？（[Slackでのコメント][slack-small-ring]）|
-| 高速なハッシュ関数 | [rustc-hash][rustc-hash-crate] | 未定 | | デフォルトのSipHashより速いのはもちろん、FNVより速いらしい（[hatooさんのツイート][twitter-rustc-hash-perf]） |
+| 高速なHashMap | [hashbrown][hashbrown-crate] | 未定 | | 1.36.0の標準ライブラリからは従来の`HashMap`がこれに置き換わる |
+| 高速なHashMap | [rustc-hash][rustc-hash-crate] | 未定 | | デフォルトの`SipHash`より速いのはもちろん、`FNV`より速いらしい（[hatooさんのツイート][twitter-rustc-hash-perf]） |
 | 多バイト長整数、複素数 | [num][num-crate] | 未定 | | |
 | 正規表現 | [regex][regex-crate] | 未定 | | |
 
@@ -22,6 +23,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 [superslice-crate]: https://crates.io/crates/superslice
 [itertools-crate]: https://crates.io/crates/itertools
 [rand-crate]: https://crates.io/crates/rand
+[hashbrown-crate]: https://crates.io/crates/hashbrown
 [rustc-hash-crate]: https://crates.io/crates/rustc-hash
 [num-crate]: https://crates.io/crates/num
 [regex-crate]: https://crates.io/crates/regex
