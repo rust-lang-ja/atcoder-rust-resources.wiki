@@ -13,8 +13,10 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | RNG 擬似乱数 | [rand][rand-crate] | 未定 | 0.7では`small_rng`featureが必要？（[Slackでのコメント][slack-small-ring]）|
 | 高速なHashMap | [hashbrown][hashbrown-crate] | 未定 | | 1.36.0の標準ライブラリからは従来の`HashMap`がこれに置き換わる。ハッシュ関数は引き続き`SipHash`を使用 |
 | 高速なハッシュ関数 | [rustc-hash][rustc-hash-crate] | 未定 | | デフォルトの`SipHash`より速いのはもちろん、`FNV`より速いらしい（[hatooさんのツイート][twitter-rustc-hash-perf]） |
+| 固定長配列上のベクタ | [smallvec][smallvec-crate], [arrayvec][arrayvec-crate] | 未定 | | ヒープ領域でなくスタック領域上にアロケートされるので高速かもしれない |
 | 多バイト長整数、複素数 | [num][num-crate] | 未定 | | |
 | 正規表現 | [regex][regex-crate] | 未定 | | |
+| 代替ヒープアロケータ | [jemallocator][jemallocator-crate] | 未定 | | 条件によってはシステムアロケータより速い |
 
 [proconio-crate]: https://github.com/statiolake/proconio-rs
 [ordered-float-crate]: https://crates.io/crates/ordered-float
@@ -25,8 +27,11 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 [rand-crate]: https://crates.io/crates/rand
 [hashbrown-crate]: https://crates.io/crates/hashbrown
 [rustc-hash-crate]: https://crates.io/crates/rustc-hash
+[smallvec-crate]: https://crates.io/crates/smallvec
+[arrayvec-crate]: https://crates.io/crates/arrayvec
 [num-crate]: https://crates.io/crates/num
 [regex-crate]: https://crates.io/crates/regex
+[jemallocator-crate]: https://crates.io/crates/jemallocator
 
 [qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
 [slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
