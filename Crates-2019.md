@@ -10,7 +10,8 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | Permutation生成 | [permutohedron][permutohedron-crate] | 未定 | | C++の`next_permutation`に相当する機能を提供 | 
 | スライスの強化 | [superslice][superslice-crate] | 未定 | | C++の`lower_bound`, `upper_bound`に相当する機能を提供 |
 | イテレータの強化 | [itertools][itertools-crate] | 未定 | | |
-| RNG 擬似乱数 | [rand][rand-crate] | 未定 | 0.7では`small_rng`featureが必要？（[Slackでのコメント][slack-small-ring]）|
+| RNG 擬似乱数 | [rand][rand-crate] | 未定 | 0.7では`small_rng`featureが必要？（[Slackでのコメント][slack-small-ring]）| |
+| RNG 擬似乱数 | [sfmt][sfmt-crate] | 未定 | | [SIMD-oriented Fast Mersenne Twister (SFMT)][sfmt-homepage]のpure Rust実装 |
 | 高速なHashMap | [hashbrown][hashbrown-crate] | 未定 | | 1.36.0の標準ライブラリからは従来の`HashMap`がこれに置き換わる。ハッシュ関数は引き続き`SipHash`を使用 |
 | 高速なハッシュ関数 | [rustc-hash][rustc-hash-crate] | 未定 | | デフォルトの`SipHash`より速いのはもちろん、`FNV`より速いらしい（[hatooさんのツイート][twitter-rustc-hash-perf]） |
 | 固定長配列上のベクタ | [smallvec][smallvec-crate], [arrayvec][arrayvec-crate] | 未定 | | ヒープ領域でなくスタック領域上にアロケートされるので高速かもしれない |
@@ -25,6 +26,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 [superslice-crate]: https://crates.io/crates/superslice
 [itertools-crate]: https://crates.io/crates/itertools
 [rand-crate]: https://crates.io/crates/rand
+[sfmt-crate]: https://crates.io/crates/sfmt
 [hashbrown-crate]: https://crates.io/crates/hashbrown
 [rustc-hash-crate]: https://crates.io/crates/rustc-hash
 [smallvec-crate]: https://crates.io/crates/smallvec
@@ -36,3 +38,4 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 [qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
 [slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
 [twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
+[sfmt-homepage]: http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/SFMT/index-jp.html
