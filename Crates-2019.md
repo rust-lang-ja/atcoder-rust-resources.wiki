@@ -19,6 +19,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | 多バイト長整数、複素数 | [num][num-crate] | 未定 | | |
 | 正規表現 | [regex][regex-crate] | 未定 | | |
 | 代替ヒープアロケータ | [jemallocator][jemallocator-crate] | 未定 | | 条件によってはシステムアロケータより速い |
+| 永続データ構造 | [im][im-crate], [im-rc][im-rc-crate] | 未定 | | im はスレッドセーフ、 im-rc はスレッドセーフでないが高速 |
 
 [proconio-crate]: https://github.com/statiolake/proconio-rs
 [ordered-float-crate]: https://crates.io/crates/ordered-float
@@ -36,6 +37,8 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 [num-crate]: https://crates.io/crates/num
 [regex-crate]: https://crates.io/crates/regex
 [jemallocator-crate]: https://crates.io/crates/jemallocator
+[im-crate]: https://crates.io/crates/im
+[im-rc-crate]: https://crates.io/crates/im-rc
 
 [u1000000000-definition]: https://docs.rs/typenum/1.10.0/typenum/consts/type.U1000000000.html
 [qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
