@@ -6,7 +6,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 |:--|:--|:--|:--|:--|
 | 競プロ用ユーティリティ集 | 入力関連: [proconio][proconio-crate] | 未定 | | [競プロの入力をスッキリ記述するマクロ][qiita-tanakh-read-macros] など |
 | `f64`の`Ord`/`Eq`実装 | [ordered-float][ordered-float-crate] | 未定 | | |
-| 剰余類 | [modint][modint-crate] | 未定 | | 最も使うであろう`U1000000007`が無い。自分で定義すると一行に収まるが324文字に達する。 (参考: [`U1000000000`][u1000000000-definition]) |
+| 剰余類 | [modtype][modtype-crate] | 未定 | | 普通の整数型などと同じ感覚で扱うだけで自動的に`mod`を取ってくれる (参考: [C++での使用例][modtype-example]) |
 | BitSet | [bitset-fixed][bitset-fixed-crate] | 未定 | | C++の`bitset`に相当 |
 | Permutation生成 | [permutohedron][permutohedron-crate] | 未定 | | C++の`next_permutation`に相当する機能を提供 |
 | スライスの強化 | [superslice][superslice-crate] | 未定 | | C++の`lower_bound`, `upper_bound`に相当する機能を提供 |
@@ -23,7 +23,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 
 [proconio-crate]: https://github.com/statiolake/proconio-rs
 [ordered-float-crate]: https://crates.io/crates/ordered-float
-[modint-crate]: https://crates.io/crates/modint
+[modtype-crate]: https://crates.io/crates/modtype
 [bitset-fixed-crate]: https://github.com/hatoo/bitset-fixed
 [permutohedron-crate]: https://crates.io/crates/permutohedron
 [superslice-crate]: https://crates.io/crates/superslice
@@ -40,7 +40,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 [im-crate]: https://crates.io/crates/im
 [im-rc-crate]: https://crates.io/crates/im-rc
 
-[u1000000000-definition]: https://docs.rs/typenum/1.10.0/typenum/consts/type.U1000000000.html
+[modtype-example]: http://noshi91.hatenablog.com/entry/2019/03/31/174006
 [qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
 [slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
 [twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
