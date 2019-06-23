@@ -21,7 +21,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | 代替ヒープアロケータ | [jemallocator][jemallocator-crate] | 0.3.2 | | 条件によってはシステムアロケータより速い |
 | 永続データ構造 | [im][im-crate], [im-rc][im-rc-crate] | 13.0.0 | | im はスレッドセーフ、 im-rc はスレッドセーフでないが高速 |
 
-[proconio-crate]: https://github.com/statiolake/proconio-rs
+[proconio-crate]: https://crates.io/crates/proconio
 [ordered-float-crate]: https://crates.io/crates/ordered-float
 [modtype-crate]: https://crates.io/crates/modtype
 [bitset-fixed-crate]: https://github.com/hatoo/bitset-fixed
