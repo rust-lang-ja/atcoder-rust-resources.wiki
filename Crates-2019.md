@@ -4,7 +4,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 
 | 機能 | クレート名 | バージョン | ビルド オプション （`features`など） | 補足情報 |
 |:--|:--|:--|:--|:--|
-| 競プロの入出力サポート | [proconio][proconio-crate] | 未定 | | 参考：[競プロの入力をスッキリ記述するマクロ][qiita-tanakh-read-macros] |
+| 競プロの入出力サポート | [proconio][proconio-crate] | 0.2.0 | | 参考：[競プロの入力をスッキリ記述するマクロ][qiita-tanakh-read-macros] |
 | `f64`の`Ord`/`Eq`実装 | [ordered-float][ordered-float-crate] | 1.0.2 | | |
 | 剰余類 | [modtype][modtype-crate] | 0.3.0 | | 普通の整数型などと同じ感覚で扱うだけで自動的に`mod`を取ってくれる (参考: [C++での使用例][modtype-example]) |
 | BitSet | [bitset-fixed][bitset-fixed-crate] | 未定 | | C++の`bitset`に相当 |
