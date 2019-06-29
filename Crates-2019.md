@@ -12,7 +12,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | Permutation生成 | [permutohedron][permutohedron-crate] | 0.2.4 | | C++の`next_permutation`に相当する機能を提供 |
 | スライスの強化 | [superslice][superslice-crate] | 1.0.0 | | C++の`lower_bound`, `upper_bound`に相当する機能を提供 |
 | イテレータの強化 | [itertools][itertools-crate] | 0.8.0 | | |
-| RNG 擬似乱数 | [rand][rand-crate] | 0.6.5 | 0.7では`small_rng`featureが必要？（[Slackでのコメント][slack-small-ring]）| |
+| RNG 擬似乱数 | [rand][rand-crate], rand_chacha, rand_pcg | 0.6.5, 0.1.1, 0.1.2 | 0.7では`small_rng`featureが必要（[Slackでのコメント][slack-small-ring]）| sfmt 0.5.0がrand 0.6.xに依存しているのでrand 0.6.5を採用する |
 | RNG 擬似乱数 | [sfmt][sfmt-crate] | 0.5.0 | | [SIMD-oriented Fast Mersenne Twister (SFMT)][sfmt-homepage]のpure Rust実装 |
 | 高速なHashMap | [hashbrown][hashbrown-crate] | 0.4.0 | | 1.36.0の標準ライブラリからは従来の`HashMap`がこれに置き換わる。ハッシュ関数は引き続き`SipHash`を使用 |
 | 高速なハッシュ関数 | [rustc-hash][rustc-hash-crate] | 1.0.1 | | デフォルトの`SipHash`より速いのはもちろん、`FNV`より速いらしい（[hatooさんのツイート][twitter-rustc-hash-perf]） |
