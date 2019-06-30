@@ -6,7 +6,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 |:--|:--|:--|:--|:--|
 | 競プロの入出力サポート | [proconio][proconio-crate] | 0.2.1 | | 参考：[競プロの入力をスッキリ記述するマクロ][qiita-tanakh-read-macros] |
 | `f64`の`Ord`/`Eq`実装 | [ordered-float][ordered-float-crate] | 1.0.2 | | |
-| 剰余類 | [modtype][modtype-crate] | 0.4.0 | | 普通の整数型などと同じ感覚で扱うだけで自動的に`mod`を取ってくれる (参考: [C++での使用例][modtype-example]) |
+| 剰余類 | [modtype][modtype-crate] | 0.5.0 | | 普通の整数型などと同じ感覚で扱うだけで自動的に`mod`を取ってくれる (参考: [C++での使用例][modtype-example]) |
 | ASCII文字列 | [ascii][ascii-crate] | 0.9.1 | | 英数字などのASCII文字専用の文字列。文字にインデックスでアクセスしたり、substringを簡単に作ったりできる |
 | BitSet | [bitset-fixed][bitset-fixed-crate] | 0.1.0 | | C++の`bitset`に相当 |
 | Permutation生成 | [permutohedron][permutohedron-crate] | 0.2.4 | | C++の`next_permutation`に相当する機能を提供 |
@@ -21,6 +21,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | 永続データ構造 | [im][im-crate], [im-rc][im-rc-crate] | 13.0.0 | | im はスレッドセーフ、 im-rc はスレッドセーフでないが高速 |
 | 正規表現 | [regex][regex-crate] | 1.1.7 | | |
 | staticアイテムの遅延初期化 | [lazy_static][lazy-static-crate] | 1.3.0 | | |
+| 〃 | [once\_cell][once-cell-crate] | 0.2.1 | | マクロ無し。localなアイテムも作れる (注: [`#1`][once-cell-issue-1]) |
 | 代替ヒープアロケータ | [jemallocator][jemallocator-crate], jemalloc-ctl | 0.3.2, 0.3.3 | | 条件によってはシステムアロケータより速い |
 
 [proconio-crate]: https://crates.io/crates/proconio
@@ -42,6 +43,8 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 [im-rc-crate]: https://crates.io/crates/im-rc
 [regex-crate]: https://crates.io/crates/regex
 [lazy-static-crate]: https://crates.io/crates/lazy_static
+[once-cell-crate]: https://crates.io/crates/once_cell
+[once-cell-issue-1]:https://github.com/matklad/once_cell/issues/1
 [jemallocator-crate]: https://crates.io/crates/jemallocator
 
 [modtype-example]: http://noshi91.hatenablog.com/entry/2019/03/31/174006
