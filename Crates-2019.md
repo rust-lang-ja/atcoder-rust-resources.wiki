@@ -18,9 +18,10 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | 高速なハッシュ関数 | [rustc-hash][rustc-hash-crate] | 1.0.1 | | デフォルトの`SipHash`より速いのはもちろん、`FNV`より速いらしい（[hatooさんのツイート][twitter-rustc-hash-perf]） |
 | 固定長配列上のベクタ | [smallvec][smallvec-crate], [arrayvec][arrayvec-crate] | 0.6.10, 0.4.10 | | ヒープ領域でなくスタック領域上にアロケートされるので高速かもしれない |
 | 多バイト長整数、複素数 | [num][num-crate] | 0.2.0 | | |
-| 正規表現 | [regex][regex-crate] | 1.1.7 | | |
-| 代替ヒープアロケータ | [jemallocator][jemallocator-crate], jemalloc-ctl | 0.3.2, 0.3.3 | | 条件によってはシステムアロケータより速い |
 | 永続データ構造 | [im][im-crate], [im-rc][im-rc-crate] | 13.0.0 | | im はスレッドセーフ、 im-rc はスレッドセーフでないが高速 |
+| 正規表現 | [regex][regex-crate] | 1.1.7 | | |
+| staticアイテムの遅延初期化 | [lazy_static][lazy-static-crate] | 1.3.0 | | |
+| 代替ヒープアロケータ | [jemallocator][jemallocator-crate], jemalloc-ctl | 0.3.2, 0.3.3 | | 条件によってはシステムアロケータより速い |
 
 [proconio-crate]: https://crates.io/crates/proconio
 [proconio-derive-crate]: https://crates.io/crates/proconio-derive
@@ -38,10 +39,11 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 [smallvec-crate]: https://crates.io/crates/smallvec
 [arrayvec-crate]: https://crates.io/crates/arrayvec
 [num-crate]: https://crates.io/crates/num
-[regex-crate]: https://crates.io/crates/regex
-[jemallocator-crate]: https://crates.io/crates/jemallocator
 [im-crate]: https://crates.io/crates/im
 [im-rc-crate]: https://crates.io/crates/im-rc
+[regex-crate]: https://crates.io/crates/regex
+[lazy-static-crate]: https://crates.io/crates/lazy_static
+[jemallocator-crate]: https://crates.io/crates/jemallocator
 
 [modtype-example]: http://noshi91.hatenablog.com/entry/2019/03/31/174006
 [qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
