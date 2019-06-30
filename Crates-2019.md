@@ -4,7 +4,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 
 | 機能 | クレート名 | バージョン | ビルド オプション （`features`など） | 補足情報 |
 |:--|:--|:--|:--|:--|
-| 競プロの入出力サポート | [proconio][proconio-crate], [proconio-derive][proconio-derive-crate] | 0.2.0, 0.1.5 | | 参考：[競プロの入力をスッキリ記述するマクロ][qiita-tanakh-read-macros] |
+| 競プロの入出力サポート | [proconio][proconio-crate] | 0.2.1 | | 参考：[競プロの入力をスッキリ記述するマクロ][qiita-tanakh-read-macros] |
 | `f64`の`Ord`/`Eq`実装 | [ordered-float][ordered-float-crate] | 1.0.2 | | |
 | 剰余類 | [modtype][modtype-crate] | 0.4.0 | | 普通の整数型などと同じ感覚で扱うだけで自動的に`mod`を取ってくれる (参考: [C++での使用例][modtype-example]) |
 | ASCII文字列 | [ascii][ascii-crate] | 0.9.1 | | 英数字などのASCII文字専用の文字列。文字にインデックスでアクセスしたり、substringを簡単に作ったりできる |
@@ -24,7 +24,6 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | 代替ヒープアロケータ | [jemallocator][jemallocator-crate], jemalloc-ctl | 0.3.2, 0.3.3 | | 条件によってはシステムアロケータより速い |
 
 [proconio-crate]: https://crates.io/crates/proconio
-[proconio-derive-crate]: https://crates.io/crates/proconio-derive
 [ordered-float-crate]: https://crates.io/crates/ordered-float
 [modtype-crate]: https://crates.io/crates/modtype
 [ascii-crate]: https://crates.io/crates/ascii
