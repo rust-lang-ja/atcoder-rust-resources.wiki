@@ -19,7 +19,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 | 固定長配列上のベクタ | [smallvec][smallvec-crate], [arrayvec][arrayvec-crate] | 0.6.10, 0.4.10 | | ヒープ領域でなくスタック領域上にアロケートされるので高速かもしれない |
 | 多バイト長整数、複素数 | [num][num-crate] | 0.2.0 | | |
 | 正規表現 | [regex][regex-crate] | 1.1.7 | | |
-| 代替ヒープアロケータ | [jemallocator][jemallocator-crate] | 0.3.2 | | 条件によってはシステムアロケータより速い |
+| 代替ヒープアロケータ | [jemallocator][jemallocator-crate], jemalloc-ctl | 0.3.2, 0.3.3 | | 条件によってはシステムアロケータより速い |
 | 永続データ構造 | [im][im-crate], [im-rc][im-rc-crate] | 13.0.0 | | im はスレッドセーフ、 im-rc はスレッドセーフでないが高速 |
 
 [proconio-crate]: https://crates.io/crates/proconio
