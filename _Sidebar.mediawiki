@@ -1,6 +1,4 @@
 '''目次'''
 * [[Home | AtCoder Rust Wiki]]
-* '''AtCoder言語アップデート (2019年6月)'''
-** [[Resources for Lang Updates 2019 | 言語アップデートに関する資料など]]
-** [[Base Env 2019 | 環境の基本情報]]
+* '''AtCoder言語アップデート (2019年7月)'''
 ** [[Crates 2019 | 利用可能なクレート]]
