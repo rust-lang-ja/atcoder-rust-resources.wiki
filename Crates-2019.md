@@ -9,6 +9,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 | 機能 | クレート名 | バージョン | ビルド オプション （`features`など） | 補足情報 |
 |:--|:--|:--|:--|:--|
 | 多バイト長整数、複素数 | [num][num-crate] | 0.2.0 | | |
+| 多次元配列 | [ndarray][ndarray-crate] | 0.12.1 | | |
+| 線形代数 | [nalgebra][nalgebra-crate] | 0.18.0 | | |
 | RNG 擬似乱数 | [rand][rand-crate], rand_chacha, rand_pcg | 0.7.0, 0.2.1, 0.2.0 | `small_rng` featureが必要（[Slackでのコメント][slack-small-ring]）| |
 | 正規表現 | [regex][regex-crate] | 1.2.1 | | |
 | staticアイテムの遅延初期化 | [lazy_static][lazy-static-crate] | 1.3.0 | | |
@@ -61,10 +63,11 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [regex-crate]: https://crates.io/crates/regex
 [lazy-static-crate]: https://crates.io/crates/lazy_static
 [jemallocator-crate]: https://crates.io/crates/jemallocator
+[ndarray-crate]: https://crates.io/crates/ndarray
+[nalgebra-crate]: https://crates.io/crates/nalgebra
 
 [modtype-example]: http://noshi91.hatenablog.com/entry/2019/03/31/174006
 [qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
 [slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
 [twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
 [sfmt-homepage]: http://www.math.sci.hiroshima-u.ac.jp/~m-mat/MT/SFMT/index-jp.html
-
