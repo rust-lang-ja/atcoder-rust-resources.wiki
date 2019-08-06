@@ -9,11 +9,11 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 | 機能 | クレート名 | バージョン | ビルド オプション （`features`など） | 補足情報 |
 |:--|:--|:--|:--|:--|
 | 多バイト長整数、複素数 | [num][num-crate] | 0.2.0 | | |
-| RNG 擬似乱数 | [rand][rand-crate], rand_chacha, rand_pcg | 0.6.5, 0.1.1, 0.1.2 | 0.7では`small_rng`featureが必要（[Slackでのコメント][slack-small-ring]）| sfmt 0.5.0がrand 0.6.xに依存しているのでrand 0.6.5を採用する |
-| 正規表現 | [regex][regex-crate] | 1.1.7 | | |
+| RNG 擬似乱数 | [rand][rand-crate], rand_chacha, rand_pcg | 0.7.0, 0.2.1, 0.2.0 | `small_rng` featureが必要（[Slackでのコメント][slack-small-ring]）| |
+| 正規表現 | [regex][regex-crate] | 1.2.1 | | |
 | staticアイテムの遅延初期化 | [lazy_static][lazy-static-crate] | 1.3.0 | | |
 | `f64`の`Ord`/`Eq`実装 | [ordered-float][ordered-float-crate] | 1.0.2 | | |
-| ASCII文字列 | [ascii][ascii-crate] | 0.9.1 | | 英数字などのASCII文字専用の文字列。文字にインデックスでアクセスしたり、substringを簡単に作ったりできる |
+| ASCII文字列 | [ascii][ascii-crate] | 0.9.2 | | 英数字などのASCII文字専用の文字列。文字にインデックスでアクセスしたり、substringを簡単に作ったりできる |
 | Permutation生成 | [permutohedron][permutohedron-crate] | 0.2.4 | | C++の`next_permutation`に相当する機能を提供 |
 | スライスの強化 | [superslice][superslice-crate] | 1.0.0 | | C++の`lower_bound`, `upper_bound`に相当する機能を提供 |
 | イテレータの強化 | [itertools][itertools-crate] | 0.8.0 | | |
@@ -36,9 +36,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
 | 機能 | クレート名 | バージョン | ビルド オプション （`features`など） | 補足情報 |
 |:--|:--|:--|:--|:--|
-| 高速なHashMap | [hashbrown][hashbrown-crate] | 0.4.0 | | 1.36.0の標準ライブラリからは従来の`HashMap`がこれに置き換わる。ハッシュ関数は引き続き`SipHash`を使用 |
+| 高速なHashMap | [hashbrown][hashbrown-crate] | 0.5.0 | | 1.36.0の標準ライブラリからは従来の`HashMap`がこれに置き換わる。ハッシュ関数は引き続き`SipHash`を使用 |
 | 高速なハッシュ関数 | [rustc-hash][rustc-hash-crate] | 1.0.1 | | デフォルトの`SipHash`より速いのはもちろん、`FNV`より速いらしい（[hatooさんのツイート][twitter-rustc-hash-perf]） |
-| 固定長配列上のベクタ | [smallvec][smallvec-crate], [arrayvec][arrayvec-crate] | 0.6.10, 0.4.10 | | ヒープ領域でなくスタック領域上にアロケートされるので高速かもしれない |
+| 固定長配列上のベクタ | [smallvec][smallvec-crate], [arrayvec][arrayvec-crate] | 0.6.10, 0.4.11 | | ヒープ領域でなくスタック領域上にアロケートされるので高速かもしれない |
 | 代替ヒープアロケータ | [jemallocator][jemallocator-crate], jemalloc-ctl | 0.3.2, 0.3.3 | | 条件によってはシステムアロケータより速い |
 
 
