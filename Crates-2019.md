@@ -40,7 +40,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 |:--|:--|:--|:--|:--|
 | 高速なHashMap | [hashbrown][hashbrown-crate] | 0.5.0 | | 1.36.0の標準ライブラリからは従来の`HashMap`がこれに置き換わる。ハッシュ関数は引き続き`SipHash`を使用 |
 | 高速なハッシュ関数 | [rustc-hash][rustc-hash-crate] | 1.0.1 | | デフォルトの`SipHash`より速いのはもちろん、`FNV`より速いらしい（[hatooさんのツイート][twitter-rustc-hash-perf]） |
-| 固定長配列上のベクタ | [smallvec][smallvec-crate], [arrayvec][arrayvec-crate] | 0.6.10, 0.4.11 | | ヒープ領域でなくスタック領域上にアロケートされるので高速かもしれない |
+| 固定長配列上のベクタ | [smallvec][smallvec-crate] | 0.6.10 | | ヒープ領域でなくスタック領域上にアロケートされるので高速かもしれない |
 | 代替ヒープアロケータ | [jemallocator][jemallocator-crate], jemalloc-ctl | 0.3.2, 0.3.3 | | 条件によってはシステムアロケータより速い |
 
 
@@ -57,7 +57,6 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [hashbrown-crate]: https://crates.io/crates/hashbrown
 [rustc-hash-crate]: https://crates.io/crates/rustc-hash
 [smallvec-crate]: https://crates.io/crates/smallvec
-[arrayvec-crate]: https://crates.io/crates/arrayvec
 [num-crate]: https://crates.io/crates/num
 [im-rc-crate]: https://crates.io/crates/im-rc
 [regex-crate]: https://crates.io/crates/regex
