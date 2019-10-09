@@ -9,10 +9,10 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 | 機能 | クレート名 | バージョン | ビルド オプション （`features`など） | 補足情報 |
 |:--|:--|:--|:--|:--|
 | 多バイト長整数、複素数 | [num][num-crate] | 0.2.0 | | |
-| 多次元配列 | [ndarray][ndarray-crate] | 0.12.1 | | |
+| 多次元配列 | [ndarray][ndarray-crate] | 0.13.0 | | |
 | 線形代数 | [nalgebra][nalgebra-crate] | 0.18.0 | | |
-| RNG 擬似乱数 | [rand][rand-crate], rand_chacha, rand_pcg | 0.7.0, 0.2.1, 0.2.0 | `small_rng` featureが必要（[Slackでのコメント][slack-small-ring]）| |
-| 正規表現 | [regex][regex-crate] | 1.2.1 | | |
+| RNG 擬似乱数 | [rand][rand-crate], rand_distr, rand_chacha, rand_pcg | 0.7.2, 0.2.2, 0.2.1, 0.2.0 | `small_rng` featureが必要（[Slackでのコメント][slack-small-ring]）| |
+| 正規表現 | [regex][regex-crate] | 1.3.1 | | |
 | staticアイテムの遅延初期化 | [lazy_static][lazy-static-crate] | 1.3.0 | | |
 | `f64`の`Ord`/`Eq`実装 | [ordered-float][ordered-float-crate] | 1.0.2 | | |
 | ASCII文字列 | [ascii][ascii-crate] | 0.9.2 | | 英数字などのASCII文字専用の文字列。文字にインデックスでアクセスしたり、substringを簡単に作ったりできる |
