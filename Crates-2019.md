@@ -256,6 +256,38 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [itertools-crate-badge-stars]: https://img.shields.io/github/stars/rust-itertools/itertools?style=social
 [itertools-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-itertools/itertools?style=social
 
+- [`maplit` v1.0.2][maplit-crate-current] ([docs][maplit-crate-docs])
+
+    [![badge][maplit-crate-badge-v]][maplit-crate-latest]
+    [![badge][maplit-crate-badge-l]][maplit-crate-latest]
+    [![badge][maplit-crate-badge-d]][maplit-crate-latest]
+    [![badge][maplit-crate-badge-stars]][maplit-crate-stars]
+    [![badge][maplit-crate-badge-open-issues]][maplit-crate-open-issues]
+
+    `std::collections::{BTreeMap, BTreeSet, HashMap, HashSet}`用のマクロ
+
+    [Rust本体にこんな提案が][maplit-crate-rfcs]
+
+    `Vec<_>`には`vec![a, b, c]`のように構成できるが上記の4つにはそのようなものは無い。
+
+    かなりポピュラーであり、コレクションっぽいデータ構造を提供するcrateは大抵これに似た形式のmacroを用意している。
+
+    各key, valueを指定の関数に通す[`convert_args!`][maplit-crate-convert-args]も地味に便利。
+
+[maplit-crate-docs]: https://docs.rs/maplit/1.0.2/maplit
+[maplit-crate-current]: https://crates.io/crates/maplit/1.0.2
+[maplit-crate-latest]: https://crates.io/crates/maplit
+[maplit-crate-stars]: https://github.com/bluss/maplit/stargazers
+[maplit-crate-open-issues]: https://github.com/bluss/maplit/issues
+[maplit-crate-badge-v]: https://img.shields.io/crates/v/maplit?label=latest
+[maplit-crate-badge-l]: https://img.shields.io/crates/l/maplit
+[maplit-crate-badge-d]: https://img.shields.io/crates/d/maplit
+[maplit-crate-badge-stars]: https://img.shields.io/github/stars/bluss/maplit?style=social
+[maplit-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/maplit?style=social
+
+[maplit-crate-rfcs]: https://github.com/rust-lang/rfcs/issues/542
+[maplit-crate-convert-args]: https://docs.rs/maplit/1/maplit/macro.convert_args.html
+
 - [`im-rc` v13.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs])
 
     [![badge][im-rc-crate-badge-v]][im-rc-crate-latest]
