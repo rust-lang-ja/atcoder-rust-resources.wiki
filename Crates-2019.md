@@ -331,9 +331,10 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [bitset-fixed-crate-badge-stars]: https://img.shields.io/github/stars/hatoo/bitset-fixed?style=social
 [bitset-fixed-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/hatoo/bitset-fixed?style=social
 
-### 競技プログラミングに特化したもの
+### 標準入力を扱うもの
 
-競技プログラミング特化型だが、競プロの面白さを損なわない範囲（ズルにならない範囲）で便利になるもの。
+`std::cin`や`java.util.Scanner`のような、空白文字区切りの文字列として渡される値を先頭から読むためのもの。
+プログラミングコンテスト以外でもこのようなものが必要になることが多々ある。
 
 - [`proconio` v0.3.0][proconio-crate-current] ([docs][proconio-crate-docs])
 
@@ -359,6 +360,10 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [proconio-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/statiolake/proconio-rs?style=social
 
 [proconio-crate-qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
+
+### 競技プログラミングに特化したもの
+
+競技プログラミング特化型だが、競プロの面白さを損なわない範囲（ズルにならない範囲）で便利になるもの。
 
 - [`modtype` v0.7.0][modtype-crate-current] ([docs][modtype-crate-docs])
 
