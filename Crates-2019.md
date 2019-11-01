@@ -318,6 +318,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     BitSet
 
+    **今回の2019年言語アップデートを聞いて作られたcrate。**
+
     TODO
 
 [bitset-fixed-crate-docs]: https://docs.rs/bitset-fixed/0.1.0/bitset_fixed
@@ -336,6 +338,69 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 `std::cin`や`java.util.Scanner`のような、空白文字区切りの文字列として渡される値を先頭から読むためのもの。
 プログラミングコンテスト以外でもこのようなものが必要になることが多々ある。
 
+以下"DPまとめコンテスト"の["R - Wark"](https://atcoder.jp/contests/dp/tasks/dp_r)の用サンプルを載せる。
+
+- [`text_io` v0.1.7][text-io-crate-current] ([docs][text-io-crate-docs])
+
+    [![badge][text-io-crate-badge-v]][text-io-crate-latest]
+    [![badge][text-io-crate-badge-l]][text-io-crate-latest]
+    [![badge][text-io-crate-badge-d]][text-io-crate-latest]
+    [![badge][text-io-crate-badge-stars]][text-io-crate-stars]
+    [![badge][text-io-crate-badge-open-issues]][text-io-crate-open-issues]
+
+    `read!`マクロを提供。
+
+    [`FromStr`][text-io-crate-from-str]な値を1つずつ読める。
+
+    [現在"The MIT non-military non-spy License"なるライセンスで配布されている。][text-io-crate-license-issue]
+
+    注: 動かしていない
+
+    ```rust
+    let n: usize = read!();
+    let k: usize = read!();
+    let a = (0..n).map(|_| (0..n).map(|_| read!())).collect::<Vec<Vec<u64>>>();
+    ```
+
+[text-io-crate-docs]: https://docs.rs/text_io/0.1.7/text_io
+[text-io-crate-current]: https://crates.io/crates/text_io/0.3.0
+[text-io-crate-latest]: https://crates.io/crates/text_io
+[text-io-crate-stars]: https://github.com/oli-obk/rust-si/stargazers
+[text-io-crate-open-issues]: https://github.com/oli-obk/rust-si/issues
+[text-io-crate-badge-v]: https://img.shields.io/crates/v/text_io?label=latest
+[text-io-crate-badge-l]: https://img.shields.io/crates/l/text_io
+[text-io-crate-badge-d]: https://img.shields.io/crates/d/text_io
+[text-io-crate-badge-stars]: https://img.shields.io/github/stars/oli-obk/rust-si?style=social
+[text-io-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/oli-obk/rust-si?style=social
+
+[text-io-crate-from-str]: https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
+[text-io-crate-license-issue]: https://github.com/oli-obk/rust-si/issues/17
+
+- [`scan-rules` v0.2.0][scan-rules-crate-current] ([docs][scan-rules-crate-docs])
+
+    [![badge][scan-rules-crate-badge-v]][scan-rules-crate-latest]
+    [![badge][scan-rules-crate-badge-l]][scan-rules-crate-latest]
+    [![badge][scan-rules-crate-badge-d]][scan-rules-crate-latest]
+    [![badge][scan-rules-crate-badge-stars]][scan-rules-crate-stars]
+    [![badge][scan-rules-crate-badge-open-issues]][scan-rules-crate-open-issues]
+
+    注: 動かしていない
+
+    ```rust
+    unimplemented!();
+    ```
+
+[scan-rules-crate-docs]: https://docs.rs/scan-rules/0.2.0/scan-rules
+[scan-rules-crate-current]: https://crates.io/crates/scan-rules/0.2.0
+[scan-rules-crate-latest]: https://crates.io/crates/scan-rules
+[scan-rules-crate-stars]: https://github.com/DanielKeep/rust-scan-rules/stargazers
+[scan-rules-crate-open-issues]: https://github.com/DanielKeep/rust-scan-rules/issues
+[scan-rules-crate-badge-v]: https://img.shields.io/crates/v/scan-rules?label=latest
+[scan-rules-crate-badge-l]: https://img.shields.io/crates/l/scan-rules
+[scan-rules-crate-badge-d]: https://img.shields.io/crates/d/scan-rules
+[scan-rules-crate-badge-stars]: https://img.shields.io/github/stars/DanielKeep/rust-scan-rules?style=social
+[scan-rules-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/DanielKeep/rust-scan-rules?style=social
+
 - [`proconio` v0.3.0][proconio-crate-current] ([docs][proconio-crate-docs])
 
     [![badge][proconio-crate-badge-v]][proconio-crate-latest]
@@ -344,9 +409,26 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][proconio-crate-badge-stars]][proconio-crate-stars]
     [![badge][proconio-crate-badge-open-issues]][proconio-crate-open-issues]
 
-    競プロの入出力サポート
+    `input!`マクロを提供。
 
-    **知名度低** 参考：[競プロの入力をスッキリ記述するマクロ][proconio-crate-qiita-tanakh-read-macros]
+    **今回の2019年言語アップデートを聞いて作られたcrate。**
+
+    tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-crate-qiita-tanakh-read-macros]を参考に作られている。
+    なお氏の`input!`マクロは現在Mit Licenseで公開されている。
+
+    [`Readable`][proconio-crate-readable]というtraitでマーカーと対象が一対一で対応付けられている。
+    `FromStr`な型においてはこの2つは同一。
+    文字列を`Vec<u8>`として受けとる`Bytes`, `Vec<char>`として受けとる`Chars`, 1-based indexとして値を`-1`する`Usize1`, `Isize1`が用意されている。
+
+    注: 動かしていない
+
+    ```rust
+    input! {
+        n: usize,
+        k: usize,
+        a: [[u64; n]; n],
+    }
+    ```
 
 [proconio-crate-docs]: https://docs.rs/proconio/0.3.0/proconio
 [proconio-crate-current]: https://crates.io/crates/proconio/0.3.0
@@ -360,6 +442,21 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [proconio-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/statiolake/proconio-rs?style=social
 
 [proconio-crate-qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
+[proconio-crate-readable]: https://docs.rs/proconio/0.3.4/proconio/source/trait.Readable.html
+
+- [`scanlex`][scanlex-crate-latest] [![badge][scanlex-crate-badge-v]][scanlex-crate-latest] [![badge][scanlex-crate-badge-d]][scanlex-crate-latest]
+- [`whiteread`][whiteread-crate-latest] [![badge][whiteread-crate-badge-v]][whiteread-crate-latest] [![badge][whiteread-crate-badge-d]][whiteread-crate-latest]
+- [`scanner-rust`][scanner-rust-crate-latest] [![badge][scanner-rust-crate-badge-v]][scanner-rust-crate-latest] [![badge][scanner-rust-crate-badge-d]][scanner-rust-crate-latest]
+
+[scanlex-crate-latest]: https://crates.io/crates/scanlex
+[scanlex-crate-badge-v]: https://img.shields.io/crates/v/scanlex
+[scanlex-crate-badge-d]: https://img.shields.io/crates/d/scanlex
+[whiteread-crate-latest]: https://crates.io/crates/whiteread
+[whiteread-crate-badge-v]: https://img.shields.io/crates/v/whiteread
+[whiteread-crate-badge-d]: https://img.shields.io/crates/d/whiteread
+[scanner-rust-crate-latest]: https://crates.io/crates/scanner-rust
+[scanner-rust-crate-badge-v]: https://img.shields.io/crates/v/scanner-rust
+[scanner-rust-crate-badge-d]: https://img.shields.io/crates/d/scanner-rust
 
 ### 競技プログラミングに特化したもの
 
@@ -375,7 +472,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     modint
 
-    **知名度低** 普通の整数型などと同じ感覚で扱うだけで自動的に`mod`を取ってくれる (参考: [C++での使用例][modtype-crate-example])
+    **今回の2019年言語アップデートを聞いて作られたcrate。**
+
+    普通の整数型などと同じ感覚で扱うだけで自動的に`mod`を取ってくれる (参考: [C++での使用例][modtype-crate-example])
 
 [modtype-crate-docs]: https://docs.rs/modtype/0.7.0/modtype
 [modtype-crate-current]: https://crates.io/crates/modtype/0.7.0
