@@ -394,29 +394,6 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
 セキュリティなどの理由から高速性が犠牲になっている機能を置き換え、特にマラソンにおいて威力を発揮するもの。
 
-- [`hashbrown` v0.5.0][hashbrown-crate-current] ([docs][hashbrown-crate-docs])
-
-    [![badge][hashbrown-crate-badge-v]][hashbrown-crate-latest]
-    [![badge][hashbrown-crate-badge-l]][hashbrown-crate-latest]
-    [![badge][hashbrown-crate-badge-d]][hashbrown-crate-latest]
-    [![badge][hashbrown-crate-badge-stars]][hashbrown-crate-stars]
-    [![badge][hashbrown-crate-badge-open-issues]][hashbrown-crate-open-issues]
-
-    高速なHashMap
-
-    1.36.0の標準ライブラリからは従来の`HashMap`がこれに置き換わる。ハッシュ関数は引き続き`SipHash`を使用
-
-[hashbrown-crate-docs]: https://docs.rs/hashbrown/0.5.0/hashbrown
-[hashbrown-crate-current]: https://crates.io/crates/hashbrown/0.5.0
-[hashbrown-crate-latest]: https://crates.io/crates/hashbrown
-[hashbrown-crate-stars]: https://github.com/rust-lang/hashbrown/stargazers
-[hashbrown-crate-open-issues]: https://github.com/rust-lang/hashbrown/issues
-[hashbrown-crate-badge-v]: https://img.shields.io/crates/v/hashbrown?label=latest
-[hashbrown-crate-badge-l]: https://img.shields.io/crates/l/hashbrown
-[hashbrown-crate-badge-d]: https://img.shields.io/crates/d/hashbrown
-[hashbrown-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang/hashbrown?style=social
-[hashbrown-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang/hashbrown?style=social
-
 - [`rustc-hash` v1.0.1][rustc-hash-crate-current] ([docs][rustc-hash-crate-docs])
 
     [![badge][rustc-hash-crate-badge-v]][rustc-hash-crate-latest]
