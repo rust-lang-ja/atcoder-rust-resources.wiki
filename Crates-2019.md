@@ -354,12 +354,19 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     [現在"The MIT non-military non-spy License"なるライセンスで配布されている。][text-io-crate-license-issue]
 
-    注: 動かしていない
-
     ```rust
-    let n: usize = read!();
-    let k: usize = read!();
-    let a = (0..n).map(|_| (0..n).map(|_| read!())).collect::<Vec<Vec<u64>>>();
+    use text_io::{read, try_read, try_scan};
+
+    #[allow(clippy::try_err)]
+    fn main() {
+        let n: usize = read!();
+        let k: u64 = read!();
+        let a = (0..n)
+            .map(|_| (0..n).map(|_| read!()).collect())
+            .collect::<Vec<Vec<u64>>>();
+
+        solve(n, k, &a);
+    }
     ```
 
 [text-io-crate-docs]: https://docs.rs/text_io/0.1.7/text_io
@@ -384,10 +391,19 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][scan-rules-crate-badge-stars]][scan-rules-crate-stars]
     [![badge][scan-rules-crate-badge-open-issues]][scan-rules-crate-open-issues]
 
-    注: 動かしていない
+    柔軟なスキャナが書けるものの単にスペース改行で区切られたものを読むには不向きなように思われる。
 
     ```rust
-    unimplemented!();
+    use scan_rules::{let_readln, readln, scan, scan_rules_impl};
+
+    fn main() {
+        let_readln!(let n: usize, let k: u64);
+        let a = (0..n)
+            .map(|_| readln!(([let a: u64]{n}) => { a }))
+            .collect::<Vec<_>>();
+
+        solve(n, k, &a);
+    }
     ```
 
 [scan-rules-crate-docs]: https://docs.rs/scan-rules/0.2.0/scan-rules
@@ -418,15 +434,17 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     [`Readable`][proconio-crate-readable]というtraitでマーカーと対象が一対一で対応付けられている。
     `FromStr`な型においてはこの2つは同一。
-    文字列を`Vec<u8>`として受けとる`Bytes`, `Vec<char>`として受けとる`Chars`, 1-based indexとして値を`-1`する`Usize1`, `Isize1`が用意されている。
-
-    注: 動かしていない
+    文字列を`Vec<u8>`として受けとる`Bytes`, `Vec<char>`として受けとる`Chars`, 1-based indexと解釈して値を`-1`する`Usize1`, `Isize1`が用意されている。
 
     ```rust
-    input! {
-        n: usize,
-        k: usize,
-        a: [[u64; n]; n],
+    fn main() {
+        proconio::input! {
+            n: usize,
+            k: u64,
+            a: [[u64; n]; n],
+        }
+
+        solve(n, k, &a);
     }
     ```
 
