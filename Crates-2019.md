@@ -279,6 +279,35 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [im-rc-crate-badge-stars]: https://img.shields.io/github/stars/bodil/im-rs?style=social
 [im-rc-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bodil/im-rs?style=social
 
+- [`fixedbitset` v0.2.0][fixedbitset-crate-current] ([docs][fixedbitset-crate-docs])
+
+    [![badge][fixedbitset-crate-badge-v]][fixedbitset-crate-latest]
+    [![badge][fixedbitset-crate-badge-l]][fixedbitset-crate-latest]
+    [![badge][fixedbitset-crate-badge-d]][fixedbitset-crate-latest]
+    [![badge][fixedbitset-crate-badge-stars]][fixedbitset-crate-stars]
+    [![badge][fixedbitset-crate-badge-open-issues]][fixedbitset-crate-open-issues]
+
+    BitSet
+
+    [だいぶ昔`std::collections::BitSet`というのが提案、実装されていたが却下されていたらしい][fixedbitset-crate-stackoverflow]。
+    [`bit-set`][fixedbitset-crate-bit-set-crate]というcrateがあったが今はdeprecated。
+
+    C++の`std::bitset<site_t Bits>`というよりは`boost::dynamic_bitset<typename Block, typename Allocator>`。 (ただ`Block`と`Allocator`は固定)
+
+[fixedbitset-crate-docs]: https://docs.rs/fixedbitset/0.2.0/fixedbitset
+[fixedbitset-crate-current]: https://crates.io/crates/fixedbitset/0.2.0
+[fixedbitset-crate-latest]: https://crates.io/crates/fixedbitset
+[fixedbitset-crate-stars]: https://github.com/bluss/fixedbitset/stargazers
+[fixedbitset-crate-open-issues]: https://github.com/bluss/fixedbitset/issues
+[fixedbitset-crate-badge-v]: https://img.shields.io/crates/v/fixedbitset?label=latest
+[fixedbitset-crate-badge-l]: https://img.shields.io/crates/l/fixedbitset
+[fixedbitset-crate-badge-d]: https://img.shields.io/crates/d/fixedbitset
+[fixedbitset-crate-badge-stars]: https://img.shields.io/github/stars/bluss/fixedbitset?style=social
+[fixedbitset-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/fixedbitset?style=social
+
+[fixedbitset-crate-stackoverflow]: https://stackoverflow.com/questions/47853504/how-do-i-use-stdcollectionsbitset-in-stable-rust
+[fixedbitset-crate-bit-set-crate]: https://crates.io/crates/bit-set
+
 - [`bitset-fixed` v0.1.0][bitset-fixed-crate-current] ([docs][bitset-fixed-crate-docs])
 
     [![badge][bitset-fixed-crate-badge-v]][bitset-fixed-crate-latest]
@@ -289,7 +318,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     BitSet
 
-    **知名度低** C++の`bitset`に相当
+    TODO
 
 [bitset-fixed-crate-docs]: https://docs.rs/bitset-fixed/0.1.0/bitset_fixed
 [bitset-fixed-crate-current]: https://crates.io/crates/bitset-fixed/0.1.0
