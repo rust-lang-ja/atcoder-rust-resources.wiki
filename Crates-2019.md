@@ -113,6 +113,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     正規表現
 
+    [@rust-lang][regex-crate-rust-lang]下で管理されている。
+    また[clippy(公式のlinter)にこのcrate用のルールがある。][regex-crate-clippy-rules-regex]
+    [pre 1.0時代に`std`..ではないがtoolchainに正規表現crateをバンドルしようとしていたらしい。][regex-crate-rfc]
+
+    通常のコーディングでは下記の`lazy_static`(あるいは`once_cell`[regex-crate-once-cell-crate])を用いるのが一般的。
+
 [regex-crate-docs]: https://docs.rs/regex/1.3.1/regex
 [regex-crate-current]: https://crates.io/crates/regex/1.3.1
 [regex-crate-latest]: https://crates.io/crates/regex
@@ -124,6 +130,11 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [regex-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang/regex?style=social
 [regex-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang/regex?style=social
 
+[regex-crate-rust-lang]: https://github.com/rust-lang
+[regex-crate-clippy-rules-regex]: https://rust-lang.github.io/rust-clippy/master/index.html#regex
+[regex-crate-rfc]: https://github.com/rust-lang/rfcs/pull/42
+[regex-crate-once-cell-crate]: https://crates.io/crates/once_cell
+
 - [`lazy_static` v1.3.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs])
 
     [![badge][lazy-static-crate-badge-v]][lazy-static-crate-latest]
@@ -133,6 +144,10 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][lazy-static-crate-badge-open-issues]][lazy-static-crate-open-issues]
 
     staticアイテムの遅延初期化
+
+    [@rust-lang-nursery][lazy-static-crate-rust-lang-nursery]下で管理されている。
+
+    同様な機能を提供するcrateとして[`once_cell`][lazy-static-crate-once-cell-crate]というのもある。
 
 [lazy-static-crate-docs]: https://docs.rs/lazy_static/1.3.0/lazy_static
 [lazy-static-crate-current]: https://crates.io/crates/lazy_static/1.3.0
@@ -144,6 +159,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [lazy-static-crate-badge-d]: https://img.shields.io/crates/d/lazy_static
 [lazy-static-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang-nursery/lazy-static.rs?style=social
 [lazy-static-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang-nursery/lazy-static.rs?style=social
+
+[lazy-static-crate-rust-lang-nursery]: https://github.com/rust-lang-nursery
+[lazy-static-crate-once-cell-crate]: https://crates.io/crates/once_cell
 
 - [`ordered-float` v1.0.2][ordered-float-crate-current] ([docs][ordered-float-crate-docs])
 
@@ -199,7 +217,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     Permutation生成
 
-    C++の`next_permutation`に相当する機能を提供
+    `[T]` (`T: Ord`)に対して拡張メソッド`{prev, next}_permutation`を提供する。
+
+    TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.heap_recursive.html)
 
 [permutohedron-crate-docs]: https://docs.rs/permutation/0.2.4/permutation
 [permutohedron-crate-current]: https://crates.io/crates/permutohedron/0.2.4
@@ -222,7 +242,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     スライスの強化
 
-    C++の`lower_bound`, `upper_bound`に相当する機能を提供
+    `[T]` (`T: Ord`)に対して`{lower, upper}_bound`をはじめとした拡張メソッドを提供する。
+    これには`{prev, next}_permutation`が含まれている。
 
 [superslice-crate-docs]: https://docs.rs/superslice/1.0.0/superslice
 [superslice-crate-current]: https://crates.io/crates/superslice/1.0.0
@@ -266,11 +287,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     `std::collections::{BTreeMap, BTreeSet, HashMap, HashSet}`用のマクロ
 
-    [Rust本体にこんな提案が][maplit-crate-rfcs]
+    [RFCsにこんな提案がある。pre 1.0時代からあって現在もcloseされていない。もしかしたら標準ライブラリに入るかもしれない。][maplit-crate-rfcs]
 
     `Vec<_>`には`vec![a, b, c]`のように構成できるが上記の4つにはそのようなものは無い。
+    このcrateは`vec!`に似た`btreemap!`, `btreeset!`, `hashmap!`, `hashset!`を提供する。
 
-    かなりポピュラーであり、コレクションっぽいデータ構造を提供するcrateは大抵これに似た形式のmacroを用意している。
+    かなりポピュラーなcrateであり、コレクションっぽいデータ構造を提供するcrateは大抵これに似た形式のmacroを用意している。
 
     各key, valueを指定の関数に通す[`convert_args!`][maplit-crate-convert-args]も地味に便利。
 
@@ -576,9 +598,10 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][smallvec-crate-badge-stars]][smallvec-crate-stars]
     [![badge][smallvec-crate-badge-open-issues]][smallvec-crate-open-issues]
 
-    固定長配列上のベクタ
+    ある長さまで要素を直に持ち、残りをヒープアロケートする可変長配列
 
-    ヒープ領域でなくスタック領域上にアロケートされるので高速かもしれない
+    可変長が必要だが大半は要素数1か2、という場合に便利。
+    似たcrateに[`arrayvec`][smallvec-crate-arrayvec-crate]がある。
 
 [smallvec-crate-docs]: https://docs.rs/smallvec/0.6.10/smallvec
 [smallvec-crate-current]: https://crates.io/crates/smallvec/0.6.10
@@ -590,6 +613,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [smallvec-crate-badge-d]: https://img.shields.io/crates/d/smallvec
 [smallvec-crate-badge-stars]: https://img.shields.io/github/stars/servo/rust-smallvec?style=social
 [smallvec-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/servo/rust-smallvec?style=social
+
+[smallvec-crate-arrayvec-crate]: https://crates.io/crates/arrayvec
 
 - [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs])
 
