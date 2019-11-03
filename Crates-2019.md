@@ -476,6 +476,146 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [scan-rules-crate-badge-stars]: https://img.shields.io/github/stars/DanielKeep/rust-scan-rules?style=social
 [scan-rules-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/DanielKeep/rust-scan-rules?style=social
 
+<!--
+
+動かん!!!
+
+- [`scanlex` v0.1.2][scanlex-crate-current] ([docs][scanlex-crate-docs])
+
+    [![badge][scanlex-crate-badge-v]][scanlex-crate-latest]
+    [![badge][scanlex-crate-badge-l]][scanlex-crate-latest]
+    [![badge][scanlex-crate-badge-d]][scanlex-crate-latest]
+    [![badge][scanlex-crate-badge-stars]][scanlex-crate-stars]
+    [![badge][scanlex-crate-badge-open-issues]][scanlex-crate-open-issues]
+
+    同様。
+
+    ```rust
+    use scanlex::ScanLines;
+
+    use std::io::stdin;
+
+    fn main() {
+        // ???
+        let mut lines = ScanLines::new(stdin());
+        let mut line = lines.next().unwrap().unwrap();
+        let n = line.get_integer().unwrap() as usize;
+        let k = line.get_integer().unwrap() as u64;
+        let a = (0..n)
+            .map(|_| {
+                let mut line = lines.next().unwrap().unwrap();
+                (0..n).map(|_| line.get_integer().unwrap() as u64).collect()
+            })
+            .collect::<Vec<Vec<u64>>>();
+
+        // これは動かない
+        // use scanlex::Scanner;
+        //
+        // use std::io::Read as _;
+        //
+        // let mut input = "".to_owned();
+        // stdin().read_to_string(&mut input).unwrap();
+        // let mut sc = Scanner::new(&input);
+
+        // let n = sc.get_integer().unwrap() as usize;
+        // let k = sc.get_integer().unwrap() as u64;
+        // let a = (0..n)
+        //    .map(|_| (0..n).map(|_| sc.get_integer().unwrap() as u64).collect())
+        //    .collect::<Vec<Vec<_>>>();
+
+        solve(n, k, &a);
+    }
+    ```
+
+[scanlex-crate-docs]: https://docs.rs/scanlex/0.1.2/scanlex
+[scanlex-crate-current]: https://crates.io/crates/scanlex/0.1.2
+[scanlex-crate-latest]: https://crates.io/crates/scanlex
+[scanlex-crate-stars]: https://github.com/stevedonovan/scanlex/stargazers
+[scanlex-crate-open-issues]: https://github.com/stevedonovan/scanlex/issues
+[scanlex-crate-badge-v]: https://img.shields.io/crates/v/scanlex?label=latest
+[scanlex-crate-badge-l]: https://img.shields.io/crates/l/scanlex
+[scanlex-crate-badge-d]: https://img.shields.io/crates/d/scanlex
+[scanlex-crate-badge-stars]: https://img.shields.io/github/stars/stevedonovan/scanlex?style=social
+[scanlex-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/stevedonovan/scanlex?style=social
+-->
+
+- [`whiteread` v0.4.4][whiteread-crate-current] ([docs][whiteread-crate-docs])
+
+    [![badge][whiteread-crate-badge-v]][whiteread-crate-latest]
+    [![badge][whiteread-crate-badge-l]][whiteread-crate-latest]
+    [![badge][whiteread-crate-badge-d]][whiteread-crate-latest]
+    [![badge][whiteread-crate-badge-stars]][whiteread-crate-stars]
+    [![badge][whiteread-crate-badge-open-issues]][whiteread-crate-open-issues]
+
+    `std::cin`の使い勝手を再現したらしい。
+
+    (おそらくはプログラミングコンテスト用に)単体のファイルに展開するCLIツールが付属している。
+
+    ```rust
+    use whiteread::Reader;
+
+    use std::io;
+
+    fn main() {
+        let stdin = io::stdin();
+        let mut rdr = Reader::new(stdin.lock());
+
+        let (n, k): (usize, u64) = rdr.p();
+        let a = (0..n)
+            .map(|_| (0..n).map(|_| rdr.p()).collect())
+            .collect::<Vec<Vec<u64>>>();
+
+        solve(n, k, &a);
+    }
+    ```
+
+[whiteread-crate-docs]: https://docs.rs/whiteread/0.4.4/whiteread
+[whiteread-crate-current]: https://crates.io/crates/whiteread/0.4.4
+[whiteread-crate-latest]: https://crates.io/crates/whiteread
+[whiteread-crate-stars]: https://github.com/krdln/whiteread/stargazers
+[whiteread-crate-open-issues]: https://github.com/krdln/whiteread/issues
+[whiteread-crate-badge-v]: https://img.shields.io/crates/v/whiteread?label=latest
+[whiteread-crate-badge-l]: https://img.shields.io/crates/l/whiteread
+[whiteread-crate-badge-d]: https://img.shields.io/crates/d/whiteread
+[whiteread-crate-badge-stars]: https://img.shields.io/github/stars/krdln/whiteread?style=social
+[whiteread-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/krdln/whiteread?style=social
+
+- [`scanner-rust` v1.2.4][scanner-rust-crate-current] ([docs][scanner-rust-crate-docs])
+
+    [![badge][scanner-rust-crate-badge-v]][scanner-rust-crate-latest]
+    [![badge][scanner-rust-crate-badge-l]][scanner-rust-crate-latest]
+    [![badge][scanner-rust-crate-badge-d]][scanner-rust-crate-latest]
+    [![badge][scanner-rust-crate-badge-stars]][scanner-rust-crate-stars]
+    [![badge][scanner-rust-crate-badge-open-issues]][scanner-rust-crate-open-issues]
+
+    ```rust
+    use scanner_rust::Scanner;
+
+    use std::io::stdin;
+
+    fn main() {
+        let mut sc = Scanner::new(stdin());
+        let n = sc.next_usize().unwrap().unwrap();
+        let k = sc.next_u64().unwrap().unwrap();
+        let a = (0..n)
+            .map(|_| (0..n).map(|_| sc.next_u64().unwrap().unwrap()).collect())
+            .collect::<Vec<Vec<_>>>();
+
+        solve(n, k, &a);
+    }
+    ```
+
+[scanner-rust-crate-docs]: https://docs.rs/scanner-rust/1.2.4/scanner-rust
+[scanner-rust-crate-current]: https://crates.io/crates/scanner-rust/1.2.4
+[scanner-rust-crate-latest]: https://crates.io/crates/scanner-rust
+[scanner-rust-crate-stars]: https://github.com/magiclen/scanner-rust/stargazers
+[scanner-rust-crate-open-issues]: https://github.com/magiclen/scanner-rust/issues
+[scanner-rust-crate-badge-v]: https://img.shields.io/crates/v/scanner-rust?label=latest
+[scanner-rust-crate-badge-l]: https://img.shields.io/crates/l/scanner-rust
+[scanner-rust-crate-badge-d]: https://img.shields.io/crates/d/scanner-rust
+[scanner-rust-crate-badge-stars]: https://img.shields.io/github/stars/magiclen/scanner-rust?style=social
+[scanner-rust-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/magiclen/scanner-rust?style=social
+
 - [`proconio` v0.3.0][proconio-crate-current] ([docs][proconio-crate-docs])
 
     [![badge][proconio-crate-badge-v]][proconio-crate-latest]
@@ -496,8 +636,10 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     文字列を`Vec<u8>`として受けとる`Bytes`, `Vec<char>`として受けとる`Chars`, 1-based indexと解釈して値を`-1`する`Usize1`, `Isize1`が用意されている。
 
     ```rust
+    use proconio::input;
+
     fn main() {
-        proconio::input! {
+        input! {
             n: usize,
             k: u64,
             a: [[u64; n]; n],
@@ -520,10 +662,6 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
 [proconio-crate-qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
 [proconio-crate-readable]: https://docs.rs/proconio/0.3.4/proconio/source/trait.Readable.html
-
-- [`scanlex`][scanlex-crate-latest] [![badge][scanlex-crate-badge-v]][scanlex-crate-latest] [![badge][scanlex-crate-badge-d]][scanlex-crate-latest]
-- [`whiteread`][whiteread-crate-latest] [![badge][whiteread-crate-badge-v]][whiteread-crate-latest] [![badge][whiteread-crate-badge-d]][whiteread-crate-latest]
-- [`scanner-rust`][scanner-rust-crate-latest] [![badge][scanner-rust-crate-badge-v]][scanner-rust-crate-latest] [![badge][scanner-rust-crate-badge-d]][scanner-rust-crate-latest]
 
 [scanlex-crate-latest]: https://crates.io/crates/scanlex
 [scanlex-crate-badge-v]: https://img.shields.io/crates/v/scanlex
