@@ -1,11 +1,16 @@
-## 利用可能なクレート（案）
-
-AtCoderの2019年言語アップデート以降に利用できるクレート（案）です。（このページは誰でも編集できます）
-
 <!--
   更新時の注意:
   現在一つのcrate項目につきバージョンが**3回**表われます。
 -->
+
+## 利用可能なクレート（案）
+
+AtCoderの2019年言語アップデート以降に利用できるクレート（案）です。（このページは誰でも編集できます）
+
+[以下のcrateのいくつかはRust Playgroundで利用可能である][available-crates-on-rust-playground]。
+(TODO: 個々のcrateについて書く)
+
+[available-crates-on-rust-playground]: https://github.com/integer32llc/rust-playground/blob/master/compiler/base/Cargo.toml
 
 ### 標準ライブラリを補完する
 
