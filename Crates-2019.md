@@ -26,6 +26,15 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     多バイト長整数、複素数
 
+    ###### How popular
+
+    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - pre 1.0時代に`std::num`から分離された? (TODO: 要出典)
+
+    ###### Details
+
+    TODO
+
 [num-crate-docs]: https://docs.rs/num/0.2.0/num
 [num-crate-current]: https://crates.io/crates/num/0.2.0
 [num-crate-latest]: https://crates.io/crates/num
@@ -47,6 +56,14 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     多次元配列
 
+    ###### How popular
+
+    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+
+    ###### Details
+
+    TODO
+
 [ndarray-crate-docs]: https://docs.rs/ndarray/0.13.0/ndarray
 [ndarray-crate-current]: https://crates.io/crates/ndarray/0.13.0
 [ndarray-crate-latest]: https://crates.io/crates/ndarray
@@ -67,6 +84,14 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][nalgebra-crate-badge-open-issues]][nalgebra-crate-open-issues]
 
     線形代数
+
+    ###### How popular
+
+    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+
+    ###### Details
+
+    TODO
 
 [nalgebra-crate-docs]: https://docs.rs/nalgebra/0.13.0/nalgebra
 [nalgebra-crate-current]: https://crates.io/crates/nalgebra/0.18.0
@@ -93,6 +118,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     RNG疑似乱数
 
+    ###### How popular
+
+    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+
+    ###### Details
+
     `small_rng` featureが必要（[Slackでのコメント][rand-crate-slack-small-ring]）
 
 [rand-crate-docs]: https://docs.rs/rand/0.7.2/rand
@@ -118,9 +149,13 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     正規表現
 
-    [@rust-lang][regex-crate-rust-lang]下で管理されている。
-    また[clippy(公式のlinter)にこのcrate用のルールがある。][regex-crate-clippy-rules-regex]
-    [pre 1.0時代に`std`..ではないがtoolchainに正規表現crateをバンドルしようとしていたらしい。][regex-crate-rfc]
+    ###### How popular
+
+    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - [@rust-lang][regex-crate-rust-lang]下で管理されている。
+    - [clippy(公式のlinter)にこのcrate用のルールがある。][regex-crate-clippy-rules-regex]
+
+    ###### Details
 
     通常のコーディングでは下記の`lazy_static`(あるいは[`once_cell`][regex-crate-once-cell-crate])を用いるのが一般的。
 
@@ -137,7 +172,6 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
 [regex-crate-rust-lang]: https://github.com/rust-lang
 [regex-crate-clippy-rules-regex]: https://rust-lang.github.io/rust-clippy/master/index.html#regex
-[regex-crate-rfc]: https://github.com/rust-lang/rfcs/pull/42
 [regex-crate-once-cell-crate]: https://crates.io/crates/once_cell
 
 - [`lazy_static` v1.3.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs])
@@ -150,7 +184,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     staticアイテムの遅延初期化
 
-    [@rust-lang-nursery][lazy-static-crate-rust-lang-nursery]下で管理されている。
+    ###### How popular
+
+    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - [@rust-lang-nursery][lazy-static-crate-rust-lang-nursery]下で管理されている。
+
+    ###### Details
 
     同様な機能を提供するcrateとして[`once_cell`][lazy-static-crate-once-cell-crate]というのもある。
 
@@ -175,6 +214,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][ordered-float-crate-badge-d]][ordered-float-crate-latest]
     [![badge][ordered-float-crate-badge-stars]][ordered-float-crate-stars]
     [![badge][ordered-float-crate-badge-open-issues]][ordered-float-crate-open-issues]
+
+    ###### How popular
+
+    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+
+    ###### Details
 
     `Ord`/`Eq`を実装する[`NotNan<f64>`][ordered-float-not-nan], [`OrderedFloat<f64>`][ordered-float-ordered-float]
 
@@ -237,6 +282,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ASCII文字列
 
+    ###### How popular
+
+    - [pre 1.0時代`std`の一部だった歴史を持つ][ascii-crate-history]。
+
+    ###### Details
+
     英数字などのASCII文字専用の文字列。文字にインデックスでアクセスしたり、substringを簡単に作ったりできる
 
 [ascii-crate-docs]: https://docs.rs/ascii/0.9.2/ascii
@@ -250,6 +301,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [ascii-crate-badge-stars]: https://img.shields.io/github/stars/tomprogrammer/rust-ascii?style=social
 [ascii-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/tomprogrammer/rust-ascii?style=social
 
+[ascii-crate-history]: https://github.com/tomprogrammer/rust-ascii#history
+
 - [`permutohedron` v0.2.4][permutohedron-crate-current] ([docs][permutohedron-crate-docs])
 
     [![badge][permutohedron-crate-badge-v]][permutohedron-crate-latest]
@@ -259,6 +312,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][permutohedron-crate-badge-open-issues]][permutohedron-crate-open-issues]
 
     Permutation生成
+
+    ###### How popular
+
+    -
+
+    ###### Details
 
     `[T]` (`T: Ord`)に対して拡張メソッド`{prev, next}_permutation`を提供する。
 
@@ -285,6 +344,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     スライスの強化
 
+    ###### How popular
+
+    -
+
+    ###### Details
+
     `[T]` (`T: Ord`)に対して`{lower, upper}_bound`をはじめとした拡張メソッドを提供する。
     これには`{prev, next}_permutation`が含まれている。
 
@@ -309,6 +374,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     イテレータの強化
 
+    ###### How popular
+
+    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+
+    ###### Details
+
 [itertools-crate-docs]: https://docs.rs/itertools/0.8.0/itertools
 [itertools-crate-current]: https://crates.io/crates/itertools/0.8.0
 [itertools-crate-latest]: https://crates.io/crates/itertools
@@ -330,7 +401,11 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     `std::collections::{BTreeMap, BTreeSet, HashMap, HashSet}`用のマクロ
 
-    [RFCsにこんな提案がある。pre 1.0時代からあって現在もcloseされていない。もしかしたら標準ライブラリに入るかもしれない。][maplit-crate-rfcs]
+    ###### How popular
+
+    - [RFCsにこんな提案がある。pre 1.0時代からあって現在もcloseされていない。もしかしたら標準ライブラリに入るかもしれない。][maplit-crate-rfcs]
+
+    ###### Details
 
     `Vec<_>`には`vec![a, b, c]`のように構成できるが上記の4つにはそのようなものは無い。
     このcrateは`vec!`に似た`btreemap!`, `btreeset!`, `hashmap!`, `hashset!`を提供する。
@@ -363,6 +438,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     永続データ構造
 
+    ###### How popular
+
+    -
+
+    ###### Details
+
     im-rcはスレッドセーフではないが高速
 
 [im-rc-crate-docs]: https://docs.rs/im-rc/13.0.0/im_rc
@@ -386,8 +467,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     BitSet
 
-    [だいぶ昔`std::collections::BitSet`というのが提案、実装されていたが却下されていたらしい][fixedbitset-crate-stackoverflow]。
-    [`bit-set`][fixedbitset-crate-bit-set-crate]というcrateがあったが今はdeprecated。
+    ###### How popular
+
+    - [だいぶ昔`std::collections::BitSet`というのが提案、実装されていたが却下されていたらしい][fixedbitset-crate-stackoverflow]。
+      [`bit-set`][fixedbitset-crate-bit-set-crate]というcrateがあったが今はdeprecated。
+
+    ###### Details
 
     C++の`std::bitset<site_t Bits>`というよりは`boost::dynamic_bitset<typename Block, typename Allocator>`。 (ただ`Block`と`Allocator`は固定)
 
@@ -415,7 +500,11 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     BitSet
 
-    **今回の2019年言語アップデートを聞いて作られたcrate。**
+    ###### How popular
+
+    - **今回の2019年言語アップデートを聞いて作られたcrate。**
+
+    ###### Details
 
     TODO
 
@@ -446,6 +535,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][text-io-crate-badge-open-issues]][text-io-crate-open-issues]
 
     `read!`マクロを提供。
+
+    ###### How popular
+
+    -
+
+    ###### Details
 
     [`FromStr`][text-io-crate-from-str]な値を1つずつ読める。
 
@@ -487,6 +582,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][scan-rules-crate-badge-d]][scan-rules-crate-latest]
     [![badge][scan-rules-crate-badge-stars]][scan-rules-crate-stars]
     [![badge][scan-rules-crate-badge-open-issues]][scan-rules-crate-open-issues]
+
+    ###### How popular
+
+    -
+
+    ###### Details
 
     柔軟なスキャナが書けるものの単にスペース改行で区切られたものを読むには不向きなように思われる。
 
@@ -587,6 +688,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     `std::cin`の使い勝手を再現したらしい。
 
+    ###### How popular
+
+    -
+
+    ###### Details
+
     (おそらくはプログラミングコンテスト用に)単体のファイルに展開するCLIツールが付属している。
 
     ```rust
@@ -626,6 +733,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][scanner-rust-crate-badge-stars]][scanner-rust-crate-stars]
     [![badge][scanner-rust-crate-badge-open-issues]][scanner-rust-crate-open-issues]
 
+    ###### How popular
+
+    -
+
+    ###### Details
+
     ```rust
     use scanner_rust::Scanner;
 
@@ -664,7 +777,11 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     `input!`マクロを提供。
 
-    **今回の2019年言語アップデートを聞いて作られたcrate。**
+    ###### How popular
+
+    - **今回の2019年言語アップデートを聞いて作られたcrate。**
+
+    ###### Details
 
     tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-crate-qiita-tanakh-read-macros]を参考に作られている。
     なお氏の`input!`マクロは現在Mit Licenseで公開されている。
@@ -725,7 +842,11 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     modint
 
-    **今回の2019年言語アップデートを聞いて作られたcrate。**
+    ###### How popular
+
+    - **今回の2019年言語アップデートを聞いて作られたcrate。**
+
+    ###### Details
 
     普通の整数型などと同じ感覚で扱うだけで自動的に`mod`を取ってくれる (参考: [C++での使用例][modtype-crate-example])
 
@@ -756,6 +877,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     高速なハッシュ関数
 
+    ###### How popular
+
+    - リポジトリが[@rust-lang][rustc-hash-crate-rust-lang]下にある。
+
+    ###### Details
+
     デフォルトの`SipHash`より速いのはもちろん、`FNV`より速いらしい（[hatooさんのツイート][rustc-hash-twitter-rustc-hash-perf]）
 
 [rustc-hash-crate-docs]: https://docs.rs/rustc-hash/1.0.1/rustc_hash
@@ -769,6 +896,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [rustc-hash-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang-nursery/rustc-hash?style=social
 [rustc-hash-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang-nursery/rustc-hash?style=social
 
+[rustc-hash-crate-rust-lang]: https://github.com/rust-lang
 [rustc-hash-twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
 
 - [`smallvec` v0.6.10][smallvec-crate-current] ([docs][smallvec-crate-docs])
@@ -780,6 +908,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][smallvec-crate-badge-open-issues]][smallvec-crate-open-issues]
 
     ある長さまで要素を直に持ち、残りをヒープアロケートする可変長配列
+
+    ###### How popular
+
+    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+
+    ###### Details
 
     可変長が必要だが大半は要素数1か2、という場合に便利。
     似たcrateに[`arrayvec`][smallvec-crate-arrayvec-crate]がある。
@@ -808,6 +942,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     - `jemalloc-ctl` v0.3.3
 
     代替ヒープアロケータ
+
+    ###### How popular
+
+    -
+
+    ###### Details
 
     条件によってはシステムアロケータより速い
 
