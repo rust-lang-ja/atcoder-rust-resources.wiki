@@ -7,9 +7,23 @@
 
 AtCoderの2019年言語アップデート以降に利用できるクレート（案）です。（このページは誰でも編集できます）
 
-[以下のcrateのいくつかはRust Playgroundで利用可能である][available-crates-on-rust-playground]。
-(TODO: 個々のcrateについて書く)
+[Rust Playground][rust-playground]というRust公式のオンラインコード実行環境がある。
+ここでは[ある条件][rust-playground-features-crates]を満たしたcrateが使用可能。
+2019-11-04+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで307個のcrateが利用可能。
+バージョン違いのみ除くと280個。
+以下で紹介するcrateのいくつかはこれに含まれている。
 
+```bash
+$ date +%Y-%m-%d%:z
+2019-11-04+09:00
+$ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml | rg -c '^package ='
+307
+$ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml | rg '^package =' | uniq | wc -l
+280
+```
+
+[rust-playground]: https://play.rust-lang.org
+[rust-playground-features-crates]: https://play.rust-lang.org/help#features-crates
 [available-crates-on-rust-playground]: https://github.com/integer32llc/rust-playground/blob/master/compiler/base/Cargo.toml
 
 ### 標準ライブラリを補完する
