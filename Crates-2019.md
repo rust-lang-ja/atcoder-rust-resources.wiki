@@ -176,7 +176,36 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][ordered-float-crate-badge-stars]][ordered-float-crate-stars]
     [![badge][ordered-float-crate-badge-open-issues]][ordered-float-crate-open-issues]
 
-    `f64`の`Ord`/`Eq`実装
+    `Ord`/`Eq`を実装する[`NatNan<f64>`][ordered-float-not-nan], [`OrderedFloat<f64>`][ordered-float-ordered-float]
+
+    Rustの比較演算子用のインターフェイスには[`Eq`][ordered-float-crate-partial-eq], [`Ord`][ordered-float-crate-partial-ord]の他に[`PartialEq`][ordered-float-crate-ord], [`PartialEq`][ordered-float-crate-ord]がある。
+    具体的な要請はリンク先参照。
+
+    何故このような区分があるのかというと浮動点小数のためである。
+    IEEE 754においてはとある値のせいで`=`の反射律すら期待してはならない。
+    他の言語においても配列のソートやB木の構築に`NaN`を混ぜるとその結果は保証されない。
+    [C++に至っては鼻から悪魔が出てくる][ordered-float-crate-qnighys-blog]。
+
+    Rustでは`f32`, `f64`を`Eq`, `Ord`にしないことでこの問題を防いだ。
+    で、我々Rustユーザーがソート等にどうやって浮動点小数を使うのかというと..ソートに関しては以下のようにすればいい。
+    この場合、`NaN`が混じっていると`.unwrap()`の部分でpanicする。
+
+    ```rust
+    let mut xs = vec![2.0, 1.0, 0.0];
+    xs.sort_by(|a, b| a.partial_cmp(b).unwrap());
+    ```
+
+    これが[`BTreeMap`][ordered-float-b-tree-map]等のデータ構造になるとこうはいかない。
+    [`f64`]をラップするnewtypeが必要になる。
+
+    `ordered-float`は[`NatNan`][ordered-float-not-nan]と[`OrderedFloat`][ordered-float-ordered-float]を提供する。
+    これらは普通に四則演算したりprintできる。
+    (自分でやるとただラップするだけでも結構しんどい)
+    `NatNan`は中身として`NaN`を拒否する。
+    四則演算の結果`NaN`になったのなら整数型と同様にpanicする。
+    ただしこちらはrelease buildでもチェックされる。
+    `OrderedFloat`は`NaN`を許容するがそれを『最大の値であり、自身と等しい』としている。
+    ただこれはIEEE 754の要請に適合する浮動点小数と言えなくなる。
 
 [ordered-float-crate-docs]: https://docs.rs/ordered-float/1.0.2/ordered_float
 [ordered-float-crate-current]: https://crates.io/crates/ordered-float/1.0.2
@@ -188,6 +217,15 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [ordered-float-crate-badge-d]: https://img.shields.io/crates/d/ordered-float
 [ordered-float-crate-badge-stars]: https://img.shields.io/github/stars/reem/rust-ordered-float?style=social
 [ordered-float-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/reem/rust-ordered-float?style=social
+
+[ordered-float-not-nan]: https://docs.rs/ordered-float/1/ordered_float/struct.NotNan.html
+[ordered-float-ordered-float]: https://docs.rs/ordered-float/1/ordered_float/struct.OrderedFloat.html
+[ordered-float-crate-partial-eq]: https://doc.rust-lang.org/stable/std/cmp/trait.PartialEq.html
+[ordered-float-crate-partial-ord]: https://doc.rust-lang.org/stable/std/cmp/trait.PartialOrd.html
+[ordered-float-crate-eq]: https://doc.rust-lang.org/stable/std/cmp/trait.Eq.html
+[ordered-float-crate-ord]: https://doc.rust-lang.org/stable/std/cmp/trait.Ord.html
+[ordered-float-crate-qnighys-blog]: https://qnighy.hatenablog.com/entry/20100715/1279160054
+[ordered-float-b-tree-map]: https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html
 
 - [`ascii` v0.9.2][ascii-crate-current] ([docs][ascii-crate-docs])
 
