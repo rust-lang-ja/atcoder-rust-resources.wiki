@@ -29,7 +29,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
-    - pre 1.0時代に`std::num`から分離された? (TODO: 要出典)
+    - pre 1.0時代に`std`の一部だった? (TODO: 要出典)
 
     ###### Details
 
@@ -121,6 +121,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - [rust-lang/rust][rand-crate-rust-lang-rust]で使われている
 
     ###### Details
 
@@ -137,6 +138,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [rand-crate-badge-stars]: https://img.shields.io/github/stars/rust-random/rand?style=social
 [rand-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-random/rand?style=social
 
+[rand-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 [rand-crate-slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
 
 - [`regex` v1.3.1][regex-crate-current] ([docs][regex-crate-docs])
@@ -152,7 +154,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
-    - [@rust-lang][regex-crate-rust-lang]下で管理されている。
+    - リポジトリが[@rust-lang][regex-crate-rust-lang]にある。
     - [clippy(公式のlinter)にこのcrate用のルールがある。][regex-crate-clippy-rules-regex]
 
     ###### Details
@@ -187,7 +189,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
-    - [@rust-lang-nursery][lazy-static-crate-rust-lang-nursery]下で管理されている。
+    - [@rust-lang-nursery][lazy-static-crate-rust-lang-nursery]下で管理されている
+    - [rust-lang/rust][lazy-static-crate-rust-lang-rust]で使われている
+    - [rust-lang/cargo][lazy-static-crate-rust-lang-cargo]で使われている
 
     ###### Details
 
@@ -205,6 +209,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [lazy-static-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang-nursery/lazy-static.rs?style=social
 
 [lazy-static-crate-rust-lang-nursery]: https://github.com/rust-lang-nursery
+[lazy-static-crate-rust-lang-rust]: https://github.com/rust-lang/rust
+[lazy-static-crate-rust-lang-cargo]: https://github.com/rust-lang/cargo
 [lazy-static-crate-once-cell-crate]: https://crates.io/crates/once_cell
 
 - [`ordered-float` v1.0.2][ordered-float-crate-current] ([docs][ordered-float-crate-docs])
@@ -377,6 +383,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - [rust-lang/rust][itertools-crate-rust-lang-rust]で使われている
 
     ###### Details
 
@@ -391,6 +398,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [itertools-crate-badge-stars]: https://img.shields.io/github/stars/rust-itertools/itertools?style=social
 [itertools-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-itertools/itertools?style=social
 
+[itertools-crate-rust-lang-rust]: https://github.com/rust-lang/rust
+
 - [`maplit` v1.0.2][maplit-crate-current] ([docs][maplit-crate-docs])
 
     [![badge][maplit-crate-badge-v]][maplit-crate-latest]
@@ -403,7 +412,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    - [RFCsにこんな提案がある。pre 1.0時代からあって現在もcloseされていない。もしかしたら標準ライブラリに入るかもしれない。][maplit-crate-rfcs]
+    - [RFCsにこんな提案がある。pre 1.0時代からあって現在もcloseされていない。もしかしたら標準ライブラリに入るかもしれない][maplit-crate-rfcs]
 
     ###### Details
 
@@ -440,7 +449,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    -
+    - [rust-lang/rust][im-rc-crate-rust-lang-rust]で使われている
 
     ###### Details
 
@@ -463,6 +472,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [im-rc-crate-badge-stars]: https://img.shields.io/github/stars/bodil/im-rs?style=social
 [im-rc-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bodil/im-rs?style=social
 
+[im-rc-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 [im-rc-crate-im-rc-hash-map]: https://docs.rs/im-rc/13/im_rc/struct.HashMap.html
 [im-rc-crate-im-rc-hash-set]: https://docs.rs/im-rc/13/im_rc/struct.HashSet.html
 [im-rc-crate-im-rc-ord-map]: https://docs.rs/im-rc/13/im_rc/struct.OrdMap.html
@@ -899,7 +909,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    - リポジトリが[@rust-lang][rustc-hash-crate-rust-lang]下にある。
+    - リポジトリが[@rust-lang-nursery][rustc-hash-crate-rust-lang-nursery]下にある
+    - (当然だが) [rust-lang/rust][rustc-hash-crate-rust-lang-rust]で使われている
 
     ###### Details
 
@@ -916,7 +927,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [rustc-hash-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang-nursery/rustc-hash?style=social
 [rustc-hash-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang-nursery/rustc-hash?style=social
 
-[rustc-hash-crate-rust-lang]: https://github.com/rust-lang
+[rustc-hash-crate-rust-lang-nursery]: https://github.com/rust-lang-nursery
+[rustc-hash-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 [rustc-hash-twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
 
 - [`smallvec` v0.6.10][smallvec-crate-current] ([docs][smallvec-crate-docs])
@@ -932,6 +944,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - リポジトリが[@servo][smallvec-crate-servo]下にある
+    - [rust-lang/rust][smallvec-crate-rust-lang-rust]で使われている
 
     ###### Details
 
@@ -949,6 +963,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [smallvec-crate-badge-stars]: https://img.shields.io/github/stars/servo/rust-smallvec?style=social
 [smallvec-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/servo/rust-smallvec?style=social
 
+[smallvec-crate-servo]: https://github.com/servo
+[smallvec-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 [smallvec-crate-arrayvec-crate]: https://crates.io/crates/arrayvec
 
 - [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs])
