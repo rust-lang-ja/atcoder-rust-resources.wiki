@@ -122,7 +122,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     また[clippy(公式のlinter)にこのcrate用のルールがある。][regex-crate-clippy-rules-regex]
     [pre 1.0時代に`std`..ではないがtoolchainに正規表現crateをバンドルしようとしていたらしい。][regex-crate-rfc]
 
-    通常のコーディングでは下記の`lazy_static`(あるいは`once_cell`[regex-crate-once-cell-crate])を用いるのが一般的。
+    通常のコーディングでは下記の`lazy_static`(あるいは[`once_cell`][regex-crate-once-cell-crate])を用いるのが一般的。
 
 [regex-crate-docs]: https://docs.rs/regex/1.3.1/regex
 [regex-crate-current]: https://crates.io/crates/regex/1.3.1
@@ -176,7 +176,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][ordered-float-crate-badge-stars]][ordered-float-crate-stars]
     [![badge][ordered-float-crate-badge-open-issues]][ordered-float-crate-open-issues]
 
-    `Ord`/`Eq`を実装する[`NatNan<f64>`][ordered-float-not-nan], [`OrderedFloat<f64>`][ordered-float-ordered-float]
+    `Ord`/`Eq`を実装する[`NotNan<f64>`][ordered-float-not-nan], [`OrderedFloat<f64>`][ordered-float-ordered-float]
 
     Rustの比較演算子用のインターフェイスには[`Eq`][ordered-float-crate-partial-eq], [`Ord`][ordered-float-crate-partial-ord]の他に[`PartialEq`][ordered-float-crate-ord], [`PartialEq`][ordered-float-crate-ord]がある。
     具体的な要請はリンク先参照。
@@ -198,10 +198,10 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     これが[`BTreeMap`][ordered-float-b-tree-map]等のデータ構造になるとこうはいかない。
     [`f64`]をラップするnewtypeが必要になる。
 
-    `ordered-float`は[`NatNan`][ordered-float-not-nan]と[`OrderedFloat`][ordered-float-ordered-float]を提供する。
+    `ordered-float`は[`NotNan`][ordered-float-not-nan]と[`OrderedFloat`][ordered-float-ordered-float]を提供する。
     これらは普通に四則演算したりprintできる。
     (自分でやるとただラップするだけでも結構しんどい)
-    `NatNan`は中身として`NaN`を拒否する。
+    `NotNan`は中身として`NaN`を拒否する。
     四則演算の結果`NaN`になったのなら整数型と同様にpanicする。
     ただしこちらはrelease buildでもチェックされる。
     `OrderedFloat`は`NaN`を許容するがそれを『最大の値であり、自身と等しい』としている。
