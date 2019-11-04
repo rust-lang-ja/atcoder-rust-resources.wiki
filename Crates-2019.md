@@ -231,13 +231,15 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     Rustの比較演算子用のインターフェイスには[`Eq`][ordered-float-crate-partial-eq], [`Ord`][ordered-float-crate-partial-ord]の他に[`PartialEq`][ordered-float-crate-ord], [`PartialEq`][ordered-float-crate-ord]がある。
     具体的な要請はリンク先参照。
+    比較演算子には`PartialEq`や`PartialOrd`が使われる。
 
     何故このような区分があるのかというと浮動点小数のためである。
-    IEEE 754においてはとある値のせいで`=`の反射律すら期待してはならない。
+    `f32`, `f64`は`PartialEq`, `PartialOrd`であるが`Eq`, `Ord`ではない。
+    というのもIEEE 754においてはとある値のせいで`=`の反射律すら期待してはならないからである。
     他の言語においても配列のソートやB木の構築に`NaN`を混ぜるとその結果は保証されない。
     [C++に至っては鼻から悪魔が出てくる][ordered-float-crate-qnighys-blog]。
 
-    Rustでは`f32`, `f64`を`Eq`, `Ord`にしないことでこの問題を防いだ。
+    Rustではこのような関数やデータ構造に要素がtotal orderであることを要求することで『浮動点小数をソートしたら何か変』という事態を防いでいる。
     で、我々Rustユーザーがソート等にどうやって浮動点小数を使うのかというと..ソートに関しては以下のようにすればいい。
     この場合、`NaN`が混じっていると`.unwrap()`の部分でpanicする。
 
@@ -247,7 +249,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ```
 
     これが[`BTreeMap`][ordered-float-b-tree-map]等のデータ構造になるとこうはいかない。
-    [`f64`]をラップするnewtypeが必要になる。
+    `f64`(/`f32`)をラップするnewtypeが必要になる。
 
     `ordered-float`は[`NotNan`][ordered-float-not-nan]と[`OrderedFloat`][ordered-float-ordered-float]を提供する。
     これらは普通に四則演算したりprintできる。
