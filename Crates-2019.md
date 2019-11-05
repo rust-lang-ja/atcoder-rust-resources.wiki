@@ -27,7 +27,8 @@ $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/
 
 また今回提案するcrateリストをPlaygroundのものにしようという案がある。
 (スプレッドシートの"Rust (Playground)", [Slackのコメント][slack-guest-comment])
-ただ307個のcrateのうち僅かでも使えそうなものが一割に満たないのと、それらにもdeprecatedとされていてかつちゃんとメンテされている後継が存在するものが含まれている(e.g. `bit-set` → `fixedbitset`。後者は現在使用不可)という問題がある。
+ただ307個のcrateのうち僅かでも使えそうなものが一割に満たないのと、それらにもdeprecatedとされていてかつちゃんとメンテされている後継が存在するものが含まれているという問題がある。
+(e.g. `bit-set` → `fixedbitset`。後者は現在使用不可)
 
 [rust-playground]: https://play.rust-lang.org
 [rust-playground-features-crates]: https://play.rust-lang.org/help#features-crates
@@ -318,7 +319,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### Details
 
-    英数字などのASCII文字専用の文字列。文字にインデックスでアクセスしたり、substringを簡単に作ったりできる
+    [`AsciiChar`][ascii-crate-ascii-char], [`AsciiStr`][ascii-crate-ascii-str], [`AsciiString`][ascii-crate-ascii-string]を提供する。
+    それぞれの表現は`u8`, `[u8]`, `Vec<u8>`であり、チェック以外のオーバーヘッドは生じない。
+    `[u8]`のようにインデックスでアクセスしたり、`str`のようにsubstringを作ったり空白文字をtrimしたりできる。
 
 [ascii-crate-docs]: https://docs.rs/ascii/0.9.2/ascii
 [ascii-crate-current]: https://crates.io/crates/ascii/0.9.2
@@ -332,6 +335,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [ascii-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/tomprogrammer/rust-ascii?style=social
 
 [ascii-crate-history]: https://github.com/tomprogrammer/rust-ascii#history
+[ascii-crate-ascii-char]: https://docs.rs/ascii/1/ascii/enum.AsciiChar.html
+[ascii-crate-ascii-str]: https://docs.rs/ascii/1/ascii/enum.AsciiStr.html
+[ascii-crate-ascii-string]: https://docs.rs/ascii/1/ascii/enum.AsciiString.html
 
 - [`permutohedron` v0.2.4][permutohedron-crate-current] ([docs][permutohedron-crate-docs])
 
