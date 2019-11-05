@@ -27,7 +27,7 @@ $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/
 
 また今回提案するcrateリストをPlaygroundのものにしようという案がある。
 (スプレッドシートの"Rust (Playground)", [Slackのコメント][slack-guest-comment])
-ただ307個のcrateのうち僅かでも使えそうなものが一割に満たないのと、deprecatedとされていてかつちゃんとメンテされている後継crateが存在するものが多数含まれている(e.g. `bit-set` → `fixedbitset`。後者は現在使用不可)という問題がある。
+ただ307個のcrateのうち僅かでも使えそうなものが一割に満たないのと、それらにもdeprecatedとされていてかつちゃんとメンテされている後継が存在するものが含まれている(e.g. `bit-set` → `fixedbitset`。後者は現在使用不可)という問題がある。
 
 [rust-playground]: https://play.rust-lang.org
 [rust-playground-features-crates]: https://play.rust-lang.org/help#features-crates
@@ -243,13 +243,13 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][ordered-float-crate-badge-stars]][ordered-float-crate-stars]
     [![badge][ordered-float-crate-badge-open-issues]][ordered-float-crate-open-issues]
 
+    `Ord`/`Eq`を実装する[`NotNan<f64>`][ordered-float-not-nan], [`OrderedFloat<f64>`][ordered-float-ordered-float]
+
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
 
     ###### Details
-
-    `Ord`/`Eq`を実装する[`NotNan<f64>`][ordered-float-not-nan], [`OrderedFloat<f64>`][ordered-float-ordered-float]
 
     Rustの比較演算子用のインターフェイスには[`Eq`][ordered-float-crate-partial-eq], [`Ord`][ordered-float-crate-partial-ord]の他に[`PartialEq`][ordered-float-crate-ord], [`PartialEq`][ordered-float-crate-ord]がある。
     具体的な要請はリンク先参照。
@@ -525,6 +525,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     - [だいぶ昔`std::collections::BitSet`というのが提案、実装されていたが却下されていたらしい][fixedbitset-crate-stackoverflow]。
       [`bit-set`][fixedbitset-crate-bit-set-crate]というcrateがあったが今はdeprecated。
+      (こちらはPlaygroundで使用可能)
 
     ###### Details
 
