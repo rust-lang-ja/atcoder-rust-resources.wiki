@@ -56,7 +56,26 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### Details
 
-    TODO
+    以下の6つのcrateの詰め合わせ。
+
+    - `num-bigint` `^0.2.0` [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate]
+    - `num-complex` `^0.2.0` [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate]
+    - `num-integer` `^0.1.39` [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate]
+    - `num-iter` `^0.1.37` [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate]
+    - `num-rational` `^0.2.1` [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate]
+    - `num-traits` `^0.2.5` [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate]
+
+    `num-bigint`はTODO
+
+    `num-complex`はTODO
+
+    `num-integer`はTODO
+
+    `num-iter`はTODO
+
+    `num-rational`はTODO
+
+    `num-traits`はTODO (歴史の話)
 
 [num-crate-docs]: https://docs.rs/num/0.2.0/num
 [num-crate-current]: https://crates.io/crates/num/0.2.0
@@ -68,6 +87,19 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [num-crate-badge-d]: https://img.shields.io/crates/d/num
 [num-crate-badge-stars]: https://img.shields.io/github/stars/rust-num/num?style=social
 [num-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-num/num?style=social
+
+[num-crate-num-bigint-crate]:   https://crates.io/crates/num-bigint
+[num-crate-num-complex-crate]:  https://crates.io/crates/num-complex
+[num-crate-num-integer-crate]:  https://crates.io/crates/num-integer
+[num-crate-num-iter-crate]:     https://crates.io/crates/num-iter
+[num-crate-num-rational-crate]: https://crates.io/crates/num-rational
+[num-crate-num-traits-crate]:   https://crates.io/crates/num-traits
+[num-crate-num-bigint-crate-badge-v]:   https://img.shields.io/crates/v/num-bigint
+[num-crate-num-complex-crate-badge-v]:  https://img.shields.io/crates/v/num-complex
+[num-crate-num-integer-crate-badge-v]:  https://img.shields.io/crates/v/num-integer
+[num-crate-num-iter-crate-badge-v]:     https://img.shields.io/crates/v/num-iter
+[num-crate-num-rational-crate-badge-v]: https://img.shields.io/crates/v/num-rational
+[num-crate-num-traits-crate-badge-v]:   https://img.shields.io/crates/v/num-traits
 
 - [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs])
 
