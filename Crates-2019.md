@@ -39,7 +39,7 @@ $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/
 
 Rust の標準ライブラリにないが、他のいくつかの言語では標準の機能であって、かつ競プロ以外でも広く使われているもの。
 
-- [`num` v0.2.0][num-crate-current] ([docs][num-crate-docs])
+- [`num` v0.2.0][num-crate-current] ([docs][num-crate-docs]) (<a id="num" href="#num">anchor</a>)
 
     [![badge][num-crate-badge-v]][num-crate-latest]
     [![badge][num-crate-badge-l]][num-crate-latest]
@@ -101,7 +101,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [num-crate-num-rational-crate-badge-v]: https://img.shields.io/crates/v/num-rational
 [num-crate-num-traits-crate-badge-v]:   https://img.shields.io/crates/v/num-traits
 
-- [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs])
+- [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs]) (<a id="ndarray" href="#ndarray">anchor</a>)
 
     [![badge][ndarray-crate-badge-v]][ndarray-crate-latest]
     [![badge][ndarray-crate-badge-l]][ndarray-crate-latest]
@@ -130,7 +130,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [ndarray-crate-badge-stars]: https://img.shields.io/github/stars/rust-ndarray/ndarray?style=social
 [ndarray-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-ndarray/ndarray?style=social
 
-- [`nalgebra` v0.18.0][nalgebra-crate-current] ([docs][nalgebra-crate-docs])
+- [`nalgebra` v0.18.0][nalgebra-crate-current] ([docs][nalgebra-crate-docs]) (<a id="nalgebra" href="#nalgebra">anchor</a>)
 
     [![badge][nalgebra-crate-badge-v]][nalgebra-crate-latest]
     [![badge][nalgebra-crate-badge-l]][nalgebra-crate-latest]
@@ -159,7 +159,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [nalgebra-crate-badge-stars]: https://img.shields.io/github/stars/rustsim/nalgebra?style=social
 [nalgebra-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rustsim/nalgebra?style=social
 
-- [`rand` v0.7.2][rand-crate-current] ([docs][rand-crate-docs])
+- [`rand` v0.7.2][rand-crate-current] ([docs][rand-crate-docs]) (<a id="rand" href="#rand">anchor</a>)
 
     [![badge][rand-crate-badge-v]][rand-crate-latest]
     [![badge][rand-crate-badge-l]][rand-crate-latest]
@@ -196,7 +196,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [rand-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 [rand-crate-slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
 
-- [`regex` v1.3.1][regex-crate-current] ([docs][regex-crate-docs])
+- [`regex` v1.3.1][regex-crate-current] ([docs][regex-crate-docs]) (<a id="regex" href="#regex">anchor</a>)
 
     [![badge][regex-crate-badge-v]][regex-crate-latest]
     [![badge][regex-crate-badge-l]][regex-crate-latest]
@@ -231,7 +231,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [regex-crate-clippy-rules-regex]: https://rust-lang.github.io/rust-clippy/master/index.html#regex
 [regex-crate-once-cell-crate]: https://crates.io/crates/once_cell
 
-- [`lazy_static` v1.3.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs])
+- [`lazy_static` v1.3.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs]) (<a id="lazy-static" href="#lazy-static">anchor</a>)
 
     [![badge][lazy-static-crate-badge-v]][lazy-static-crate-latest]
     [![badge][lazy-static-crate-badge-l]][lazy-static-crate-latest]
@@ -268,7 +268,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [lazy-static-crate-rust-lang-cargo]: https://github.com/rust-lang/cargo
 [lazy-static-crate-once-cell-crate]: https://crates.io/crates/once_cell
 
-- [`ordered-float` v1.0.2][ordered-float-crate-current] ([docs][ordered-float-crate-docs])
+- [`ordered-float` v1.0.2][ordered-float-crate-current] ([docs][ordered-float-crate-docs]) (<a id="ordered-float" href="#ordered-float">anchor</a>)
 
     [![badge][ordered-float-crate-badge-v]][ordered-float-crate-latest]
     [![badge][ordered-float-crate-badge-l]][ordered-float-crate-latest]
@@ -335,7 +335,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [ordered-float-crate-qnighys-blog]: https://qnighy.hatenablog.com/entry/20100715/1279160054
 [ordered-float-b-tree-map]: https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html
 
-- [`ascii` v0.9.2][ascii-crate-current] ([docs][ascii-crate-docs])
+- [`ascii` v0.9.2][ascii-crate-current] ([docs][ascii-crate-docs]) (<a id="ascii" href="#ascii">anchor</a>)
 
     [![badge][ascii-crate-badge-v]][ascii-crate-latest]
     [![badge][ascii-crate-badge-l]][ascii-crate-latest]
@@ -371,7 +371,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [ascii-crate-ascii-str]: https://docs.rs/ascii/1/ascii/enum.AsciiStr.html
 [ascii-crate-ascii-string]: https://docs.rs/ascii/1/ascii/enum.AsciiString.html
 
-- [`permutohedron` v0.2.4][permutohedron-crate-current] ([docs][permutohedron-crate-docs])
+- [`permutohedron` v0.2.4][permutohedron-crate-current] ([docs][permutohedron-crate-docs]) (<a id="permutohedron" href="#permutohedron">anchor</a>)
 
     [![badge][permutohedron-crate-badge-v]][permutohedron-crate-latest]
     [![badge][permutohedron-crate-badge-l]][permutohedron-crate-latest]
@@ -402,7 +402,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [permutohedron-crate-badge-stars]: https://img.shields.io/github/stars/bluss/permutohedron?style=social
 [permutohedron-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/permutohedron?style=social
 
-- [`superslice` v1.0.0][superslice-crate-current] ([docs][superslice-crate-docs])
+- [`superslice` v1.0.0][superslice-crate-current] ([docs][superslice-crate-docs]) (<a id="superslice" href="#superslice">anchor</a>)
 
     [![badge][superslice-crate-badge-v]][superslice-crate-latest]
     [![badge][superslice-crate-badge-l]][superslice-crate-latest]
@@ -432,7 +432,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [superslice-crate-badge-stars]: https://img.shields.io/github/stars/alkis/superslice-rs?style=social
 [superslice-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/alkis/superslice-rs?style=social
 
-- [`itertools` v0.8.0][itertools-crate-current] ([docs][itertools-crate-docs])
+- [`itertools` v0.8.0][itertools-crate-current] ([docs][itertools-crate-docs]) (<a id="itertools" href="#itertools">anchor</a>)
 
     [![badge][itertools-crate-badge-v]][itertools-crate-latest]
     [![badge][itertools-crate-badge-l]][itertools-crate-latest]
@@ -462,7 +462,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
 [itertools-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 
-- [`maplit` v1.0.2][maplit-crate-current] ([docs][maplit-crate-docs])
+- [`maplit` v1.0.2][maplit-crate-current] ([docs][maplit-crate-docs]) (<a id="maplit" href="#maplit">anchor</a>)
 
     [![badge][maplit-crate-badge-v]][maplit-crate-latest]
     [![badge][maplit-crate-badge-l]][maplit-crate-latest]
@@ -499,7 +499,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [maplit-crate-rfcs]: https://github.com/rust-lang/rfcs/issues/542
 [maplit-crate-convert-args]: https://docs.rs/maplit/1/maplit/macro.convert_args.html
 
-- [`im-rc` v13.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs])
+- [`im-rc` v13.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
 
     [![badge][im-rc-crate-badge-v]][im-rc-crate-latest]
     [![badge][im-rc-crate-badge-l]][im-rc-crate-latest]
@@ -549,7 +549,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [im-rc-crate-std-marker-sync]: https://doc.rust-lang.org/stable/std/marker/trait.Sync.html
 [im-rc-crate-std-marker-send]: https://doc.rust-lang.org/stable/std/marker/trait.Send.html
 
-- [`fixedbitset` v0.2.0][fixedbitset-crate-current] ([docs][fixedbitset-crate-docs])
+- [`fixedbitset` v0.2.0][fixedbitset-crate-current] ([docs][fixedbitset-crate-docs]) (<a id="fixedbitset" href="#fixedbitset">anchor</a>)
 
     [![badge][fixedbitset-crate-badge-v]][fixedbitset-crate-latest]
     [![badge][fixedbitset-crate-badge-l]][fixedbitset-crate-latest]
@@ -583,7 +583,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [fixedbitset-crate-stackoverflow]: https://stackoverflow.com/questions/47853504/how-do-i-use-stdcollectionsbitset-in-stable-rust
 [fixedbitset-crate-bit-set-crate]: https://crates.io/crates/bit-set
 
-- [`bitset-fixed` v0.1.0][bitset-fixed-crate-current] ([docs][bitset-fixed-crate-docs])
+- [`bitset-fixed` v0.1.0][bitset-fixed-crate-current] ([docs][bitset-fixed-crate-docs]) (<a id="bitset-fixed" href="#bitset-fixed">anchor</a>)
 
     [![badge][bitset-fixed-crate-badge-v]][bitset-fixed-crate-latest]
     [![badge][bitset-fixed-crate-badge-l]][bitset-fixed-crate-latest]
@@ -619,7 +619,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
 以下"DPまとめコンテスト"の["R - Wark"](https://atcoder.jp/contests/dp/tasks/dp_r)の用サンプルを載せる。
 
-- [`text_io` v0.1.7][text-io-crate-current] ([docs][text-io-crate-docs])
+- [`text_io` v0.1.7][text-io-crate-current] ([docs][text-io-crate-docs]) (<a id="text-io" href="#text-io">anchor</a>)
 
     [![badge][text-io-crate-badge-v]][text-io-crate-latest]
     [![badge][text-io-crate-badge-l]][text-io-crate-latest]
@@ -668,7 +668,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [text-io-crate-from-str]: https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
 [text-io-crate-license-issue]: https://github.com/oli-obk/rust-si/issues/17
 
-- [`scan-rules` v0.2.0][scan-rules-crate-current] ([docs][scan-rules-crate-docs])
+- [`scan-rules` v0.2.0][scan-rules-crate-current] ([docs][scan-rules-crate-docs]) (<a id="scan-rules" href="#scan-rules">anchor</a>)
 
     [![badge][scan-rules-crate-badge-v]][scan-rules-crate-latest]
     [![badge][scan-rules-crate-badge-l]][scan-rules-crate-latest]
@@ -712,7 +712,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
 動かん!!!
 
-- [`scanlex` v0.1.2][scanlex-crate-current] ([docs][scanlex-crate-docs])
+- [`scanlex` v0.1.2][scanlex-crate-current] ([docs][scanlex-crate-docs]) (<a id="scanlex" href="#scanlex">anchor</a>)
 
     [![badge][scanlex-crate-badge-v]][scanlex-crate-latest]
     [![badge][scanlex-crate-badge-l]][scanlex-crate-latest]
@@ -771,7 +771,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [scanlex-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/stevedonovan/scanlex?style=social
 -->
 
-- [`whiteread` v0.4.4][whiteread-crate-current] ([docs][whiteread-crate-docs])
+- [`whiteread` v0.4.4][whiteread-crate-current] ([docs][whiteread-crate-docs]) (<a id="whiteread" href="#whiteread">anchor</a>)
 
     [![badge][whiteread-crate-badge-v]][whiteread-crate-latest]
     [![badge][whiteread-crate-badge-l]][whiteread-crate-latest]
@@ -818,7 +818,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [whiteread-crate-badge-stars]: https://img.shields.io/github/stars/krdln/whiteread?style=social
 [whiteread-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/krdln/whiteread?style=social
 
-- [`scanner-rust` v1.2.4][scanner-rust-crate-current] ([docs][scanner-rust-crate-docs])
+- [`scanner-rust` v1.2.4][scanner-rust-crate-current] ([docs][scanner-rust-crate-docs]) (<a id="scanner-rust" href="#scanner-rust">anchor</a>)
 
     [![badge][scanner-rust-crate-badge-v]][scanner-rust-crate-latest]
     [![badge][scanner-rust-crate-badge-l]][scanner-rust-crate-latest]
@@ -860,7 +860,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [scanner-rust-crate-badge-stars]: https://img.shields.io/github/stars/magiclen/scanner-rust?style=social
 [scanner-rust-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/magiclen/scanner-rust?style=social
 
-- [`proconio` v0.3.0][proconio-crate-current] ([docs][proconio-crate-docs])
+- [`proconio` v0.3.0][proconio-crate-current] ([docs][proconio-crate-docs]) (<a id="proconio" href="#proconio">anchor</a>)
 
     [![badge][proconio-crate-badge-v]][proconio-crate-latest]
     [![badge][proconio-crate-badge-l]][proconio-crate-latest]
@@ -925,7 +925,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
 競技プログラミング特化型だが、競プロの面白さを損なわない範囲（ズルにならない範囲）で便利になるもの。
 
-- [`modtype` v0.7.0][modtype-crate-current] ([docs][modtype-crate-docs])
+- [`modtype` v0.7.0][modtype-crate-current] ([docs][modtype-crate-docs]) (<a id="modtype" href="#modtype">anchor</a>)
 
     [![badge][modtype-crate-badge-v]][modtype-crate-latest]
     [![badge][modtype-crate-badge-l]][modtype-crate-latest]
@@ -960,7 +960,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
 セキュリティなどの理由から高速性が犠牲になっている機能を置き換え、特にマラソンにおいて威力を発揮するもの。
 
-- [`rustc-hash` v1.0.1][rustc-hash-crate-current] ([docs][rustc-hash-crate-docs])
+- [`rustc-hash` v1.0.1][rustc-hash-crate-current] ([docs][rustc-hash-crate-docs]) (<a id="rustc-hash" href="#rustc-hash">anchor</a>)
 
     [![badge][rustc-hash-crate-badge-v]][rustc-hash-crate-latest]
     [![badge][rustc-hash-crate-badge-l]][rustc-hash-crate-latest]
@@ -994,7 +994,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [rustc-hash-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 [rustc-hash-twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
 
-- [`smallvec` v0.6.10][smallvec-crate-current] ([docs][smallvec-crate-docs])
+- [`smallvec` v0.6.10][smallvec-crate-current] ([docs][smallvec-crate-docs]) (<a id="smallvec" href="#smallvec">anchor</a>)
 
     [![badge][smallvec-crate-badge-v]][smallvec-crate-latest]
     [![badge][smallvec-crate-badge-l]][smallvec-crate-latest]
@@ -1030,7 +1030,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [smallvec-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 [smallvec-crate-arrayvec-crate]: https://crates.io/crates/arrayvec
 
-- [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs])
+- [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs]) (<a id="jemallocator" href="#jemallocator">anchor</a>)
 
     [![badge][jemallocator-crate-badge-v]][jemallocator-crate-latest]
     [![badge][jemallocator-crate-badge-l]][jemallocator-crate-latest]
