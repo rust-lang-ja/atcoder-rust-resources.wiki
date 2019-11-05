@@ -25,15 +25,15 @@ $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/
 
 以下で紹介するcrateのいくつかはこれに含まれている。
 
-また今回提案するcrateリストをPlaygroundのものにしようという案がある。
-(スプレッドシートの"Rust (Playground)", [Slackのコメント][slack-guest-comment])
-ただ307個のcrateのうち僅かでも使えそうなものが一割に満たないのと、それらにもdeprecatedとされていてかつちゃんとメンテされている後継が存在するものが含まれているという問題がある。
-(e.g. `bit-set` → `fixedbitset`。後者は現在使用不可)
+また今回提案するcrateリストをPlaygroundのものにしようという案がある(スプレッドシートの"Rust (Playground)", [Slackのコメント][rust-playground-slack-comment])が、以下の問題点がある。
+- 307個のcrateのうち僅かでも使えそうなものが一割に満たない
+- それらにもdeprecatedとされていて、かつちゃんとメンテされている後継crateが存在するものが含まれている (e.g. `bit-set` → `fixedbitset`。後者は現在使用不可)
+- [crateは結構入れ替わる。][rust-playground-cargo-toml-history] 過去のcrateリスト(Rust本体のバージョンもだが)で利用するには自分でPlaygroundをホストするほかない。
 
 [rust-playground]: https://play.rust-lang.org
 [rust-playground-features-crates]: https://play.rust-lang.org/help#features-crates
-[available-crates-on-rust-playground]: https://github.com/integer32llc/rust-playground/blob/master/compiler/base/Cargo.toml
-[slack-guest-comment]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1562674048008300
+[rust-playground-slack-comment]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1562674048008300
+[rust-playground-cargo-toml-history]: https://github.com/integer32llc/rust-playground/commits/master/compiler/base/Cargo.toml
 
 ### 標準ライブラリを補完する
 
