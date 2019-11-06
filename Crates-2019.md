@@ -52,7 +52,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
-    - [pre 1.0時代に`libnum`としてRust本体にバンドルされていた。](num-crate-issue) ([Slackのコメント][num-crate-slack-comment])
+    - [pre 1.0時代に`libnum`としてRust本体にバンドルされていた](num-crate-issue) ([Slackのコメント][num-crate-slack-comment])
 
     ###### Details
 
@@ -211,8 +211,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
-    - リポジトリが[@rust-lang][regex-crate-rust-lang]にある。
-    - [clippy(公式のlinter)にこのcrate用のルールがある。][regex-crate-clippy-rules-regex]
+    - [pre 1.0時代に`libregex`としてRust本体にバンドルされていた][regex-crate-rust-issue]
+    - リポジトリが[@rust-lang][regex-crate-rust-lang]にある
+    - [clippy(公式のlinter)にこのcrate用のルールがある][regex-crate-clippy-rules-regex]
 
     ###### Details
 
@@ -229,6 +230,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [regex-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang/regex?style=social
 [regex-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang/regex?style=social
 
+[regex-crate-rust-issue]: https://github.com/rust-lang/rust/pull/21458
 [regex-crate-rust-lang]: https://github.com/rust-lang
 [regex-crate-clippy-rules-regex]: https://rust-lang.github.io/rust-clippy/master/index.html#regex
 [regex-crate-once-cell-crate]: https://crates.io/crates/once_cell
