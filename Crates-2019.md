@@ -169,20 +169,25 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][rand-crate-badge-stars]][rand-crate-stars]
     [![badge][rand-crate-badge-open-issues]][rand-crate-open-issues]
 
-    - `rand_distr` v0.2.2
-    - `rand_chacha` v0.2.1
-    - `rand_pcg` v0.2.0
-
     RNG疑似乱数
 
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - [pre 1.0時代に`std`の一部だった歴史を持つ][rand-crate-rust-issue]
     - [rust-lang/rust][rand-crate-rust-lang-rust]で使われている
+
+    ###### Requirements
+
+    - `rand_distr` v0.2.2
+    - `rand_chacha` v0.2.1
+    - `rand_pcg` v0.2.0
+
+    - `small_rng` featureが必要（[Slackでのコメント][rand-crate-slack-small-ring]）
 
     ###### Details
 
-    `small_rng` featureが必要（[Slackでのコメント][rand-crate-slack-small-ring]）
+    乱数。[ありとあらゆる所に使われており][rand-crate-rev-deps]、2019-11-06+09:00現在総DL数1位に輝いている。
 
 [rand-crate-docs]: https://docs.rs/rand/0.7.2/rand
 [rand-crate-current]: https://crates.io/crates/rand/0.7.2
@@ -195,7 +200,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [rand-crate-badge-stars]: https://img.shields.io/github/stars/rust-random/rand?style=social
 [rand-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-random/rand?style=social
 
-[rand-crate-rust-lang-rust]: https://github.com/rust-lang/rust
+[rand-crate-rust-issue]:       https://github.com/rust-lang/rust/pull/21892
+[rand-crate-rev-deps]:         https://crates.io/crates/rand/reverse_dependencies
+[rand-crate-rust-lang-rust]:   https://github.com/rust-lang/rust
 [rand-crate-slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
 
 - [`regex` v1.3.1][regex-crate-current] ([docs][regex-crate-docs]) (<a id="regex" href="#regex">anchor</a>)
