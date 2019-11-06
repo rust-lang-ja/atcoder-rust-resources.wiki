@@ -52,20 +52,20 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
-    - [pre 1.0時代に`libnum`としてRust本体にバンドルされていた](num-crate-issue) ([Slackのコメント][num-crate-slack-comment])
+    - [pre 1.0時代に`libnum`としてRust本体にバンドルされていた](num-crate-rust-issue) ([Slackのコメント][num-crate-slack-comment])
 
     ###### Details
 
     以下の6つのcrateの詰め合わせ。
 
-    - `num-bigint` `^0.2.0` [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate]
-    - `num-complex` `^0.2.0` [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate]
-    - `num-integer` `^0.1.39` [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate]
-    - `num-iter` `^0.1.37` [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate]
-    - `num-rational` `^0.2.1` [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate]
-    - `num-traits` `^0.2.5` [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate]
+    - `num-bigint ^0.2.0` [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate]
+    - `num-complex ^0.2.0` [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate]
+    - `num-integer ^0.1.39` [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate]
+    - `num-iter ^0.1.37` [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate]
+    - `num-rational ^0.2.1` [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate]
+    - `num-traits ^0.2.5` [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate]
 
-    `num-bigint`はTODO
+    `num-bigint`は[`BigInt`][num-crate-num-bigint-big-int], [`BigUint`][num-crate-num-bigint-big-uint], [`RandomBits`][num-crate-num-bigint-random-bits]を提供する。
 
     `num-complex`はTODO
 
@@ -77,18 +77,18 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     `num-traits`はTODO (歴史の話)
 
-[num-crate-docs]: https://docs.rs/num/0.2.0/num
-[num-crate-current]: https://crates.io/crates/num/0.2.0
-[num-crate-latest]: https://crates.io/crates/num
-[num-crate-stars]: https://github.com/rust-num/num/stargazers
-[num-crate-open-issues]: https://github.com/rust-num/num/issues
-[num-crate-badge-v]: https://img.shields.io/crates/v/num?label=latest
-[num-crate-badge-l]: https://img.shields.io/crates/l/num
-[num-crate-badge-d]: https://img.shields.io/crates/d/num
-[num-crate-badge-stars]: https://img.shields.io/github/stars/rust-num/num?style=social
+[num-crate-docs]:              https://docs.rs/num/0.2.0/num
+[num-crate-current]:           https://crates.io/crates/num/0.2.0
+[num-crate-latest]:            https://crates.io/crates/num
+[num-crate-stars]:             https://github.com/rust-num/num/stargazers
+[num-crate-open-issues]:       https://github.com/rust-num/num/issues
+[num-crate-badge-v]:           https://img.shields.io/crates/v/num?label=latest
+[num-crate-badge-l]:           https://img.shields.io/crates/l/num
+[num-crate-badge-d]:           https://img.shields.io/crates/d/num
+[num-crate-badge-stars]:       https://img.shields.io/github/stars/rust-num/num?style=social
 [num-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-num/num?style=social
 
-[num-crate-issue]:                      https://github.com/rust-lang/rust/issues/17580
+[num-crate-rust-issue]:                 https://github.com/rust-lang/rust/issues/17580
 [num-crate-slack-comment]:              https://rust-jp.slack.com/archives/CQ7TLGCGN/p1573002139007600
 [num-crate-num-bigint-crate]:           https://crates.io/crates/num-bigint
 [num-crate-num-complex-crate]:          https://crates.io/crates/num-complex
@@ -102,6 +102,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [num-crate-num-iter-crate-badge-v]:     https://img.shields.io/crates/v/num-iter
 [num-crate-num-rational-crate-badge-v]: https://img.shields.io/crates/v/num-rational
 [num-crate-num-traits-crate-badge-v]:   https://img.shields.io/crates/v/num-traits
+[num-crate-num-bigint-big-int]:         https://docs.rs/num-bigint/0.2/num_bigint/struct.BigInt.html
+[num-crate-num-bigint-big-uint]:        https://docs.rs/num-bigint/0.2/num_bigint/struct.BigUint.html
+[num-crate-num-bigint-random-bits]:     https://docs.rs/num-bigint/0.2/num_bigint/struct.RandomBits.html
 
 - [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs]) (<a id="ndarray" href="#ndarray">anchor</a>)
 
