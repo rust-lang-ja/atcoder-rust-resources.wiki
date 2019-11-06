@@ -28,7 +28,7 @@ $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/
 また今回提案するcrateリストをPlaygroundのものにしようという案がある(スプレッドシートの"Rust (Playground)", [Slackのコメント][rust-playground-slack-comment])が、以下の問題点がある。
 - 307個のcrateのうち僅かでも使えそうなものが一割に満たない
 - それらにもdeprecatedとされていて、かつちゃんとメンテされている後継crateが存在するものが含まれている (e.g. `bit-set` → `fixedbitset`。後者は現在使用不可)
-- [crateは結構入れ替わる。][rust-playground-cargo-toml-history] 過去のcrateリスト(Rust本体のバージョンもだが)で利用するには自分でPlaygroundをホストするほかない。
+- [crateは結構入れ替わる。][rust-playground-cargo-toml-history] 過去のcrateリスト(Rust本体のバージョンもだが)で利用するには自分でPlaygroundをホストするほかない。 そうするくらいなら手元でそのcrateリストを使ってビルドするほうが良い。 誰かしらがforkして固定し、公開するという方法があるにはあるが..
 
 [rust-playground]: https://play.rust-lang.org
 [rust-playground-features-crates]: https://play.rust-lang.org/help#features-crates
