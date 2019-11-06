@@ -52,7 +52,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
-    - pre 1.0時代に`std`の一部だった? (TODO: 要出典)
+    - [pre 1.0時代に`libnum`としてRust本体にバンドルされていた。](num-crate-issue) ([Slackのコメント][num-crate-slack-comment])
 
     ###### Details
 
@@ -88,12 +88,14 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [num-crate-badge-stars]: https://img.shields.io/github/stars/rust-num/num?style=social
 [num-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-num/num?style=social
 
-[num-crate-num-bigint-crate]:   https://crates.io/crates/num-bigint
-[num-crate-num-complex-crate]:  https://crates.io/crates/num-complex
-[num-crate-num-integer-crate]:  https://crates.io/crates/num-integer
-[num-crate-num-iter-crate]:     https://crates.io/crates/num-iter
-[num-crate-num-rational-crate]: https://crates.io/crates/num-rational
-[num-crate-num-traits-crate]:   https://crates.io/crates/num-traits
+[num-crate-issue]:                      https://github.com/rust-lang/rust/issues/17580
+[num-crate-slack-comment]:              https://rust-jp.slack.com/archives/CQ7TLGCGN/p1573002139007600
+[num-crate-num-bigint-crate]:           https://crates.io/crates/num-bigint
+[num-crate-num-complex-crate]:          https://crates.io/crates/num-complex
+[num-crate-num-integer-crate]:          https://crates.io/crates/num-integer
+[num-crate-num-iter-crate]:             https://crates.io/crates/num-iter
+[num-crate-num-rational-crate]:         https://crates.io/crates/num-rational
+[num-crate-num-traits-crate]:           https://crates.io/crates/num-traits
 [num-crate-num-bigint-crate-badge-v]:   https://img.shields.io/crates/v/num-bigint
 [num-crate-num-complex-crate-badge-v]:  https://img.shields.io/crates/v/num-complex
 [num-crate-num-integer-crate-badge-v]:  https://img.shields.io/crates/v/num-integer
