@@ -135,7 +135,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [ndarray-crate-badge-stars]: https://img.shields.io/github/stars/rust-ndarray/ndarray?style=social
 [ndarray-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-ndarray/ndarray?style=social
 
-- [`nalgebra` v0.18.0][nalgebra-crate-current] ([docs][nalgebra-crate-docs]) (<a id="nalgebra" href="#nalgebra">anchor</a>)
+- [`nalgebra` v0.19.0][nalgebra-crate-current] ([docs][nalgebra-crate-docs]) (<a id="nalgebra" href="#nalgebra">anchor</a>)
 
     [![badge][nalgebra-crate-badge-v]][nalgebra-crate-latest]
     [![badge][nalgebra-crate-badge-l]][nalgebra-crate-latest]
@@ -153,8 +153,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     TODO
 
-[nalgebra-crate-docs]: https://docs.rs/nalgebra/0.13.0/nalgebra
-[nalgebra-crate-current]: https://crates.io/crates/nalgebra/0.18.0
+[nalgebra-crate-docs]: https://docs.rs/nalgebra/0.19.0/nalgebra
+[nalgebra-crate-current]: https://crates.io/crates/nalgebra/0.19.0
 [nalgebra-crate-latest]: https://crates.io/crates/nalgebra
 [nalgebra-crate-stars]: https://github.com/rustsim/nalgebra/stargazers
 [nalgebra-crate-open-issues]: https://github.com/rustsim/nalgebra/issues
@@ -245,7 +245,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [regex-crate-clippy-rules-regex]: https://rust-lang.github.io/rust-clippy/master/index.html#regex
 [regex-crate-once-cell-crate]: https://crates.io/crates/once_cell
 
-- [`lazy_static` v1.3.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs]) (<a id="lazy-static" href="#lazy-static">anchor</a>)
+- [`lazy_static` v1.4.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs]) (<a id="lazy-static" href="#lazy-static">anchor</a>)
 
     [![badge][lazy-static-crate-badge-v]][lazy-static-crate-latest]
     [![badge][lazy-static-crate-badge-l]][lazy-static-crate-latest]
@@ -266,8 +266,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     同様な機能を提供するcrateとして[`once_cell`][lazy-static-crate-once-cell-crate]というのもある。
 
-[lazy-static-crate-docs]: https://docs.rs/lazy_static/1.3.0/lazy_static
-[lazy-static-crate-current]: https://crates.io/crates/lazy_static/1.3.0
+[lazy-static-crate-docs]: https://docs.rs/lazy_static/1.4.0/lazy_static
+[lazy-static-crate-current]: https://crates.io/crates/lazy_static/1.4.0
 [lazy-static-crate-latest]: https://crates.io/crates/lazy_static
 [lazy-static-crate-stars]: https://github.com/rust-lang-nursery/lazy-static.rs/stargazers
 [lazy-static-crate-open-issues]: https://github.com/rust-lang-nursery/lazy-static.rs/issues
@@ -349,7 +349,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [ordered-float-crate-qnighys-blog]: https://qnighy.hatenablog.com/entry/20100715/1279160054
 [ordered-float-b-tree-map]: https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html
 
-- [`ascii` v0.9.2][ascii-crate-current] ([docs][ascii-crate-docs]) (<a id="ascii" href="#ascii">anchor</a>)
+- [`ascii` v1.0.0][ascii-crate-current] ([docs][ascii-crate-docs]) (<a id="ascii" href="#ascii">anchor</a>)
 
     [![badge][ascii-crate-badge-v]][ascii-crate-latest]
     [![badge][ascii-crate-badge-l]][ascii-crate-latest]
@@ -369,8 +369,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     それぞれの表現は`u8`, `[u8]`, `Vec<u8>`であり、チェック以外のオーバーヘッドは生じない。
     `[u8]`のようにインデックスでアクセスしたり、`str`のようにsubstringを作ったり空白文字をtrimしたりできる。
 
-[ascii-crate-docs]: https://docs.rs/ascii/0.9.2/ascii
-[ascii-crate-current]: https://crates.io/crates/ascii/0.9.2
+[ascii-crate-docs]: https://docs.rs/ascii/1.0.0/ascii
+[ascii-crate-current]: https://crates.io/crates/ascii/1.0.0
 [ascii-crate-latest]: https://crates.io/crates/ascii
 [ascii-crate-stars]: https://github.com/tomprogrammer/rust-ascii/stargazers
 [ascii-crate-open-issues]: https://github.com/tomprogrammer/rust-ascii/issues
@@ -446,7 +446,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [superslice-crate-badge-stars]: https://img.shields.io/github/stars/alkis/superslice-rs?style=social
 [superslice-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/alkis/superslice-rs?style=social
 
-- [`itertools` v0.8.0][itertools-crate-current] ([docs][itertools-crate-docs]) (<a id="itertools" href="#itertools">anchor</a>)
+- [`itertools` v0.8.1][itertools-crate-current] ([docs][itertools-crate-docs]) (<a id="itertools" href="#itertools">anchor</a>)
 
     [![badge][itertools-crate-badge-v]][itertools-crate-latest]
     [![badge][itertools-crate-badge-l]][itertools-crate-latest]
@@ -463,8 +463,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### Details
 
-[itertools-crate-docs]: https://docs.rs/itertools/0.8.0/itertools
-[itertools-crate-current]: https://crates.io/crates/itertools/0.8.0
+[itertools-crate-docs]: https://docs.rs/itertools/0.8.1/itertools
+[itertools-crate-current]: https://crates.io/crates/itertools/0.8.1
 [itertools-crate-latest]: https://crates.io/crates/itertools
 [itertools-crate-stars]: https://github.com/rust-itertools/itertools/stargazers
 [itertools-crate-open-issues]: https://github.com/rust-itertools/itertools/issues
@@ -874,7 +874,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [scanner-rust-crate-badge-stars]: https://img.shields.io/github/stars/magiclen/scanner-rust?style=social
 [scanner-rust-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/magiclen/scanner-rust?style=social
 
-- [`proconio` v0.3.0][proconio-crate-current] ([docs][proconio-crate-docs]) (<a id="proconio" href="#proconio">anchor</a>)
+- [`proconio` v0.3.4][proconio-crate-current] ([docs][proconio-crate-docs]) (<a id="proconio" href="#proconio">anchor</a>)
 
     [![badge][proconio-crate-badge-v]][proconio-crate-latest]
     [![badge][proconio-crate-badge-l]][proconio-crate-latest]
@@ -911,8 +911,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     }
     ```
 
-[proconio-crate-docs]: https://docs.rs/proconio/0.3.0/proconio
-[proconio-crate-current]: https://crates.io/crates/proconio/0.3.0
+[proconio-crate-docs]: https://docs.rs/proconio/0.3.4/proconio
+[proconio-crate-current]: https://crates.io/crates/proconio/0.3.4
 [proconio-crate-latest]: https://crates.io/crates/proconio
 [proconio-crate-stars]: https://github.com/statiolake/proconio-rs/stargazers
 [proconio-crate-open-issues]: https://github.com/statiolake/proconio-rs/issues
@@ -1008,7 +1008,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [rustc-hash-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 [rustc-hash-twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
 
-- [`smallvec` v0.6.10][smallvec-crate-current] ([docs][smallvec-crate-docs]) (<a id="smallvec" href="#smallvec">anchor</a>)
+- [`smallvec` v1.0.0][smallvec-crate-current] ([docs][smallvec-crate-docs]) (<a id="smallvec" href="#smallvec">anchor</a>)
 
     [![badge][smallvec-crate-badge-v]][smallvec-crate-latest]
     [![badge][smallvec-crate-badge-l]][smallvec-crate-latest]
@@ -1029,8 +1029,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     可変長が必要だが大半は要素数1か2、という場合に便利。
     似たcrateに[`arrayvec`][smallvec-crate-arrayvec-crate]がある。
 
-[smallvec-crate-docs]: https://docs.rs/smallvec/0.6.10/smallvec
-[smallvec-crate-current]: https://crates.io/crates/smallvec/0.6.10
+[smallvec-crate-docs]: https://docs.rs/smallvec/1.0.0/smallvec
+[smallvec-crate-current]: https://crates.io/crates/smallvec/1.0.0
 [smallvec-crate-latest]: https://crates.io/crates/smallvec
 [smallvec-crate-stars]: https://github.com/servo/rust-smallvec/stargazers
 [smallvec-crate-open-issues]: https://github.com/servo/rust-smallvec/issues
