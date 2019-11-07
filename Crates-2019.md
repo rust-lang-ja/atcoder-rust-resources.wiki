@@ -92,7 +92,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-04+09:00現在Rust Playgroundで使用可能
-    - [pre 1.0時代に`libnum`としてRust本体にバンドルされていた](num-crate-rust-issue) ([Slackのコメント][num-crate-slack-comment])
+    - [pre 1.0時代に`libnum`としてRust本体にバンドルされていた][num-crate-rust-issue] ([Slackのコメント][num-crate-slack-comment])
 
     ###### Details
 
