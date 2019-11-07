@@ -162,7 +162,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### Details
 
-    TODO
+    Numpyのようなもの。
 
 [ndarray-crate-docs]: https://docs.rs/ndarray/0.13.0/ndarray
 [ndarray-crate-current]: https://crates.io/crates/ndarray/0.13.0
@@ -191,7 +191,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### Details
 
-    TODO
+    (競プロにおいては)`ndarray`ほどの手軽さは無いが`ndarray`が提供していないような関数が多数ある。
 
 [nalgebra-crate-docs]: https://docs.rs/nalgebra/0.19.0/nalgebra
 [nalgebra-crate-current]: https://crates.io/crates/nalgebra/0.19.0
