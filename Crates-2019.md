@@ -7,6 +7,40 @@
 
 AtCoderの2019年言語アップデート以降に利用できるクレート（案）です。（このページは誰でも編集できます）
 
+##### 実際のバージョン
+
+注: バージョンを更新する人は`ja-all-enable`ブランチに[PR][actual-versions-atcoder-rust-base-pr]をお願いします。
+
+[`atcoder-rust-base`][actual-versions-atcoder-rust-base]で実際に使われるcrateとそのバージョンは[`ja-all-enabled`][actual-versions-atcoder-rust-base-ja-all-enabled]ブランチの以下2つのファイルで見ることができる。
+[PR][actual-versions-atcoder-rust-base-pr]がある場合、`atcoder-rust-base`で使われるcrateは最新ではない。
+
+- [`Cargo.toml`][actual-versions-atcoder-rust-base-ja-all-enabled-cargo-toml]
+- [`Cargo.lock`][actual-versions-atcoder-rust-base-ja-all-enabled-cargo-lock]
+
+`e2adefc`の時点でdependency数は22、dependency graph上のcrateは89個(実際は`winapi`とかが無視されるのでより少ない)である。
+
+```console
+$ git log -1
+commit e2adefc8cdeacc85056f8e74e64a21fa32dbb313 (HEAD, qryxip/ja-all-enabled, origin/ja-all-enabled, ja-all-enabled)
+Merge: 9f06fe9 6101fb7
+Author: statiolake <statiolake@gmail.com>
+Date:   Thu Oct 10 01:27:11 2019 +0900
+
+    Merge pull request #19 from statiolake/ja-all-enabled
+
+    Add rand_distr
+$ cargo metadata --format-version 1 | jq '.packages[] | select(.name == "atcoder-rust-base") | .dependencies | length'
+22
+$ cargo metadata --format-version 1 | jq '.packages | length'
+89
+```
+
+[actual-versions-atcoder-rust-base-pr]:                        https://github.com/rust-lang-ja/atcoder-rust-base/pulls
+[actual-versions-atcoder-rust-base]:                           https://github.com/rust-lang-ja/atcoder-rust-base
+[actual-versions-atcoder-rust-base-ja-all-enabled]:            https://github.com/rust-lang-ja/atcoder-rust-base/tree/ja-all-enabled
+[actual-versions-atcoder-rust-base-ja-all-enabled-cargo-toml]: https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/Cargo.toml
+[actual-versions-atcoder-rust-base-ja-all-enabled-cargo-lock]: https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/Cargo.lock
+
 ##### Rust Playgroundについて
 
 [Rust Playground][rust-playground]というRust公式のオンラインコード実行環境がある。
@@ -14,7 +48,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 2019-11-04+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで307個のcrateが利用可能。
 バージョン違いのみ除くと280個。
 
-```bash
+```console
 $ date +%Y-%m-%d%:z
 2019-11-04+09:00
 $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml | rg -c '^package ='
