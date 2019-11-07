@@ -1066,6 +1066,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### Details
 
+    C++の[`boost::container::small_vector`][smallvec-crate-small-vector]のようなもの。
     可変長が必要だが大半は要素数1か2、という場合に便利。
     似たcrateに[`arrayvec`][smallvec-crate-arrayvec-crate]がある。
 
@@ -1082,6 +1083,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
 [smallvec-crate-servo]: https://github.com/servo
 [smallvec-crate-rust-lang-rust]: https://github.com/rust-lang/rust
+[smallvec-crate-small-vector]: https://www.boost.org/doc/libs/1_71_0/doc/html/boost/container/small_vector.html
 [smallvec-crate-arrayvec-crate]: https://crates.io/crates/arrayvec
 
 - [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs]) (<a id="jemallocator" href="#jemallocator">anchor</a>)
