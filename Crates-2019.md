@@ -17,7 +17,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 - [`Cargo.toml`][actual-versions-atcoder-rust-base-ja-all-enabled-cargo-toml]
 - [`Cargo.lock`][actual-versions-atcoder-rust-base-ja-all-enabled-cargo-lock]
 
-`e2adefc`の時点でdependency数は22、dependency graph上のcrateは89個(実際は`winapi`とかが無視されるのでより少ない)である。
+`atcoder-rust-base`で使われるcrateの数は次のようにして知ることができる。
 
 ```console
 $ git log -1
@@ -29,10 +29,16 @@ Date:   Thu Oct 10 01:27:11 2019 +0900
     Merge pull request #19 from statiolake/ja-all-enabled
 
     Add rand_distr
+
+$ # `dependencies`の数
 $ cargo metadata --format-version 1 | jq '.packages[] | select(.name == "atcoder-rust-base") | .dependencies | length'
 22
+$ # dependency graph上の、`winapi`等実際にはビルドされないものを含んだcrateの数
 $ cargo metadata --format-version 1 | jq '.packages | length'
 89
+$ # ↑のうち実際にビルドされるcrateの数
+$ cargo +nightly build --build-plan -Z unstable-options | jq '.invocations | map(.package_name) | unique | length'
+74
 ```
 
 [actual-versions-atcoder-rust-base-pr]:                        https://github.com/rust-lang-ja/atcoder-rust-base/pulls
