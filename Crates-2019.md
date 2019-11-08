@@ -924,7 +924,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][proconio-crate-badge-stars]][proconio-crate-stars]
     [![badge][proconio-crate-badge-open-issues]][proconio-crate-open-issues]
 
-    `input!`マクロを提供。
+    [`input!`][proconio-crate-input]マクロを提供。
 
     ###### How popular
 
@@ -933,11 +933,60 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### Details
 
     tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-crate-qiita-tanakh-read-macros]を参考に作られている。
-    なお氏の`input!`マクロは現在Mit Licenseで公開されている。
+    なお氏の`input!`マクロは[現在Mit Licenseで公開されている][proconio-crate-tanakh-competitive-rs]。
+    オリジナルの`input!`に加え以下の特長を持つ。
 
-    [`Readable`][proconio-crate-readable]というtraitでマーカーと対象が一対一で対応付けられている。
-    `FromStr`な型においてはこの2つは同一。
-    文字列を`Vec<u8>`として受けとる`Bytes`, `Vec<char>`として受けとる`Chars`, 1-based indexと解釈して値を`-1`する`Usize1`, `Isize1`が用意されている。
+    - 入力を[行ごとに][proconio-crate-line-source]読むのか[一度に][proconio-crate-once-source]読むのかを選べる。
+
+        [デフォルトでdebug modeでは前者、release modeでは後者になる][proconio-crate-auto]。
+
+    - 読む入力を文字列リテラルに替えることができる。
+
+        ただ[`oj`][proconio-crate-oj]のようなツールを使っているなら出番は無いかもしれない。
+
+         ```rust
+        use proconio::input;
+        use proconio::source::once::OnceSource;
+
+        input! {
+            from OnceSource::from("42"),
+            k: u32,
+        }
+        assert_eq!(k, 42);
+         ```
+
+    - 変数に`mut`を付けられる。
+
+        ```rust
+        use proconio::input;
+        use proconio::source::once::OnceSource;
+
+        input! {
+            from OnceSource::from("42"),
+            mut k: u32,
+        }
+        assert_eq!(k, 42);
+        k -= 1;
+        assert_eq!(k, 41);
+        ```
+
+    - [`Readable`][proconio-crate-readable]というtraitでマーカーと読む対象が対応付けられている。
+
+         [`FromStr`][proconio-crate-from-str]である型は自身が対象の`Readable`である。
+         そうではない`Readable`として文字列を`Vec<u8>`として受けとる`Bytes`, `Vec<char>`として受けとる`Chars`, 整数値を1-based indexと解釈して値を`-1`する`Usize1`, `Isize1`が用意されている。
+
+        ```rust
+        use proconio::input;
+        use proconio::marker::Usize1;
+        use proconio::source::once::OnceSource;
+
+        input! {
+            from OnceSource::from("3\n2 1 2"),
+            n: usize,
+            g: [Usize1; n],
+        }
+        assert_eq!(g, &[1, 0, 1]);
+        ```
 
     ```rust
     use proconio::input;
@@ -964,18 +1013,15 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [proconio-crate-badge-stars]: https://img.shields.io/github/stars/statiolake/proconio-rs?style=social
 [proconio-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/statiolake/proconio-rs?style=social
 
+[proconio-crate-input]:                    https://docs.rs/proconio/0.3/proconio/macro.input.html
 [proconio-crate-qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
-[proconio-crate-readable]: https://docs.rs/proconio/0.3.4/proconio/source/trait.Readable.html
-
-[scanlex-crate-latest]: https://crates.io/crates/scanlex
-[scanlex-crate-badge-v]: https://img.shields.io/crates/v/scanlex
-[scanlex-crate-badge-d]: https://img.shields.io/crates/d/scanlex
-[whiteread-crate-latest]: https://crates.io/crates/whiteread
-[whiteread-crate-badge-v]: https://img.shields.io/crates/v/whiteread
-[whiteread-crate-badge-d]: https://img.shields.io/crates/d/whiteread
-[scanner-rust-crate-latest]: https://crates.io/crates/scanner-rust
-[scanner-rust-crate-badge-v]: https://img.shields.io/crates/v/scanner-rust
-[scanner-rust-crate-badge-d]: https://img.shields.io/crates/d/scanner-rust
+[proconio-crate-tanakh-competitive-rs]:    https://github.com/tanakh/competitive-rs
+[proconio-crate-line-source]:              https://docs.rs/proconio/0.3/proconio/source/line/struct.LineSource.html
+[proconio-crate-once-source]:              https://docs.rs/proconio/0.3/proconio/source/once/struct.OnceSource.html
+[proconio-crate-auto]:                     https://docs.rs/proconio/0.3/proconio/source/auto/index.html
+[proconio-crate-oj]:                       https://pypi.org/project/online-judge-tools
+[proconio-crate-readable]:                 https://docs.rs/proconio/0.3/proconio/source/trait.Readable.html
+[proconio-crate-from-str]:                 https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
 
 ### 競技プログラミングに特化したもの
 
