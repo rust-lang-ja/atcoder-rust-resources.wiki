@@ -695,8 +695,10 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     `scanf`っぽいことができるが空白文字区切りなら`read!()`しか使わないだろう。
 
     即座にわかる問題点として
+
     - `#[macro_use] extern crate text_io;`とするかglob importするか下のように`try_read, try_scan`ごと`use`する必要がある
     - [Clippy][text-io-crate-clippy]のwarningを踏む。黙らせるには下のように`#allow(clippy::try_err)`とする必要がある
+
     というのがあり、筆者(@qryxip)がPull Requestを出してマージされたがversion bumpが行なわれる気配がない。
 
     ```rust
