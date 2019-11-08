@@ -669,9 +669,11 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 ### 標準入力を扱うもの
 
 `std::cin`や`java.util.Scanner`のような、空白文字区切りの文字列として渡される値を先頭から読むためのもの。
-プログラミングコンテスト以外でもこのようなものが必要になることが多々ある。
+プログラミングコンテストでの必要性は言うに及ばず、それ以外でもこのようなものが必要になることが多々ある。
 
 以下"DPまとめコンテスト"の["R - Wark"](https://atcoder.jp/contests/dp/tasks/dp_r)の用サンプルを載せる。
+
+TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_reference-e19bea9b7408ca0ce322)でパフォーマンスを測る
 
 - [`text_io` v0.1.7][text-io-crate-current] ([docs][text-io-crate-docs]) (<a id="text-io" href="#text-io">anchor</a>)
 
