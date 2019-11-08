@@ -33,12 +33,12 @@ Date:   Thu Oct 10 01:27:11 2019 +0900
 $ # `dependencies`の数
 $ cargo metadata --format-version 1 | jq '.packages[] | select(.name == "atcoder-rust-base") | .dependencies | length'
 22
-$ # dependency graph上の、`winapi`等実際にはビルドされないものを含んだcrateの数
+$ # dependency graph上の、`winapi`等実際にはビルドされないものを含んだcrateの数。`atcoder-rust-base`自身も含む
 $ cargo metadata --format-version 1 | jq '.packages | length'
 89
 $ # ↑のうち実際にビルドされるcrateの数
-$ cargo +nightly build --build-plan -Z unstable-options | jq '.invocations | map(.package_name) | unique | length'
-74
+$ cargo +nightly build --build-plan -Z unstable-options | jq '.invocations | map(.env.CARGO_MANIFEST_DIR) | unique | length'
+80
 ```
 
 [actual-versions-atcoder-rust-base-pr]:                        https://github.com/rust-lang-ja/atcoder-rust-base/pulls
