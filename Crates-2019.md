@@ -681,7 +681,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][text-io-crate-badge-stars]][text-io-crate-stars]
     [![badge][text-io-crate-badge-open-issues]][text-io-crate-open-issues]
 
-    `read!`マクロを提供。
+    [`read!`][text-io-crate-read]マクロを提供。
 
     ###### How popular
 
@@ -689,9 +689,15 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### Details
 
-    [`FromStr`][text-io-crate-from-str]な値を1つずつ読める。
-
     [現在"The MIT non-military non-spy License"なるライセンスで配布されている。][text-io-crate-license-issue]
+
+    `read!()` (引数無し)で[`FromStr`][text-io-crate-from-str]な値を1つずつ読める。
+    `scanf`っぽいことができるが空白文字区切りなら`read!()`しか使わないだろう。
+
+    即座にわかる問題点として
+    - `#[macro_use] extern crate text_io;`とするかglob importするか下のように`try_read, try_scan`ごと`use`する必要がある
+    - [Clippy][text-io-crate-clippy]のwarningを踏む。黙らせるには下のように`#allow(clippy::try_err)`とする必要がある
+    というのがあり、筆者(@qryxip)がPull Requestを出してマージされたがversion bumpが行なわれる気配がない。
 
     ```rust
     use text_io::{read, try_read, try_scan};
@@ -719,8 +725,10 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [text-io-crate-badge-stars]: https://img.shields.io/github/stars/oli-obk/rust-si?style=social
 [text-io-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/oli-obk/rust-si?style=social
 
-[text-io-crate-from-str]: https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
 [text-io-crate-license-issue]: https://github.com/oli-obk/rust-si/issues/17
+[text-io-crate-read]:          https://docs.rs/text_io/0.1/text_io/macro.read.html
+[text-io-crate-from-str]:      https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
+[text-io-crate-clippy]:        https://github.com/rust-lang/rust-clippy
 
 - [`scan-rules` v0.2.0][scan-rules-crate-current] ([docs][scan-rules-crate-docs]) (<a id="scan-rules" href="#scan-rules">anchor</a>)
 
