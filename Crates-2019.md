@@ -841,7 +841,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### Details
 
-    (おそらくはプログラミングコンテスト用に)単体のファイルに展開するCLIツールが付属している。
+    MSRV (Minimal supported Rust version)が1.15であり、`whiteread`自身を単体のファイルに展開するCLIツール`whiteread-template`が付属している。
+    というよりむしろcrateとしての提供がおまけというか[docs.rs][whiteread-crate-docs]が目当てだろう。
+    競技プログラミングに特化したインターフェイスでありながらbattle-provenな貴重なcrateであるとも言える。
 
     ```rust
     use whiteread::Reader;
