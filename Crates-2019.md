@@ -702,6 +702,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 このようなcrateは複数あるがどれも十分な"知名度"があるとは言えない。
 それでもこのようなcrateを提案する理由はRust入門者(競プロ初心者とは限らない)にとって標準入力の読み取りは結構な負担になっているという現状があるからである。
 
+<https://twitter.com/search?q=rust%20標準入力&src=typed_query&f=live>
+
 "DPまとめコンテスト"の["R - Wark"][crates-that-handle-stdin-dp-r]の入力を読むことを考える。
 『素朴な』やりかただとこのようになる。
 
@@ -728,10 +730,13 @@ fn main() {
 ```
 
 この煩わしさから解放されるには簡潔に入力を読む関数を自分で書かなくてはならない。
-これはちょっとRustに触れてみようと考えた人にとってはつらいだろう。
-AtCoderでそのまま使えるということは重要であると考えている。
+これはちょっとRustに触れてみようと考えた人にとってはつらい。
+もちろん複数人が各々の入力ヘルパーを公開しているが(後で言及するtanakh氏のを含め)
+なまじ冗長でも躓かずに書けてしまうのでこれらを使ってみようと思う人はあまり多くはない。
+しかしAtCoderで**何も用意せずに**使えるならばその限りではないだろう。
 
 このセクションでは`proconio`, `text_io`, `whiteread`の3つのcrateを提案する。
+(空白文字区切りの値を読むにあたっては)`proconio`が最も利便性, ドキュメントの充実度共に優れていると我々は考えているが知名度で言えば`text_io`, `whiteread`の方が上である。
 
 他の候補としては次の3つがあった。
 
@@ -771,15 +776,16 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
     なお氏の`input!`マクロは[現在Mit Licenseで公開されている][proconio-crate-tanakh-competitive-rs]。
     オリジナルの`input!`に加え以下の特長を持つ。
 
-    - 入力を[行ごとに][proconio-crate-line-source]読むのか[一度に][proconio-crate-once-source]読むのかを選べる。
+    - 入力を[行ごとに][proconio-crate-line-source]読むのか[EOFまで一度に][proconio-crate-once-source]読むのかを選べる。
 
         [デフォルトでdebug modeでは前者、release modeでは後者になる][proconio-crate-auto]。
 
-    - 読む入力を文字列リテラルに替えることができる。
+    - 読む入力を`str`や`File`に替えることができる。
 
-        ただ[`oj`][proconio-crate-oj]のようなツールを使っているなら出番は無いかもしれない。
+        人によっては[`oj`][proconio-crate-oj]のようなツールを使っていてこの機能の出番は無いかもしれない。
+        ただLLDB等のデバッガは使いやすくなる。
 
-         ```rust
+        ```rust
         use proconio::input;
         use proconio::source::once::OnceSource;
 
@@ -788,7 +794,7 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
             k: u32,
         }
         assert_eq!(k, 42);
-         ```
+        ```
 
     - 変数に`mut`を付けられる。
 
@@ -879,12 +885,12 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
     `read!()` (引数無し)で[`FromStr`][text-io-crate-from-str]な値を1つずつ読める。
     `scanf`っぽいことができるが空白文字区切りなら`read!()`しか使わないだろう。
 
-    即座にわかる問題点として
+    Rust 1.38 (2018 edition)で使って即座にわかる問題点として
 
     - `#[macro_use] extern crate text_io;`とするかglob importするか下のように`try_read, try_scan`ごと`use`する必要がある
     - [Clippy][text-io-crate-clippy]のwarningを踏む。黙らせるには下のように`#allow(clippy::try_err)`とする必要がある
 
-    というのがあり、筆者(@qryxip)がPull Requestを出してマージされたがversion bumpが行なわれる気配がない。
+    というのがあり、筆者(@qryxip)がこれらを解決Pull Requestを出してマージされたがおそらく[これ][text-io-crate-license-change]に反応があるまでversion bumpは行なわれないだろう。
 
     ```rust
     use text_io::{read, try_read, try_scan};
@@ -912,10 +918,11 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
 [text-io-crate-badge-stars]: https://img.shields.io/github/stars/oli-obk/rust-si?style=social
 [text-io-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/oli-obk/rust-si?style=social
 
-[text-io-crate-license-issue]: https://github.com/oli-obk/rust-si/issues/17
-[text-io-crate-read]:          https://docs.rs/text_io/0.1/text_io/macro.read.html
-[text-io-crate-from-str]:      https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
-[text-io-crate-clippy]:        https://github.com/rust-lang/rust-clippy
+[text-io-crate-license-issue]:  https://github.com/oli-obk/rust-si/issues/17
+[text-io-crate-read]:           https://docs.rs/text_io/0.1/text_io/macro.read.html
+[text-io-crate-from-str]:       https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
+[text-io-crate-clippy]:         https://github.com/rust-lang/rust-clippy
+[text-io-crate-license-change]: https://github.com/nakeep/rust-si/pull/1
 
 - [`whiteread` v0.4.4][whiteread-crate-current] ([docs][whiteread-crate-docs]) (<a id="whiteread" href="#whiteread">anchor</a>)
 
