@@ -565,12 +565,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    - [rust-lang/rust][im-rc-crate-rust-lang-rust]で使われている
+    - [rust-lang/cargo][im-rc-crate-rust-lang-cargo]で使われている
 
     ###### Details
 
     <code>im_rc::{[HashMap][im-rc-crate-im-rc-hash-map], [HashSet][im-rc-crate-im-rc-hash-set], [OrdMap][im-rc-crate-im-rc-ord-map], [OrdSet][im-rc-crate-im-rc-ord-set], [Vector][im-rc-crate-im-rc-vector]}</code>を提供する。
-    それぞれ<code>std::collections::{[HashMap][im-rc-crate-std-collections-hash-map], [HashSet][im-rc-crate-std-collections-hash-set], [BTreeMap][im-rc-crate-std-collections-b-tree-map], [BTreeSet][im-rc-crate-std-collections-b-tree-set]}, [std::vec::Vec][im-rc-crate-std-vec-vec]</code>の永続データ構造版。
+    それぞれ<code>std::{collections::{[HashMap][im-rc-crate-std-collections-hash-map], [HashSet][im-rc-crate-std-collections-hash-set], [BTreeMap][im-rc-crate-std-collections-b-tree-map], [BTreeSet][im-rc-crate-std-collections-b-tree-set]}, [vec::Vec][im-rc-crate-std-vec-vec]}</code>の永続データ構造版。
 
     [`im`][im-rc-crate-im-crate]と`im-rc`に分けられているがその違いは`im-rc`のデータ型は[`Sync`][im-rc-crate-std-marker-sync]でも[`Send`][im-rc-crate-std-marker-send]でもないことである。
     これは複数のスレッドから参照するのはもちろん、他スレッドにmoveすることもできないことを意味している。
@@ -588,7 +588,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [im-rc-crate-badge-stars]: https://img.shields.io/github/stars/bodil/im-rs?style=social
 [im-rc-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bodil/im-rs?style=social
 
-[im-rc-crate-rust-lang-rust]: https://github.com/rust-lang/rust
+[im-rc-crate-rust-lang-cargo]: https://github.com/rust-lang/cargo
 [im-rc-crate-im-rc-hash-map]: https://docs.rs/im-rc/13/im_rc/struct.HashMap.html
 [im-rc-crate-im-rc-hash-set]: https://docs.rs/im-rc/13/im_rc/struct.HashSet.html
 [im-rc-crate-im-rc-ord-map]: https://docs.rs/im-rc/13/im_rc/struct.OrdMap.html
@@ -611,7 +611,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][fixedbitset-crate-badge-stars]][fixedbitset-crate-stars]
     [![badge][fixedbitset-crate-badge-open-issues]][fixedbitset-crate-open-issues]
 
-    BitSet
+    可変長bit set
 
     ###### How popular
 
@@ -621,7 +621,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### Details
 
-    C++の`std::bitset<site_t Bits>`というよりは`boost::dynamic_bitset<typename Block, typename Allocator>`。 (ただ`Block`と`Allocator`は固定)
+    C++の`std::bitset`というよりは[`boost::dynamic_bitset`][fixedbitset-crate-dynamic-bitset]。
 
 [fixedbitset-crate-docs]: https://docs.rs/fixedbitset/0.2.0/fixedbitset
 [fixedbitset-crate-current]: https://crates.io/crates/fixedbitset/0.2.0
@@ -634,8 +634,9 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [fixedbitset-crate-badge-stars]: https://img.shields.io/github/stars/bluss/fixedbitset?style=social
 [fixedbitset-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/fixedbitset?style=social
 
-[fixedbitset-crate-stackoverflow]: https://stackoverflow.com/questions/47853504/how-do-i-use-stdcollectionsbitset-in-stable-rust
-[fixedbitset-crate-bit-set-crate]: https://crates.io/crates/bit-set
+[fixedbitset-crate-stackoverflow]:  https://stackoverflow.com/questions/47853504/how-do-i-use-stdcollectionsbitset-in-stable-rust
+[fixedbitset-crate-bit-set-crate]:  https://crates.io/crates/bit-set
+[fixedbitset-crate-dynamic-bitset]: https://www.boost.org/doc/libs/1_71_0/libs/dynamic_bitset/dynamic_bitset.html
 
 - [`bitset-fixed` v0.1.0][bitset-fixed-crate-current] ([docs][bitset-fixed-crate-docs]) (<a id="bitset-fixed" href="#bitset-fixed">anchor</a>)
 
@@ -645,7 +646,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][bitset-fixed-crate-badge-stars]][bitset-fixed-crate-stars]
     [![badge][bitset-fixed-crate-badge-open-issues]][bitset-fixed-crate-open-issues]
 
-    BitSet
+    可変長bit set
 
     ###### How popular
 
