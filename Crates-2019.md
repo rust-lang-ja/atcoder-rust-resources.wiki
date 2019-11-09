@@ -87,7 +87,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     [![badge][num-crate-badge-stars]][num-crate-stars]
     [![badge][num-crate-badge-open-issues]][num-crate-open-issues]
 
-    多バイト長整数、複素数
+    数値型に必要なものの詰め合わせ
 
     ###### How popular
 
@@ -105,17 +105,28 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     - `num-rational ^0.2.1` [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate]
     - `num-traits ^0.2.5` [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate]
 
-    `num-bigint`は[`BigInt`][num-crate-num-bigint-big-int], [`BigUint`][num-crate-num-bigint-big-uint], [`RandomBits`][num-crate-num-bigint-random-bits]を提供する。
+    `num-bigint`は[`BigInt`][num-crate-num-bigint-crate-big-int], [`BigUint`][num-crate-num-bigint-crate-big-uint], [`RandomBits`][num-crate-num-bigint-crate-random-bits]を提供する。
 
-    `num-complex`はTODO
+    `num-complex`は[`Complex<_>`][num-crate-num-complex-crate-complex], [`ComplexDistribution<_, _>`][num-crate-num-complex-crate-complex-distribution]を提供する。
 
-    `num-integer`はTODO
+    `num-integer`は[`Integer`][num-crate-num-integer-crate-integer], [`Roots`][num-crate-num-integer-crate-roots]の他、これらを使った関数(`gcd`, `sqrt`, `binomial`等)を提供する。
 
-    `num-iter`はTODO
+    `num-iter`は[`Range`][num-crate-num-iter-crate-num-iter-range], [`RangeInclusive`][num-crate-num-iter-crate-num-iter-range-inclusive], [`Step`][num-crate-num-iter-crate-num-iter-step], [`StepInclusive`][num-crate-num-iter-crate-num-iter-step-inclusive]とこれらを使った関数`range`, `range_inclusive`, `step`, `step_inclusive`を提供する。
+    [`std::iter::Step`][num-crate-num-iter-crate-std-iter-step]がunstableなので`a, b: impl Integer`のような`a`, `b`に対して`a..b`のように書いても[`Iterator`][num-crate-num-iter-crate-std-iter-iterator]にはならない。
+    そうしたくばこのcrateが必要になる。
 
-    `num-rational`はTODO
+    `num-rational`は[`Ratio`][num-crate-num-rational-crate-ratio]を提供する。
 
-    `num-traits`はTODO (歴史の話)
+    `num-traits`は[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のtraitを提供する。
+    Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `zero`, `one`, `pow`)があるがそれらはtraitで抽象化されていない。(TODO: pre 1.0時代の議論を調べる)
+    `num-traits`はこれらをtraitで統一して扱えるようにする。
+    とはいえこのcrateの出番はあまりないかもしれない。
+    利点としてライブラリ(競プロ文脈)が非常に書きやすくなることだがこれに依存して書いてもAtCoderの外で使えない。
+    (yukicoderあたりが対応すればその限りではないかもしれないが)
+    ライブラリをがっしりと書く人は可搬性を気にしておそらくは使わないだろう。
+    やっていることはtraitで抽象化することだけなので、必要なものに絞れば実はそこそこの記述量でそれっぽいものが書ける。
+    例えば[`NumOps`][num-crate-num-traits-crate-num-ops]という`+-*/%`を『まとめる』traitがあるが[このような『まとめる』系のtraitは簡易に書ける][num-crate-num-traits-crate-num-ops-src]。
+    ただRust入門者(≠ 競プロ初心者)がとりあえずAtCoderでだけRustを使ってみる際に取っ付きやすくなるという効果は期待できるかもしれない。
 
 [num-crate-docs]:              https://docs.rs/num/0.2.0/num
 [num-crate-current]:           https://crates.io/crates/num/0.2.0
@@ -128,23 +139,39 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [num-crate-badge-stars]:       https://img.shields.io/github/stars/rust-num/num?style=social
 [num-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-num/num?style=social
 
-[num-crate-rust-issue]:                 https://github.com/rust-lang/rust/issues/17580
-[num-crate-slack-comment]:              https://rust-jp.slack.com/archives/CQ7TLGCGN/p1573002139007600
-[num-crate-num-bigint-crate]:           https://crates.io/crates/num-bigint
-[num-crate-num-complex-crate]:          https://crates.io/crates/num-complex
-[num-crate-num-integer-crate]:          https://crates.io/crates/num-integer
-[num-crate-num-iter-crate]:             https://crates.io/crates/num-iter
-[num-crate-num-rational-crate]:         https://crates.io/crates/num-rational
-[num-crate-num-traits-crate]:           https://crates.io/crates/num-traits
-[num-crate-num-bigint-crate-badge-v]:   https://img.shields.io/crates/v/num-bigint
-[num-crate-num-complex-crate-badge-v]:  https://img.shields.io/crates/v/num-complex
-[num-crate-num-integer-crate-badge-v]:  https://img.shields.io/crates/v/num-integer
-[num-crate-num-iter-crate-badge-v]:     https://img.shields.io/crates/v/num-iter
-[num-crate-num-rational-crate-badge-v]: https://img.shields.io/crates/v/num-rational
-[num-crate-num-traits-crate-badge-v]:   https://img.shields.io/crates/v/num-traits
-[num-crate-num-bigint-big-int]:         https://docs.rs/num-bigint/0.2/num_bigint/struct.BigInt.html
-[num-crate-num-bigint-big-uint]:        https://docs.rs/num-bigint/0.2/num_bigint/struct.BigUint.html
-[num-crate-num-bigint-random-bits]:     https://docs.rs/num-bigint/0.2/num_bigint/struct.RandomBits.html
+[num-crate-rust-issue]:                              https://github.com/rust-lang/rust/issues/17580
+[num-crate-slack-comment]:                           https://rust-jp.slack.com/archives/CQ7TLGCGN/p1573002139007600
+[num-crate-num-bigint-crate]:                        https://crates.io/crates/num-bigint
+[num-crate-num-complex-crate]:                       https://crates.io/crates/num-complex
+[num-crate-num-integer-crate]:                       https://crates.io/crates/num-integer
+[num-crate-num-iter-crate]:                          https://crates.io/crates/num-iter
+[num-crate-num-rational-crate]:                      https://crates.io/crates/num-rational
+[num-crate-num-traits-crate]:                        https://crates.io/crates/num-traits
+[num-crate-num-bigint-crate-badge-v]:                https://img.shields.io/crates/v/num-bigint
+[num-crate-num-complex-crate-badge-v]:               https://img.shields.io/crates/v/num-complex
+[num-crate-num-integer-crate-badge-v]:               https://img.shields.io/crates/v/num-integer
+[num-crate-num-iter-crate-badge-v]:                  https://img.shields.io/crates/v/num-iter
+[num-crate-num-rational-crate-badge-v]:              https://img.shields.io/crates/v/num-rational
+[num-crate-num-traits-crate-badge-v]:                https://img.shields.io/crates/v/num-traits
+[num-crate-num-bigint-crate-big-int]:                https://docs.rs/num-bigint/0.2/num_bigint/struct.BigInt.html
+[num-crate-num-bigint-crate-big-uint]:               https://docs.rs/num-bigint/0.2/num_bigint/struct.BigUint.html
+[num-crate-num-bigint-crate-random-bits]:            https://docs.rs/num-bigint/0.2/num_bigint/struct.RandomBits.html
+[num-crate-num-complex-crate-complex]:               https://docs.rs/num-complex/0.2/num_complex/struct.Complex.html
+[num-crate-num-complex-crate-complex-distribution]:  https://docs.rs/num-complex/0.2/num_complex/struct.ComplexDistribution.html
+[num-crate-num-integer-crate-integer]:               https://docs.rs/num-integer/0.1/num_integer/trait.Integer.html
+[num-crate-num-integer-crate-roots]:                 https://docs.rs/num-integer/0.1/num_integer/trait.Roots.html
+[num-crate-num-iter-crate-num-iter-range]:           https://docs.rs/num-iter/0.1/num_iter/struct.Range.html
+[num-crate-num-iter-crate-num-iter-range-inclusive]: https://docs.rs/num-iter/0.1/num_iter/struct.RangeInclusive.html
+[num-crate-num-iter-crate-num-iter-step]:            https://docs.rs/num-iter/0.1/num_iter/struct.RangeStep.html
+[num-crate-num-iter-crate-num-iter-step-inclusive]:  https://docs.rs/num-iter/0.1/num_iter/struct.RangeStepInclusive.html
+[num-crate-num-iter-crate-std-iter-step]:            https://doc.rust-lang.org/stable/std/iter/trait.Step.html
+[num-crate-num-iter-crate-std-iter-iterator]:        https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
+[num-crate-num-rational-crate-ratio]:                https://docs.rs/num-rational/0.2/num_rational/struct.Ratio.html
+[num-crate-num-traits-crate-num]:                    https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
+[num-crate-num-traits-crate-float]:                  https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
+[num-crate-num-traits-crate-prim-int]:               https://docs.rs/num-traits/0.2/num_traits/int/trait.PrimInt.html
+[num-crate-num-traits-crate-num-ops]:                https://docs.rs/num-traits/0.2/num_traits/trait.NumOps.html
+[num-crate-num-traits-crate-num-ops-src]:            https://docs.rs/num-traits/0.2.8/src/num_traits/lib.rs.html#81-100
 
 - [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs]) (<a id="ndarray" href="#ndarray">anchor</a>)
 
