@@ -903,7 +903,7 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
     - `#[macro_use] extern crate text_io;`とするかglob importするか下のように`try_read, try_scan`ごと`use`する必要がある
     - [Clippy][text-io-crate-clippy]のwarningを踏む。黙らせるには下のように`#allow(clippy::try_err)`とする必要がある
 
-    というのがあり、筆者(@qryxip)がこれらを解決Pull Requestを出してマージされたがおそらく[これ][text-io-crate-license-change]に反応があるまでversion bumpは行なわれないだろう。
+    というのがあり、筆者(@qryxip)がこれらを解決するPull Requestを出してマージされたがおそらく[これ][text-io-crate-license-change]に反応があるまでversion bumpは行なわれないだろう。
 
     ```rust
     use text_io::{read, try_read, try_scan};
