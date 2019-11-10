@@ -21,24 +21,26 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 
 ```console
 $ git log -1
-commit e2adefc8cdeacc85056f8e74e64a21fa32dbb313 (HEAD, qryxip/ja-all-enabled, origin/ja-all-enabled, ja-all-enabled)
-Merge: 9f06fe9 6101fb7
-Author: statiolake <statiolake@gmail.com>
-Date:   Thu Oct 10 01:27:11 2019 +0900
+commit 9a14bc8d7bf49f8c8c74667f58075265769d089b (HEAD -> ja-all-enabled, origin/ja-all-enabled)
+Merge: 1b1cda4 06ab38f
+Author: Tatsuya Kawano <tatsuya@hibaridb.org>
+Date:   Sun Nov 10 09:29:53 2019 +0800
 
-    Merge pull request #19 from statiolake/ja-all-enabled
+    Merge pull request #22 from qryxip/ja-all-enabled-github-actions
 
-    Add rand_distr
-
+    Use GitHub Actions
+$
 $ # `dependencies`の数
 $ cargo metadata --format-version 1 | jq '.packages[] | select(.name == "atcoder-rust-base") | .dependencies | length'
-22
+26
+$
 $ # dependency graph上の、`winapi`等実際にはビルドされないものを含んだcrateの数。`atcoder-rust-base`自身も含む
 $ cargo metadata --format-version 1 | jq '.packages | length'
-89
+95
+$
 $ # ↑のうち実際にビルドされるcrateの数
 $ cargo +nightly build --build-plan -Z unstable-options | jq '.invocations | map(.env.CARGO_MANIFEST_DIR) | unique | length'
-80
+86
 ```
 
 [actual-versions-atcoder-rust-base-pr]:                        https://github.com/rust-lang-ja/atcoder-rust-base/pulls
@@ -51,28 +53,38 @@ $ cargo +nightly build --build-plan -Z unstable-options | jq '.invocations | map
 
 [Rust Playground][rust-playground]というRust公式のオンラインコード実行環境がある。
 ここでは[ある条件][rust-playground-features-crates]を満たしたcrateが使用可能。
-2019-11-04+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで307個のcrateが利用可能。
-バージョン違いのみ除くと280個。
+2019-11-10+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで325個のcrateが利用可能。
 
 ```console
 $ date +%Y-%m-%d%:z
-2019-11-04+09:00
+2019-11-10+09:00
+$
 $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml | rg -c '^package ='
-307
+325
+$
+$ # バージョン違いのみ除く
 $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml | rg '^package =' | uniq | wc -l
-280
+295
+$
+$ # 極大ではないらしく、いくつか漏れがある?
+$ curl --create-dirs -so /tmp/playground/Cargo.toml https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml
+$ mkdir /tmp/playground/src
+$ touch /tmp/playground/src/lib.rs
+$ cargo +nightly build --build-plan --manifest-path /tmp/playground/Cargo.toml -Z unstable-options | jq '.invocations | map(.env.CARGO_MANIFEST_DIR) | unique | length'
+335
 ```
 
 以下で紹介するcrateのいくつかはこれに含まれている。
 
 また今回提案するcrateリストをPlaygroundのものにしようという案がある(スプレッドシートの"Rust (Playground)", [Slackのコメント][rust-playground-slack-comment])が、以下の問題点がある。
-- 307個のcrateのうち僅かでも使えそうなものが一割に満たない
-- それらにもdeprecatedとされていて、かつちゃんとメンテされている後継crateが存在するものが含まれている (e.g. `bit-set` → `fixedbitset`。後者は現在使用不可)
+- 325個のcrateのうち僅かでも使えそうなものが一割に満たない
+- それらにもdeprecatedとされていて、かつちゃんとメンテされている後継crateが存在するものが含まれている (e.g. ~~`bit-set` → `fixedbitset`。後者は現在使用不可~~ [2019-11-08+09:00をもって`fixedbitset`が追加された][rust-playground-1d926f])
 - [crateは結構入れ替わる。][rust-playground-cargo-toml-history] 過去のcrateリスト(Rust本体のバージョンもだが)で利用するには自分でPlaygroundをホストするほかない。 そうするくらいなら手元でそのcrateリストを使ってビルドするほうが良い。 誰かしらがforkして固定し、公開するという方法があるにはあるが..
 
-[rust-playground]: https://play.rust-lang.org
-[rust-playground-features-crates]: https://play.rust-lang.org/help#features-crates
-[rust-playground-slack-comment]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1562674048008300
+[rust-playground]:                    https://play.rust-lang.org
+[rust-playground-features-crates]:    https://play.rust-lang.org/help#features-crates
+[rust-playground-slack-comment]:      https://rust-jp.slack.com/archives/CK3BA7GFR/p1562674048008300
+[rust-playground-1d926f]:             https://github.com/integer32llc/rust-playground/commit/1d926fb70d2cb99879ee582e11b01e9027297b20
 [rust-playground-cargo-toml-history]: https://github.com/integer32llc/rust-playground/commits/master/compiler/base/Cargo.toml
 
 ### 標準ライブラリを補完する
@@ -91,7 +103,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - 2019-11-10+09:00現在Rust Playgroundで使用可能
     - [pre 1.0時代に`libnum`としてRust本体にバンドルされていた][num-crate-rust-issue] ([Slackのコメント][num-crate-slack-comment])
 
     ###### Details
@@ -185,7 +197,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - 2019-11-10+09:00現在Rust Playgroundで使用可能
 
     ###### Details
 
@@ -214,7 +226,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - 2019-11-10+09:00現在Rust Playgroundで使用可能
 
     ###### Details
 
@@ -243,7 +255,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - 2019-11-10+09:00現在Rust Playgroundで使用可能
     - [pre 1.0時代に`std`の一部だった歴史を持つ][rand-crate-rust-issue]
     - [rust-lang/rust][rand-crate-rust-lang-rust]で使われている
 
@@ -287,7 +299,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - 2019-11-10+09:00現在Rust Playgroundで使用可能
     - [pre 1.0時代に`libregex`としてRust本体にバンドルされていた][regex-crate-rust-issue]
     - リポジトリが[@rust-lang][regex-crate-rust-lang]にある
     - [clippy(公式のlinter)にこのcrate用のルールがある][regex-crate-clippy-rules-regex]
@@ -324,7 +336,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - 2019-11-10+09:00現在Rust Playgroundで使用可能
     - [@rust-lang-nursery][lazy-static-crate-rust-lang-nursery]下で管理されている
     - [rust-lang/rust][lazy-static-crate-rust-lang-rust]で使われている
     - [rust-lang/cargo][lazy-static-crate-rust-lang-cargo]で使われている
@@ -361,7 +373,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - 2019-11-10+09:00現在Rust Playgroundで使用可能
 
     ###### Details
 
@@ -525,7 +537,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - 2019-11-10+09:00現在Rust Playgroundで使用可能
     - [rust-lang/rust][itertools-crate-rust-lang-rust]で使われている
 
     ###### Details
@@ -642,12 +654,13 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
+    - 2019-11-10+09:00現在Rust Playgroundで使用可能
     - [だいぶ昔`std::collections::BitSet`というのが提案、実装されていたが却下されていたらしい][fixedbitset-crate-stackoverflow]。
-      [`bit-set`][fixedbitset-crate-bit-set-crate]というcrateがあったが今はdeprecated。
-      (こちらはPlaygroundで使用可能)
 
     ###### Details
 
+    [`bit-set`][fixedbitset-crate-bit-set-crate]というcrateの後継。
+    (こちらもPlaygroundで使用可能)
     C++の`std::bitset`というよりは[`boost::dynamic_bitset`][fixedbitset-crate-dynamic-bitset]。
 
 [fixedbitset-crate-docs]: https://docs.rs/fixedbitset/0.2.0/fixedbitset
@@ -713,14 +726,14 @@ use std::io::{self, Read as _};
 fn main() {
     let mut input = "".to_owned();
     io::stdin().read_to_string(&mut input).unwrap();
+    let mut input = input.split_whitespace();
 
-    let mut words = input.split_whitespace();
-    let n = words.next().unwrap().parse::<usize>().unwrap();
-    let k = words.next().unwrap().parse::<u64>().unwrap();
+    let n = input.next().unwrap().parse::<usize>().unwrap();
+    let k = input.next().unwrap().parse::<u64>().unwrap();
     let a = (0..n)
         .map(|_| {
             (0..n)
-                .map(|_| words.next().unwrap().parse().unwrap())
+                .map(|_| input.next().unwrap().parse().unwrap())
                 .collect()
         })
         .collect::<Vec<Vec<u64>>>();
@@ -1178,7 +1191,7 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
     ###### How popular
 
     - リポジトリが[@rust-lang-nursery][rustc-hash-crate-rust-lang-nursery]下にある
-    - (当然だが) [rust-lang/rust][rustc-hash-crate-rust-lang-rust]で使われている
+    - (名前からして当然だが) [rust-lang/rust][rustc-hash-crate-rust-lang-rust]で使われている
 
     ###### Details
 
@@ -1211,7 +1224,7 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
 
     ###### How popular
 
-    - 2019-11-04+09:00現在Rust Playgroundで使用可能
+    - 2019-11-10+09:00現在Rust Playgroundで使用可能
     - リポジトリが[@servo][smallvec-crate-servo]下にある
     - [rust-lang/rust][smallvec-crate-rust-lang-rust]で使われている
 
