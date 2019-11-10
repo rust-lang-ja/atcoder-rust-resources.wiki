@@ -484,7 +484,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
     ###### How popular
 
-    -
+    - [@bluss][permutohedron-crate-bluss]氏が管理している
 
     ###### Details
 
@@ -502,6 +502,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [permutohedron-crate-badge-d]: https://img.shields.io/crates/d/permutohedron
 [permutohedron-crate-badge-stars]: https://img.shields.io/github/stars/bluss/permutohedron?style=social
 [permutohedron-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/permutohedron?style=social
+
+[permutohedron-crate-bluss]: https://github.com/bluss
 
 - [`superslice` v1.0.0][superslice-crate-current] ([docs][superslice-crate-docs]) (<a id="superslice" href="#superslice">anchor</a>)
 
@@ -546,9 +548,12 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-10+09:00現在Rust Playgroundで使用可能
+    - [@bluss][itertools-crate-bluss]氏が管理している
     - [rust-lang/rust][itertools-crate-rust-lang-rust]で使われている
 
     ###### Details
+
+    TODO
 
 [itertools-crate-docs]: https://docs.rs/itertools/0.8.1/itertools
 [itertools-crate-current]: https://crates.io/crates/itertools/0.8.1
@@ -561,6 +566,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [itertools-crate-badge-stars]: https://img.shields.io/github/stars/rust-itertools/itertools?style=social
 [itertools-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-itertools/itertools?style=social
 
+[itertools-crate-bluss]:          https://github.com/bluss
 [itertools-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 
 - [`maplit` v1.0.2][maplit-crate-current] ([docs][maplit-crate-docs]) (<a id="maplit" href="#maplit">anchor</a>)
@@ -576,6 +582,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - [RFCsにこんな提案がある。pre 1.0時代からあって現在もcloseされていない。もしかしたら標準ライブラリに入るかもしれない][maplit-crate-rfcs]
+    - [@bluss][maplit-crate-bluss]氏が管理している
 
     ###### Details
 
@@ -597,7 +604,8 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [maplit-crate-badge-stars]: https://img.shields.io/github/stars/bluss/maplit?style=social
 [maplit-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/maplit?style=social
 
-[maplit-crate-rfcs]: https://github.com/rust-lang/rfcs/issues/542
+[maplit-crate-rfcs]:         https://github.com/rust-lang/rfcs/issues/542
+[maplit-crate-bluss]:        https://github.com/bluss
 [maplit-crate-convert-args]: https://docs.rs/maplit/1/maplit/macro.convert_args.html
 
 - [`im-rc` v13.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
@@ -663,6 +671,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
     ###### How popular
 
     - 2019-11-10+09:00現在Rust Playgroundで使用可能
+    - [@bluss][fixedbitset-crate-bluss]氏が管理している
     - [だいぶ昔`std::collections::BitSet`というのが提案、実装されていたが却下されていたらしい][fixedbitset-crate-stackoverflow]。
 
     ###### Details
@@ -682,6 +691,7 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [fixedbitset-crate-badge-stars]: https://img.shields.io/github/stars/bluss/fixedbitset?style=social
 [fixedbitset-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/fixedbitset?style=social
 
+[fixedbitset-crate-bluss]:          https://github.com/bluss
 [fixedbitset-crate-stackoverflow]:  https://stackoverflow.com/questions/47853504/how-do-i-use-stdcollectionsbitset-in-stable-rust
 [fixedbitset-crate-bit-set-crate]:  https://crates.io/crates/bit-set
 [fixedbitset-crate-dynamic-bitset]: https://www.boost.org/doc/libs/1_71_0/libs/dynamic_bitset/dynamic_bitset.html
