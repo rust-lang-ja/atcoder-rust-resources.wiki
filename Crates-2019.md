@@ -12,7 +12,7 @@ AtCoderの2019年言語アップデート以降に利用できるクレート（
 注: バージョンを更新する人は`ja-all-enable`ブランチに[PR][actual-versions-atcoder-rust-base-pr]をお願いします。
 
 [`atcoder-rust-base`][actual-versions-atcoder-rust-base]で実際に使われるcrateとそのバージョンは[`ja-all-enabled`][actual-versions-atcoder-rust-base-ja-all-enabled]ブランチの以下2つのファイルで見ることができる。
-[PR][actual-versions-atcoder-rust-base-pr]がある場合、`atcoder-rust-base`で使われるcrateは最新ではない。
+[PR][actual-versions-atcoder-rust-base-pr]がある場合、`atcoder-rust-base`で使われるcrateはこのWikiと異なる。
 
 - [`Cargo.toml`][actual-versions-atcoder-rust-base-ja-all-enabled-cargo-toml]
 - [`Cargo.lock`][actual-versions-atcoder-rust-base-ja-all-enabled-cargo-lock]
@@ -52,7 +52,12 @@ $ cargo +nightly build --build-plan -Z unstable-options | jq '.invocations | map
 ##### Rust Playgroundについて
 
 [Rust Playground][rust-playground]というRust公式のオンラインコード実行環境がある。
-ここでは[ある条件][rust-playground-features-crates]を満たしたcrateが使用可能。
+ここでは以下の3つの条件を満たしたcrateを使用できる。 ([Playgroundのヘルプ][rust-playground-features-crates])
+
+1. [crates.io上での"Downloads all time"のトップ100][rust-playground-crates-by-downloads]
+2. [Rust Cookbook][rust-playground-rust-cookbook]で使われているcrate
+3. 1., 2.のすべてのdependency ("and all of their dependencies")
+
 2019-11-10+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで325個のcrateが利用可能。
 
 ```console
@@ -66,7 +71,8 @@ $ # バージョン違いのみ除く
 $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml | rg '^package =' | uniq | wc -l
 295
 $
-$ # 極大ではないらしく、いくつか漏れがある?
+$ # 極大ではないっぽい
+$ # dependencyのdependencyまでは入らない?と思ったがいくつかは普通に入れ忘れのように見える
 $ curl --create-dirs -so /tmp/playground/Cargo.toml https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml
 $ mkdir /tmp/playground/src
 $ touch /tmp/playground/src/lib.rs
@@ -81,11 +87,13 @@ $ cargo +nightly build --build-plan --manifest-path /tmp/playground/Cargo.toml -
 - それらにもdeprecatedとされていて、かつちゃんとメンテされている後継crateが存在するものが含まれている (e.g. ~~`bit-set` → `fixedbitset`。後者は現在使用不可~~ [2019-11-08+09:00をもって`fixedbitset`が追加された][rust-playground-1d926f])
 - [crateは結構入れ替わる。][rust-playground-cargo-toml-history] 過去のcrateリスト(Rust本体のバージョンもだが)で利用するには自分でPlaygroundをホストするほかない。 そうするくらいなら手元でそのcrateリストを使ってビルドするほうが良い。 誰かしらがforkして固定し、公開するという方法があるにはあるが..
 
-[rust-playground]:                    https://play.rust-lang.org
-[rust-playground-features-crates]:    https://play.rust-lang.org/help#features-crates
-[rust-playground-slack-comment]:      https://rust-jp.slack.com/archives/CK3BA7GFR/p1562674048008300
-[rust-playground-1d926f]:             https://github.com/integer32llc/rust-playground/commit/1d926fb70d2cb99879ee582e11b01e9027297b20
-[rust-playground-cargo-toml-history]: https://github.com/integer32llc/rust-playground/commits/master/compiler/base/Cargo.toml
+[rust-playground]:                     https://play.rust-lang.org
+[rust-playground-features-crates]:     https://play.rust-lang.org/help#features-crates
+[rust-playground-crates-by-downloads]: https://crates.io/crates?sort=downloads
+[rust-playground-rust-cookbook]:       https://rust-lang-nursery.github.io/rust-cookbook/
+[rust-playground-slack-comment]:       https://rust-jp.slack.com/archives/CK3BA7GFR/p1562674048008300
+[rust-playground-1d926f]:              https://github.com/integer32llc/rust-playground/commit/1d926fb70d2cb99879ee582e11b01e9027297b20
+[rust-playground-cargo-toml-history]:  https://github.com/integer32llc/rust-playground/commits/master/compiler/base/Cargo.toml
 
 ### 標準ライブラリを補完する
 
