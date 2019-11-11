@@ -285,6 +285,43 @@ RNG疑似乱数
 [rand-crate-rust-lang-rust]:   https://github.com/rust-lang/rust
 [rand-crate-slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
 
+##### [`petgraph` v0.4.13][petgraph-crate-current] ([docs][petgraph-crate-docs]) (<a id="petgraph" href="#petgraph">anchor</a>)
+
+[![badge][petgraph-crate-badge-v]][petgraph-crate-latest]
+[![badge][petgraph-crate-badge-l]][petgraph-crate-latest]
+[![badge][petgraph-crate-badge-d]][petgraph-crate-latest]
+[![badge][petgraph-crate-badge-stars]][petgraph-crate-stars]
+[![badge][petgraph-crate-badge-open-issues]][petgraph-crate-open-issues]
+
+グラフ
+
+###### How popular
+
+- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- [@bluss][petgraph-crate-bluss]氏が管理している
+
+###### Details
+
+[`Graph`][petgraph-crate-graph], [`StableGraph`][petgraph-crate-stable-graph], [`GraphMap`][petgraph-crate-graph-map], [`Csr`][petgraph-crate-csr]のほか[`UnionFind`][petgraph-crate-union-find]を提供する。
+
+[petgraph-crate-docs]:              https://docs.rs/petgraph/0.4.13/petgraph
+[petgraph-crate-current]:           https://crates.io/crates/petgraph/0.4.13
+[petgraph-crate-latest]:            https://crates.io/crates/petgraph
+[petgraph-crate-stars]:             https://github.com/petgraph/petgraph/stargazers
+[petgraph-crate-open-issues]:       https://github.com/petgraph/petgraph/issues
+[petgraph-crate-badge-v]:           https://img.shields.io/crates/v/petgraph?label=latest
+[petgraph-crate-badge-l]:           https://img.shields.io/crates/l/petgraph
+[petgraph-crate-badge-d]:           https://img.shields.io/crates/d/petgraph
+[petgraph-crate-badge-stars]:       https://img.shields.io/github/stars/petgraph/petgraph?style=social
+[petgraph-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/petgraph/petgraph?style=social
+
+[petgraph-crate-bluss]:        https://github.com/bluss
+[petgraph-crate-graph]:        https://docs.rs/petgraph/0.4/petgraph/graph/struct.Graph.html
+[petgraph-crate-stable-graph]: https://docs.rs/petgraph/0.4/petgraph/stable_graph/struct.StableGraph.html
+[petgraph-crate-graph-map]:    https://docs.rs/petgraph/0.4/petgraph/graphmap/struct.GraphMap.html
+[petgraph-crate-csr]:          https://docs.rs/petgraph/0.4/petgraph/csr/struct.Csr.html
+[petgraph-crate-union-find]:   https://docs.rs/petgraph/0.4/petgraph/unionfind/struct.UnionFind.html
+
 ##### [`regex` v1.3.1][regex-crate-current] ([docs][regex-crate-docs]) (<a id="regex" href="#regex">anchor</a>)
 
 [![badge][regex-crate-badge-v]][regex-crate-latest]
@@ -583,15 +620,15 @@ TODO
 
 各key, valueを指定の関数に通す[`convert_args!`][maplit-crate-convert-args]も地味に便利。
 
-[maplit-crate-docs]: https://docs.rs/maplit/1.0.2/maplit
-[maplit-crate-current]: https://crates.io/crates/maplit/1.0.2
-[maplit-crate-latest]: https://crates.io/crates/maplit
-[maplit-crate-stars]: https://github.com/bluss/maplit/stargazers
-[maplit-crate-open-issues]: https://github.com/bluss/maplit/issues
-[maplit-crate-badge-v]: https://img.shields.io/crates/v/maplit?label=latest
-[maplit-crate-badge-l]: https://img.shields.io/crates/l/maplit
-[maplit-crate-badge-d]: https://img.shields.io/crates/d/maplit
-[maplit-crate-badge-stars]: https://img.shields.io/github/stars/bluss/maplit?style=social
+[maplit-crate-docs]:              https://docs.rs/maplit/1.0.2/maplit
+[maplit-crate-current]:           https://crates.io/crates/maplit/1.0.2
+[maplit-crate-latest]:            https://crates.io/crates/maplit
+[maplit-crate-stars]:             https://github.com/bluss/maplit/stargazers
+[maplit-crate-open-issues]:       https://github.com/bluss/maplit/issues
+[maplit-crate-badge-v]:           https://img.shields.io/crates/v/maplit?label=latest
+[maplit-crate-badge-l]:           https://img.shields.io/crates/l/maplit
+[maplit-crate-badge-d]:           https://img.shields.io/crates/d/maplit
+[maplit-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/maplit?style=social
 [maplit-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/maplit?style=social
 
 [maplit-crate-rfcs]:         https://github.com/rust-lang/rfcs/issues/542
