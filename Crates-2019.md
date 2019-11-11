@@ -340,14 +340,17 @@ RNG疑似乱数
 
 ###### Details
 
-[`IndexMap`][indexmap-crate-index-map]と[`IndexSet`][indexmap-crate-index-set]、それらの[`maplit`](#maplit)風のコンストラクタ用マクロ[`indexmap!`][indexmap-crate-indexmap], [`indexset!`][indexmap-crate-indexset]を提供する。
+[`IndexMap`][indexmap-crate-index-map], [`IndexSet`][indexmap-crate-index-set]とそれらの[`maplit`](#maplit)風のコンストラクタ用マクロ[`indexmap!`][indexmap-crate-indexmap], [`indexset!`][indexmap-crate-indexset]を提供する。
+
+C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-index-containers] (を使ったもの)やPythonの`collections.OrderedDict`のようなもの。
 
 ["Feature Highlight"][indexmap-crate-feature-highlights]より
 
 - 挿入順を保持する
 - `.sort()`や`.pop()`ができる
 - [`Equivalent`][indexmap-crate-equivalent]というtraitでgetがやりやすくなる
-- [`MutableKeys`][indexmap-crate-mutable-keys]というtraitでkeyとvalueの`&mut`が取れる。ただしkeyの`hash`や`equivalent`の結果を変えるような変更をした場合動作は保証されない(unsoundではないが)
+- [`MutableKeys`][indexmap-crate-mutable-keys]というtraitでkeyとvalueの`&mut`が取れる。ただしkeyの`hash`や`equivalent`の結果を変えるような変更をした場合動作は保証されない
+  (unsoundではないが)
 
 前は[`ordermap`][indexmap-crate-ordermap-crate]という名前のクレートだった。こちらも2019-11-11+09:00現在、Playgroundで利用可能である。
 
@@ -362,16 +365,17 @@ RNG疑似乱数
 [indexmap-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/indexmap?style=social
 [indexmap-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/indexmap?style=social
 
-[indexmap-crate-bluss]:              https://github.com/bluss
-[indexmap-crate-rust-lang-rust]:     https://github.com/rust-lang/rust
-[indexmap-crate-index-map]:          https://docs.rs/indexmap/1/indexmap/map/struct.IndexMap.html
-[indexmap-crate-index-set]:          https://docs.rs/indexmap/1/indexmap/set/struct.IndexSet.html
-[indexmap-crate-indexmap]:           https://docs.rs/indexmap/1/indexmap/macro.indexmap.html
-[indexmap-crate-indexset]:           https://docs.rs/indexmap/1/indexmap/macro.indexset.html
-[indexmap-crate-feature-highlights]: https://docs.rs/indexmap/1.3.0/indexmap/#feature-highlights
-[indexmap-crate-equivalent]:         https://docs.rs/indexmap/1/indexmap/trait.Equivalent.html
-[indexmap-crate-mutable-keys]:       https://docs.rs/indexmap/1/indexmap/map/trait.MutableKeys.html
-[indexmap-crate-ordermap-crate]:     https://crates.io/crates/ordermap
+[indexmap-crate-bluss]:                        https://github.com/bluss
+[indexmap-crate-rust-lang-rust]:               https://github.com/rust-lang/rust
+[indexmap-crate-boost-multi-index-containers]: https://www.boost.org/doc/libs/1_71_0/libs/multi_index/doc/index.html
+[indexmap-crate-index-map]:                    https://docs.rs/indexmap/1/indexmap/map/struct.IndexMap.html
+[indexmap-crate-index-set]:                    https://docs.rs/indexmap/1/indexmap/set/struct.IndexSet.html
+[indexmap-crate-indexmap]:                     https://docs.rs/indexmap/1/indexmap/macro.indexmap.html
+[indexmap-crate-indexset]:                     https://docs.rs/indexmap/1/indexmap/macro.indexset.html
+[indexmap-crate-feature-highlights]:           https://docs.rs/indexmap/1.3.0/indexmap/#feature-highlights
+[indexmap-crate-equivalent]:                   https://docs.rs/indexmap/1/indexmap/trait.Equivalent.html
+[indexmap-crate-mutable-keys]:                 https://docs.rs/indexmap/1/indexmap/map/trait.MutableKeys.html
+[indexmap-crate-ordermap-crate]:               https://crates.io/crates/ordermap
 
 ##### [`regex` v1.3.1][regex-crate-current] ([docs][regex-crate-docs]) (<a id="regex" href="#regex">anchor</a>)
 
