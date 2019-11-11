@@ -12,7 +12,7 @@ rust-jpのメンバーがAtCoderの2019年言語アップデート以降で利�
 
 ### 実際のバージョン
 
-クレートの導入方法については[対応するガイドブックのページ](actual-versions-book-page)もご参照ください。
+クレートの導入方法については[対応するガイドブックのページ][actual-versions-book-page]もご参照ください。
 
 導入の際は[`atcoder-rust-base`][actual-versions-atcoder-rust-base]の[`ja-all-enabled`][actual-versions-atcoder-rust-base-ja-all-enabled]ブランチ内に用意した以下2つのファイルを利用します。これらのファイルにはこのページにかかれているクレートが書かれているバージョンで指定されています。ただしマージされていない[PR][actual-versions-atcoder-rust-base-pr]が残っている場合は`atcoder-rust-base`内の記述は最新でない場合があります。
 
