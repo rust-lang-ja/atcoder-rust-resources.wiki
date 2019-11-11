@@ -322,6 +322,57 @@ RNG疑似乱数
 [petgraph-crate-csr]:          https://docs.rs/petgraph/0.4/petgraph/csr/struct.Csr.html
 [petgraph-crate-union-find]:   https://docs.rs/petgraph/0.4/petgraph/unionfind/struct.UnionFind.html
 
+##### [`indexmap` v1.3.0][indexmap-crate-current] ([docs][indexmap-crate-docs]) (<a id="indexmap" href="#indexmap">anchor</a>)
+
+[![badge][indexmap-crate-badge-v]][indexmap-crate-latest]
+[![badge][indexmap-crate-badge-l]][indexmap-crate-latest]
+[![badge][indexmap-crate-badge-d]][indexmap-crate-latest]
+[![badge][indexmap-crate-badge-stars]][indexmap-crate-stars]
+[![badge][indexmap-crate-badge-open-issues]][indexmap-crate-open-issues]
+
+挿入順を保持するhash table
+
+###### How popular
+
+- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- [@bluss][petgraph-crate-bluss]氏が管理している
+- [rust-lang/rust][indexmap-crate-rust-lang-rust]で使われている
+
+###### Details
+
+[`IndexMap`][indexmap-crate-index-map]と[`IndexSet`][indexmap-crate-index-set]、それらの[`maplit`](#maplit)風のコンストラクタ用マクロ[`indexmap!`][indexmap-crate-indexmap], [`indexset!`][indexmap-crate-indexset]を提供する。
+
+["Feature Highlight"][indexmap-crate-feature-highlights]より
+
+- 挿入順を保持する
+- `.sort()`や`.pop()`ができる
+- [`Equivalent`][indexmap-crate-equivalent]というtraitでgetがやりやすくなる
+- [`MutableKeys`][indexmap-crate-mutable-keys]というtraitでkeyとvalueの`&mut`が取れる。ただしkeyの`hash`や`equivalent`の結果を変えるような変更をした場合動作は保証されない(unsoundではないが)
+
+前は[`ordermap`][indexmap-crate-ordermap-crate]という名前のクレートだった。こちらも2019-11-11+09:00現在、Playgroundで利用可能である。
+
+[indexmap-crate-docs]:              https://docs.rs/indexmap/1.3.0/indexmap
+[indexmap-crate-current]:           https://crates.io/crates/indexmap/1.3.0
+[indexmap-crate-latest]:            https://crates.io/crates/indexmap
+[indexmap-crate-stars]:             https://github.com/bluss/indexmap/stargazers
+[indexmap-crate-open-issues]:       https://github.com/bluss/indexmap/issues
+[indexmap-crate-badge-v]:           https://img.shields.io/crates/v/indexmap?label=latest
+[indexmap-crate-badge-l]:           https://img.shields.io/crates/l/indexmap
+[indexmap-crate-badge-d]:           https://img.shields.io/crates/d/indexmap
+[indexmap-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/indexmap?style=social
+[indexmap-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/indexmap?style=social
+
+[indexmap-crate-bluss]:              https://github.com/bluss
+[indexmap-crate-rust-lang-rust]:     https://github.com/rust-lang/rust
+[indexmap-crate-index-map]:          https://docs.rs/indexmap/1/indexmap/map/struct.IndexMap.html
+[indexmap-crate-index-set]:          https://docs.rs/indexmap/1/indexmap/set/struct.IndexSet.html
+[indexmap-crate-indexmap]:           https://docs.rs/indexmap/1/indexmap/macro.indexmap.html
+[indexmap-crate-indexset]:           https://docs.rs/indexmap/1/indexmap/macro.indexset.html
+[indexmap-crate-feature-highlights]: https://docs.rs/indexmap/1.3.0/indexmap/#feature-highlights
+[indexmap-crate-equivalent]:         https://docs.rs/indexmap/1/indexmap/trait.Equivalent.html
+[indexmap-crate-mutable-keys]:       https://docs.rs/indexmap/1/indexmap/map/trait.MutableKeys.html
+[indexmap-crate-ordermap-crate]:     https://crates.io/crates/ordermap
+
 ##### [`regex` v1.3.1][regex-crate-current] ([docs][regex-crate-docs]) (<a id="regex" href="#regex">anchor</a>)
 
 [![badge][regex-crate-badge-v]][regex-crate-latest]
