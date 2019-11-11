@@ -1,64 +1,41 @@
 <!--
   更新時の注意:
-  現在一つのcrate項目につきバージョンが**3回**表われます。
+  現在一つのクレート項目につきバージョンが**3回**表われます。
 -->
 
-## 利用可能なクレート（案）
+## 利用可能にするクレート案
 
-AtCoderの2019年言語アップデート以降に利用できるクレート（案）です。（このページは誰でも編集できます）
+rust-jpのメンバーがAtCoderの2019年言語アップデート以降で利用したいと考えているクレートの一覧です。
 
-##### 実際のバージョン
+このページは誰でも編集できます。
+クレートを追加/削除したり、バージョンを更新したりする人は`ja-all-enable`ブランチにも[PR][actual-versions-atcoder-rust-base-pr]をお願いします。
 
-注: バージョンを更新する人は`ja-all-enable`ブランチに[PR][actual-versions-atcoder-rust-base-pr]をお願いします。
+### 実際のバージョン
 
-[`atcoder-rust-base`][actual-versions-atcoder-rust-base]で実際に使われるcrateとそのバージョンは[`ja-all-enabled`][actual-versions-atcoder-rust-base-ja-all-enabled]ブランチの以下2つのファイルで見ることができる。
-[PR][actual-versions-atcoder-rust-base-pr]がある場合、`atcoder-rust-base`で使われるcrateはこのWikiと異なる。
+クレートの導入方法については[対応するガイドブックのページ](actual-versions-book-page)もご参照ください。
+
+導入の際は[`atcoder-rust-base`][actual-versions-atcoder-rust-base]の[`ja-all-enabled`][actual-versions-atcoder-rust-base-ja-all-enabled]ブランチ内に用意した以下2つのファイルを利用します。これらのファイルにはこのページにかかれているクレートが書かれているバージョンで指定されています。ただしマージされていない[PR][actual-versions-atcoder-rust-base-pr]が残っている場合は`atcoder-rust-base`内の記述は最新でない場合があります。
 
 - [`Cargo.toml`][actual-versions-atcoder-rust-base-ja-all-enabled-cargo-toml]
 - [`Cargo.lock`][actual-versions-atcoder-rust-base-ja-all-enabled-cargo-lock]
 
-`atcoder-rust-base`で使われるcrateの数は次のようにして知ることができる。
-
-```console
-$ git log -1
-commit 9a14bc8d7bf49f8c8c74667f58075265769d089b (HEAD -> ja-all-enabled, origin/ja-all-enabled)
-Merge: 1b1cda4 06ab38f
-Author: Tatsuya Kawano <tatsuya@hibaridb.org>
-Date:   Sun Nov 10 09:29:53 2019 +0800
-
-    Merge pull request #22 from qryxip/ja-all-enabled-github-actions
-
-    Use GitHub Actions
-$
-$ # `dependencies`の数
-$ cargo metadata --format-version 1 | jq '.packages[] | select(.name == "atcoder-rust-base") | .dependencies | length'
-26
-$
-$ # dependency graph上の、`winapi`等実際にはビルドされないものを含んだcrateの数。`atcoder-rust-base`自身も含む
-$ cargo metadata --format-version 1 | jq '.packages | length'
-95
-$
-$ # ↑のうち実際にビルドされるcrateの数
-$ cargo +nightly build --build-plan -Z unstable-options | jq '.invocations | map(.env.CARGO_MANIFEST_DIR) | unique | length'
-86
-```
-
+[actual-versions-book-page]:                                   https://doc.rust-jp.rs/atcoder-rust-resources/atcoder-env/installing-rust-crates.html
 [actual-versions-atcoder-rust-base-pr]:                        https://github.com/rust-lang-ja/atcoder-rust-base/pulls
 [actual-versions-atcoder-rust-base]:                           https://github.com/rust-lang-ja/atcoder-rust-base
 [actual-versions-atcoder-rust-base-ja-all-enabled]:            https://github.com/rust-lang-ja/atcoder-rust-base/tree/ja-all-enabled
 [actual-versions-atcoder-rust-base-ja-all-enabled-cargo-toml]: https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/Cargo.toml
 [actual-versions-atcoder-rust-base-ja-all-enabled-cargo-lock]: https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/Cargo.lock
 
-##### Rust Playgroundについて
+### Rust Playgroundについて
 
-[Rust Playground][rust-playground]というRust公式のオンラインコード実行環境がある。
-ここでは以下の3つの条件を満たしたcrateを使用できる。 ([Playgroundのヘルプ][rust-playground-features-crates])
+[Rust Playground][rust-playground]というRust公式のオンラインコード実行環境があります。ここでは以下の3つの条件を満たしたクレートを使用できます。 ([Playgroundのヘルプ][rust-playground-features-crates])
 
 1. [crates.io上での"Downloads all time"のトップ100][rust-playground-crates-by-downloads]
-2. [Rust Cookbook][rust-playground-rust-cookbook]で使われているcrate
+2. [Rust Cookbook][rust-playground-rust-cookbook]で使われているクレート
+    - Rust Cookbookは、一般的なタスクをRustのスタンスに則って実現するにはどうすべきかを集めたExample集です。
 3. 1., 2.のすべてのdependency ("and all of their dependencies")
 
-2019-11-10+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで325個のcrateが利用可能。
+2019-11-10+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで325個のクレートが利用可能です。
 
 ```console
 $ date +%Y-%m-%d%:z
@@ -80,12 +57,15 @@ $ cargo +nightly build --build-plan --manifest-path /tmp/playground/Cargo.toml -
 335
 ```
 
-以下で紹介するcrateのいくつかはこれに含まれている。
+Rust Playgroundで利用されるクレートは知名度が保証されていると言ってもいいでしょう。以下で紹介するクレートのいくつかはこれに含まれています。
 
-また今回提案するcrateリストをPlaygroundのものにしようという案がある(スプレッドシートの"Rust (Playground)", [Slackのコメント][rust-playground-slack-comment])が、以下の問題点がある。
-- 325個のcrateのうち僅かでも使えそうなものが一割に満たない
-- それらにもdeprecatedとされていて、かつちゃんとメンテされている後継crateが存在するものが含まれている (e.g. ~~`bit-set` → `fixedbitset`。後者は現在使用不可~~ [2019-11-08+09:00をもって`fixedbitset`が追加された][rust-playground-1d926f])
-- [crateは結構入れ替わる。][rust-playground-cargo-toml-history] 過去のcrateリスト(Rust本体のバージョンもだが)で利用するには自分でPlaygroundをホストするほかない。 そうするくらいなら手元でそのcrateリストを使ってビルドするほうが良い。 誰かしらがforkして固定し、公開するという方法があるにはあるが..
+また今回提案するクレートリストをPlaygroundのものにしようという案もありました (スプレッドシートの"Rust (Playground)", [Slackのコメント][rust-playground-slack-comment]) が、以下の問題点があるため見送っています。
+
+- 325個のクレートのうち、競技プログラミングにおいて僅かでも使えそうなものが一割に満たない。
+    - 全分野のRustユーザーでのダウンロード数に基くので、Web系やファイルIO、特殊なビルドでしか使わないものなどを含めて多数ある。
+    - 依存クレートも導入されているが、依存クレートを直接使いたい需要はさほどないことも多い。
+- それらにも既にdeprecatedなものがある。
+    - きちんとメンテナンスされている後継クレートがあっても旧のクレートが含まれている場合がある (e.g. `bit-set` → `fixedbitset`。~~後者は現在使用不可~~ [2019-11-08 +09:00をもって`fixedbitset`が追加された][rust-playground-1d926f]が、依然として古いものも含まれている) 。
 
 [rust-playground]:                     https://play.rust-lang.org
 [rust-playground-features-crates]:     https://play.rust-lang.org/help#features-crates
@@ -95,58 +75,68 @@ $ cargo +nightly build --build-plan --manifest-path /tmp/playground/Cargo.toml -
 [rust-playground-1d926f]:              https://github.com/integer32llc/rust-playground/commit/1d926fb70d2cb99879ee582e11b01e9027297b20
 [rust-playground-cargo-toml-history]:  https://github.com/integer32llc/rust-playground/commits/master/compiler/base/Cargo.toml
 
-### 標準ライブラリを補完する
+### 導入を提案するクレートの一覧
 
-Rust の標準ライブラリにないが、他のいくつかの言語では標準の機能であって、かつ競プロ以外でも広く使われているもの。
+#### 標準ライブラリを補完するもの / Rust的な普段通りのコーディングで利用するもの
 
-- [`num` v0.2.0][num-crate-current] ([docs][num-crate-docs]) (<a id="num" href="#num">anchor</a>)
+このカテゴリに該当するクレートは次のいずれかにあたるものです。
 
-    [![badge][num-crate-badge-v]][num-crate-latest]
-    [![badge][num-crate-badge-l]][num-crate-latest]
-    [![badge][num-crate-badge-d]][num-crate-latest]
-    [![badge][num-crate-badge-stars]][num-crate-stars]
-    [![badge][num-crate-badge-open-issues]][num-crate-open-issues]
+- 他のいくつかの言語では標準の機能となっている。
+- 普段のコーディングで利用されており、Rustらしいコードを書くのに利用している。
+- boost や numpy など既に認められたライブラリ内に同等のものが存在する。
 
-    数値型に必要なものの詰め合わせ
+このカテゴリのクレートは基本的に全て導入されることを希望します。 (ただし`bitset-fixed`と`fixedbitset`についてはいずれか片方が導入されることを希望します。)
 
-    ###### How popular
+このカテゴリのクレートの説明には、しばしば「かつて`std` (標準ライブラリ) の一部だった」「かつてRust本体にバンドルされていた」のような表現が現れます。これは現在でも標準ライブラリに準じる存在だということを意味します。これらがユーザークレートになった理由は不評や利用者の少なさなどによるものではありません。`cargo`や`crates.io`のような強力なパッケージ管理システムを前提に、言語とライブラリの成長を分離する目的で意図的に標準ライブラリを小さくしているからです。
 
-    - 2019-11-10+09:00現在Rust Playgroundで使用可能
-    - [pre 1.0時代に`libnum`としてRust本体にバンドルされていた][num-crate-rust-issue] ([Slackのコメント][num-crate-slack-comment])
+##### [`num` v0.2.0][num-crate-current] ([docs][num-crate-docs]) (<a id="num" href="#num">anchor</a>)
 
-    ###### Details
+[![badge][num-crate-badge-v]][num-crate-latest]
+[![badge][num-crate-badge-l]][num-crate-latest]
+[![badge][num-crate-badge-d]][num-crate-latest]
+[![badge][num-crate-badge-stars]][num-crate-stars]
+[![badge][num-crate-badge-open-issues]][num-crate-open-issues]
 
-    以下の6つのcrateの詰め合わせ。
+数値型に対するサポートを充実させるものの詰め合わせ。
 
-    - `num-bigint ^0.2.0` [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate]
-    - `num-complex ^0.2.0` [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate]
-    - `num-integer ^0.1.39` [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate]
-    - `num-iter ^0.1.37` [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate]
-    - `num-rational ^0.2.1` [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate]
-    - `num-traits ^0.2.5` [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate]
+###### How popular
 
-    `num-bigint`は[`BigInt`][num-crate-num-bigint-crate-big-int], [`BigUint`][num-crate-num-bigint-crate-big-uint], [`RandomBits`][num-crate-num-bigint-crate-random-bits]を提供する。
+- [pre 1.0時代には`libnum`としてRust本体にバンドルされていた][num-crate-rust-issue] ([Slackのコメント][num-crate-slack-comment]) 。
+- 2019-11-10+09:00現在Rust Playgroundで使用可能。
 
-    `num-complex`は[`Complex<_>`][num-crate-num-complex-crate-complex], [`ComplexDistribution<_, _>`][num-crate-num-complex-crate-complex-distribution]を提供する。
+###### Details
 
-    `num-integer`は[`Integer`][num-crate-num-integer-crate-integer], [`Roots`][num-crate-num-integer-crate-roots]の他、これらを使った関数(`gcd`, `sqrt`, `binomial`等)を提供する。
+具体的には以下の6つのクレートの詰め合わせ。
 
-    `num-iter`は[`Range`][num-crate-num-iter-crate-num-iter-range], [`RangeInclusive`][num-crate-num-iter-crate-num-iter-range-inclusive], [`Step`][num-crate-num-iter-crate-num-iter-step], [`StepInclusive`][num-crate-num-iter-crate-num-iter-step-inclusive]とこれらを使った関数`range`, `range_inclusive`, `step`, `step_inclusive`を提供する。
-    [`std::iter::Step`][num-crate-num-iter-crate-std-iter-step]がunstableなので`a, b: impl Integer`のような`a`, `b`に対して`a..b`のように書いても[`Iterator`][num-crate-num-iter-crate-std-iter-iterator]にはならない。
-    そうしたくばこのcrateが必要になる。
+- `num-bigint ^0.2.0` [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate]
+- `num-complex ^0.2.0` [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate]
+- `num-integer ^0.1.39` [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate]
+- `num-iter ^0.1.37` [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate]
+- `num-rational ^0.2.1` [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate]
+- `num-traits ^0.2.5` [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate]
 
-    `num-rational`は[`Ratio`][num-crate-num-rational-crate-ratio]を提供する。
+`num-bigint`は主に多倍長整数のサポート。[`BigInt`][num-crate-num-bigint-crate-big-int], [`BigUint`][num-crate-num-bigint-crate-big-uint]と、それらの型の乱数を生成するのに利用する[`RandomBits`][num-crate-num-bigint-crate-random-bits]を提供する。
 
-    `num-traits`は[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のtraitを提供する。
-    Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `zero`, `one`, `pow`)があるがそれらはtraitで抽象化されていない。(TODO: pre 1.0時代の議論を調べる)
-    `num-traits`はこれらをtraitで統一して扱えるようにする。
-    とはいえこのcrateの出番はあまりないかもしれない。
-    利点としてライブラリ(競プロ文脈)が非常に書きやすくなることだがこれに依存して書いてもAtCoderの外で使えない。
-    (yukicoderあたりが対応すればその限りではないかもしれないが)
-    ライブラリをがっしりと書く人は可搬性を気にしておそらくは使わないだろう。
-    やっていることはtraitで抽象化することだけなので、必要なものに絞れば実はそこそこの記述量でそれっぽいものが書ける。
-    例えば[`NumOps`][num-crate-num-traits-crate-num-ops]という`+-*/%`を『まとめる』traitがあるが[このような『まとめる』系のtraitは簡易に書ける][num-crate-num-traits-crate-num-ops-src]。
-    ただRust入門者(≠ 競プロ初心者)がとりあえずAtCoderでだけRustを使ってみる際に取っ付きやすくなるという効果は期待できるかもしれない。
+`num-complex`は複素数型のサポート。[`Complex<_>`][num-crate-num-complex-crate-complex], [`ComplexDistribution<_, _>`][num-crate-num-complex-crate-complex-distribution]を提供する。
+
+`num-integer`は整数関連のサポートの強化。整数を定義するトレイト[`Integer`][num-crate-num-integer-crate-integer], 平方根を定義するトレイト[`Roots`][num-crate-num-integer-crate-roots]の他、これらを使った関数 (`gcd`, `sqrt`, `binomial`等) を提供する。
+
+`num-iter`は上の`Integer`を実装するようなカスタム整数型へのイテレータのサポート。[`Range`][num-crate-num-iter-crate-num-iter-range], [`RangeInclusive`][num-crate-num-iter-crate-num-iter-range-inclusive], [`Step`][num-crate-num-iter-crate-num-iter-step], [`StepInclusive`][num-crate-num-iter-crate-num-iter-step-inclusive]とこれらを使った関数`range`, `range_inclusive`, `step`, `step_inclusive`を提供する。
+[`std::iter::Step`][num-crate-num-iter-crate-std-iter-step]がunstableなので`a, b: impl Integer`のような`a`, `b`に対して`a..b`のように書いても[`Iterator`][num-crate-num-iter-crate-std-iter-iterator]にはならない。
+そうしたくばこのクレートが必要になる。
+
+`num-rational`は[`Ratio`][num-crate-num-rational-crate-ratio]を提供する。
+
+`num-traits`は[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のトレイトを提供する。
+Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `zero`, `one`, `pow`)があるがそれらはトレイトで抽象化されていない。(TODO: pre 1.0時代の議論を調べる)
+`num-traits`はこれらをトレイトで統一して扱えるようにする。
+とはいえこのクレートの出番はあまりないかもしれない。
+利点としてライブラリ(競プロ文脈)が非常に書きやすくなることだがこれに依存して書いてもAtCoderの外で使えない。
+(yukicoderあたりが対応すればその限りではないかもしれないが)
+ライブラリをがっしりと書く人は可搬性を気にしておそらくは使わないだろう。
+やっていることはトレイトで抽象化することだけなので、必要なものに絞れば実はそこそこの記述量でそれっぽいものが書ける。
+例えば[`NumOps`][num-crate-num-traits-crate-num-ops]という`+-*/%`を『まとめる』トレイトがあるが[このような『まとめる』系のトレイトは簡易に書ける][num-crate-num-traits-crate-num-ops-src]。
+ただRust入門者(≠ 競プロ初心者)がとりあえずAtCoderでだけRustを使ってみる際に取っ付きやすくなるという効果は期待できるかもしれない。
 
 [num-crate-docs]:              https://docs.rs/num/0.2.0/num
 [num-crate-current]:           https://crates.io/crates/num/0.2.0
@@ -193,23 +183,23 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [num-crate-num-traits-crate-num-ops]:                https://docs.rs/num-traits/0.2/num_traits/trait.NumOps.html
 [num-crate-num-traits-crate-num-ops-src]:            https://docs.rs/num-traits/0.2.8/src/num_traits/lib.rs.html#81-100
 
-- [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs]) (<a id="ndarray" href="#ndarray">anchor</a>)
+##### [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs]) (<a id="ndarray" href="#ndarray">anchor</a>)
 
-    [![badge][ndarray-crate-badge-v]][ndarray-crate-latest]
-    [![badge][ndarray-crate-badge-l]][ndarray-crate-latest]
-    [![badge][ndarray-crate-badge-d]][ndarray-crate-latest]
-    [![badge][ndarray-crate-badge-stars]][ndarray-crate-stars]
-    [![badge][ndarray-crate-badge-open-issues]][ndarray-crate-open-issues]
+[![badge][ndarray-crate-badge-v]][ndarray-crate-latest]
+[![badge][ndarray-crate-badge-l]][ndarray-crate-latest]
+[![badge][ndarray-crate-badge-d]][ndarray-crate-latest]
+[![badge][ndarray-crate-badge-stars]][ndarray-crate-stars]
+[![badge][ndarray-crate-badge-open-issues]][ndarray-crate-open-issues]
 
-    多次元配列
+多次元配列
 
-    ###### How popular
+###### How popular
 
-    - 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-10+09:00現在Rust Playgroundで使用可能
 
-    ###### Details
+###### Details
 
-    Numpyのようなもの。
+Numpyのようなもの。
 
 [ndarray-crate-docs]: https://docs.rs/ndarray/0.13.0/ndarray
 [ndarray-crate-current]: https://crates.io/crates/ndarray/0.13.0
@@ -222,23 +212,23 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [ndarray-crate-badge-stars]: https://img.shields.io/github/stars/rust-ndarray/ndarray?style=social
 [ndarray-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-ndarray/ndarray?style=social
 
-- [`nalgebra` v0.19.0][nalgebra-crate-current] ([docs][nalgebra-crate-docs]) (<a id="nalgebra" href="#nalgebra">anchor</a>)
+##### [`nalgebra` v0.19.0][nalgebra-crate-current] ([docs][nalgebra-crate-docs]) (<a id="nalgebra" href="#nalgebra">anchor</a>)
 
-    [![badge][nalgebra-crate-badge-v]][nalgebra-crate-latest]
-    [![badge][nalgebra-crate-badge-l]][nalgebra-crate-latest]
-    [![badge][nalgebra-crate-badge-d]][nalgebra-crate-latest]
-    [![badge][nalgebra-crate-badge-stars]][nalgebra-crate-stars]
-    [![badge][nalgebra-crate-badge-open-issues]][nalgebra-crate-open-issues]
+[![badge][nalgebra-crate-badge-v]][nalgebra-crate-latest]
+[![badge][nalgebra-crate-badge-l]][nalgebra-crate-latest]
+[![badge][nalgebra-crate-badge-d]][nalgebra-crate-latest]
+[![badge][nalgebra-crate-badge-stars]][nalgebra-crate-stars]
+[![badge][nalgebra-crate-badge-open-issues]][nalgebra-crate-open-issues]
 
-    線形代数
+線形代数
 
-    ###### How popular
+###### How popular
 
-    - 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-10+09:00現在Rust Playgroundで使用可能
 
-    ###### Details
+###### Details
 
-    (競プロにおいては)`ndarray`ほどの手軽さは無いが`ndarray`が提供していないような関数が多数ある。
+(競プロにおいては)`ndarray`ほどの手軽さは無いが`ndarray`が提供していないような関数が多数ある。
 
 [nalgebra-crate-docs]: https://docs.rs/nalgebra/0.19.0/nalgebra
 [nalgebra-crate-current]: https://crates.io/crates/nalgebra/0.19.0
@@ -251,33 +241,33 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [nalgebra-crate-badge-stars]: https://img.shields.io/github/stars/rustsim/nalgebra?style=social
 [nalgebra-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rustsim/nalgebra?style=social
 
-- [`rand` v0.7.2][rand-crate-current] ([docs][rand-crate-docs]) (<a id="rand" href="#rand">anchor</a>)
+##### [`rand` v0.7.2][rand-crate-current] ([docs][rand-crate-docs]) (<a id="rand" href="#rand">anchor</a>)
 
-    [![badge][rand-crate-badge-v]][rand-crate-latest]
-    [![badge][rand-crate-badge-l]][rand-crate-latest]
-    [![badge][rand-crate-badge-d]][rand-crate-latest]
-    [![badge][rand-crate-badge-stars]][rand-crate-stars]
-    [![badge][rand-crate-badge-open-issues]][rand-crate-open-issues]
+[![badge][rand-crate-badge-v]][rand-crate-latest]
+[![badge][rand-crate-badge-l]][rand-crate-latest]
+[![badge][rand-crate-badge-d]][rand-crate-latest]
+[![badge][rand-crate-badge-stars]][rand-crate-stars]
+[![badge][rand-crate-badge-open-issues]][rand-crate-open-issues]
 
-    RNG疑似乱数
+RNG疑似乱数
 
-    ###### How popular
+###### How popular
 
-    - 2019-11-10+09:00現在Rust Playgroundで使用可能
-    - [pre 1.0時代に`std`の一部だった歴史を持つ][rand-crate-rust-issue]
-    - [rust-lang/rust][rand-crate-rust-lang-rust]で使われている
+- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- [pre 1.0時代に`std`の一部だった歴史を持つ][rand-crate-rust-issue]
+- [rust-lang/rust][rand-crate-rust-lang-rust]で使われている
 
-    ###### Requirements
+###### Requirements
 
-    - `rand_distr` v0.2.2
-    - `rand_chacha` v0.2.1
-    - `rand_pcg` v0.2.0
+- `rand_distr` v0.2.2
+- `rand_chacha` v0.2.1
+- `rand_pcg` v0.2.0
 
-    - `small_rng` featureが必要（[Slackでのコメント][rand-crate-slack-small-ring]）
+- `small_rng` featureが必要（[Slackでのコメント][rand-crate-slack-small-ring]）
 
-    ###### Details
+###### Details
 
-    乱数。[ありとあらゆる所に使われており][rand-crate-rev-deps]、2019-11-06+09:00現在総DL数1位に輝いている。
+乱数。[ありとあらゆる所に使われており][rand-crate-rev-deps]、2019-11-06+09:00現在総DL数1位に輝いている。
 
 [rand-crate-docs]: https://docs.rs/rand/0.7.2/rand
 [rand-crate-current]: https://crates.io/crates/rand/0.7.2
@@ -295,26 +285,26 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [rand-crate-rust-lang-rust]:   https://github.com/rust-lang/rust
 [rand-crate-slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
 
-- [`regex` v1.3.1][regex-crate-current] ([docs][regex-crate-docs]) (<a id="regex" href="#regex">anchor</a>)
+##### [`regex` v1.3.1][regex-crate-current] ([docs][regex-crate-docs]) (<a id="regex" href="#regex">anchor</a>)
 
-    [![badge][regex-crate-badge-v]][regex-crate-latest]
-    [![badge][regex-crate-badge-l]][regex-crate-latest]
-    [![badge][regex-crate-badge-d]][regex-crate-latest]
-    [![badge][regex-crate-badge-stars]][regex-crate-stars]
-    [![badge][regex-crate-badge-open-issues]][regex-crate-open-issues]
+[![badge][regex-crate-badge-v]][regex-crate-latest]
+[![badge][regex-crate-badge-l]][regex-crate-latest]
+[![badge][regex-crate-badge-d]][regex-crate-latest]
+[![badge][regex-crate-badge-stars]][regex-crate-stars]
+[![badge][regex-crate-badge-open-issues]][regex-crate-open-issues]
 
-    正規表現
+正規表現
 
-    ###### How popular
+###### How popular
 
-    - 2019-11-10+09:00現在Rust Playgroundで使用可能
-    - [pre 1.0時代に`libregex`としてRust本体にバンドルされていた][regex-crate-rust-issue]
-    - リポジトリが[@rust-lang][regex-crate-rust-lang]にある
-    - [clippy(公式のlinter)にこのcrate用のルールがある][regex-crate-clippy-rules-regex]
+- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- [pre 1.0時代に`libregex`としてRust本体にバンドルされていた][regex-crate-rust-issue]
+- リポジトリが[@rust-lang][regex-crate-rust-lang]にある
+- [clippy(公式のlinter)にこのクレート用のルールがある][regex-crate-clippy-rules-regex]
 
-    ###### Details
+###### Details
 
-    通常のコーディングでは下記の`lazy_static`(あるいは[`once_cell`][regex-crate-once-cell-crate])を用いるのが一般的。
+通常のコーディングでは下記の`lazy_static`(あるいは[`once_cell`][regex-crate-once-cell-crate])を用いるのが一般的。
 
 [regex-crate-docs]: https://docs.rs/regex/1.3.1/regex
 [regex-crate-current]: https://crates.io/crates/regex/1.3.1
@@ -332,26 +322,26 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [regex-crate-clippy-rules-regex]: https://rust-lang.github.io/rust-clippy/master/index.html#regex
 [regex-crate-once-cell-crate]: https://crates.io/crates/once_cell
 
-- [`lazy_static` v1.4.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs]) (<a id="lazy-static" href="#lazy-static">anchor</a>)
+##### [`lazy_static` v1.4.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs]) (<a id="lazy-static" href="#lazy-static">anchor</a>)
 
-    [![badge][lazy-static-crate-badge-v]][lazy-static-crate-latest]
-    [![badge][lazy-static-crate-badge-l]][lazy-static-crate-latest]
-    [![badge][lazy-static-crate-badge-d]][lazy-static-crate-latest]
-    [![badge][lazy-static-crate-badge-stars]][lazy-static-crate-stars]
-    [![badge][lazy-static-crate-badge-open-issues]][lazy-static-crate-open-issues]
+[![badge][lazy-static-crate-badge-v]][lazy-static-crate-latest]
+[![badge][lazy-static-crate-badge-l]][lazy-static-crate-latest]
+[![badge][lazy-static-crate-badge-d]][lazy-static-crate-latest]
+[![badge][lazy-static-crate-badge-stars]][lazy-static-crate-stars]
+[![badge][lazy-static-crate-badge-open-issues]][lazy-static-crate-open-issues]
 
-    staticアイテムの遅延初期化
+staticアイテムの遅延初期化
 
-    ###### How popular
+###### How popular
 
-    - 2019-11-10+09:00現在Rust Playgroundで使用可能
-    - [@rust-lang-nursery][lazy-static-crate-rust-lang-nursery]下で管理されている
-    - [rust-lang/rust][lazy-static-crate-rust-lang-rust]で使われている
-    - [rust-lang/cargo][lazy-static-crate-rust-lang-cargo]で使われている
+- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- [@rust-lang-nursery][lazy-static-crate-rust-lang-nursery]下で管理されている
+- [rust-lang/rust][lazy-static-crate-rust-lang-rust]で使われている
+- [rust-lang/cargo][lazy-static-crate-rust-lang-cargo]で使われている
 
-    ###### Details
+###### Details
 
-    同様な機能を提供するcrateとして[`once_cell`][lazy-static-crate-once-cell-crate]というのもある。
+同様な機能を提供するクレートとして[`once_cell`][lazy-static-crate-once-cell-crate]というのもある。
 
 [lazy-static-crate-docs]: https://docs.rs/lazy_static/1.4.0/lazy_static
 [lazy-static-crate-current]: https://crates.io/crates/lazy_static/1.4.0
@@ -369,52 +359,52 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [lazy-static-crate-rust-lang-cargo]: https://github.com/rust-lang/cargo
 [lazy-static-crate-once-cell-crate]: https://crates.io/crates/once_cell
 
-- [`ordered-float` v1.0.2][ordered-float-crate-current] ([docs][ordered-float-crate-docs]) (<a id="ordered-float" href="#ordered-float">anchor</a>)
+##### [`ordered-float` v1.0.2][ordered-float-crate-current] ([docs][ordered-float-crate-docs]) (<a id="ordered-float" href="#ordered-float">anchor</a>)
 
-    [![badge][ordered-float-crate-badge-v]][ordered-float-crate-latest]
-    [![badge][ordered-float-crate-badge-l]][ordered-float-crate-latest]
-    [![badge][ordered-float-crate-badge-d]][ordered-float-crate-latest]
-    [![badge][ordered-float-crate-badge-stars]][ordered-float-crate-stars]
-    [![badge][ordered-float-crate-badge-open-issues]][ordered-float-crate-open-issues]
+[![badge][ordered-float-crate-badge-v]][ordered-float-crate-latest]
+[![badge][ordered-float-crate-badge-l]][ordered-float-crate-latest]
+[![badge][ordered-float-crate-badge-d]][ordered-float-crate-latest]
+[![badge][ordered-float-crate-badge-stars]][ordered-float-crate-stars]
+[![badge][ordered-float-crate-badge-open-issues]][ordered-float-crate-open-issues]
 
-    `Ord`/`Eq`を実装する[`NotNan<f64>`][ordered-float-not-nan], [`OrderedFloat<f64>`][ordered-float-ordered-float]
+`Ord`/`Eq`を実装する[`NotNan<f64>`][ordered-float-not-nan], [`OrderedFloat<f64>`][ordered-float-ordered-float]
 
-    ###### How popular
+###### How popular
 
-    - 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-10+09:00現在Rust Playgroundで使用可能
 
-    ###### Details
+###### Details
 
-    Rustの比較演算子用のインターフェイスには[`Eq`][ordered-float-crate-partial-eq], [`Ord`][ordered-float-crate-partial-ord]の他に[`PartialEq`][ordered-float-crate-ord], [`PartialEq`][ordered-float-crate-ord]がある。
-    具体的な要請はリンク先参照。
-    比較演算子には`PartialEq`や`PartialOrd`が使われる。
+Rustの比較演算子用のインターフェイスには[`Eq`][ordered-float-crate-partial-eq], [`Ord`][ordered-float-crate-partial-ord]の他に[`PartialEq`][ordered-float-crate-ord], [`PartialEq`][ordered-float-crate-ord]がある。
+具体的な要請はリンク先参照。
+比較演算子には`PartialEq`や`PartialOrd`が使われる。
 
-    何故このような区分があるのかというと浮動点小数のためである。
-    `f32`, `f64`は`PartialEq`, `PartialOrd`であるが`Eq`, `Ord`ではない。
-    というのもIEEE 754においてはとある値のせいで`==`の反射律すら期待してはならないからである。
-    他の言語においても配列のソートや順序を使うデータ構造の構築に`NaN`を混ぜるとその結果は保証されない。
-    [C++に至っては鼻から悪魔が出てくる][ordered-float-crate-qnighys-blog]。
+何故このような区分があるのかというと浮動点小数のためである。
+`f32`, `f64`は`PartialEq`, `PartialOrd`であるが`Eq`, `Ord`ではない。
+というのもIEEE 754においてはとある値のせいで`==`の反射律すら期待してはならないからである。
+他の言語においても配列のソートや順序を使うデータ構造の構築に`NaN`を混ぜるとその結果は保証されない。
+[C++に至っては鼻から悪魔が出てくる][ordered-float-crate-qnighys-blog]。
 
-    Rustではこのような関数やデータ構造に要素がtotal orderであることを要求することで『浮動点小数をソートしたら何か変』という事態を防いでいる。
-    で、我々Rustユーザーがソート等にどうやって浮動点小数を使うのかというと..ソートに関しては以下のようにすればいい。
-    この場合、`NaN`が混じっていると`.unwrap()`の部分でpanicする。
+Rustではこのような関数やデータ構造に要素がtotal orderであることを要求することで『浮動点小数をソートしたら何か変』という事態を防いでいる。
+で、我々Rustユーザーがソート等にどうやって浮動点小数を使うのかというと..ソートに関しては以下のようにすればいい。
+この場合、`NaN`が混じっていると`.unwrap()`の部分でpanicする。
 
-    ```rust
-    let mut xs = vec![2.0, 1.0, 0.0];
-    xs.sort_by(|a, b| a.partial_cmp(b).unwrap());
-    ```
+```rust
+let mut xs = vec![2.0, 1.0, 0.0];
+xs.sort_by(|a, b| a.partial_cmp(b).unwrap());
+```
 
-    これが[`BTreeMap`][ordered-float-b-tree-map]等のデータ構造になるとこうはいかない。
-    `f32`/`f64`をラップするnewtypeが必要になる。
+これが[`BTreeMap`][ordered-float-b-tree-map]等のデータ構造になるとこうはいかない。
+`f32`/`f64`をラップするnewtypeが必要になる。
 
-    `ordered-float`は[`NotNan`][ordered-float-not-nan]と[`OrderedFloat`][ordered-float-ordered-float]を提供する。
-    これらは普通に四則演算したりprintできる。
-    (自分でやるとただラップするだけでも結構しんどい)
-    `NotNan`は中身として`NaN`を拒否する。
-    四則演算の結果`NaN`になったのなら整数型と同様にpanicする。
-    ただしこちらはrelease buildでもチェックされる。
-    `OrderedFloat`は`NaN`を許容するがそれを『最大の値であり、自身と等しい』としている。
-    ただこれはIEEE 754の要請に適合する浮動点小数と言えなくなる。
+`ordered-float`は[`NotNan`][ordered-float-not-nan]と[`OrderedFloat`][ordered-float-ordered-float]を提供する。
+これらは普通に四則演算したりprintできる。
+(自分でやるとただラップするだけでも結構しんどい)
+`NotNan`は中身として`NaN`を拒否する。
+四則演算の結果`NaN`になったのなら整数型と同様にpanicする。
+ただしこちらはrelease buildでもチェックされる。
+`OrderedFloat`は`NaN`を許容するがそれを『最大の値であり、自身と等しい』としている。
+ただこれはIEEE 754の要請に適合する浮動点小数と言えなくなる。
 
 [ordered-float-crate-docs]: https://docs.rs/ordered-float/1.0.2/ordered_float
 [ordered-float-crate-current]: https://crates.io/crates/ordered-float/1.0.2
@@ -436,25 +426,25 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [ordered-float-crate-qnighys-blog]: https://qnighy.hatenablog.com/entry/20100715/1279160054
 [ordered-float-b-tree-map]: https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html
 
-- [`ascii` v1.0.0][ascii-crate-current] ([docs][ascii-crate-docs]) (<a id="ascii" href="#ascii">anchor</a>)
+##### [`ascii` v1.0.0][ascii-crate-current] ([docs][ascii-crate-docs]) (<a id="ascii" href="#ascii">anchor</a>)
 
-    [![badge][ascii-crate-badge-v]][ascii-crate-latest]
-    [![badge][ascii-crate-badge-l]][ascii-crate-latest]
-    [![badge][ascii-crate-badge-d]][ascii-crate-latest]
-    [![badge][ascii-crate-badge-stars]][ascii-crate-stars]
-    [![badge][ascii-crate-badge-open-issues]][ascii-crate-open-issues]
+[![badge][ascii-crate-badge-v]][ascii-crate-latest]
+[![badge][ascii-crate-badge-l]][ascii-crate-latest]
+[![badge][ascii-crate-badge-d]][ascii-crate-latest]
+[![badge][ascii-crate-badge-stars]][ascii-crate-stars]
+[![badge][ascii-crate-badge-open-issues]][ascii-crate-open-issues]
 
-    ASCII文字列
+ASCII文字列
 
-    ###### How popular
+###### How popular
 
-    - [pre 1.0時代`std`の一部だった歴史を持つ][ascii-crate-history]。
+- [pre 1.0時代`std`の一部だった歴史を持つ][ascii-crate-history]。
 
-    ###### Details
+###### Details
 
-    [`AsciiChar`][ascii-crate-ascii-char], [`AsciiStr`][ascii-crate-ascii-str], [`AsciiString`][ascii-crate-ascii-string]を提供する。
-    それぞれの表現は`u8`, `[u8]`, `Vec<u8>`であり、チェック以外のオーバーヘッドは生じない。
-    `[u8]`のようにインデックスでアクセスしたり、`str`のようにsubstringを作ったり空白文字をtrimしたりできる。
+[`AsciiChar`][ascii-crate-ascii-char], [`AsciiStr`][ascii-crate-ascii-str], [`AsciiString`][ascii-crate-ascii-string]を提供する。
+それぞれの表現は`u8`, `[u8]`, `Vec<u8>`であり、チェック以外のオーバーヘッドは生じない。
+`[u8]`のようにインデックスでアクセスしたり、`str`のようにsubstringを作ったり空白文字をtrimしたりできる。
 
 [ascii-crate-docs]: https://docs.rs/ascii/1.0.0/ascii
 [ascii-crate-current]: https://crates.io/crates/ascii/1.0.0
@@ -472,25 +462,25 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [ascii-crate-ascii-str]: https://docs.rs/ascii/1/ascii/enum.AsciiStr.html
 [ascii-crate-ascii-string]: https://docs.rs/ascii/1/ascii/enum.AsciiString.html
 
-- [`permutohedron` v0.2.4][permutohedron-crate-current] ([docs][permutohedron-crate-docs]) (<a id="permutohedron" href="#permutohedron">anchor</a>)
+##### [`permutohedron` v0.2.4][permutohedron-crate-current] ([docs][permutohedron-crate-docs]) (<a id="permutohedron" href="#permutohedron">anchor</a>)
 
-    [![badge][permutohedron-crate-badge-v]][permutohedron-crate-latest]
-    [![badge][permutohedron-crate-badge-l]][permutohedron-crate-latest]
-    [![badge][permutohedron-crate-badge-d]][permutohedron-crate-latest]
-    [![badge][permutohedron-crate-badge-stars]][permutohedron-crate-stars]
-    [![badge][permutohedron-crate-badge-open-issues]][permutohedron-crate-open-issues]
+[![badge][permutohedron-crate-badge-v]][permutohedron-crate-latest]
+[![badge][permutohedron-crate-badge-l]][permutohedron-crate-latest]
+[![badge][permutohedron-crate-badge-d]][permutohedron-crate-latest]
+[![badge][permutohedron-crate-badge-stars]][permutohedron-crate-stars]
+[![badge][permutohedron-crate-badge-open-issues]][permutohedron-crate-open-issues]
 
-    Permutation生成
+Permutation生成
 
-    ###### How popular
+###### How popular
 
-    - [@bluss][permutohedron-crate-bluss]氏が管理している
+- [@bluss][permutohedron-crate-bluss]氏が管理している
 
-    ###### Details
+###### Details
 
-    `[T]` (`T: Ord`)に対して拡張メソッド`{prev, next}_permutation`を提供する。
+`[T]` (`T: Ord`)に対して拡張メソッド`{prev, next}_permutation`を提供する。
 
-    TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.heap_recursive.html)
+TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.heap_recursive.html)
 
 [permutohedron-crate-docs]: https://docs.rs/permutation/0.2.4/permutation
 [permutohedron-crate-current]: https://crates.io/crates/permutohedron/0.2.4
@@ -505,24 +495,24 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 
 [permutohedron-crate-bluss]: https://github.com/bluss
 
-- [`superslice` v1.0.0][superslice-crate-current] ([docs][superslice-crate-docs]) (<a id="superslice" href="#superslice">anchor</a>)
+##### [`superslice` v1.0.0][superslice-crate-current] ([docs][superslice-crate-docs]) (<a id="superslice" href="#superslice">anchor</a>)
 
-    [![badge][superslice-crate-badge-v]][superslice-crate-latest]
-    [![badge][superslice-crate-badge-l]][superslice-crate-latest]
-    [![badge][superslice-crate-badge-d]][superslice-crate-latest]
-    [![badge][superslice-crate-badge-stars]][superslice-crate-stars]
-    [![badge][superslice-crate-badge-open-issues]][superslice-crate-open-issues]
+[![badge][superslice-crate-badge-v]][superslice-crate-latest]
+[![badge][superslice-crate-badge-l]][superslice-crate-latest]
+[![badge][superslice-crate-badge-d]][superslice-crate-latest]
+[![badge][superslice-crate-badge-stars]][superslice-crate-stars]
+[![badge][superslice-crate-badge-open-issues]][superslice-crate-open-issues]
 
-    スライスの強化
+スライスの強化
 
-    ###### How popular
+###### How popular
 
-    -
+-
 
-    ###### Details
+###### Details
 
-    `[T]` (`T: Ord`)に対して`{lower, upper}_bound`をはじめとした拡張メソッドを提供する。
-    これには`{prev, next}_permutation`が含まれている。
+`[T]` (`T: Ord`)に対して`{lower, upper}_bound`をはじめとした拡張メソッドを提供する。
+これには`{prev, next}_permutation`が含まれている。
 
 [superslice-crate-docs]: https://docs.rs/superslice/1.0.0/superslice
 [superslice-crate-current]: https://crates.io/crates/superslice/1.0.0
@@ -535,25 +525,25 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [superslice-crate-badge-stars]: https://img.shields.io/github/stars/alkis/superslice-rs?style=social
 [superslice-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/alkis/superslice-rs?style=social
 
-- [`itertools` v0.8.1][itertools-crate-current] ([docs][itertools-crate-docs]) (<a id="itertools" href="#itertools">anchor</a>)
+##### [`itertools` v0.8.1][itertools-crate-current] ([docs][itertools-crate-docs]) (<a id="itertools" href="#itertools">anchor</a>)
 
-    [![badge][itertools-crate-badge-v]][itertools-crate-latest]
-    [![badge][itertools-crate-badge-l]][itertools-crate-latest]
-    [![badge][itertools-crate-badge-d]][itertools-crate-latest]
-    [![badge][itertools-crate-badge-stars]][itertools-crate-stars]
-    [![badge][itertools-crate-badge-open-issues]][itertools-crate-open-issues]
+[![badge][itertools-crate-badge-v]][itertools-crate-latest]
+[![badge][itertools-crate-badge-l]][itertools-crate-latest]
+[![badge][itertools-crate-badge-d]][itertools-crate-latest]
+[![badge][itertools-crate-badge-stars]][itertools-crate-stars]
+[![badge][itertools-crate-badge-open-issues]][itertools-crate-open-issues]
 
-    イテレータの強化
+イテレータの強化
 
-    ###### How popular
+###### How popular
 
-    - 2019-11-10+09:00現在Rust Playgroundで使用可能
-    - [@bluss][itertools-crate-bluss]氏が管理している
-    - [rust-lang/rust][itertools-crate-rust-lang-rust]で使われている
+- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- [@bluss][itertools-crate-bluss]氏が管理している
+- [rust-lang/rust][itertools-crate-rust-lang-rust]で使われている
 
-    ###### Details
+###### Details
 
-    TODO
+TODO
 
 [itertools-crate-docs]: https://docs.rs/itertools/0.8.1/itertools
 [itertools-crate-current]: https://crates.io/crates/itertools/0.8.1
@@ -569,29 +559,29 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [itertools-crate-bluss]:          https://github.com/bluss
 [itertools-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 
-- [`maplit` v1.0.2][maplit-crate-current] ([docs][maplit-crate-docs]) (<a id="maplit" href="#maplit">anchor</a>)
+##### [`maplit` v1.0.2][maplit-crate-current] ([docs][maplit-crate-docs]) (<a id="maplit" href="#maplit">anchor</a>)
 
-    [![badge][maplit-crate-badge-v]][maplit-crate-latest]
-    [![badge][maplit-crate-badge-l]][maplit-crate-latest]
-    [![badge][maplit-crate-badge-d]][maplit-crate-latest]
-    [![badge][maplit-crate-badge-stars]][maplit-crate-stars]
-    [![badge][maplit-crate-badge-open-issues]][maplit-crate-open-issues]
+[![badge][maplit-crate-badge-v]][maplit-crate-latest]
+[![badge][maplit-crate-badge-l]][maplit-crate-latest]
+[![badge][maplit-crate-badge-d]][maplit-crate-latest]
+[![badge][maplit-crate-badge-stars]][maplit-crate-stars]
+[![badge][maplit-crate-badge-open-issues]][maplit-crate-open-issues]
 
-    `std::collections::{BTreeMap, BTreeSet, HashMap, HashSet}`用のマクロ
+`std::collections::{BTreeMap, BTreeSet, HashMap, HashSet}`用のマクロ
 
-    ###### How popular
+###### How popular
 
-    - [RFCsにこんな提案がある。pre 1.0時代からあって現在もcloseされていない。もしかしたら標準ライブラリに入るかもしれない][maplit-crate-rfcs]
-    - [@bluss][maplit-crate-bluss]氏が管理している
+- [RFCsにこんな提案がある。pre 1.0時代からあって現在もcloseされていない。もしかしたら標準ライブラリに入るかもしれない][maplit-crate-rfcs]
+- [@bluss][maplit-crate-bluss]氏が管理している
 
-    ###### Details
+###### Details
 
-    `Vec<_>`には`vec![a, b, c]`のように構成できるが上記の4つにはそのようなものは無い。
-    このcrateは`vec!`に似た`btreemap!`, `btreeset!`, `hashmap!`, `hashset!`を提供する。
+`Vec<_>`には`vec![a, b, c]`のように構成できるが上記の4つにはそのようなものは無い。
+このクレートは`vec!`に似た`btreemap!`, `btreeset!`, `hashmap!`, `hashset!`を提供する。
 
-    かなりポピュラーなcrateであり、コレクションっぽいデータ構造を提供するcrateは大抵これに似た形式のmacroを用意している。
+かなりポピュラーなクレートであり、コレクションっぽいデータ構造を提供するクレートは大抵これに似た形式のmacroを用意している。
 
-    各key, valueを指定の関数に通す[`convert_args!`][maplit-crate-convert-args]も地味に便利。
+各key, valueを指定の関数に通す[`convert_args!`][maplit-crate-convert-args]も地味に便利。
 
 [maplit-crate-docs]: https://docs.rs/maplit/1.0.2/maplit
 [maplit-crate-current]: https://crates.io/crates/maplit/1.0.2
@@ -608,29 +598,29 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [maplit-crate-bluss]:        https://github.com/bluss
 [maplit-crate-convert-args]: https://docs.rs/maplit/1/maplit/macro.convert_args.html
 
-- [`im-rc` v13.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
+##### [`im-rc` v13.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
 
-    [![badge][im-rc-crate-badge-v]][im-rc-crate-latest]
-    [![badge][im-rc-crate-badge-l]][im-rc-crate-latest]
-    [![badge][im-rc-crate-badge-d]][im-rc-crate-latest]
-    [![badge][im-rc-crate-badge-stars]][im-rc-crate-stars]
-    [![badge][im-rc-crate-badge-open-issues]][im-rc-crate-open-issues]
+[![badge][im-rc-crate-badge-v]][im-rc-crate-latest]
+[![badge][im-rc-crate-badge-l]][im-rc-crate-latest]
+[![badge][im-rc-crate-badge-d]][im-rc-crate-latest]
+[![badge][im-rc-crate-badge-stars]][im-rc-crate-stars]
+[![badge][im-rc-crate-badge-open-issues]][im-rc-crate-open-issues]
 
-    永続データ構造
+永続データ構造
 
-    ###### How popular
+###### How popular
 
-    - [rust-lang/cargo][im-rc-crate-rust-lang-cargo]で使われている
+- [rust-lang/cargo][im-rc-crate-rust-lang-cargo]で使われている
 
-    ###### Details
+###### Details
 
-    <code>im_rc::{[HashMap][im-rc-crate-im-rc-hash-map], [HashSet][im-rc-crate-im-rc-hash-set], [OrdMap][im-rc-crate-im-rc-ord-map], [OrdSet][im-rc-crate-im-rc-ord-set], [Vector][im-rc-crate-im-rc-vector]}</code>を提供する。
-    それぞれ<code>std::{collections::{[HashMap][im-rc-crate-std-collections-hash-map], [HashSet][im-rc-crate-std-collections-hash-set], [BTreeMap][im-rc-crate-std-collections-b-tree-map], [BTreeSet][im-rc-crate-std-collections-b-tree-set]}, [vec::Vec][im-rc-crate-std-vec-vec]}</code>の永続データ構造版。
+<code>im_rc::{[HashMap][im-rc-crate-im-rc-hash-map], [HashSet][im-rc-crate-im-rc-hash-set], [OrdMap][im-rc-crate-im-rc-ord-map], [OrdSet][im-rc-crate-im-rc-ord-set], [Vector][im-rc-crate-im-rc-vector]}</code>を提供する。
+それぞれ<code>std::{collections::{[HashMap][im-rc-crate-std-collections-hash-map], [HashSet][im-rc-crate-std-collections-hash-set], [BTreeMap][im-rc-crate-std-collections-b-tree-map], [BTreeSet][im-rc-crate-std-collections-b-tree-set]}, [vec::Vec][im-rc-crate-std-vec-vec]}</code>の永続データ構造版。
 
-    [`im`][im-rc-crate-im-crate]と`im-rc`に分けられているがその違いは`im-rc`のデータ型は[`Sync`][im-rc-crate-std-marker-sync]でも[`Send`][im-rc-crate-std-marker-send]でもないことである。
-    これは複数のスレッドから参照するのはもちろん、他スレッドにmoveすることもできないことを意味している。
-    AtCoderにおいてはこれは問題にならないと考えられる。
-    得られる恩恵は"20-25% increase in general performance"だそう。
+[`im`][im-rc-crate-im-crate]と`im-rc`に分けられているがその違いは`im-rc`のデータ型は[`Sync`][im-rc-crate-std-marker-sync]でも[`Send`][im-rc-crate-std-marker-send]でもないことである。
+これは複数のスレッドから参照するのはもちろん、他スレッドにmoveすることもできないことを意味している。
+AtCoderにおいてはこれは問題にならないと考えられる。
+得られる恩恵は"20-25% increase in general performance"だそう。
 
 [im-rc-crate-docs]: https://docs.rs/im-rc/13.0.0/im_rc
 [im-rc-crate-current]: https://crates.io/crates/im-rc/13.0.0
@@ -658,27 +648,27 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [im-rc-crate-std-marker-sync]: https://doc.rust-lang.org/stable/std/marker/trait.Sync.html
 [im-rc-crate-std-marker-send]: https://doc.rust-lang.org/stable/std/marker/trait.Send.html
 
-- [`fixedbitset` v0.2.0][fixedbitset-crate-current] ([docs][fixedbitset-crate-docs]) (<a id="fixedbitset" href="#fixedbitset">anchor</a>)
+##### [`fixedbitset` v0.2.0][fixedbitset-crate-current] ([docs][fixedbitset-crate-docs]) (<a id="fixedbitset" href="#fixedbitset">anchor</a>)
 
-    [![badge][fixedbitset-crate-badge-v]][fixedbitset-crate-latest]
-    [![badge][fixedbitset-crate-badge-l]][fixedbitset-crate-latest]
-    [![badge][fixedbitset-crate-badge-d]][fixedbitset-crate-latest]
-    [![badge][fixedbitset-crate-badge-stars]][fixedbitset-crate-stars]
-    [![badge][fixedbitset-crate-badge-open-issues]][fixedbitset-crate-open-issues]
+[![badge][fixedbitset-crate-badge-v]][fixedbitset-crate-latest]
+[![badge][fixedbitset-crate-badge-l]][fixedbitset-crate-latest]
+[![badge][fixedbitset-crate-badge-d]][fixedbitset-crate-latest]
+[![badge][fixedbitset-crate-badge-stars]][fixedbitset-crate-stars]
+[![badge][fixedbitset-crate-badge-open-issues]][fixedbitset-crate-open-issues]
 
-    可変長bit set
+可変長bit set
 
-    ###### How popular
+###### How popular
 
-    - 2019-11-10+09:00現在Rust Playgroundで使用可能
-    - [@bluss][fixedbitset-crate-bluss]氏が管理している
-    - [だいぶ昔`std::collections::BitSet`というのが提案、実装されていたが却下されていたらしい][fixedbitset-crate-stackoverflow]。
+- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- [@bluss][fixedbitset-crate-bluss]氏が管理している
+- [だいぶ昔`std::collections::BitSet`というのが提案、実装されていたが却下されていたらしい][fixedbitset-crate-stackoverflow]。
 
-    ###### Details
+###### Details
 
-    [`bit-set`][fixedbitset-crate-bit-set-crate]というcrateの後継。
-    (こちらもPlaygroundで使用可能)
-    C++の`std::bitset`というよりは[`boost::dynamic_bitset`][fixedbitset-crate-dynamic-bitset]。
+[`bit-set`][fixedbitset-crate-bit-set-crate]というクレートの後継。
+(こちらもPlaygroundで使用可能)
+C++の`std::bitset`というよりは[`boost::dynamic_bitset`][fixedbitset-crate-dynamic-bitset]。
 
 [fixedbitset-crate-docs]: https://docs.rs/fixedbitset/0.2.0/fixedbitset
 [fixedbitset-crate-current]: https://crates.io/crates/fixedbitset/0.2.0
@@ -696,23 +686,23 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [fixedbitset-crate-bit-set-crate]:  https://crates.io/crates/bit-set
 [fixedbitset-crate-dynamic-bitset]: https://www.boost.org/doc/libs/1_71_0/libs/dynamic_bitset/dynamic_bitset.html
 
-- [`bitset-fixed` v0.1.0][bitset-fixed-crate-current] ([docs][bitset-fixed-crate-docs]) (<a id="bitset-fixed" href="#bitset-fixed">anchor</a>)
+##### [`bitset-fixed` v0.1.0][bitset-fixed-crate-current] ([docs][bitset-fixed-crate-docs]) (<a id="bitset-fixed" href="#bitset-fixed">anchor</a>)
 
-    [![badge][bitset-fixed-crate-badge-v]][bitset-fixed-crate-latest]
-    [![badge][bitset-fixed-crate-badge-l]][bitset-fixed-crate-latest]
-    [![badge][bitset-fixed-crate-badge-d]][bitset-fixed-crate-latest]
-    [![badge][bitset-fixed-crate-badge-stars]][bitset-fixed-crate-stars]
-    [![badge][bitset-fixed-crate-badge-open-issues]][bitset-fixed-crate-open-issues]
+[![badge][bitset-fixed-crate-badge-v]][bitset-fixed-crate-latest]
+[![badge][bitset-fixed-crate-badge-l]][bitset-fixed-crate-latest]
+[![badge][bitset-fixed-crate-badge-d]][bitset-fixed-crate-latest]
+[![badge][bitset-fixed-crate-badge-stars]][bitset-fixed-crate-stars]
+[![badge][bitset-fixed-crate-badge-open-issues]][bitset-fixed-crate-open-issues]
 
-    可変長bit set
+可変長bit set
 
-    ###### How popular
+###### How popular
 
-    - **今回の2019年言語アップデートを聞いて作られたcrate。**
+- **今回の2019年言語アップデートを聞いて作られたクレート。**
 
-    ###### Details
+###### Details
 
-    TODO
+TODO
 
 [bitset-fixed-crate-docs]: https://docs.rs/bitset-fixed/0.1.0/bitset_fixed
 [bitset-fixed-crate-current]: https://crates.io/crates/bitset-fixed/0.1.0
@@ -725,13 +715,15 @@ Rust の標準ライブラリにないが、他のいくつかの言語では標
 [bitset-fixed-crate-badge-stars]: https://img.shields.io/github/stars/hatoo/bitset-fixed?style=social
 [bitset-fixed-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/hatoo/bitset-fixed?style=social
 
-### 標準入力を扱うもの
+#### 標準入力を扱うもの
+
+このカテゴリに該当するクレートは標準入出力を改善するものです。このカテゴリのクレートはいずれか一つが導入されることを希望しますが、上にあるものの方が希望順位が高くなるように並べてあります。
 
 `std::cin`や`java.util.Scanner`のような、空白文字区切りの文字列として渡される値を先頭から読むためのもの。
 プログラミングコンテストでの必要性は言うに及ばず、それ以外でもこのようなものが必要になることが多々ある。
 
-このようなcrateは複数あるがどれも十分な"知名度"があるとは言えない。
-それでもこのようなcrateを提案する理由はRust入門者(競プロ初心者とは限らない)にとって標準入力の読み取りは結構な負担になっているという現状があるからである。
+このようなクレートは複数あるがどれも十分な"知名度"があるとは言えない。
+それでもこのようなクレートを提案する理由はRust入門者(競プロ初心者とは限らない)にとって標準入力の読み取りは結構な負担になっているという現状があるからである。
 
 <https://twitter.com/search?q=rust%20標準入力&src=typed_query&f=live>
 
@@ -766,7 +758,7 @@ fn main() {
 なまじ冗長でも躓かずに書けてしまうのでこれらを使ってみようと思う人はあまり多くはない。
 しかしAtCoderで**何も用意せずに**使えるならばその限りではないだろう。
 
-このセクションでは`proconio`, `text_io`, `whiteread`の3つのcrateを提案する。
+このセクションでは`proconio`, `text_io`, `whiteread`の3つのクレートを提案する。
 (空白文字区切りの値を読むにあたっては)`proconio`が最も利便性, ドキュメントの充実度共に優れていると我々は考えているが知名度で言えば`text_io`, `whiteread`の方が上である。
 
 他の候補としては次の3つがあった。
@@ -787,92 +779,92 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
 [crates-that-handle-stdin-scanlex-crate-badge-v]:      https://img.shields.io/crates/v/scanlex?label=latest
 [crates-that-handle-stdin-scanner-rust-crate-badge-v]: https://img.shields.io/crates/v/scanner-rust?label=latest
 
-- [`proconio` v0.3.4][proconio-crate-current] ([docs][proconio-crate-docs]) (<a id="proconio" href="#proconio">anchor</a>)
+##### [`proconio` v0.3.4][proconio-crate-current] ([docs][proconio-crate-docs]) (<a id="proconio" href="#proconio">anchor</a>)
 
-    [![badge][proconio-crate-badge-v]][proconio-crate-latest]
-    [![badge][proconio-crate-badge-l]][proconio-crate-latest]
-    [![badge][proconio-crate-badge-d]][proconio-crate-latest]
-    [![badge][proconio-crate-badge-stars]][proconio-crate-stars]
-    [![badge][proconio-crate-badge-open-issues]][proconio-crate-open-issues]
+[![badge][proconio-crate-badge-v]][proconio-crate-latest]
+[![badge][proconio-crate-badge-l]][proconio-crate-latest]
+[![badge][proconio-crate-badge-d]][proconio-crate-latest]
+[![badge][proconio-crate-badge-stars]][proconio-crate-stars]
+[![badge][proconio-crate-badge-open-issues]][proconio-crate-open-issues]
 
-    [`input!`][proconio-crate-input]マクロを提供。
+[`input!`][proconio-crate-input]マクロを提供。
 
-    ###### How popular
+###### How popular
 
-    - **今回の2019年言語アップデートを聞いて作られたcrate。**
+- **今回の2019年言語アップデートを聞いて作られたクレート。**
 
-    ###### Details
+###### Details
 
-    tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-crate-qiita-tanakh-read-macros]を参考に作られている。
-    なお氏の`input!`マクロは[現在Mit Licenseで公開されている][proconio-crate-tanakh-competitive-rs]。
-    オリジナルの`input!`に加え以下の特長を持つ。
+tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-crate-qiita-tanakh-read-macros]を参考に作られている。
+なお氏の`input!`マクロは[現在Mit Licenseで公開されている][proconio-crate-tanakh-competitive-rs]。
+オリジナルの`input!`に加え以下の特長を持つ。
 
-    - 入力を[行ごとに][proconio-crate-line-source]読むのか[EOFまで一度に][proconio-crate-once-source]読むのかを選べる。
+- 入力を[行ごとに][proconio-crate-line-source]読むのか[EOFまで一度に][proconio-crate-once-source]読むのかを選べる。
 
-        [デフォルトでdebug modeでは前者、release modeでは後者になる][proconio-crate-auto]。
+    [デフォルトでdebug modeでは前者、release modeでは後者になる][proconio-crate-auto]。
 
-    - 読む入力を`str`や`File`に替えることができる。
+- 読む入力を`str`や`File`に替えることができる。
 
-        人によっては[`oj`][proconio-crate-oj]のようなツールを使っていてこの機能の出番は無いかもしれない。
-        ただLLDB等のデバッガは使いやすくなる。
-
-        ```rust
-        use proconio::input;
-        use proconio::source::once::OnceSource;
-
-        input! {
-            from OnceSource::from("42"),
-            k: u32,
-        }
-        assert_eq!(k, 42);
-        ```
-
-    - 変数に`mut`を付けられる。
-
-        ```rust
-        use proconio::input;
-        use proconio::source::once::OnceSource;
-
-        input! {
-            from OnceSource::from("42"),
-            mut k: u32,
-        }
-        assert_eq!(k, 42);
-        k -= 1;
-        assert_eq!(k, 41);
-        ```
-
-    - [`Readable`][proconio-crate-readable]というtraitでマーカーと読む対象が対応付けられている。
-
-         [`FromStr`][proconio-crate-from-str]である型は自身が対象の`Readable`である。
-         そうではない`Readable`として文字列を`Vec<u8>`として受けとる`Bytes`, `Vec<char>`として受けとる`Chars`, 整数値を1-based indexと解釈して値を`-1`する`Usize1`, `Isize1`が用意されている。
-
-        ```rust
-        use proconio::input;
-        use proconio::marker::Usize1;
-        use proconio::source::once::OnceSource;
-
-        input! {
-            from OnceSource::from("3\n2 1 2"),
-            n: usize,
-            g: [Usize1; n],
-        }
-        assert_eq!(g, &[1, 0, 1]);
-        ```
+    人によっては[`oj`][proconio-crate-oj]のようなツールを使っていてこの機能の出番は無いかもしれない。
+    ただLLDB等のデバッガは使いやすくなる。
 
     ```rust
     use proconio::input;
+    use proconio::source::once::OnceSource;
 
-    fn main() {
-        input! {
-            n: usize,
-            k: u64,
-            a: [[u64; n]; n],
-        }
-
-        solve(n, k, &a);
+    input! {
+        from OnceSource::from("42"),
+        k: u32,
     }
+    assert_eq!(k, 42);
     ```
+
+- 変数に`mut`を付けられる。
+
+    ```rust
+    use proconio::input;
+    use proconio::source::once::OnceSource;
+
+    input! {
+        from OnceSource::from("42"),
+        mut k: u32,
+    }
+    assert_eq!(k, 42);
+    k -= 1;
+    assert_eq!(k, 41);
+    ```
+
+- [`Readable`][proconio-crate-readable]というトレイトでマーカーと読む対象が対応付けられている。
+
+     [`FromStr`][proconio-crate-from-str]である型は自身が対象の`Readable`である。
+     そうではない`Readable`として文字列を`Vec<u8>`として受けとる`Bytes`, `Vec<char>`として受けとる`Chars`, 整数値を1-based indexと解釈して値を`-1`する`Usize1`, `Isize1`が用意されている。
+
+    ```rust
+    use proconio::input;
+    use proconio::marker::Usize1;
+    use proconio::source::once::OnceSource;
+
+    input! {
+        from OnceSource::from("3\n2 1 2"),
+        n: usize,
+        g: [Usize1; n],
+    }
+    assert_eq!(g, &[1, 0, 1]);
+    ```
+
+```rust
+use proconio::input;
+
+fn main() {
+    input! {
+        n: usize,
+        k: u64,
+        a: [[u64; n]; n],
+    }
+
+    solve(n, k, &a);
+}
+```
 
 [proconio-crate-docs]:              https://docs.rs/proconio/0.3.4/proconio
 [proconio-crate-current]:           https://crates.io/crates/proconio/0.3.4
@@ -895,48 +887,48 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
 [proconio-crate-readable]:                 https://docs.rs/proconio/0.3/proconio/source/trait.Readable.html
 [proconio-crate-from-str]:                 https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
 
-- [`text_io` v0.1.7][text-io-crate-current] ([docs][text-io-crate-docs]) (<a id="text-io" href="#text-io">anchor</a>)
+##### [`text_io` v0.1.7][text-io-crate-current] ([docs][text-io-crate-docs]) (<a id="text-io" href="#text-io">anchor</a>)
 
-    [![badge][text-io-crate-badge-v]][text-io-crate-latest]
-    [![badge][text-io-crate-badge-l]][text-io-crate-latest]
-    [![badge][text-io-crate-badge-d]][text-io-crate-latest]
-    [![badge][text-io-crate-badge-stars]][text-io-crate-stars]
-    [![badge][text-io-crate-badge-open-issues]][text-io-crate-open-issues]
+[![badge][text-io-crate-badge-v]][text-io-crate-latest]
+[![badge][text-io-crate-badge-l]][text-io-crate-latest]
+[![badge][text-io-crate-badge-d]][text-io-crate-latest]
+[![badge][text-io-crate-badge-stars]][text-io-crate-stars]
+[![badge][text-io-crate-badge-open-issues]][text-io-crate-open-issues]
 
-    [`read!`][text-io-crate-read]マクロを提供。
+[`read!`][text-io-crate-read]マクロを提供。
 
-    ###### How popular
+###### How popular
 
-    -
+-
 
-    ###### Details
+###### Details
 
-    [現在"The MIT non-military non-spy License"なるライセンスで配布されている。][text-io-crate-license-issue]
+[現在"The MIT non-military non-spy License"なるライセンスで配布されている。][text-io-crate-license-issue]
 
-    `read!()` (引数無し)で[`FromStr`][text-io-crate-from-str]な値を1つずつ読める。
-    `scanf`っぽいことができるが空白文字区切りなら`read!()`しか使わないだろう。
+`read!()` (引数無し)で[`FromStr`][text-io-crate-from-str]な値を1つずつ読める。
+`scanf`っぽいことができるが空白文字区切りなら`read!()`しか使わないだろう。
 
-    Rust 1.38 (2018 edition)で使って即座にわかる問題点として
+Rust 1.38 (2018 edition)で使って即座にわかる問題点として
 
-    - `#[macro_use] extern crate text_io;`とするかglob importするか下のように`try_read, try_scan`ごと`use`する必要がある
-    - [Clippy][text-io-crate-clippy]のwarningを踏む。黙らせるには下のように`#allow(clippy::try_err)`とする必要がある
+- `#[macro_use] extern crate text_io;`とするかglob importするか下のように`try_read, try_scan`ごと`use`する必要がある
+- [Clippy][text-io-crate-clippy]のwarningを踏む。黙らせるには下のように`#allow(clippy::try_err)`とする必要がある
 
-    というのがあり、筆者(@qryxip)がこれらを解決するPull Requestを出してマージされたがおそらく[これ][text-io-crate-license-change]に反応があるまでversion bumpは行なわれないだろう。
+というのがあり、筆者(@qryxip)がこれらを解決するPull Requestを出してマージされたがおそらく[これ][text-io-crate-license-change]に反応があるまでversion bumpは行なわれないだろう。
 
-    ```rust
-    use text_io::{read, try_read, try_scan};
+```rust
+use text_io::{read, try_read, try_scan};
 
-    #[allow(clippy::try_err)]
-    fn main() {
-        let n: usize = read!();
-        let k: u64 = read!();
-        let a = (0..n)
-            .map(|_| (0..n).map(|_| read!()).collect())
-            .collect::<Vec<Vec<u64>>>();
+#[allow(clippy::try_err)]
+fn main() {
+    let n: usize = read!();
+    let k: u64 = read!();
+    let a = (0..n)
+        .map(|_| (0..n).map(|_| read!()).collect())
+        .collect::<Vec<Vec<u64>>>();
 
-        solve(n, k, &a);
-    }
-    ```
+    solve(n, k, &a);
+}
+```
 
 [text-io-crate-docs]: https://docs.rs/text_io/0.1.7/text_io
 [text-io-crate-current]: https://crates.io/crates/text_io/0.3.0
@@ -955,43 +947,43 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
 [text-io-crate-clippy]:         https://github.com/rust-lang/rust-clippy
 [text-io-crate-license-change]: https://github.com/nakeep/rust-si/pull/1
 
-- [`whiteread` v0.4.4][whiteread-crate-current] ([docs][whiteread-crate-docs]) (<a id="whiteread" href="#whiteread">anchor</a>)
+##### [`whiteread` v0.4.4][whiteread-crate-current] ([docs][whiteread-crate-docs]) (<a id="whiteread" href="#whiteread">anchor</a>)
 
-    [![badge][whiteread-crate-badge-v]][whiteread-crate-latest]
-    [![badge][whiteread-crate-badge-l]][whiteread-crate-latest]
-    [![badge][whiteread-crate-badge-d]][whiteread-crate-latest]
-    [![badge][whiteread-crate-badge-stars]][whiteread-crate-stars]
-    [![badge][whiteread-crate-badge-open-issues]][whiteread-crate-open-issues]
+[![badge][whiteread-crate-badge-v]][whiteread-crate-latest]
+[![badge][whiteread-crate-badge-l]][whiteread-crate-latest]
+[![badge][whiteread-crate-badge-d]][whiteread-crate-latest]
+[![badge][whiteread-crate-badge-stars]][whiteread-crate-stars]
+[![badge][whiteread-crate-badge-open-issues]][whiteread-crate-open-issues]
 
-    `std::cin`の使い勝手を再現したらしい。
+`std::cin`の使い勝手を再現したらしい。
 
-    ###### How popular
+###### How popular
 
-    -
+-
 
-    ###### Details
+###### Details
 
-    MSRV (Minimal supported Rust version)が1.15であり、`whiteread`自身を単体のファイルに展開するCLIツール`whiteread-template`が付属している。
-    というよりむしろcrateとしての提供がおまけというか[docs.rs][whiteread-crate-docs]が目当てだろう。
-    競技プログラミングに特化したインターフェイスでありながらbattle-provenな貴重なcrateであるとも言える。
+MSRV (Minimal supported Rust version)が1.15であり、`whiteread`自身を単体のファイルに展開するCLIツール`whiteread-template`が付属している。
+というよりむしろクレートとしての提供がおまけというか[docs.rs][whiteread-crate-docs]が目当てだろう。
+競技プログラミングに特化したインターフェイスでありながらbattle-provenな貴重なクレートであるとも言える。
 
-    ```rust
-    use whiteread::Reader;
+```rust
+use whiteread::Reader;
 
-    use std::io;
+use std::io;
 
-    fn main() {
-        let stdin = io::stdin();
-        let mut rdr = Reader::new(stdin.lock());
+fn main() {
+    let stdin = io::stdin();
+    let mut rdr = Reader::new(stdin.lock());
 
-        let (n, k): (usize, u64) = rdr.p();
-        let a = (0..n)
-            .map(|_| (0..n).map(|_| rdr.p()).collect())
-            .collect::<Vec<Vec<u64>>>();
+    let (n, k): (usize, u64) = rdr.p();
+    let a = (0..n)
+        .map(|_| (0..n).map(|_| rdr.p()).collect())
+        .collect::<Vec<Vec<u64>>>();
 
-        solve(n, k, &a);
-    }
-    ```
+    solve(n, k, &a);
+}
+```
 
 [whiteread-crate-docs]: https://docs.rs/whiteread/0.4.4/whiteread
 [whiteread-crate-current]: https://crates.io/crates/whiteread/0.4.4
@@ -1157,27 +1149,27 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
 
 -->
 
-### 競技プログラミングに特化したもの
+#### 主に競技プログラミング用を想定したもの
 
-競技プログラミング特化型だが、競プロの面白さを損なわない範囲（ズルにならない範囲）で便利になるもの。
+このカテゴリに該当するクレートは、上の二つと後述する高速化に当てはまらないものです。利用範囲が主には競技プログラミングに限られるものの、競技プログラミングの面白さを損なわない範囲（ズルにならない範囲）で便利になるものになります。このカテゴリのクレートは利便性の面から導入を希望しますが、強く希望するものではありません。
 
-- [`modtype` v0.7.0][modtype-crate-current] ([docs][modtype-crate-docs]) (<a id="modtype" href="#modtype">anchor</a>)
+##### [`modtype` v0.7.0][modtype-crate-current] ([docs][modtype-crate-docs]) (<a id="modtype" href="#modtype">anchor</a>)
 
-    [![badge][modtype-crate-badge-v]][modtype-crate-latest]
-    [![badge][modtype-crate-badge-l]][modtype-crate-latest]
-    [![badge][modtype-crate-badge-d]][modtype-crate-latest]
-    [![badge][modtype-crate-badge-stars]][modtype-crate-stars]
-    [![badge][modtype-crate-badge-open-issues]][modtype-crate-open-issues]
+[![badge][modtype-crate-badge-v]][modtype-crate-latest]
+[![badge][modtype-crate-badge-l]][modtype-crate-latest]
+[![badge][modtype-crate-badge-d]][modtype-crate-latest]
+[![badge][modtype-crate-badge-stars]][modtype-crate-stars]
+[![badge][modtype-crate-badge-open-issues]][modtype-crate-open-issues]
 
-    modint
+modint
 
-    ###### How popular
+###### How popular
 
-    - **今回の2019年言語アップデートを聞いて作られたcrate。**
+- **今回の2019年言語アップデートを聞いて作られたクレート。**
 
-    ###### Details
+###### Details
 
-    普通の整数型などと同じ感覚で扱うだけで自動的に`mod`を取ってくれる (参考: [C++での使用例][modtype-crate-example])
+普通の整数型などと同じ感覚で扱うだけで自動的に`mod`を取ってくれる (参考: [C++での使用例][modtype-crate-example])
 
 [modtype-crate-docs]: https://docs.rs/modtype/0.7.0/modtype
 [modtype-crate-current]: https://crates.io/crates/modtype/0.7.0
@@ -1192,28 +1184,28 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
 
 [modtype-crate-example]: http://noshi91.hatenablog.com/entry/2019/03/31/174006
 
-### 高速化するもの
+#### 高速化するもの
 
-セキュリティなどの理由から高速性が犠牲になっている機能を置き換え、特にマラソンにおいて威力を発揮するもの。
+このカテゴリに該当するクレートは、Rustに標準で同等の機能をもつものが存在してもセキュリティなどの理由から高速性が犠牲になっている機能を置き換えるものです。利用シーンとしては主にマラソン形式のコンテストが想定されます。このカテゴリのクレートは今回のアップデートの趣旨に沿わない可能性が高いと認識しています。マラソンに対する扱いに変化があったときに再考していただけるよう、残してあります。
 
-- [`rustc-hash` v1.0.1][rustc-hash-crate-current] ([docs][rustc-hash-crate-docs]) (<a id="rustc-hash" href="#rustc-hash">anchor</a>)
+##### [`rustc-hash` v1.0.1][rustc-hash-crate-current] ([docs][rustc-hash-crate-docs]) (<a id="rustc-hash" href="#rustc-hash">anchor</a>)
 
-    [![badge][rustc-hash-crate-badge-v]][rustc-hash-crate-latest]
-    [![badge][rustc-hash-crate-badge-l]][rustc-hash-crate-latest]
-    [![badge][rustc-hash-crate-badge-d]][rustc-hash-crate-latest]
-    [![badge][rustc-hash-crate-badge-stars]][rustc-hash-crate-stars]
-    [![badge][rustc-hash-crate-badge-open-issues]][rustc-hash-crate-open-issues]
+[![badge][rustc-hash-crate-badge-v]][rustc-hash-crate-latest]
+[![badge][rustc-hash-crate-badge-l]][rustc-hash-crate-latest]
+[![badge][rustc-hash-crate-badge-d]][rustc-hash-crate-latest]
+[![badge][rustc-hash-crate-badge-stars]][rustc-hash-crate-stars]
+[![badge][rustc-hash-crate-badge-open-issues]][rustc-hash-crate-open-issues]
 
-    高速なハッシュ関数
+高速なハッシュ関数
 
-    ###### How popular
+###### How popular
 
-    - リポジトリが[@rust-lang-nursery][rustc-hash-crate-rust-lang-nursery]下にある
-    - (名前からして当然だが) [rust-lang/rust][rustc-hash-crate-rust-lang-rust]で使われている
+- リポジトリが[@rust-lang-nursery][rustc-hash-crate-rust-lang-nursery]下にある
+- (名前からして当然だが) [rust-lang/rust][rustc-hash-crate-rust-lang-rust]で使われている
 
-    ###### Details
+###### Details
 
-    デフォルトの`SipHash`より速いのはもちろん、`FNV`より速いらしい（[hatooさんのツイート][rustc-hash-twitter-rustc-hash-perf]）
+デフォルトの`SipHash`より速いのはもちろん、`FNV`より速いらしい（[hatooさんのツイート][rustc-hash-twitter-rustc-hash-perf]）
 
 [rustc-hash-crate-docs]: https://docs.rs/rustc-hash/1.0.1/rustc_hash
 [rustc-hash-crate-current]: https://crates.io/crates/rustc-hash/1.0.1
@@ -1230,27 +1222,27 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
 [rustc-hash-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 [rustc-hash-twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
 
-- [`smallvec` v1.0.0][smallvec-crate-current] ([docs][smallvec-crate-docs]) (<a id="smallvec" href="#smallvec">anchor</a>)
+##### [`smallvec` v1.0.0][smallvec-crate-current] ([docs][smallvec-crate-docs]) (<a id="smallvec" href="#smallvec">anchor</a>)
 
-    [![badge][smallvec-crate-badge-v]][smallvec-crate-latest]
-    [![badge][smallvec-crate-badge-l]][smallvec-crate-latest]
-    [![badge][smallvec-crate-badge-d]][smallvec-crate-latest]
-    [![badge][smallvec-crate-badge-stars]][smallvec-crate-stars]
-    [![badge][smallvec-crate-badge-open-issues]][smallvec-crate-open-issues]
+[![badge][smallvec-crate-badge-v]][smallvec-crate-latest]
+[![badge][smallvec-crate-badge-l]][smallvec-crate-latest]
+[![badge][smallvec-crate-badge-d]][smallvec-crate-latest]
+[![badge][smallvec-crate-badge-stars]][smallvec-crate-stars]
+[![badge][smallvec-crate-badge-open-issues]][smallvec-crate-open-issues]
 
-    ある長さまで要素を直に持ち、残りをヒープアロケートする可変長配列
+ある長さまで要素を直に持ち、残りをヒープアロケートする可変長配列
 
-    ###### How popular
+###### How popular
 
-    - 2019-11-10+09:00現在Rust Playgroundで使用可能
-    - リポジトリが[@servo][smallvec-crate-servo]下にある
-    - [rust-lang/rust][smallvec-crate-rust-lang-rust]で使われている
+- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- リポジトリが[@servo][smallvec-crate-servo]下にある
+- [rust-lang/rust][smallvec-crate-rust-lang-rust]で使われている
 
-    ###### Details
+###### Details
 
-    C++の[`boost::container::small_vector`][smallvec-crate-small-vector]のようなもの。
-    可変長が必要だが大半は要素数1か2、という場合に便利。
-    似たcrateに[`arrayvec`][smallvec-crate-arrayvec-crate]がある。
+C++の[`boost::container::small_vector`][smallvec-crate-small-vector]のようなもの。
+可変長が必要だが大半は要素数1か2、という場合に便利。
+似たクレートに[`arrayvec`][smallvec-crate-arrayvec-crate]がある。
 
 [smallvec-crate-docs]: https://docs.rs/smallvec/1.0.0/smallvec
 [smallvec-crate-current]: https://crates.io/crates/smallvec/1.0.0
@@ -1268,25 +1260,25 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
 [smallvec-crate-small-vector]: https://www.boost.org/doc/libs/1_71_0/doc/html/boost/container/small_vector.html
 [smallvec-crate-arrayvec-crate]: https://crates.io/crates/arrayvec
 
-- [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs]) (<a id="jemallocator" href="#jemallocator">anchor</a>)
+##### [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs]) (<a id="jemallocator" href="#jemallocator">anchor</a>)
 
-    [![badge][jemallocator-crate-badge-v]][jemallocator-crate-latest]
-    [![badge][jemallocator-crate-badge-l]][jemallocator-crate-latest]
-    [![badge][jemallocator-crate-badge-d]][jemallocator-crate-latest]
-    [![badge][jemallocator-crate-badge-stars]][jemallocator-crate-stars]
-    [![badge][jemallocator-crate-badge-open-issues]][jemallocator-crate-open-issues]
+[![badge][jemallocator-crate-badge-v]][jemallocator-crate-latest]
+[![badge][jemallocator-crate-badge-l]][jemallocator-crate-latest]
+[![badge][jemallocator-crate-badge-d]][jemallocator-crate-latest]
+[![badge][jemallocator-crate-badge-stars]][jemallocator-crate-stars]
+[![badge][jemallocator-crate-badge-open-issues]][jemallocator-crate-open-issues]
 
-    - `jemalloc-ctl` v0.3.3
+`jemalloc-ctl` v0.3.3
 
-    代替ヒープアロケータ
+代替ヒープアロケータ
 
-    ###### How popular
+###### How popular
 
-    -
+-
 
-    ###### Details
+###### Details
 
-    条件によってはシステムアロケータより速い
+条件によってはシステムアロケータより速い
 
 [jemallocator-crate-docs]: https://docs.rs/jemallocator/0.3.2/jemallocator
 [jemallocator-crate-current]: https://crates.io/crates/jemallocator/0.3.2
