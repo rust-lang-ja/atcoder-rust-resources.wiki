@@ -596,6 +596,70 @@ TODO
 [itertools-crate-bluss]:          https://github.com/bluss
 [itertools-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 
+##### [`if_chain` v1.0.0][if-chain-crate-current] ([docs][if-chain-crate-docs]) (<a id="if-chain" href="#if-chain">anchor</a>)
+
+[![badge][if-chain-crate-badge-v]][if-chain-crate-latest]
+[![badge][if-chain-crate-badge-l]][if-chain-crate-latest]
+[![badge][if-chain-crate-badge-d]][if-chain-crate-latest]
+[![badge][if-chain-crate-badge-stars]][if-chain-crate-stars]
+[![badge][if-chain-crate-badge-open-issues]][if-chain-crate-open-issues]
+
+`if`と`if let`を『まとめる』マクロ`if_chain!`
+
+###### How popular
+
+-
+
+###### Details
+
+これが
+
+```rust
+// docsの例
+if let Some(y) = x {
+    if let Some(z) = y {
+        do_stuff_with(z)
+    } else {
+        do_something_else()
+    }
+} else {
+    do_something_else()
+}
+```
+
+こう書ける。
+
+```rust
+// 〃
+if_chain! {
+    if let Some(y) = x;
+    if let Some(z) = y;
+    then {
+        do_stuff_with(z)
+    } else {
+        do_something_else()
+    }
+}
+```
+
+100行に満たないシンプルな`macro_rules`だが以外と使いどころが多く、長い間使われ続けている。
+`else`節が必要無くともインデントを2段までに抑える効果がある。
+
+難点としてはRustの構文としては不正なため、現在の[`rustfmt`][if-chain-crate-rustfmt]だとフォーマットの対象にならないことである。
+
+[if-chain-crate-docs]:              https://docs.rs/if_chain/1.0.0/if_chain
+[if-chain-crate-current]:           https://crates.io/crates/if_chain/1.0.0
+[if-chain-crate-latest]:            https://crates.io/crates/if_chain
+[if-chain-crate-stars]:             https://github.com/lambda-fairy/if_chain/stargazers
+[if-chain-crate-open-issues]:       https://github.com/lambda-fairy/if_chain/issues
+[if-chain-crate-badge-v]:           https://img.shields.io/crates/v/if_chain?label=latest
+[if-chain-crate-badge-l]:           https://img.shields.io/crates/l/if_chain
+[if-chain-crate-badge-d]:           https://img.shields.io/crates/d/if_chain
+[if-chain-crate-badge-stars]:       https://img.shields.io/github/stars/lambda-fairy/if_chain?style=social
+[if-chain-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/lambda-fairy/if_chain?style=social
+
+[if-chain-crate-rustfmt]: https://github.com/rust-lang/rustfmt
+
 ##### [`maplit` v1.0.2][maplit-crate-current] ([docs][maplit-crate-docs]) (<a id="maplit" href="#maplit">anchor</a>)
 
 [![badge][maplit-crate-badge-v]][maplit-crate-latest]
