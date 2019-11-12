@@ -928,9 +928,22 @@ fn main() {
 - [`scanlex`][crates-that-handle-stdin-scanlex-crate] [![badge][crates-that-handle-stdin-scanlex-crate-badge-v]][crates-that-handle-stdin-scanlex-crate]
 - [`scanner-rust`][crates-that-handle-stdin-scanner-rust-crate] [![badge][crates-that-handle-stdin-scanner-rust-crate-badge-v]][crates-that-handle-stdin-scanner-rust-crate]
 
-以下["R - Wark"][crates-that-handle-stdin-dp-r]の用サンプルをそれぞれの末尾に載せる。
+[Rustの競プロ向け入力関数やマクロを高速化できるかやってみた][crates-that-handle-stdin-tatsuya6502s-qiita-article]という記事と同様の方法で性能評価するとこのようになった。
 
-TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_reference-e19bea9b7408ca0ce322)でパフォーマンスを測る
+| プログラム  | 内容                                                    | 所要時間(秒) |
+| ----------- | ------------------------------------------------------- | -----------: |
+| main1a      | (記事本編) `read()`関数                                 |        7.751 |
+| main1b      | (記事本編) 改良版`reads()`, `readl()`メソッド           |        2.308 |
+| main1b改    | (記事本編) `main1b`で`str::from_utf8_unchecked()`を使用 |        1.953 |
+| main2a      | (記事本編) `get!()`マクロ                               |        2.550 |
+| main2b      | (記事本編) 改良版`get!()`マクロ                         |        2.127 |
+| main3a      | (コメント欄) `InputScanner<R: BufRead>`                 |        1.895 |
+| main3b      | (コメント欄) `InputScanOnce`                            |        1.658 |
+| proconio    | `proconio`クレート                                      |        2.039 |
+| text-io     | `text_io`クレート                                       |       14.544 |
+| whiteread   | `whiteread`クレート                                     |        2.523 |
+
+以下["R - Wark"][crates-that-handle-stdin-dp-r]の用サンプルをそれぞれの末尾に載せる。
 
 [crates-that-handle-stdin-dp-r]:                       https://atcoder.jp/contests/dp/tasks/dp_r
 [crates-that-handle-stdin-scan-rules-crate]:           https://crates.io/crates/scan-rules
@@ -939,6 +952,7 @@ TODO: [これ](https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_referen
 [crates-that-handle-stdin-scan-rules-crate-badge-v]:   https://img.shields.io/crates/v/scan-rules?label=latest
 [crates-that-handle-stdin-scanlex-crate-badge-v]:      https://img.shields.io/crates/v/scanlex?label=latest
 [crates-that-handle-stdin-scanner-rust-crate-badge-v]: https://img.shields.io/crates/v/scanner-rust?label=latest
+[crates-that-handle-stdin-tatsuya6502s-qiita-article]: https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_reference-e19bea9b7408ca0ce322
 
 ##### [`proconio` v0.3.4][proconio-crate-current] ([docs][proconio-crate-docs]) (<a id="proconio" href="#proconio">anchor</a>)
 
