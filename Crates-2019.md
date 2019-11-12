@@ -35,11 +35,11 @@ rust-jpのメンバーがAtCoderの2019年言語アップデート以降で利�
     - Rust Cookbookは、一般的なタスクをRustのスタンスに則って実現するにはどうすべきかを集めたExample集です。
 3. 1., 2.のすべてのdependency ("and all of their dependencies")
 
-2019-11-10+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで325個のクレートが利用可能です。
+2019-11-12+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで325個のクレートが利用可能です。
 
 ```console
 $ date +%Y-%m-%d%:z
-2019-11-10+09:00
+2019-11-12+09:00
 $
 $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml | rg -c '^package ='
 325
@@ -49,10 +49,15 @@ $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/
 295
 $
 $ # 極大ではないっぽい
-$ # dependencyのdependencyまでは入らない?と思ったがいくつかは普通に入れ忘れのように見える
+$ # dependencyのdependencyまでは入らない?と思ったが`tokio`のdependencyである`tokio-fs`等は普通に入れ忘れのように見える
+$ # https://gist.github.com/qryxip/79cc4532d1022ce4fa5b07fb7b201b56
 $ curl --create-dirs -so /tmp/playground/Cargo.toml https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml
 $ mkdir /tmp/playground/src
 $ touch /tmp/playground/src/lib.rs
+$ cargo normal-deps --manifest-path /tmp/playground/Cargo.toml | jq length
+335
+$
+$ # これだとbuild dependencyでしか現われないクレートが混じる (今回は無いみたいだが)
 $ cargo +nightly build --build-plan --manifest-path /tmp/playground/Cargo.toml -Z unstable-options | jq '.invocations | map(.env.CARGO_MANIFEST_DIR) | unique | length'
 335
 ```
@@ -102,7 +107,7 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 ###### How popular
 
 - [pre 1.0時代には`libnum`としてRust本体にバンドルされていた][num-crate-rust-issue] ([Slackのコメント][num-crate-slack-comment]) 。
-- 2019-11-10+09:00現在Rust Playgroundで使用可能。
+- 2019-11-12+09:00現在Rust Playgroundで使用可能。
 
 ###### Details
 
@@ -195,7 +200,7 @@ Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `z
 
 ###### How popular
 
-- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-12+09:00現在Rust Playgroundで使用可能
 
 ###### Details
 
@@ -224,7 +229,7 @@ Numpyのようなもの。
 
 ###### How popular
 
-- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-12+09:00現在Rust Playgroundで使用可能
 
 ###### Details
 
@@ -253,7 +258,7 @@ RNG疑似乱数
 
 ###### How popular
 
-- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-12+09:00現在Rust Playgroundで使用可能
 - [pre 1.0時代に`std`の一部だった歴史を持つ][rand-crate-rust-issue]
 - [rust-lang/rust][rand-crate-rust-lang-rust]で使われている
 
@@ -297,7 +302,7 @@ RNG疑似乱数
 
 ###### How popular
 
-- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-12+09:00現在Rust Playgroundで使用可能
 - [@bluss][petgraph-crate-bluss]氏が管理している
 
 ###### Details
@@ -334,7 +339,7 @@ RNG疑似乱数
 
 ###### How popular
 
-- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-12+09:00現在Rust Playgroundで使用可能
 - [@bluss][petgraph-crate-bluss]氏が管理している
 - [rust-lang/rust][indexmap-crate-rust-lang-rust]で使われている
 
@@ -389,7 +394,7 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 
 ###### How popular
 
-- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-12+09:00現在Rust Playgroundで使用可能
 - [pre 1.0時代に`libregex`としてRust本体にバンドルされていた][regex-crate-rust-issue]
 - リポジトリが[@rust-lang][regex-crate-rust-lang]にある
 - [clippy(公式のlinter)にこのクレート用のルールがある][regex-crate-clippy-rules-regex]
@@ -426,7 +431,7 @@ staticアイテムの遅延初期化
 
 ###### How popular
 
-- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-12+09:00現在Rust Playgroundで使用可能
 - [@rust-lang-nursery][lazy-static-crate-rust-lang-nursery]下で管理されている
 - [rust-lang/rust][lazy-static-crate-rust-lang-rust]で使われている
 - [rust-lang/cargo][lazy-static-crate-rust-lang-cargo]で使われている
@@ -463,7 +468,7 @@ staticアイテムの遅延初期化
 
 ###### How popular
 
-- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-12+09:00現在Rust Playgroundで使用可能
 
 ###### Details
 
@@ -629,7 +634,7 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 
 ###### How popular
 
-- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-12+09:00現在Rust Playgroundで使用可能
 - [@bluss][itertools-crate-bluss]氏が管理している
 - [rust-lang/rust][itertools-crate-rust-lang-rust]で使われている
 
@@ -816,7 +821,7 @@ AtCoderにおいてはこれは問題にならないと考えられる。
 
 ###### How popular
 
-- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-12+09:00現在Rust Playgroundで使用可能
 - [@bluss][fixedbitset-crate-bluss]氏が管理している
 - [だいぶ昔`std::collections::BitSet`というのが提案、実装されていたが却下されていたらしい][fixedbitset-crate-stackoverflow]。
 
@@ -1390,7 +1395,7 @@ modint
 
 ###### How popular
 
-- 2019-11-10+09:00現在Rust Playgroundで使用可能
+- 2019-11-12+09:00現在Rust Playgroundで使用可能
 - リポジトリが[@servo][smallvec-crate-servo]下にある
 - [rust-lang/rust][smallvec-crate-rust-lang-rust]で使われている
 
