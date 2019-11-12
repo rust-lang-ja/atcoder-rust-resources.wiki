@@ -130,18 +130,9 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 [`std::iter::Step`][num-crate-num-iter-crate-std-iter-step]がunstableなので`a, b: impl Integer`のような`a`, `b`に対して`a..b`のように書いても[`Iterator`][num-crate-num-iter-crate-std-iter-iterator]にはならない。
 そのようなことがしたければこのクレートが必要になる。
 
-`num-rational`は[`Ratio`][num-crate-num-rational-crate-ratio]を提供する。
+`num-rational`は主に有理数型[`Ratio`][num-crate-num-rational-crate-ratio]のサポート。
 
-`num-traits`は[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のトレイトを提供する。
-Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `{min, max}_value`, `count_{zeros, ones}`, `pow`)があるがそれらはトレイトで抽象化されていない。(TODO: pre 1.0時代の議論を調べる)
-`num-traits`はこれらをトレイトで統一して扱えるようにする。
-とはいえこのクレートの出番はあまりないかもしれない。
-利点としてライブラリ(競プロ文脈)が非常に書きやすくなることだがこれに依存して書いてもAtCoderの外で使えない。
-(yukicoderあたりが対応すればその限りではないかもしれないが)
-ライブラリをがっしりと書く人は可搬性を気にしておそらくは使わないだろう。
-やっていることはトレイトで抽象化することだけなので、必要なものに絞れば実はそこそこの記述量でそれっぽいものが書ける。
-例えば[`NumOps`][num-crate-num-traits-crate-num-ops]という`+-*/%`に対応するトレイトを『まとめる』トレイトがあるが[このような『まとめる』系のトレイトは簡潔に書ける][num-crate-num-traits-crate-num-ops-src]。
-ただRust入門者(≠ 競プロ初心者)がとりあえずAtCoderでだけRustを使ってみる際に取っ付きやすくなるという効果は期待できるかもしれない。
+`num-traits`は[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のトレイトを提供する。Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `{min, max}_value`, `count_{zeros, ones}`, `pow`)があるがそれらはトレイトで抽象化されていない。`num-traits`はこれらをトレイトで統一して扱えるようにする。競技中の利用というよりは自前の競プロ用ライブラリを整備する際の利用が想定される。特にAtCoderでのみRustを利用し、かつ本格的にライブラリを整えるような人が対象となる。自作ライブラリの他コンテストサイトへの可搬性を気にする人は利用しないので多くの人が利用するかどうかには疑問も残るが、通常`num-*`を個別に導入することはしないし、他の`num-*`系クレートの依存にもなっているので、あえて外す意味もないクレートでもある。
 
 [num-crate-docs]:              https://docs.rs/num/0.2.0/num
 [num-crate-current]:           https://crates.io/crates/num/0.2.0
@@ -185,8 +176,6 @@ Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `{
 [num-crate-num-traits-crate-num]:                    https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
 [num-crate-num-traits-crate-float]:                  https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
 [num-crate-num-traits-crate-prim-int]:               https://docs.rs/num-traits/0.2/num_traits/int/trait.PrimInt.html
-[num-crate-num-traits-crate-num-ops]:                https://docs.rs/num-traits/0.2/num_traits/trait.NumOps.html
-[num-crate-num-traits-crate-num-ops-src]:            https://docs.rs/num-traits/0.2.8/src/num_traits/lib.rs.html#81-100
 
 ##### [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs]) (<a id="ndarray" href="#ndarray">anchor</a>)
 
