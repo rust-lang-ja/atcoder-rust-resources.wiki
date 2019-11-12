@@ -185,7 +185,7 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 [![badge][ndarray-crate-badge-stars]][ndarray-crate-stars]
 [![badge][ndarray-crate-badge-open-issues]][ndarray-crate-open-issues]
 
-多次元配列
+多次元配列のサポート。
 
 ###### How popular
 
@@ -193,7 +193,7 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 
 ###### Details
 
-Numpyのようなもの。
+Pythonにおける`numpy.ndarray`に相当するもの。通常Rustで二次元以上の配列を扱うときは`Vec<Vec<...>>`の形で扱うが、ただのJAG配列なので各種の不便がある。例えば、全要素に対する変更などを扱いにくい。`ndarray`を利用すれば、多次元配列の形状変更やスライス、多次元配列同士の演算などの様々な機能を持つ`Array`構造体が定義される。
 
 [ndarray-crate-docs]: https://docs.rs/ndarray/0.13.0/ndarray
 [ndarray-crate-current]: https://crates.io/crates/ndarray/0.13.0
