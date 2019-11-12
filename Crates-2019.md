@@ -128,19 +128,19 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 
 `num-iter`は上の`Integer`を実装するようなカスタム整数型へのイテレータのサポート。[`Range`][num-crate-num-iter-crate-num-iter-range], [`RangeInclusive`][num-crate-num-iter-crate-num-iter-range-inclusive], [`Step`][num-crate-num-iter-crate-num-iter-step], [`StepInclusive`][num-crate-num-iter-crate-num-iter-step-inclusive]とこれらを使った関数`range`, `range_inclusive`, `step`, `step_inclusive`を提供する。
 [`std::iter::Step`][num-crate-num-iter-crate-std-iter-step]がunstableなので`a, b: impl Integer`のような`a`, `b`に対して`a..b`のように書いても[`Iterator`][num-crate-num-iter-crate-std-iter-iterator]にはならない。
-そうしたくばこのクレートが必要になる。
+そのようなことがしたければこのクレートが必要になる。
 
 `num-rational`は[`Ratio`][num-crate-num-rational-crate-ratio]を提供する。
 
 `num-traits`は[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のトレイトを提供する。
-Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `zero`, `one`, `pow`)があるがそれらはトレイトで抽象化されていない。(TODO: pre 1.0時代の議論を調べる)
+Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `{min, max}_value`, `count_{zeros, ones}`, `pow`)があるがそれらはトレイトで抽象化されていない。(TODO: pre 1.0時代の議論を調べる)
 `num-traits`はこれらをトレイトで統一して扱えるようにする。
 とはいえこのクレートの出番はあまりないかもしれない。
 利点としてライブラリ(競プロ文脈)が非常に書きやすくなることだがこれに依存して書いてもAtCoderの外で使えない。
 (yukicoderあたりが対応すればその限りではないかもしれないが)
 ライブラリをがっしりと書く人は可搬性を気にしておそらくは使わないだろう。
 やっていることはトレイトで抽象化することだけなので、必要なものに絞れば実はそこそこの記述量でそれっぽいものが書ける。
-例えば[`NumOps`][num-crate-num-traits-crate-num-ops]という`+-*/%`を『まとめる』トレイトがあるが[このような『まとめる』系のトレイトは簡易に書ける][num-crate-num-traits-crate-num-ops-src]。
+例えば[`NumOps`][num-crate-num-traits-crate-num-ops]という`+-*/%`に対応するトレイトを『まとめる』トレイトがあるが[このような『まとめる』系のトレイトは簡潔に書ける][num-crate-num-traits-crate-num-ops-src]。
 ただRust入門者(≠ 競プロ初心者)がとりあえずAtCoderでだけRustを使ってみる際に取っ付きやすくなるという効果は期待できるかもしれない。
 
 [num-crate-docs]:              https://docs.rs/num/0.2.0/num
