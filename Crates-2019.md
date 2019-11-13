@@ -120,19 +120,29 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 - `num-rational ^0.2.1` [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate]
 - `num-traits ^0.2.5` [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate]
 
-`num-bigint`は主に多倍長整数のサポート。[`BigInt`][num-crate-num-bigint-crate-big-int], [`BigUint`][num-crate-num-bigint-crate-big-uint]と、それらの型の乱数を生成するのに利用する[`RandomBits`][num-crate-num-bigint-crate-random-bits]を提供する。
+`num-bigint`は多倍長整数のサポート。[`BigInt`][num-crate-num-bigint-crate-big-int], [`BigUint`][num-crate-num-bigint-crate-big-uint]と、それらの型の乱数を生成するのに利用する[`RandomBits`][num-crate-num-bigint-crate-random-bits]を提供する。
 
 `num-complex`は複素数型のサポート。[`Complex<_>`][num-crate-num-complex-crate-complex], [`ComplexDistribution<_, _>`][num-crate-num-complex-crate-complex-distribution]を提供する。
 
-`num-integer`は整数関連のサポートの強化。整数を定義するトレイト[`Integer`][num-crate-num-integer-crate-integer], 平方根を定義するトレイト[`Roots`][num-crate-num-integer-crate-roots]の他、これらを使った関数 (`gcd`, `sqrt`, `binomial`等) を提供する。
+`num-integer`は整数関連のサポートの強化。整数を拡張するトレイト[`Integer`][num-crate-num-integer-crate-integer], [`Roots`][num-crate-num-integer-crate-roots]の他、これらを使った関数 (`gcd`, `sqrt`, `binomial`等) を提供する。
 
-`num-iter`は上の`Integer`を実装するようなカスタム整数型へのイテレータのサポート。[`Range`][num-crate-num-iter-crate-num-iter-range], [`RangeInclusive`][num-crate-num-iter-crate-num-iter-range-inclusive], [`Step`][num-crate-num-iter-crate-num-iter-step], [`StepInclusive`][num-crate-num-iter-crate-num-iter-step-inclusive]とこれらを使った関数`range`, `range_inclusive`, `step`, `step_inclusive`を提供する。
-[`std::iter::Step`][num-crate-num-iter-crate-std-iter-step]がunstableなので`a, b: impl Integer`のような`a`, `b`に対して`a..b`のように書いても[`Iterator`][num-crate-num-iter-crate-std-iter-iterator]にはならない。
-そのようなことがしたければこのクレートが必要になる。
+`num-iter`は上の`Add<Output = Self> + PartialOrd + Clone + ToPrimitive`を実装するようなカスタム整数型やgenericな整数型へのイテレータのサポート。[`Range`][num-crate-num-iter-crate-num-iter-range], [`RangeInclusive`][num-crate-num-iter-crate-num-iter-range-inclusive], [`Step`][num-crate-num-iter-crate-num-iter-step], [`StepInclusive`][num-crate-num-iter-crate-num-iter-step-inclusive]とこれらを使った関数`range`, `range_inclusive`, `step`, `step_inclusive`を提供する。
+[`std::iter::Step`][num-crate-num-iter-crate-std-iter-step]がunstableなので`a: T, b: T where T: PrimInt`のような`a`, `b`に対して`a..b`(`: std::ops::Range<T>`)のように書いても[`Iterator`][num-crate-num-iter-crate-std-iter-iterator]にはならないが、これらの関数なら代用になる。
 
-`num-rational`は主に有理数型[`Ratio`][num-crate-num-rational-crate-ratio]のサポート。
+`num-rational`は有理数型のサポート。[`Ratio`][num-crate-num-rational-crate-ratio]を提供する。
 
-`num-traits`は[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のトレイトを提供する。Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `{min, max}_value`, `count_{zeros, ones}`, `pow`)があるがそれらはトレイトで抽象化されていない。`num-traits`はこれらをトレイトで統一して扱えるようにする。競技中の利用というよりは自前の競プロ用ライブラリを整備する際の利用が想定される。特にAtCoderでのみRustを利用し、かつ本格的にライブラリを整えるような人が対象となる。自作ライブラリの他コンテストサイトへの可搬性を気にする人は利用しないので多くの人が利用するかどうかには疑問も残るが、通常`num-*`を個別に導入することはしないし、他の`num-*`系クレートの依存にもなっているので、あえて外す意味もないクレートでもある。
+`num-traits`は[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のトレイトを提供する。
+Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `{min, max}_value`, `count_{zeros, ones}`, `pow`)があるがそれらはトレイトで抽象化されていない。
+`num-traits`はこれらをトレイトで統一して扱えるようにする。
+またトレイトを『まとめる』トレイトを提供する。
+(e.g. `+-*/%`に対応するトレイトを『まとめる』[`NumOps`][num-crate-num-traits-crate-num-ops])
+競技中の利用というよりは自前の競プロ用ライブラリを整備する際の利用が想定される。
+特にAtCoderでのみRustを利用し、かつ本格的にライブラリを整えるような人が対象となる。
+自作ライブラリの他コンテストサイトへの可搬性を気にする人は利用しないので多くの人が利用するかどうかには疑問も残るが、通常`num-*`を2個以上使う`bin`クレートであれば`num`として利用するし、他の`num-*`系クレートを含むこのWiki上のいくつかのクレートの依存にもなっているので、あえて外す意味もないクレートでもある。
+また`num-traits`に依存しても後でポータブル化できる(多分)のでRust入門者(≠ 競プロ初心者)がとりあえずで競プロライブラリを移植しやすくなる..かもしれない。
+やっていることはトレイトで抽象化するだけなので必要なものに絞れば『`num-traits`っぽいもの』がそこそこ短く書ける。
+実際上記の`NumOps`の定義は[これ][num-crate-num-traits-crate-num-ops-src]である。
+ボイラープレートを書かなくてはならないなら`macro_rules`がある。
 
 [num-crate-docs]:              https://docs.rs/num/0.2.0/num
 [num-crate-current]:           https://crates.io/crates/num/0.2.0
@@ -176,6 +186,9 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 [num-crate-num-traits-crate-num]:                    https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
 [num-crate-num-traits-crate-float]:                  https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
 [num-crate-num-traits-crate-prim-int]:               https://docs.rs/num-traits/0.2/num_traits/int/trait.PrimInt.html
+[num-crate-num-traits-crate-num-ops]:                https://docs.rs/num-traits/0.2/num_traits/trait.NumOps.html
+[num-crate-num-traits-crate-num-ops-src]:            https://docs.rs/num-traits/0.2.9/src/num_traits/lib.rs.html#84-103
+
 
 ##### [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs]) (<a id="ndarray" href="#ndarray">anchor</a>)
 
