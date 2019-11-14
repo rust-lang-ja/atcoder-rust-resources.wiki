@@ -258,12 +258,22 @@ RNG疑似乱数
 - `rand_distr` v0.2.2
 - `rand_chacha` v0.2.1
 - `rand_pcg` v0.2.0
-
 - `small_rng` featureが必要（[Slackでのコメント][rand-crate-slack-small-ring]）
 
 ###### Details
 
-乱数。[ありとあらゆる所に使われており][rand-crate-rev-deps]、2019-11-06+09:00現在総DL数1位に輝いている。
+以下の乱数を提供する。
+
+- [`OsRng`][rand-core-os-rng] (from `rand_core`)
+- [`SamllRng`][rand-core-small-rng] (from `rand_pcg`) (**feature-gated**)
+- [`StdRng`][rand-core-std-rng] (from `rand_chacha`)
+- [`ThreadRng`][rand-core-thread-rng]
+- [`StepRng`][rand-core-step-rng] (1から順番に吐くテスト用のもの)
+
+このうち競技プログラミング向きなのは`SmallRng`だがこれは0.7になってdefault featuresから外れた。
+使うには`small_rng` featureを付け加える必要がある。
+
+[ありとあらゆる所に使われている][rand-crate-rev-deps]クレートであり、2019-11-06+09:00現在総DL数1位に輝いている。
 
 [rand-crate-docs]: https://docs.rs/rand/0.7.2/rand
 [rand-crate-current]: https://crates.io/crates/rand/0.7.2
@@ -280,6 +290,11 @@ RNG疑似乱数
 [rand-crate-rust-lang-rust]:   https://github.com/rust-lang/rust
 [rand-crate-codingame-faq]:    https://www.codingame.com/faq
 [rand-crate-slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
+[rand-core-os-rng]:            https://docs.rs/rand/0.7/rand/rngs/struct.OsRng.html
+[rand-core-small-rng]:         https://docs.rs/rand/0.7/rand/rngs/struct.SmallRng.html
+[rand-core-std-rng]:           https://docs.rs/rand/0.7/rand/rngs/struct.StdRng.html
+[rand-core-thread-rng]:        https://docs.rs/rand/0.7/rand/rngs/struct.ThreadRng.html
+[rand-core-step-rng]:          https://docs.rs/rand/0.7/rand/rngs/mock/struct.StepRng.html
 [rand-crate-rev-deps]:         https://crates.io/crates/rand/reverse_dependencies
 
 ##### [`petgraph` v0.4.13][petgraph-crate-current] ([docs][petgraph-crate-docs]) (<a id="petgraph" href="#petgraph">anchor</a>)
