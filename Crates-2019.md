@@ -787,11 +787,11 @@ if_chain! {
 ###### Details
 
 <code>im_rc::{[HashMap][im-rc-crate-im-rc-hash-map], [HashSet][im-rc-crate-im-rc-hash-set], [OrdMap][im-rc-crate-im-rc-ord-map], [OrdSet][im-rc-crate-im-rc-ord-set], [Vector][im-rc-crate-im-rc-vector]}</code>を提供する。
-それぞれ<code>std::{collections::{[HashMap][im-rc-crate-std-collections-hash-map], [HashSet][im-rc-crate-std-collections-hash-set], [BTreeMap][im-rc-crate-std-collections-b-tree-map], [BTreeSet][im-rc-crate-std-collections-b-tree-set]}, [vec::Vec][im-rc-crate-std-vec-vec]}</code>の永続データ構造版。
+それぞれ<code>std::{collections::{[HashMap][im-rc-crate-std-collections-hash-map], [HashSet][im-rc-crate-std-collections-hash-set], [BTreeMap][im-rc-crate-std-collections-b-tree-map], [BTreeSet][im-rc-crate-std-collections-b-tree-set]}, vec::[Vec][im-rc-crate-std-vec-vec]}</code>の永続データ構造版。
 
-[`im`][im-rc-crate-im-crate]と`im-rc`に分けられているがその違いは`im-rc`のデータ型は[`Sync`][im-rc-crate-std-marker-sync]でも[`Send`][im-rc-crate-std-marker-send]でもないことである。
-これは複数のスレッドから参照するのはもちろん、他スレッドにmoveすることもできないことを意味している。
-AtCoderにおいてはこれは問題にならないと考えられる。
+[`im`][im-rc-crate-im-crate]と`im-rc`に分けられているがその違いはデータ構造に使われる参照カウンタが前者は[`Arc`][im-rc-crate-std-sync-arc]、後者は[`Rc`][im-rc-crate-std-rc-rc]であることである。
+これは`im-rc`のデータ型は[`Sync`][im-rc-crate-std-marker-sync]でも[`Send`][im-rc-crate-std-marker-send]でもなく複数のスレッドから参照するのはもちろん、他スレッドにmoveすることもできないことを意味している。
+AtCoderにおいてはこれは問題にならないと考えられるため、`im`の方は提案から外してある。
 得られる恩恵は"20-25% increase in general performance"だそう。
 
 [im-rc-crate-docs]: https://docs.rs/im-rc/13.0.0/im_rc
@@ -805,20 +805,22 @@ AtCoderにおいてはこれは問題にならないと考えられる。
 [im-rc-crate-badge-stars]: https://img.shields.io/github/stars/bodil/im-rs?style=social
 [im-rc-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bodil/im-rs?style=social
 
-[im-rc-crate-rust-lang-cargo]: https://github.com/rust-lang/cargo
-[im-rc-crate-im-rc-hash-map]: https://docs.rs/im-rc/13/im_rc/struct.HashMap.html
-[im-rc-crate-im-rc-hash-set]: https://docs.rs/im-rc/13/im_rc/struct.HashSet.html
-[im-rc-crate-im-rc-ord-map]: https://docs.rs/im-rc/13/im_rc/struct.OrdMap.html
-[im-rc-crate-im-rc-ord-set]: https://docs.rs/im-rc/13/im_rc/struct.OrdSet.html
-[im-rc-crate-im-rc-vector]: https://docs.rs/im-rc/13/im_rc/enum.Vector.html
-[im-rc-crate-std-collections-hash-map]: https://doc.rust-lang.org/stable/std/collections/struct.HashMap.html
-[im-rc-crate-std-collections-hash-set]: https://doc.rust-lang.org/stable/std/collections/struct.HashSet.html
+[im-rc-crate-rust-lang-cargo]:            https://github.com/rust-lang/cargo
+[im-rc-crate-im-rc-hash-map]:             https://docs.rs/im-rc/13/im_rc/struct.HashMap.html
+[im-rc-crate-im-rc-hash-set]:             https://docs.rs/im-rc/13/im_rc/struct.HashSet.html
+[im-rc-crate-im-rc-ord-map]:              https://docs.rs/im-rc/13/im_rc/struct.OrdMap.html
+[im-rc-crate-im-rc-ord-set]:              https://docs.rs/im-rc/13/im_rc/struct.OrdSet.html
+[im-rc-crate-im-rc-vector]:               https://docs.rs/im-rc/13/im_rc/enum.Vector.html
+[im-rc-crate-std-collections-hash-map]:   https://doc.rust-lang.org/stable/std/collections/struct.HashMap.html
+[im-rc-crate-std-collections-hash-set]:   https://doc.rust-lang.org/stable/std/collections/struct.HashSet.html
 [im-rc-crate-std-collections-b-tree-map]: https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html
 [im-rc-crate-std-collections-b-tree-set]: https://doc.rust-lang.org/stable/std/collections/struct.BTreeSet.html
-[im-rc-crate-std-vec-vec]: https://doc.rust-lang.org/stable/std/vec/struct.Vec.html
-[im-rc-crate-im-crate]: https://crates.io/crates/im
-[im-rc-crate-std-marker-sync]: https://doc.rust-lang.org/stable/std/marker/trait.Sync.html
-[im-rc-crate-std-marker-send]: https://doc.rust-lang.org/stable/std/marker/trait.Send.html
+[im-rc-crate-std-vec-vec]:                https://doc.rust-lang.org/stable/std/vec/struct.Vec.html
+[im-rc-crate-im-crate]:                   https://crates.io/crates/im
+[im-rc-crate-std-sync-arc]:               https://doc.rust-lang.org/stable/std/sync/struct.Arc.html
+[im-rc-crate-std-rc-rc]:                  https://doc.rust-lang.org/stable/std/rc/struct.Rc.html
+[im-rc-crate-std-marker-sync]:            https://doc.rust-lang.org/stable/std/marker/trait.Sync.html
+[im-rc-crate-std-marker-send]:            https://doc.rust-lang.org/stable/std/marker/trait.Send.html
 
 ##### [`fixedbitset` v0.2.0][fixedbitset-crate-current] ([docs][fixedbitset-crate-docs]) (<a id="fixedbitset" href="#fixedbitset">anchor</a>)
 
