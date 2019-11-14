@@ -33,42 +33,29 @@ rust-jpのメンバーがAtCoderの2019年言語アップデート以降で利�
 1. [crates.io上での"Downloads all time"のトップ100][rust-playground-crates-by-downloads]
 2. [Rust Cookbook][rust-playground-rust-cookbook]で使われているクレート
     - Rust Cookbookは、一般的なタスクをRustのスタンスに則って実現するにはどうすべきかを集めたExample集です。
-3. 1., 2.のすべてのdependency ("and all of their dependencies")
+3. 1., 2.のすべてのdependency (dependencyのdependencyを含む)
+    - `tokio`(トップ100)のdependencyである`tokio-fs`が入ってないなどいくつか漏れがあるように見えますが[手作業ではない][rust-playground-master-top-crates]ようので謎。
+    - ビルドされるときにdependencyをDLするのでだいたいDL数上位300のような品揃えになっていると思われます。
 
 2019-11-12+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで325個のクレートが利用可能です。
 
 ```console
 $ date +%Y-%m-%d%:z
 2019-11-12+09:00
-$
-$ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml | rg -c '^package ='
+$ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/crate-information.json | jq length
 325
-$
 $ # バージョン違いのみ除く
-$ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml | rg '^package =' | uniq | wc -l
+$ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/crate-information.json | jq 'map(.name) | unique | length'
 295
-$
-$ # 極大ではないっぽい
-$ # dependencyのdependencyまでは入らない?と思ったが`tokio`のdependencyである`tokio-fs`等は普通に入れ忘れのように見える
-$ # https://gist.github.com/qryxip/79cc4532d1022ce4fa5b07fb7b201b56
-$ curl --create-dirs -so /tmp/playground/Cargo.toml https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/Cargo.toml
-$ mkdir /tmp/playground/src
-$ touch /tmp/playground/src/lib.rs
-$ cargo normal-deps --manifest-path /tmp/playground/Cargo.toml | jq length
-335
-$
-$ # これだとbuild dependencyでしか現われないクレートが混じる (今回は無いみたいだが)
-$ cargo +nightly build --build-plan --manifest-path /tmp/playground/Cargo.toml -Z unstable-options | jq '.invocations | map(.env.CARGO_MANIFEST_DIR) | unique | length'
-335
 ```
 
 Rust Playgroundで利用されるクレートは知名度が保証されていると言ってもいいでしょう。以下で紹介するクレートのいくつかはこれに含まれています。
 
 また今回提案するクレートリストをPlaygroundのものにしようという案もありました (スプレッドシートの"Rust (Playground)", [Slackのコメント][rust-playground-slack-comment]) が、以下の問題点があるため見送っています。
 
-- 325個のクレートのうち、競技プログラミングにおいて僅かでも使えそうなものが一割に満たない。
+- 325個のクレートのうち、競技プログラミングにおいて僅かでも使えそうなものがせいぜい二割程度しかない。
     - 全分野のRustユーザーでのダウンロード数に基くので、Web系やファイルIO、特殊なビルドでしか使わないものなどを含めて多数ある。
-    - 依存クレートも導入されているが、依存クレートを直接使いたい需要はさほどないことも多い。
+    - コンテストに役立つようなアルゴリズムを提供するものや高速化を可能にするものは以外と多く含まれているが、肝心のコーディングをやりやすくするもの(categoryが[`rust-patterns`][rust-playground-rust-patterns]のようなもの)があまり無い。
 - それらにも既にdeprecatedなものがある。
     - きちんとメンテナンスされている後継クレートがあっても旧のクレートが含まれている場合がある (e.g. `bit-set` → `fixedbitset`。~~後者は現在使用不可~~ [2019-11-08 +09:00をもって`fixedbitset`が追加された][rust-playground-1d926f]が、依然として古いものも含まれている) 。
 
@@ -76,9 +63,10 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 [rust-playground-features-crates]:     https://play.rust-lang.org/help#features-crates
 [rust-playground-crates-by-downloads]: https://crates.io/crates?sort=downloads
 [rust-playground-rust-cookbook]:       https://rust-lang-nursery.github.io/rust-cookbook/
+[rust-playground-master-top-crates]:   https://github.com/integer32llc/rust-playground/blob/master/top-crates/src/main.rs
 [rust-playground-slack-comment]:       https://rust-jp.slack.com/archives/CK3BA7GFR/p1562674048008300
+[rust-playground-rust-patterns]:       https://crates.io/categories/rust-patterns
 [rust-playground-1d926f]:              https://github.com/integer32llc/rust-playground/commit/1d926fb70d2cb99879ee582e11b01e9027297b20
-[rust-playground-cargo-toml-history]:  https://github.com/integer32llc/rust-playground/commits/master/compiler/base/Cargo.toml
 
 ### 導入を提案するクレートの一覧
 
