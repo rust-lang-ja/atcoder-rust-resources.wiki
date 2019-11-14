@@ -1252,7 +1252,7 @@ modint
 [![badge][smallvec-crate-badge-stars]][smallvec-crate-stars]
 [![badge][smallvec-crate-badge-open-issues]][smallvec-crate-open-issues]
 
-ある長さまで要素を直に持ち、残りをヒープアロケートする可変長配列
+ある長さまで要素を『直に』持ち、残りをヒープアロケートする可変長配列
 
 ###### How popular
 
@@ -1262,9 +1262,10 @@ modint
 
 ###### Details
 
-C++の[`boost::container::small_vector`][smallvec-crate-small-vector]のようなもの。
+C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]のようなもの。
 可変長が必要だが大半は要素数1か2、という場合に便利。
-似たクレートに[`arrayvec`][smallvec-crate-arrayvec-crate]がある。
+
+[`boost::container::static_vector`][smallvec-crate-boost-static-vector]のようなものを提供する[`arrayvec`][smallvec-crate-arrayvec-crate]というクレートがあり、こちらもPlaygroundで使用可能であるが`smallvec`で代用できると判断したため提案からは外してある。
 
 [smallvec-crate-docs]: https://docs.rs/smallvec/1.0.0/smallvec
 [smallvec-crate-current]: https://crates.io/crates/smallvec/1.0.0
@@ -1277,10 +1278,11 @@ C++の[`boost::container::small_vector`][smallvec-crate-small-vector]のよう�
 [smallvec-crate-badge-stars]: https://img.shields.io/github/stars/servo/rust-smallvec?style=social
 [smallvec-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/servo/rust-smallvec?style=social
 
-[smallvec-crate-servo]: https://github.com/servo
-[smallvec-crate-rust-lang-rust]: https://github.com/rust-lang/rust
-[smallvec-crate-small-vector]: https://www.boost.org/doc/libs/1_71_0/doc/html/boost/container/small_vector.html
-[smallvec-crate-arrayvec-crate]: https://crates.io/crates/arrayvec
+[smallvec-crate-servo]:               https://github.com/servo
+[smallvec-crate-rust-lang-rust]:      https://github.com/rust-lang/rust
+[smallvec-crate-boost-small-vector]:  https://www.boost.org/doc/libs/1_71_0/doc/html/boost/container/small_vector.html
+[smallvec-crate-arrayvec-crate]:      https://crates.io/crates/arrayvec
+[smallvec-crate-boost-static-vector]: https://www.boost.org/doc/libs/1_71_0/doc/html/boost/container/static_vector.html
 
 ##### [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs]) (<a id="jemallocator" href="#jemallocator">anchor</a>)
 
