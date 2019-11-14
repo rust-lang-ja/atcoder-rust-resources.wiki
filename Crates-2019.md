@@ -251,6 +251,7 @@ RNG疑似乱数
 - 2019-11-12+09:00現在Rust Playgroundで使用可能
 - [pre 1.0時代に`std`の一部だった歴史を持つ][rand-crate-rust-issue]
 - [rust-lang/rust][rand-crate-rust-lang-rust]で使われている
+- [CodinGameで使用可能][rand-crate-codingame-faq]
 
 ###### Requirements
 
@@ -276,9 +277,10 @@ RNG疑似乱数
 [rand-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-random/rand?style=social
 
 [rand-crate-rust-issue]:       https://github.com/rust-lang/rust/pull/21892
-[rand-crate-rev-deps]:         https://crates.io/crates/rand/reverse_dependencies
 [rand-crate-rust-lang-rust]:   https://github.com/rust-lang/rust
+[rand-crate-codingame-faq]:    https://www.codingame.com/faq
 [rand-crate-slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
+[rand-crate-rev-deps]:         https://crates.io/crates/rand/reverse_dependencies
 
 ##### [`petgraph` v0.4.13][petgraph-crate-current] ([docs][petgraph-crate-docs]) (<a id="petgraph" href="#petgraph">anchor</a>)
 
@@ -388,6 +390,7 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 - [pre 1.0時代に`libregex`としてRust本体にバンドルされていた][regex-crate-rust-issue]
 - リポジトリが[@rust-lang][regex-crate-rust-lang]にある
 - [clippy(公式のlinter)にこのクレート用のルールがある][regex-crate-clippy-rules-regex]
+- [CodinGameで使用可能][regex-crate-codingame-faq]
 
 ###### Details
 
@@ -404,10 +407,11 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 [regex-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang/regex?style=social
 [regex-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang/regex?style=social
 
-[regex-crate-rust-issue]: https://github.com/rust-lang/rust/pull/21458
-[regex-crate-rust-lang]: https://github.com/rust-lang
+[regex-crate-rust-issue]:         https://github.com/rust-lang/rust/pull/21458
+[regex-crate-rust-lang]:          https://github.com/rust-lang
 [regex-crate-clippy-rules-regex]: https://rust-lang.github.io/rust-clippy/master/index.html#regex
-[regex-crate-once-cell-crate]: https://crates.io/crates/once_cell
+[regex-crate-once-cell-crate]:    https://crates.io/crates/once_cell
+[regex-crate-codingame-faq]:      https://www.codingame.com/faq
 
 ##### [`lazy_static` v1.4.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs]) (<a id="lazy-static" href="#lazy-static">anchor</a>)
 
@@ -627,6 +631,7 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 - 2019-11-12+09:00現在Rust Playgroundで使用可能
 - [@bluss][itertools-crate-bluss]氏が管理している
 - [rust-lang/rust][itertools-crate-rust-lang-rust]で使われている
+- [CodinGameで使用可能][itertools-crate-codingame-faq]
 
 ###### Details
 
@@ -645,6 +650,7 @@ TODO
 
 [itertools-crate-bluss]:          https://github.com/bluss
 [itertools-crate-rust-lang-rust]: https://github.com/rust-lang/rust
+[itertools-crate-codingame-faq]:  https://www.codingame.com/faq
 
 ##### [`if_chain` v1.0.0][if-chain-crate-current] ([docs][if-chain-crate-docs]) (<a id="if-chain" href="#if-chain">anchor</a>)
 
