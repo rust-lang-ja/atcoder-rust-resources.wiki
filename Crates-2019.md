@@ -926,21 +926,23 @@ fn main() {
 
 [Rustの競プロ向け入力関数やマクロを高速化できるかやってみた][crates-that-handle-stdin-tatsuya6502s-qiita-article]という記事と同様の方法で性能評価するとこのようになった。
 
-| プログラム        | 内容                                                              | 所要時間(秒) |
-| ----------------- | ----------------------------------------------------------------- | -----------: |
-| main1a            | (記事本編) `read()`関数                                           |        7.751 |
-| main1b            | (記事本編) 改良版`reads()`, `readl()`メソッド                     |        2.308 |
-| main1b改          | (記事本編) `main1b`で`str::from_utf8_unchecked()`を使用           |        1.953 |
-| main2a            | (記事本編) `get!()`マクロ                                         |        2.550 |
-| main2b            | (記事本編) 改良版`get!()`マクロ                                   |        2.127 |
-| main3a            | (コメント欄) `InputScanner<R: BufRead>`                           |        1.895 |
-| main3b            | (コメント欄) `InputScanOnce`                                      |        1.658 |
-| tanakh-input-once | @tanakh氏のオリジナルの`input!` (EOFまで一度に)                   |        2.021 |
-| tanakh-input-line | @tanakh氏のオリジナルの`input!` (行ごと)                          |        5.996 |
-| qryxip-input      | [筆者(@qryxip)の`input!`][crates-that-handle-stdin-qryxips-input] |        1.920 |
-| proconio          | `proconio`クレート                                                |        2.039 |
-| text-io           | `text_io`クレート                                                 |       14.544 |
-| whiteread         | `whiteread`クレート                                               |        2.523 |
+| プログラム        | 内容                                                                               | 所要時間(秒) |
+| ----------------- | ---------------------------------------------------------------------------------- | -----------: |
+| main1a            | (記事本編) `read()`関数                                                            |        7.751 |
+| main1b            | (記事本編) 改良版`reads()`, `readl()`メソッド                                      |        2.308 |
+| main1b改          | (記事本編) `main1b`で`str::from_utf8_unchecked()`を使用                            |        1.953 |
+| main2a            | (記事本編) `get!()`マクロ                                                          |        2.550 |
+| main2b            | (記事本編) 改良版`get!()`マクロ                                                    |        2.127 |
+| main3a            | (コメント欄) `InputScanner<R: BufRead>`                                            |        1.895 |
+| main3b            | (コメント欄) `InputScanOnce`                                                       |        1.658 |
+| tanakh-input-once | @tanakh氏のオリジナルの`input!` (EOFまで一度に)                                    |        2.021 |
+| tanakh-input-line | @tanakh氏のオリジナルの`input!` (行ごと)                                           |        5.996 |
+| qryxip-input      | [筆者(@qryxip)の`input!`][crates-that-handle-stdin-qryxips-input] (main3bをベース) |        1.920 |
+| proconio          | `proconio`クレート                                                                 |        2.039 |
+| text-io           | `text_io`クレート                                                                  |       14.544 |
+| whiteread         | `whiteread`クレート                                                                |        2.523 |
+| iostream          | C++ (g++ 9.2.0 with `-std=c++17 -O2`)の`iostream`                                   |        3.791 |
+| cstdio            | C++ (g++ 9.2.0 with `-std=c++17 -O2`)の`cstdio`                                     |        3.223 |
 
 以下["R - Wark"][crates-that-handle-stdin-dp-r]の用サンプルをそれぞれの末尾に載せる。
 
