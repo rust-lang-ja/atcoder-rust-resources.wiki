@@ -798,6 +798,41 @@ TODO
 [itertools-num-crate-itertools-num-cumsum]: https://docs.rs/itertools-num/0.1/itertools_num/trait.ItertoolsNum.html#method.cumsum
 [itertools-num-crate-linspace]:             https://docs.rs/itertools-num/0.1/itertools_num/fn.linspace.html
 
+##### [`mac` v0.1.1][mac-crate-current] ([docs][mac-crate-docs]) (<a id="mac" href="#mac">anchor</a>)
+
+[![badge][mac-crate-badge-v]][mac-crate-latest]
+[![badge][mac-crate-badge-l]][mac-crate-latest]
+[![badge][mac-crate-badge-d]][mac-crate-latest]
+[![badge][mac-crate-badge-stars]][mac-crate-stars]
+[![badge][mac-crate-badge-open-issues]][mac-crate-open-issues]
+
+シンプルなマクロの詰め合せ
+
+###### How popular
+
+- 2019-11-13+09:00現在Rust Playgroundで使用可能
+
+###### Details
+
+[`matches!`][mac-crate-matches], [`inspect!`][mac-crate-inspect], [`do_while!`][mac-crate-do-while]等シンプルで便利なマクロを多数提供する。
+`matches!`については[`matches`][mac-crate-matches-crate]というクレートが全く同じ名前と定義のマクロを提供している。
+
+[mac-crate-docs]:              https://docs.rs/mac/0.1.1/mac
+[mac-crate-current]:           https://crates.io/crates/mac/0.1.1
+[mac-crate-latest]:            https://crates.io/crates/mac
+[mac-crate-stars]:             https://github.com/reem/rust-mac/stargazers
+[mac-crate-open-issues]:       https://github.com/reem/rust-mac/issues
+[mac-crate-badge-v]:           https://img.shields.io/crates/v/mac?label=latest
+[mac-crate-badge-l]:           https://img.shields.io/crates/l/mac
+[mac-crate-badge-d]:           https://img.shields.io/crates/d/mac
+[mac-crate-badge-stars]:       https://img.shields.io/github/stars/reem/rust-mac?style=social
+[mac-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/reem/rust-mac?style=social
+
+[mac-crate-matches]:       https://docs.rs/mac/0.1/mac/macro.matches.html
+[mac-crate-inspect]:       https://docs.rs/mac/0.1/mac/macro.inspect.html
+[mac-crate-do-while]:      https://docs.rs/mac/0.1/mac/macro.do_while.html
+[mac-crate-matches-crate]: https://crates.io/crates/matches
+
 ##### [`if_chain` v1.0.0][if-chain-crate-current] ([docs][if-chain-crate-docs]) (<a id="if-chain" href="#if-chain">anchor</a>)
 
 [![badge][if-chain-crate-badge-v]][if-chain-crate-latest]
