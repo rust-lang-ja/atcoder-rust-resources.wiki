@@ -936,6 +936,39 @@ if_chain! {
 [maplit-crate-bluss]:        https://github.com/bluss
 [maplit-crate-convert-args]: https://docs.rs/maplit/1/maplit/macro.convert_args.html
 
+##### [`derive_more` v0.99.1][derive-more-crate-current] ([docs][derive-more-crate-docs]) (<a id="derive-more" href="#derive-more">anchor</a>)
+
+[![badge][derive-more-crate-badge-v]][derive-more-crate-latest]
+[![badge][derive-more-crate-badge-l]][derive-more-crate-latest]
+[![badge][derive-more-crate-badge-d]][derive-more-crate-latest]
+[![badge][derive-more-crate-badge-stars]][derive-more-crate-stars]
+[![badge][derive-more-crate-badge-open-issues]][derive-more-crate-open-issues]
+
+`std`のトレイトに対応するderive macro
+
+###### How popular
+
+-
+
+###### Details
+
+structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderiveする数多くのderive macroを提供する。
+`Add-like`等の四則演算を実装するものもある。
+
+バージョンが0.15から0.99に飛んでいるがこれはAPIにbreaking changeを入れる予定はもう無いがdependencyに0未満のものが含まれているからだと思われる。
+(TODO: この慣習どこ由来?)
+
+[derive-more-crate-docs]:              https://docs.rs/derive_more/0.99.1/derive_more
+[derive-more-crate-current]:           https://crates.io/crates/derive_more/0.99.1
+[derive-more-crate-latest]:            https://crates.io/crates/derive_more
+[derive-more-crate-stars]:             https://github.com/JelteF/derive_more/stargazers
+[derive-more-crate-open-issues]:       https://github.com/JelteF/derive_more/issues
+[derive-more-crate-badge-v]:           https://img.shields.io/crates/v/derive_more?label=latest
+[derive-more-crate-badge-l]:           https://img.shields.io/crates/l/derive_more
+[derive-more-crate-badge-d]:           https://img.shields.io/crates/d/derive_more
+[derive-more-crate-badge-stars]:       https://img.shields.io/github/stars/JelteF/derive_more?style=social
+[derive-more-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/JelteF/derive_more?style=social
+
 ##### [`im-rc` v13.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
 
 [![badge][im-rc-crate-badge-v]][im-rc-crate-latest]
