@@ -312,6 +312,8 @@ examplesを見る限り共に`use`することを想定されているように�
 [![badge][libm-crate-badge-stars]][libm-crate-stars]
 [![badge][libm-crate-badge-open-issues]][libm-crate-open-issues]
 
+libmのRust実装
+
 ###### How popular
 
 - 2019-11-13+09:00現在Rust Playgroundで使用可能
@@ -319,7 +321,7 @@ examplesを見る限り共に`use`することを想定されているように�
 
 ###### Details
 
-libmのRust実装。APIが`cmath`のまんまなのでRust入門者が使いやすい?
+APIが`cmath`のまんまなのでRust入門者が使いやすい?
 
 [libm-crate-docs]:              https://docs.rs/libm/0.1.4/libm
 [libm-crate-current]:           https://crates.io/crates/libm/0.1.4
@@ -764,6 +766,37 @@ TODO
 [itertools-crate-bluss]:          https://github.com/bluss
 [itertools-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 [itertools-crate-codingame-faq]:  https://www.codingame.com/faq
+
+##### [`itertools-num` v0.1.3][itertools-num-crate-current] ([docs][itertools-num-crate-docs]) (<a id="itertools-num" href="#itertools-num">anchor</a>)
+
+[![badge][itertools-num-crate-badge-v]][itertools-num-crate-latest]
+[![badge][itertools-num-crate-badge-l]][itertools-num-crate-latest]
+[![badge][itertools-num-crate-badge-d]][itertools-num-crate-latest]
+[![badge][itertools-num-crate-badge-stars]][itertools-num-crate-stars]
+[![badge][itertools-num-crate-badge-open-issues]][itertools-num-crate-open-issues]
+
+###### How popular
+
+- [@bluss][itertools-num-crate-bluss]氏が管理している
+
+###### Details
+
+[`ItertoolsNum::cumsum`][itertools-num-crate-itertools-num-cumsum], [`linspace`][itertools-num-crate-linspace]を提供する。
+
+[itertools-num-crate-docs]:              https://docs.rs/itertools-num/0.1.3/itertools-num
+[itertools-num-crate-current]:           https://crates.io/crates/itertools-num/0.1.3
+[itertools-num-crate-latest]:            https://crates.io/crates/itertools-num
+[itertools-num-crate-stars]:             https://github.com/bluss/itertools-num/stargazers
+[itertools-num-crate-open-issues]:       https://github.com/bluss/itertools-num/issues
+[itertools-num-crate-badge-v]:           https://img.shields.io/crates/v/itertools-num?label=latest
+[itertools-num-crate-badge-l]:           https://img.shields.io/crates/l/itertools-num
+[itertools-num-crate-badge-d]:           https://img.shields.io/crates/d/itertools-num
+[itertools-num-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/itertools-num?style=social
+[itertools-num-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/itertools-num?style=social
+
+[itertools-num-crate-bluss]:                https://github.com/bluss
+[itertools-num-crate-itertools-num-cumsum]: https://docs.rs/itertools-num/0.1/itertools_num/trait.ItertoolsNum.html#method.cumsum
+[itertools-num-crate-linspace]:             https://docs.rs/itertools-num/0.1/itertools_num/fn.linspace.html
 
 ##### [`if_chain` v1.0.0][if-chain-crate-current] ([docs][if-chain-crate-docs]) (<a id="if-chain" href="#if-chain">anchor</a>)
 
