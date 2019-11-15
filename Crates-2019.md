@@ -660,6 +660,41 @@ staticアイテムの遅延初期化
 [lazy-static-crate-rust-lang-cargo]: https://github.com/rust-lang/cargo
 [lazy-static-crate-once-cell-crate]: https://crates.io/crates/once_cell
 
+##### [`approx` v0.3.2][approx-crate-current] ([docs][approx-crate-docs]) (<a id="approx" href="#approx">anchor</a>)
+
+[![badge][approx-crate-badge-v]][approx-crate-latest]
+[![badge][approx-crate-badge-l]][approx-crate-latest]
+[![badge][approx-crate-badge-d]][approx-crate-latest]
+[![badge][approx-crate-badge-stars]][approx-crate-stars]
+[![badge][approx-crate-badge-open-issues]][approx-crate-open-issues]
+
+浮動点小数の比較
+
+###### How popular
+
+- 2019-11-13+09:00現在Rust Playgroundで使用可能
+
+###### Details
+
+[`AbsDiffEq`][approx-crate-abs-diff-eq], [`RelativeEq`][approx-crate-relative-eq], [`UlpsEq`][approx-crate-ulps-eq]及び`{, assert_}{abs_diff, relative, ulps}_{eq, ne}!`マクロを提供する。
+
+TODO: 必要となるとき
+
+[approx-crate-docs]:              https://docs.rs/approx/0.3.2/approx
+[approx-crate-current]:           https://crates.io/crates/approx/0.3.2
+[approx-crate-latest]:            https://crates.io/crates/approx
+[approx-crate-stars]:             https://github.com/brendanzab/approx/stargazers
+[approx-crate-open-issues]:       https://github.com/brendanzab/approx/issues
+[approx-crate-badge-v]:           https://img.shields.io/crates/v/approx?label=latest
+[approx-crate-badge-l]:           https://img.shields.io/crates/l/approx
+[approx-crate-badge-d]:           https://img.shields.io/crates/d/approx
+[approx-crate-badge-stars]:       https://img.shields.io/github/stars/brendanzab/approx?style=social
+[approx-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/brendanzab/approx?style=social
+
+[approx-crate-abs-diff-eq]: https://docs.rs/approx/0.3/approx/trait.AbsDiffEq.html
+[approx-crate-relative-eq]: https://docs.rs/approx/0.3/approx/trait.RelativeEq.html
+[approx-crate-ulps-eq]:     https://docs.rs/approx/0.3/approx/trait.UlpsEq.html
+
 ##### [`ordered-float` v1.0.2][ordered-float-crate-current] ([docs][ordered-float-crate-docs]) (<a id="ordered-float" href="#ordered-float">anchor</a>)
 
 [![badge][ordered-float-crate-badge-v]][ordered-float-crate-latest]
@@ -1101,7 +1136,7 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 [![badge][either-crate-badge-stars]][either-crate-stars]
 [![badge][either-crate-badge-open-issues]][either-crate-open-issues]
 
-> The enum `Either` with variants `Left` and `Right` is a general purpose sum type with two cases.
+即席enum `Either<L, R>`
 
 ###### How popular
 
