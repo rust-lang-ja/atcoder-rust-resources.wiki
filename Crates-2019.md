@@ -193,18 +193,35 @@ Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `{
 
 ###### Details
 
-このようなことができるようになる。[`num`](#num)には含まれていない。
+基本的なNum系トレイトを自動実装できるようになる。Rustでは実質的に同じ型の値を持つ型であっても型システム上で区別するために新しい構造体を作る、いわゆるNewTypeパターンが広く利用されている (例:グラフ構造の頂点番号と重みに専用の`Index`型や`Weight`型を用意する) 。この型への演算子を中身の整数同士の演算として定義するのはひたすらに面倒な作業だが、これを次のように自動実装させることができる。
 
 ```rust
-use num_derive::{FromPrimitive, ToPrimitive};
+use num_derive::{FromPrimitive, Num, NumCast, NumOps, One, ToPrimitive, Zero};
 
-#[derive(FromPrimitive, ToPrimitive)]
-enum Color {
-    Red,
-    Blue,
-    Green,
+#[derive(
+    Debug,
+    Eq,
+    PartialEq,
+    PartialOrd,
+    Ord,
+    FromPrimitive,
+    ToPrimitive,
+    One,
+    Zero,
+    Num,
+    NumCast,
+    NumOps,
+)]
+struct Weight(i32);
+
+fn main() {
+    let w1 = Weight(3);
+    let w2 = Weight(4);
+    println!("{:?}", w1 + w2); // => "Weight(7)"
 }
 ```
+
+[`num`](#num)には含まれていない。
 
 [num-derive-crate-docs]:              https://docs.rs/num-derive/0.3.0/num-derive
 [num-derive-crate-current]:           https://crates.io/crates/num-derive/0.3.0
