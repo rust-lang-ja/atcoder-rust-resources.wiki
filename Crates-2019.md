@@ -528,6 +528,43 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 [regex-crate-once-cell-crate]:    https://crates.io/crates/once_cell
 [regex-crate-codingame-faq]:      https://www.codingame.com/faq
 
+##### [`aho-corasick` v0.7.6][aho-corasick-crate-current] ([docs][aho-corasick-crate-docs]) (<a id="aho-corasick" href="#aho-corasick">anchor</a>)
+
+[![badge][aho-corasick-crate-badge-v]][aho-corasick-crate-latest]
+[![badge][aho-corasick-crate-badge-l]][aho-corasick-crate-latest]
+[![badge][aho-corasick-crate-badge-d]][aho-corasick-crate-latest]
+[![badge][aho-corasick-crate-badge-stars]][aho-corasick-crate-stars]
+[![badge][aho-corasick-crate-badge-open-issues]][aho-corasick-crate-open-issues]
+
+Aho–Corasick
+
+###### How popular
+
+- 2019-11-13+09:00現在Rust Playgroundで使用可能
+- [@BurntSushi][aho-corasick-crate-burntsushi]氏が管理している
+
+###### Details
+
+[`AhoCorasick`][aho-corasick-crate-aho-corasick], [`AhoCorasickBuilder`][aho-corasick-crate-aho-corasick-builder]を提供する。
+
+[`regex`](#regex)のdependency。
+
+[aho-corasick-crate-docs]:              https://docs.rs/aho-corasick/0.7.6/aho-corasick
+[aho-corasick-crate-current]:           https://crates.io/crates/aho-corasick/0.7.6
+[aho-corasick-crate-latest]:            https://crates.io/crates/aho-corasick
+[aho-corasick-crate-stars]:             https://github.com/BurntSushi/aho-corasick/stargazers
+[aho-corasick-crate-open-issues]:       https://github.com/BurntSushi/aho-corasick/issues
+[aho-corasick-crate-badge-v]:           https://img.shields.io/crates/v/aho-corasick?label=latest
+[aho-corasick-crate-badge-l]:           https://img.shields.io/crates/l/aho-corasick
+[aho-corasick-crate-badge-d]:           https://img.shields.io/crates/d/aho-corasick
+[aho-corasick-crate-badge-stars]:       https://img.shields.io/github/stars/BurntSushi/aho-corasick?style=social
+[aho-corasick-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/BurntSushi/aho-corasick?style=social
+
+[aho-corasick-crate-burntsushi]:           https://github.com/BurntSushi
+[aho-corasick-crate-aho-corasick]:         https://docs.rs/aho-corasick/0.7.6/aho_corasick/struct.AhoCorasick.html
+[aho-corasick-crate-aho-corasick-builder]: https://docs.rs/aho-corasick/0.7.6/aho_corasick/struct.AhoCorasickBuilder.html
+[aho-corasick-crate-rev-deps]:             https://crates.io/crates/aho-corasick/reverse_dependencies
+
 ##### [`lazy_static` v1.4.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs]) (<a id="lazy-static" href="#lazy-static">anchor</a>)
 
 [![badge][lazy-static-crate-badge-v]][lazy-static-crate-latest]
