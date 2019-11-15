@@ -928,6 +928,44 @@ TODO
 [itertools-num-crate-itertools-num-cumsum]: https://docs.rs/itertools-num/0.1/itertools_num/trait.ItertoolsNum.html#method.cumsum
 [itertools-num-crate-linspace]:             https://docs.rs/itertools-num/0.1/itertools_num/fn.linspace.html
 
+##### [`take_mut` v0.2.2][take-mut-crate-current] ([docs][take-mut-crate-docs]) (<a id="take-mut" href="#take-mut">anchor</a>)
+
+[![badge][take-mut-crate-badge-v]][take-mut-crate-latest]
+[![badge][take-mut-crate-badge-l]][take-mut-crate-latest]
+[![badge][take-mut-crate-badge-d]][take-mut-crate-latest]
+[![badge][take-mut-crate-badge-stars]][take-mut-crate-stars]
+[![badge][take-mut-crate-badge-open-issues]][take-mut-crate-open-issues]
+
+`&mut T`から`T`を『借りる』
+
+###### How popular
+
+-
+
+###### Details
+
+[`take`][take-mut-crate-take]と[`take_or_recover`][take-mut-crate-take-or-recover]を提供する。
+
+`take`は`&mut T`から`T`を『借りて』`T -> T`の関数に適応する。
+返せないとき、すなわちpanicした場合プログラムをabortさせる。
+
+参考: [Rustのパニック機構][take-mut-crate-qnighys-hatenablog]
+
+[take-mut-crate-docs]:              https://docs.rs/take_mut/0.2.2/take_mut
+[take-mut-crate-current]:           https://crates.io/crates/take_mut/0.2.2
+[take-mut-crate-latest]:            https://crates.io/crates/take_mut
+[take-mut-crate-stars]:             https://github.com/Sgeo/take_mut/stargazers
+[take-mut-crate-open-issues]:       https://github.com/Sgeo/take_mut/issues
+[take-mut-crate-badge-v]:           https://img.shields.io/crates/v/take_mut?label=latest
+[take-mut-crate-badge-l]:           https://img.shields.io/crates/l/take_mut
+[take-mut-crate-badge-d]:           https://img.shields.io/crates/d/take_mut
+[take-mut-crate-badge-stars]:       https://img.shields.io/github/stars/Sgeo/take_mut?style=social
+[take-mut-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/Sgeo/take_mut?style=social
+
+[take-mut-crate-take]:               https://docs.rs/take_mut/0.2/take_mut/fn.take.html
+[take-mut-crate-take-or-recover]:    https://docs.rs/take_mut/0.2/take_mut/fn.take_or_recover.html
+[take-mut-crate-qnighys-hatenablog]: https://qnighy.hatenablog.com/entry/2018/02/18/223000
+
 ##### [`mac` v0.1.1][mac-crate-current] ([docs][mac-crate-docs]) (<a id="mac" href="#mac">anchor</a>)
 
 [![badge][mac-crate-badge-v]][mac-crate-latest]
