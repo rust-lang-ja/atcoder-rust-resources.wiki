@@ -565,6 +565,35 @@ Aho–Corasick
 [aho-corasick-crate-aho-corasick-builder]: https://docs.rs/aho-corasick/0.7.6/aho_corasick/struct.AhoCorasickBuilder.html
 [aho-corasick-crate-rev-deps]:             https://crates.io/crates/aho-corasick/reverse_dependencies
 
+##### [`strsim` v0.9.2][strsim-crate-current] ([docs][strsim-crate-docs]) (<a id="strsim" href="#strsim">anchor</a>)
+
+[![badge][strsim-crate-badge-v]][strsim-crate-latest]
+[![badge][strsim-crate-badge-l]][strsim-crate-latest]
+[![badge][strsim-crate-badge-d]][strsim-crate-latest]
+[![badge][strsim-crate-badge-stars]][strsim-crate-stars]
+[![badge][strsim-crate-badge-open-issues]][strsim-crate-open-issues]
+
+> Implementations of string similarity metrics.
+
+###### How popular
+
+- 2019-11-13+09:00現在Rust Playgroundで使用可能
+
+###### Details
+
+`hamming`や`jaro`等2つの`str`の"similarity"を計算する関数を多数提供する。
+
+[strsim-crate-docs]:              https://docs.rs/strsim/0.9.2/strsim
+[strsim-crate-current]:           https://crates.io/crates/strsim/0.9.2
+[strsim-crate-latest]:            https://crates.io/crates/strsim
+[strsim-crate-stars]:             https://github.com/dguo/strsim-rs/stargazers
+[strsim-crate-open-issues]:       https://github.com/dguo/strsim-rs/issues
+[strsim-crate-badge-v]:           https://img.shields.io/crates/v/strsim?label=latest
+[strsim-crate-badge-l]:           https://img.shields.io/crates/l/strsim
+[strsim-crate-badge-d]:           https://img.shields.io/crates/d/strsim
+[strsim-crate-badge-stars]:       https://img.shields.io/github/stars/dguo/strsim-rs?style=social
+[strsim-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/dguo/strsim-rs?style=social
+
 ##### [`lazy_static` v1.4.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs]) (<a id="lazy-static" href="#lazy-static">anchor</a>)
 
 [![badge][lazy-static-crate-badge-v]][lazy-static-crate-latest]
