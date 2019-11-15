@@ -434,6 +434,37 @@ RNG疑似乱数
 [petgraph-crate-csr]:          https://docs.rs/petgraph/0.4/petgraph/csr/struct.Csr.html
 [petgraph-crate-union-find]:   https://docs.rs/petgraph/0.4/petgraph/unionfind/struct.UnionFind.html
 
+##### [`euclid` v0.20.3][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
+
+[![badge][euclid-crate-badge-v]][euclid-crate-latest]
+[![badge][euclid-crate-badge-l]][euclid-crate-latest]
+[![badge][euclid-crate-badge-d]][euclid-crate-latest]
+[![badge][euclid-crate-badge-stars]][euclid-crate-stars]
+[![badge][euclid-crate-badge-open-issues]][euclid-crate-open-issues]
+
+幾何
+
+###### How popular
+
+- リポジトリが[@servo][euclid-crate-servo]下にある
+
+###### Details
+
+TODO
+
+[euclid-crate-docs]:              https://docs.rs/euclid/0.20.3/euclid
+[euclid-crate-current]:           https://crates.io/crates/euclid/0.20.3
+[euclid-crate-latest]:            https://crates.io/crates/euclid
+[euclid-crate-stars]:             https://github.com/servo/euclid/stargazers
+[euclid-crate-open-issues]:       https://github.com/servo/euclid/issues
+[euclid-crate-badge-v]:           https://img.shields.io/crates/v/euclid?label=latest
+[euclid-crate-badge-l]:           https://img.shields.io/crates/l/euclid
+[euclid-crate-badge-d]:           https://img.shields.io/crates/d/euclid
+[euclid-crate-badge-stars]:       https://img.shields.io/github/stars/servo/euclid?style=social
+[euclid-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/servo/euclid?style=social
+
+[euclid-crate-servo]: https://github.com/servo
+
 ##### [`indexmap` v1.3.0][indexmap-crate-current] ([docs][indexmap-crate-docs]) (<a id="indexmap" href="#indexmap">anchor</a>)
 
 [![badge][indexmap-crate-badge-v]][indexmap-crate-latest]
