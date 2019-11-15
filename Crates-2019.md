@@ -969,6 +969,35 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 [derive-more-crate-badge-stars]:       https://img.shields.io/github/stars/JelteF/derive_more?style=social
 [derive-more-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/JelteF/derive_more?style=social
 
+##### [`derive-new` v0.5.8][derive-new-crate-current] ([docs][derive-new-crate-docs]) (<a id="derive-new" href="#derive-new">anchor</a>)
+
+[![badge][derive-new-crate-badge-v]][derive-new-crate-latest]
+[![badge][derive-new-crate-badge-l]][derive-new-crate-latest]
+[![badge][derive-new-crate-badge-d]][derive-new-crate-latest]
+[![badge][derive-new-crate-badge-stars]][derive-new-crate-stars]
+[![badge][derive-new-crate-badge-open-issues]][derive-new-crate-open-issues]
+
+メソッド`new`を生やすderive macro
+
+###### How popular
+
+-
+
+###### Details
+
+`#[derive(derive_new::new)]`でメソッド`new`が生える。`#[derive(Default)]`とは違いカスタマイズできる。
+
+[derive-new-crate-docs]:              https://docs.rs/derive-new/0.5.8/derive-new
+[derive-new-crate-current]:           https://crates.io/crates/derive-new/0.5.8
+[derive-new-crate-latest]:            https://crates.io/crates/derive-new
+[derive-new-crate-stars]:             https://github.com/nrc/derive-new/stargazers
+[derive-new-crate-open-issues]:       https://github.com/nrc/derive-new/issues
+[derive-new-crate-badge-v]:           https://img.shields.io/crates/v/derive-new?label=latest
+[derive-new-crate-badge-l]:           https://img.shields.io/crates/l/derive-new
+[derive-new-crate-badge-d]:           https://img.shields.io/crates/d/derive-new
+[derive-new-crate-badge-stars]:       https://img.shields.io/github/stars/nrc/derive-new?style=social
+[derive-new-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/nrc/derive-new?style=social
+
 ##### [`im-rc` v13.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
 
 [![badge][im-rc-crate-badge-v]][im-rc-crate-latest]
