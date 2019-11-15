@@ -177,6 +177,45 @@ Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `{
 [num-crate-num-traits-crate-num-ops]:                https://docs.rs/num-traits/0.2/num_traits/trait.NumOps.html
 [num-crate-num-traits-crate-num-ops-src]:            https://docs.rs/num-traits/0.2.9/src/num_traits/lib.rs.html#84-103
 
+##### [`num-derive` v0.3.0][num-derive-crate-current] ([docs][num-derive-crate-docs]) (<a id="num-derive" href="#num-derive">anchor</a>)
+
+[![badge][num-derive-crate-badge-v]][num-derive-crate-latest]
+[![badge][num-derive-crate-badge-l]][num-derive-crate-latest]
+[![badge][num-derive-crate-badge-d]][num-derive-crate-latest]
+[![badge][num-derive-crate-badge-stars]][num-derive-crate-stars]
+[![badge][num-derive-crate-badge-open-issues]][num-derive-crate-open-issues]
+
+> Procedural macros to derive numeric traits in Rust.
+
+###### How popular
+
+- 2019-11-13+09:00現在Rust Playgroundで使用可能
+
+###### Details
+
+このようなことができるようになる。[`num`](#num)には含まれていない。
+
+```rust
+use num_derive::{FromPrimitive, ToPrimitive};
+
+#[derive(FromPrimitive, ToPrimitive)]
+enum Color {
+    Red,
+    Blue,
+    Green,
+}
+```
+
+[num-derive-crate-docs]:              https://docs.rs/num-derive/0.3.0/num-derive
+[num-derive-crate-current]:           https://crates.io/crates/num-derive/0.3.0
+[num-derive-crate-latest]:            https://crates.io/crates/num-derive
+[num-derive-crate-stars]:             https://github.com/rust-num/num-derive/stargazers
+[num-derive-crate-open-issues]:       https://github.com/rust-num/num-derive/issues
+[num-derive-crate-badge-v]:           https://img.shields.io/crates/v/num-derive?label=latest
+[num-derive-crate-badge-l]:           https://img.shields.io/crates/l/num-derive
+[num-derive-crate-badge-d]:           https://img.shields.io/crates/d/num-derive
+[num-derive-crate-badge-stars]:       https://img.shields.io/github/stars/rust-num/num-derive?style=social
+[num-derive-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-num/num-derive?style=social
 
 ##### [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs]) (<a id="ndarray" href="#ndarray">anchor</a>)
 
