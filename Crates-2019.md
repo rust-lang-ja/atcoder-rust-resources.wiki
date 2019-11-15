@@ -236,6 +236,35 @@ Pythonにおける`numpy.ndarray`に相当するもの。通常Rustで二次元�
 [nalgebra-crate-badge-stars]: https://img.shields.io/github/stars/rustsim/nalgebra?style=social
 [nalgebra-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rustsim/nalgebra?style=social
 
+##### [`alga` v0.9.2][alga-crate-current] ([docs][alga-crate-docs]) (<a id="alga" href="#alga">anchor</a>)
+
+[![badge][alga-crate-badge-v]][alga-crate-latest]
+[![badge][alga-crate-badge-l]][alga-crate-latest]
+[![badge][alga-crate-badge-d]][alga-crate-latest]
+[![badge][alga-crate-badge-stars]][alga-crate-stars]
+[![badge][alga-crate-badge-open-issues]][alga-crate-open-issues]
+
+###### How popular
+
+- 2019-11-13+09:00現在Rust Playgroundで使用可能
+
+###### Details
+
+[`num-traits`や`num-complex`](#num)を拡張するトレイトを多数提供する。
+[`nalgebra`](#nalgebra)の一部ではあるが完全にはre-exportされてない。
+examplesを見る限り共に`use`することを想定されているようにも見える。
+
+[alga-crate-docs]:              https://docs.rs/alga/0.9.2/alga
+[alga-crate-current]:           https://crates.io/crates/alga/0.9.2
+[alga-crate-latest]:            https://crates.io/crates/alga
+[alga-crate-stars]:             https://github.com/rustsim/alga/stargazers
+[alga-crate-open-issues]:       https://github.com/rustsim/alga/issues
+[alga-crate-badge-v]:           https://img.shields.io/crates/v/alga?label=latest
+[alga-crate-badge-l]:           https://img.shields.io/crates/l/alga
+[alga-crate-badge-d]:           https://img.shields.io/crates/d/alga
+[alga-crate-badge-stars]:       https://img.shields.io/github/stars/rustsim/alga?style=social
+[alga-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rustsim/alga?style=social
+
 ##### [`rand` v0.7.2][rand-crate-current] ([docs][rand-crate-docs]) (<a id="rand" href="#rand">anchor</a>)
 
 [![badge][rand-crate-badge-v]][rand-crate-latest]
