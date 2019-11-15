@@ -1093,6 +1093,36 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 [derive-new-crate-badge-stars]:       https://img.shields.io/github/stars/nrc/derive-new?style=social
 [derive-new-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/nrc/derive-new?style=social
 
+##### [`either` v1.5.3][either-crate-current] ([docs][either-crate-docs]) (<a id="either" href="#either">anchor</a>)
+
+[![badge][either-crate-badge-v]][either-crate-latest]
+[![badge][either-crate-badge-l]][either-crate-latest]
+[![badge][either-crate-badge-d]][either-crate-latest]
+[![badge][either-crate-badge-stars]][either-crate-stars]
+[![badge][either-crate-badge-open-issues]][either-crate-open-issues]
+
+> The enum `Either` with variants `Left` and `Right` is a general purpose sum type with two cases.
+
+###### How popular
+
+- 2019-11-13+09:00現在Rust Playgroundで使用可能
+
+###### Details
+
+即席structとしてのtuple `(A, B)`のように即席enumとしての `Either<A, B>`として扱える。
+定義が極めてシンプルで小さいため[`itertools`](#itertools)を含めて様々なところで使われ、re-exportされている。
+
+[either-crate-docs]:              https://docs.rs/either/1.5.3/either
+[either-crate-current]:           https://crates.io/crates/either/1.5.3
+[either-crate-latest]:            https://crates.io/crates/either
+[either-crate-stars]:             https://github.com/bluss/either/stargazers
+[either-crate-open-issues]:       https://github.com/bluss/either/issues
+[either-crate-badge-v]:           https://img.shields.io/crates/v/either?label=latest
+[either-crate-badge-l]:           https://img.shields.io/crates/l/either
+[either-crate-badge-d]:           https://img.shields.io/crates/d/either
+[either-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/either?style=social
+[either-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/either?style=social
+
 ##### [`im-rc` v13.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
 
 [![badge][im-rc-crate-badge-v]][im-rc-crate-latest]
