@@ -528,6 +528,35 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 [regex-crate-once-cell-crate]:    https://crates.io/crates/once_cell
 [regex-crate-codingame-faq]:      https://www.codingame.com/faq
 
+##### [`nom` v5.0.1][nom-crate-current] ([docs][nom-crate-docs]) (<a id="nom" href="#nom">anchor</a>)
+
+[![badge][nom-crate-badge-v]][nom-crate-latest]
+[![badge][nom-crate-badge-l]][nom-crate-latest]
+[![badge][nom-crate-badge-d]][nom-crate-latest]
+[![badge][nom-crate-badge-stars]][nom-crate-stars]
+[![badge][nom-crate-badge-open-issues]][nom-crate-open-issues]
+
+パーサーコンビネータ
+
+###### How popular
+
+- 2019-11-13+09:00現在Rust Playgroundで使用可能
+
+###### Details
+
+TODO
+
+[nom-crate-docs]:              https://docs.rs/nom/5.0.1/nom
+[nom-crate-current]:           https://crates.io/crates/nom/5.0.1
+[nom-crate-latest]:            https://crates.io/crates/nom
+[nom-crate-stars]:             https://github.com/Geal/nom/stargazers
+[nom-crate-open-issues]:       https://github.com/Geal/nom/issues
+[nom-crate-badge-v]:           https://img.shields.io/crates/v/nom?label=latest
+[nom-crate-badge-l]:           https://img.shields.io/crates/l/nom
+[nom-crate-badge-d]:           https://img.shields.io/crates/d/nom
+[nom-crate-badge-stars]:       https://img.shields.io/github/stars/Geal/nom?style=social
+[nom-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/Geal/nom?style=social
+
 ##### [`aho-corasick` v0.7.6][aho-corasick-crate-current] ([docs][aho-corasick-crate-docs]) (<a id="aho-corasick" href="#aho-corasick">anchor</a>)
 
 [![badge][aho-corasick-crate-badge-v]][aho-corasick-crate-latest]
