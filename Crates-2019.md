@@ -304,6 +304,36 @@ examplesを見る限り共に`use`することを想定されているように�
 [alga-crate-badge-stars]:       https://img.shields.io/github/stars/rustsim/alga?style=social
 [alga-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rustsim/alga?style=social
 
+##### [`libm` v0.1.4][libm-crate-current] ([docs][libm-crate-docs]) (<a id="libm" href="#libm">anchor</a>)
+
+[![badge][libm-crate-badge-v]][libm-crate-latest]
+[![badge][libm-crate-badge-l]][libm-crate-latest]
+[![badge][libm-crate-badge-d]][libm-crate-latest]
+[![badge][libm-crate-badge-stars]][libm-crate-stars]
+[![badge][libm-crate-badge-open-issues]][libm-crate-open-issues]
+
+###### How popular
+
+- 2019-11-13+09:00現在Rust Playgroundで使用可能
+- リポジトリが[@rust-lang][libm-crate-rust-lang]下にある
+
+###### Details
+
+libmのRust実装。APIが`cmath`のまんまなのでRust入門者が使いやすい?
+
+[libm-crate-docs]:              https://docs.rs/libm/0.1.4/libm
+[libm-crate-current]:           https://crates.io/crates/libm/0.1.4
+[libm-crate-latest]:            https://crates.io/crates/libm
+[libm-crate-stars]:             https://github.com/rust-lang/libm/stargazers
+[libm-crate-open-issues]:       https://github.com/rust-lang/libm/issues
+[libm-crate-badge-v]:           https://img.shields.io/crates/v/libm?label=latest
+[libm-crate-badge-l]:           https://img.shields.io/crates/l/libm
+[libm-crate-badge-d]:           https://img.shields.io/crates/d/libm
+[libm-crate-badge-stars]:       https://img.shields.io/github/stars/rust-lang/libm?style=social
+[libm-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang/libm?style=social
+
+[libm-crate-rust-lang]: https://github.com/rust-lang
+
 ##### [`rand` v0.7.2][rand-crate-current] ([docs][rand-crate-docs]) (<a id="rand" href="#rand">anchor</a>)
 
 [![badge][rand-crate-badge-v]][rand-crate-latest]
