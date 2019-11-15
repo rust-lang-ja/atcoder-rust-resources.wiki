@@ -465,6 +465,63 @@ TODO
 
 [euclid-crate-servo]: https://github.com/servo
 
+##### [`primal` v0.2.3][primal-crate-current] ([docs][primal-crate-docs]) (<a id="primal" href="#primal">anchor</a>)
+
+[![badge][primal-crate-badge-v]][primal-crate-latest]
+[![badge][primal-crate-badge-l]][primal-crate-latest]
+[![badge][primal-crate-badge-d]][primal-crate-latest]
+[![badge][primal-crate-badge-stars]][primal-crate-stars]
+[![badge][primal-crate-badge-open-issues]][primal-crate-open-issues]
+
+素数
+
+###### How popular
+
+-
+
+###### Details
+
+以下の3つのクレートの詰め合わせ。
+
+- `primal-check ^0.2` [![badge][primal-crate-primal-check-crate-badge-v]][primal-crate-primal-check-crate]
+- `primal-estimate ^0.2` [![badge][primal-crate-primal-estimate-crate-badge-v]][primal-crate-primal-estimate-crate]
+- `primal-sieve ^0.2` [![badge][primal-crate-primal-sieve-crate-badge-v]][primal-crate-primal-sieve-crate]
+
+`primal-check`は[`miller_rabin`][primal-crate-primal-check-crate-miller-rabin], [`as_prime_power`][primal-crate-primal-check-crate-as-prime-power], [`as_perfect_power`][primal-crate-primal-check-crate-as-perfect-power]を提供する。
+
+`primal-estimate`は[`nth_prime`][primal-crate-primal-estimate-crate-nth-prime], [`prime_pi`][primal-crate-primal-estimate-crate-prime-pi]を提供する。
+
+`primal-sieve`は[`Primes`][primal-crate-primal-sieve-crate-primes], [`Sieve`][primal-crate-primal-sieve-crate-sieve], [`SievePrimes`][primal-crate-primal-sieve-crate-sieve-primes], [`StreamingSieve`][primal-crate-primal-sieve-crate-streaming-sieve]を提供する。
+
+TODO: Boostに素数を扱うものがあったような?
+
+[primal-crate-docs]:              https://docs.rs/primal/0.2.3/primal
+[primal-crate-current]:           https://crates.io/crates/primal/0.2.3
+[primal-crate-latest]:            https://crates.io/crates/primal
+[primal-crate-stars]:             https://github.com/huonw/primal/stargazers
+[primal-crate-open-issues]:       https://github.com/huonw/primal/issues
+[primal-crate-badge-v]:           https://img.shields.io/crates/v/primal?label=latest
+[primal-crate-badge-l]:           https://img.shields.io/crates/l/primal
+[primal-crate-badge-d]:           https://img.shields.io/crates/d/primal
+[primal-crate-badge-stars]:       https://img.shields.io/github/stars/huonw/primal?style=social
+[primal-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/huonw/primal?style=social
+
+[primal-crate-primal-check-crate]:                  https://crates.io/crates/primal-check
+[primal-crate-primal-check-crate-badge-v]:          https://img.shields.io/crates/v/primal-check
+[primal-crate-primal-check-crate-miller-rabin]:     https://docs.rs/primal-check/0.2/primal_check/fn.miller_rabin.html
+[primal-crate-primal-check-crate-as-prime-power]:   https://docs.rs/primal-check/0.2/primal_check/fn.as_prime_power.html
+[primal-crate-primal-check-crate-as-perfect-power]: https://docs.rs/primal-check/0.2/primal_check/fn.as_perfect_power.html
+[primal-crate-primal-estimate-crate]:               https://crates.io/crates/primal-estimate
+[primal-crate-primal-estimate-crate-badge-v]:       https://img.shields.io/crates/v/primal-estimate
+[primal-crate-primal-estimate-crate-nth-prime]:     https://docs.rs/primal-estimate/0.2/primal_estimate/fn.nth_prime.html
+[primal-crate-primal-estimate-crate-prime-pi]:      https://docs.rs/primal-estimate/0.2/primal_estimate/fn.prime_pi.html
+[primal-crate-primal-sieve-crate]:                  https://crates.io/crates/primal-sieve
+[primal-crate-primal-sieve-crate-badge-v]:          https://img.shields.io/crates/v/primal-sieve
+[primal-crate-primal-sieve-crate-primes]:           https://docs.rs/primal-sieve/0.2/primal_sieve/struct.Primes.html
+[primal-crate-primal-sieve-crate-sieve]:            https://docs.rs/primal-sieve/0.2/primal_sieve/struct.Sieve.html
+[primal-crate-primal-sieve-crate-sieve-primes]:     https://docs.rs/primal-sieve/0.2/primal_sieve/struct.SievePrimes.html
+[primal-crate-primal-sieve-crate-streaming-sieve]:  https://docs.rs/primal-sieve/0.2/primal_sieve/struct.StreamingSieve.html
+
 ##### [`indexmap` v1.3.0][indexmap-crate-current] ([docs][indexmap-crate-docs]) (<a id="indexmap" href="#indexmap">anchor</a>)
 
 [![badge][indexmap-crate-badge-v]][indexmap-crate-latest]
