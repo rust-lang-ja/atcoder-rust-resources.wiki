@@ -191,6 +191,12 @@ Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `{
 
 - 2019-11-13+09:00現在Rust Playgroundで使用可能
 
+###### Requirements
+
+`num-traits`をre-exportしているわけではなく`"num_traits"`というextern crate nameでアクセスできることを期待している。
+
+[rust-num/num-derive#34][num-derive-crate-issue-34], [rust-num/num-derive#35][num-derive-crate-pull-35]
+
 ###### Details
 
 基本的なNum系トレイトを自動実装できるようになる。Rustでは実質的に同じ型の値を持つ型であっても型システム上で区別するために新しい構造体を作る、いわゆるNewTypeパターンが広く利用されている (例:グラフ構造の頂点番号と重みに専用の`Index`型や`Weight`型を用意する) 。この型への演算子を中身の整数同士の演算として定義するのはひたすらに面倒な作業だが、これを次のように自動実装させることができる。
@@ -233,6 +239,9 @@ fn main() {
 [num-derive-crate-badge-d]:           https://img.shields.io/crates/d/num-derive
 [num-derive-crate-badge-stars]:       https://img.shields.io/github/stars/rust-num/num-derive?style=social
 [num-derive-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-num/num-derive?style=social
+
+[num-derive-crate-issue-34]: https://github.com/rust-num/num-derive/issues/34
+[num-derive-crate-pull-35]:  https://github.com/rust-num/num-derive/pull/35
 
 ##### [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs]) (<a id="ndarray" href="#ndarray">anchor</a>)
 
