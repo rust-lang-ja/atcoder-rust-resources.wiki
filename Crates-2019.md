@@ -2019,7 +2019,7 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 [![badge][unchecked-index-crate-badge-stars]][unchecked-index-crate-stars]
 [![badge][unchecked-index-crate-badge-open-issues]][unchecked-index-crate-open-issues]
 
-release build時に境界チェックをスキップ
+release build時のみ境界チェックをスキップするnewtype
 
 ###### How popular
 
@@ -2027,8 +2027,8 @@ release build時に境界チェックをスキップ
 
 ###### Details
 
-release build時に[`Index`][unchecked-index-crate-index]と[`IndexMut`][unchecked-index-crate-index-mut]に対して境界チェックをスキップするnewtype [`UncheckedIndex<_>`][unchecked-index-crate-unchecked-index]を提供する。
-またdebug modeでも明示的にスキップしたりrelease modeでも境界内かどうかassertするメソッドも提供する。
+release build時のみ[`Index`][unchecked-index-crate-index]と[`IndexMut`][unchecked-index-crate-index-mut]に対して境界チェックをスキップするnewtype [`UncheckedIndex<_>`][unchecked-index-crate-unchecked-index]を提供する。
+またrelease modeでも境界内かどうかassertするメソッド[`CheckIndex::assert_indexable_with`][unchecked-index-crate-check-index-assert-indexable-with]も提供する。
 
 当然[unsafe][unchecked-index-carte-nomicon]である。
 unsafeなのはコンストラクタのみだが[`UncheckedIndex<_>`が見える場所全体を`unsafe` blockで囲むべきである][unchecked-index-crate-unchecked-index-safety]。
@@ -2044,12 +2044,38 @@ unsafeなのはコンストラクタのみだが[`UncheckedIndex<_>`が見える
 [unchecked-index-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/unchecked-index?style=social
 [unchecked-index-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/unchecked-index?style=social
 
-[unchecked-index-crate-bluss]:                  https://github.com/bluss
-[unchecked-index-crate-index]:                  https://doc.rust-lang.org/stable/std/ops/trait.Index.html
-[unchecked-index-crate-index-mut]:              https://doc.rust-lang.org/stable/std/ops/trait.IndexMut.html
-[unchecked-index-crate-unchecked-index]:        https://docs.rs/unchecked-index/0.2/unchecked_index/struct.UncheckedIndex.html
-[unchecked-index-carte-nomicon]:                https://doc.rust-lang.org/nomicon/meet-safe-and-unsafe.html
-[unchecked-index-crate-unchecked-index-safety]: https://docs.rs/unchecked-index/0.2/unchecked_index/fn.unchecked_index.html#safety
+[unchecked-index-crate-bluss]:                             https://github.com/bluss
+[unchecked-index-crate-index]:                             https://doc.rust-lang.org/stable/std/ops/trait.Index.html
+[unchecked-index-crate-index-mut]:                         https://doc.rust-lang.org/stable/std/ops/trait.IndexMut.html
+[unchecked-index-crate-unchecked-index]:                   https://docs.rs/unchecked-index/0.2/unchecked_index/struct.UncheckedIndex.html
+[unchecked-index-crate-check-index-assert-indexable-with]: https://docs.rs/unchecked-index/0.2/unchecked_index/trait.CheckIndex.html
+[unchecked-index-carte-nomicon]:                           https://doc.rust-lang.org/nomicon/meet-safe-and-unsafe.html
+[unchecked-index-crate-unchecked-index-safety]:            https://docs.rs/unchecked-index/0.2/unchecked_index/fn.unchecked_index.html#safety
+
+###### Examples
+
+Before:
+
+```rust
+let mut xs = [0];
+unsafe {
+    *xs.get_unchecked_mut(0) += 1;
+    assert_eq!(*xs.get_unchecked(0), 1);
+}
+```
+
+After:
+
+```rust
+// こちらはdebug build時には境界チェックが行なわれる。
+
+let mut xs = [0];
+unsafe {
+    let mut xs = unchecked_index::unchecked_index(&mut xs);
+    xs[0] += 1;
+    assert_eq!(xs[0], 1);
+}
+```
 
 ##### [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs]) (<a id="jemallocator" href="#jemallocator">anchor</a>)
 
