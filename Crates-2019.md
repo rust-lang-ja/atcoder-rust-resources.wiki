@@ -1376,13 +1376,21 @@ AtCoderにおいてはこれは問題にならないと考えられるため、`
 
 - 2019-11-12+09:00現在Rust Playgroundで使用可能
 - [@bluss][fixedbitset-crate-bluss]氏が管理している
-- [だいぶ昔`std::collections::BitSet`というのが提案、実装されていたが却下されていたらしい][fixedbitset-crate-stackoverflow]。
 
 ###### Details
 
-[`bit-set`][fixedbitset-crate-bit-set-crate]というクレートの後継。
-(こちらもPlaygroundで使用可能)
-C++の`std::bitset`というよりは[`boost::dynamic_bitset`][fixedbitset-crate-dynamic-bitset]。
+[`FixedBitSet`][fixedbitset-crate-fixed-bit-set]を提供する。
+
+C++の`std::bitset`というよりは[`boost::dynamic_bitset`][fixedbitset-crate-boost-dynamic-bitset]。
+
+[だいぶ昔`std::collections::BitSet`というのが提案、実装されていたが却下されていたらしい][fixedbitset-crate-stackoverflow]。
+その後(TODO: 後?)[`bit-set`][fixedbitset-crate-bit-set-crate]というクレートが登場し、`fixedbitset`はこれの後継。
+(forkではない)
+`bit-set`は今はdeprecatedだがPlayroundで使用できる。
+
+さらに同様なクレートとして[`bit-vec`][fixedbitset-crate-bit-vec-crate], [`bitvec`][fixedbitset-crate-bitvec-crate]があり、`bit-vec`もPlaygroundで利用できる。
+
+TODO: `bit-vec`, `bitvec`との違い
 
 [fixedbitset-crate-docs]: https://docs.rs/fixedbitset/0.2.0/fixedbitset
 [fixedbitset-crate-current]: https://crates.io/crates/fixedbitset/0.2.0
@@ -1395,10 +1403,13 @@ C++の`std::bitset`というよりは[`boost::dynamic_bitset`][fixedbitset-crate
 [fixedbitset-crate-badge-stars]: https://img.shields.io/github/stars/bluss/fixedbitset?style=social
 [fixedbitset-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/fixedbitset?style=social
 
-[fixedbitset-crate-bluss]:          https://github.com/bluss
-[fixedbitset-crate-stackoverflow]:  https://stackoverflow.com/questions/47853504/how-do-i-use-stdcollectionsbitset-in-stable-rust
-[fixedbitset-crate-bit-set-crate]:  https://crates.io/crates/bit-set
-[fixedbitset-crate-dynamic-bitset]: https://www.boost.org/doc/libs/1_71_0/libs/dynamic_bitset/dynamic_bitset.html
+[fixedbitset-crate-bluss]:                https://github.com/bluss
+[fixedbitset-crate-fixed-bit-set]:        https://docs.rs/fixedbitset/0.2/fixedbitset/struct.FixedBitSet.html
+[fixedbitset-crate-boost-dynamic-bitset]: https://www.boost.org/doc/libs/1_71_0/libs/dynamic_bitset/dynamic_bitset.html
+[fixedbitset-crate-stackoverflow]:        https://stackoverflow.com/questions/47853504/how-do-i-use-stdcollectionsbitset-in-stable-rust
+[fixedbitset-crate-bit-set-crate]:        https://crates.io/crates/bit-set
+[fixedbitset-crate-bit-vec-crate]:        https://crates.io/crates/bit-vec
+[fixedbitset-crate-bitvec-crate]:         https://crates.io/crates/bitvec
 
 ##### [`bitset-fixed` v0.1.0][bitset-fixed-crate-current] ([docs][bitset-fixed-crate-docs]) (<a id="bitset-fixed" href="#bitset-fixed">anchor</a>)
 
