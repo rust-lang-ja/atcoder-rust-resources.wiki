@@ -1928,6 +1928,46 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 [smallvec-crate-arrayvec-crate]:      https://crates.io/crates/arrayvec
 [smallvec-crate-boost-static-vector]: https://www.boost.org/doc/libs/1_71_0/doc/html/boost/container/static_vector.html
 
+##### [`unchecked-index` v0.2.2][unchecked-index-crate-current] ([docs][unchecked-index-crate-docs]) (<a id="unchecked-index" href="#unchecked-index">anchor</a>)
+
+[![badge][unchecked-index-crate-badge-v]][unchecked-index-crate-latest]
+[![badge][unchecked-index-crate-badge-l]][unchecked-index-crate-latest]
+[![badge][unchecked-index-crate-badge-d]][unchecked-index-crate-latest]
+[![badge][unchecked-index-crate-badge-stars]][unchecked-index-crate-stars]
+[![badge][unchecked-index-crate-badge-open-issues]][unchecked-index-crate-open-issues]
+
+release build時に境界チェックをスキップ
+
+###### How popular
+
+- [@bluss][unchecked-index-crate-bluss]氏が管理している
+
+###### Details
+
+release build時に[`Index`][unchecked-index-crate-index]と[`IndexMut`][unchecked-index-crate-index-mut]に対して境界チェックをスキップするnewtype [`UncheckedIndex<_>`][unchecked-index-crate-unchecked-index]を提供する。
+またdebug modeでも明示的にスキップしたりrelease modeでも境界内かどうかassertするメソッドも提供する。
+
+当然[unsafe][unchecked-index-carte-nomicon]である。
+unsafeなのはコンストラクタのみだが[`UncheckedIndex<_>`が見える場所全体を`unsafe` blockで囲むべきである][unchecked-index-crate-unchecked-index-safety]。
+
+[unchecked-index-crate-docs]:              https://docs.rs/unchecked-index/0.2.2/unchecked-index
+[unchecked-index-crate-current]:           https://crates.io/crates/unchecked-index/0.2.2
+[unchecked-index-crate-latest]:            https://crates.io/crates/unchecked-index
+[unchecked-index-crate-stars]:             https://github.com/bluss/unchecked-index/stargazers
+[unchecked-index-crate-open-issues]:       https://github.com/bluss/unchecked-index/issues
+[unchecked-index-crate-badge-v]:           https://img.shields.io/crates/v/unchecked-index?label=latest
+[unchecked-index-crate-badge-l]:           https://img.shields.io/crates/l/unchecked-index
+[unchecked-index-crate-badge-d]:           https://img.shields.io/crates/d/unchecked-index
+[unchecked-index-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/unchecked-index?style=social
+[unchecked-index-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/unchecked-index?style=social
+
+[unchecked-index-crate-bluss]:                  https://github.com/bluss
+[unchecked-index-crate-index]:                  https://doc.rust-lang.org/stable/std/ops/trait.Index.html
+[unchecked-index-crate-index-mut]:              https://doc.rust-lang.org/stable/std/ops/trait.IndexMut.html
+[unchecked-index-crate-unchecked-index]:        https://docs.rs/unchecked-index/0.2/unchecked_index/struct.UncheckedIndex.html
+[unchecked-index-carte-nomicon]:                https://doc.rust-lang.org/nomicon/meet-safe-and-unsafe.html
+[unchecked-index-crate-unchecked-index-safety]: https://docs.rs/unchecked-index/0.2/unchecked_index/fn.unchecked_index.html#safety
+
 ##### [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs]) (<a id="jemallocator" href="#jemallocator">anchor</a>)
 
 [![badge][jemallocator-crate-badge-v]][jemallocator-crate-latest]
