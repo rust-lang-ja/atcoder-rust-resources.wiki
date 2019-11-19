@@ -1096,15 +1096,38 @@ TODO
 
 ###### Details
 
-[`defmac!`][defmac-crate-defmac]を提供する。
+マクロを生み出すマクロ[`defmac!`][defmac-crate-defmac]を提供する。
 
-`$macro_name $($pat),* => $expr`という形式で書く。
-
-"lambda-like"というのに意味はあまりなく、利点は[rustfmt][defmac-crate-rustfmt]下で最低5行を要する`macro_rules`を1行で記述して視覚ノイズを小さくすることが可能なことである。
+`defmac!($macro_name $($pat),* => $expr);`という形式で書く。
+このマクロにより[rustfmt][defmac-crate-rustfmt]下で最低5行を要する`macro_rules`を1行で記述し、視覚ノイズを小さくすることが可能になる。
 
 Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book]closureはその対象を専有できる必要があるが`macro_rules`を使った場合はそうではないため、closureの代用としてよく使われる。
 
-TODO: 具体的なコード
+###### Examples
+
+Before:
+
+```rust
+let mut st = 0;
+macro_rules! incr {
+    () => {
+        st += 1;
+    };
+}
+incr!();
+assert_eq!(st, 1);
+```
+
+After:
+
+```rust
+use defmac::defmac;
+
+let mut st = 0;
+defmac!(incr => st += 1);
+incr!();
+assert_eq!(st, 1);
+```
 
 [defmac-crate-docs]:              https://docs.rs/defmac/0.2.1/defmac
 [defmac-crate-current]:           https://crates.io/crates/defmac/0.2.1
