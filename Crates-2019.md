@@ -1086,31 +1086,29 @@ TODO
 
 ###### Examples
 
-Before:
+```diff
++use itertools_num::ItertoolsNum as _;
++
+ static XS: &[u32] = &[1, 2, 3];
+-let cumsum = XS
+-    .iter()
+-    .cloned()
+-    .scan(0, |sum, x| {
+-        *sum += x;
+-        Some(*sum)
+-    })
+-    .collect::<Vec<_>>();
++let cumsum = XS.iter().cloned().cumsum().collect::<Vec<u32>>();
+ assert_eq!(cumsum, &[1, 3, 6]);
 
-```rust
-static A: &[u32] = &[1, 2, 3];
-
-let cumsum = A
-    .iter()
-    .cloned()
-    .scan(0, |sum, x| {
-        *sum += x;
-        Some(*sum)
-    })
-    .collect::<Vec<_>>();
-assert_eq!(cumsum, &[1, 3, 6]);
-```
-
-After:
-
-```rust
-use itertools_num::ItertoolsNum as _;
-
-static A: &[u32] = &[1, 2, 3];
-
-let cumsum = A.iter().cloned().cumsum::<u32>().collect::<Vec<_>>();
-assert_eq!(cumsum, &[1, 3, 6]);
+ const START: f64 = 0.0;
+ const END: f64 = 1.0;
+ const STEP: usize = 5;
+-let linspace = (0..STEP)
+-    .map(|i| START + (END - START) * (i as f64) / ((STEP - 1) as f64))
+-    .collect::<Vec<_>>();
++let linspace = itertools_num::linspace(START, END, STEP).collect::<Vec<_>>();
+ assert_eq!(linspace, &[0.0, 0.25, 0.5, 0.75, 1.0]);
 ```
 
 [itertools-num-crate-docs]:              https://docs.rs/itertools-num/0.1.3/itertools-num
