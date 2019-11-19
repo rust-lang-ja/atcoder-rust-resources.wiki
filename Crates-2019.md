@@ -1322,6 +1322,38 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 [derive-new-crate-badge-stars]:       https://img.shields.io/github/stars/nrc/derive-new?style=social
 [derive-new-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/nrc/derive-new?style=social
 
+##### [`derive_builder` v0.9.0][derive-builder-crate-current] ([docs][derive-builder-crate-docs]) (<a id="derive-builder" href="#derive-builder">anchor</a>)
+
+[![badge][derive-builder-crate-badge-v]][derive-builder-crate-latest]
+[![badge][derive-builder-crate-badge-l]][derive-builder-crate-latest]
+[![badge][derive-builder-crate-badge-d]][derive-builder-crate-latest]
+[![badge][derive-builder-crate-badge-stars]][derive-builder-crate-stars]
+[![badge][derive-builder-crate-badge-open-issues]][derive-builder-crate-open-issues]
+
+builder pattern用のderive macro
+
+###### How popular
+
+-
+
+###### Details
+
+`Builder` derive macroを提供する。
+
+Rustではいくつかの理由(TODO)でbuilder patternがよく用いられる。
+このマクロはbuilder pattern用のボイラープレートを生成する。
+
+[derive-builder-crate-docs]:              https://docs.rs/derive_builder/0.9.0/derive_builder
+[derive-builder-crate-current]:           https://crates.io/crates/derive_builder/0.9.0
+[derive-builder-crate-latest]:            https://crates.io/crates/derive_builder
+[derive-builder-crate-stars]:             https://github.com/colin-kiegel/rust-derive-builder/stargazers
+[derive-builder-crate-open-issues]:       https://github.com/colin-kiegel/rust-derive-builder/issues
+[derive-builder-crate-badge-v]:           https://img.shields.io/crates/v/derive_builder?label=latest
+[derive-builder-crate-badge-l]:           https://img.shields.io/crates/l/derive_builder
+[derive-builder-crate-badge-d]:           https://img.shields.io/crates/d/derive_builder
+[derive-builder-crate-badge-stars]:       https://img.shields.io/github/stars/colin-kiegel/rust-derive-builder?style=social
+[derive-builder-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/colin-kiegel/rust-derive-builder?style=social
+
 ##### [`either` v1.5.3][either-crate-current] ([docs][either-crate-docs]) (<a id="either" href="#either">anchor</a>)
 
 [![badge][either-crate-badge-v]][either-crate-latest]
