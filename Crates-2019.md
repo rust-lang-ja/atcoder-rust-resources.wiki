@@ -1189,28 +1189,18 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book]closureはその対�
 
 ###### Examples
 
-Before:
-
-```rust
-let mut st = 0;
-macro_rules! incr {
-    () => {
-        st += 1;
-    };
-}
-incr!();
-assert_eq!(st, 1);
-```
-
-After:
-
-```rust
-use defmac::defmac;
-
-let mut st = 0;
-defmac!(incr => st += 1);
-incr!();
-assert_eq!(st, 1);
+```diff
++use defmac::defmac;
++
+ let mut st = 0;
+-macro_rules! incr {
+-    () => {
+-        st += 1;
+-    };
+-}
++defmac!(incr => st += 1);
+ incr!();
+ assert_eq!(st, 1);
 ```
 
 [defmac-crate-docs]:              https://docs.rs/defmac/0.2.1/defmac
