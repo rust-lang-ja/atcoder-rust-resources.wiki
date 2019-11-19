@@ -831,7 +831,7 @@ Rustの比較演算子用のインターフェイスには[`Eq`][ordered-float-c
 
 何故このような区分があるのかというと浮動点小数のためである。
 `f32`, `f64`は`PartialEq`, `PartialOrd`であるが`Eq`, `Ord`ではない。
-というのもIEEE 754においてはとある値のせいで`==`の反射律すら期待してはならないからである。
+というのもIEEE 754においては`==`の反射律すら期待してはならないからである。
 他の言語においても配列のソートや順序を使うデータ構造の構築に`NaN`を混ぜるとその結果は保証されない。
 [C++に至っては鼻から悪魔が出てくる][ordered-float-crate-qnighys-blog]。
 
@@ -844,17 +844,73 @@ let mut xs = vec![2.0, 1.0, 0.0];
 xs.sort_by(|a, b| a.partial_cmp(b).unwrap());
 ```
 
-これが[`BTreeMap`][ordered-float-b-tree-map]等のデータ構造になるとこうはいかない。
-`f32`/`f64`をラップするnewtypeが必要になる。
+これが[`BTreeMap`][ordered-float-b-tree-map]や[`BinaryHeap`][ordered-float-binary-heap]等のデータ構造になるとこうはいかない。
+`f64`に対するnewtypeが必要になる。
 
 `ordered-float`は[`NotNan`][ordered-float-not-nan]と[`OrderedFloat`][ordered-float-ordered-float]を提供する。
 これらは普通に四則演算したりprintできる。
-(自分でやるとただラップするだけでも結構しんどい)
+自分でやるとただラップするだけでも結構しんどい。
+そして本提案リストにある[`num-derive`](#num-derive)や[`derive_more`](#derive-more)はカスタマイズができないので助けにならない。
+
 `NotNan`は中身として`NaN`を拒否する。
 四則演算の結果`NaN`になったのなら整数型と同様にpanicする。
 ただしこちらはrelease buildでもチェックされる。
+
 `OrderedFloat`は`NaN`を許容するがそれを『最大の値であり、自身と等しい』としている。
 ただこれはIEEE 754の要請に適合する浮動点小数と言えなくなる。
+
+###### Examples
+
+Before:
+
+```rust
+use std::cmp;
+use std::collections::BTreeSet;
+
+#[derive(PartialEq, PartialOrd)]
+struct RoughOrd(f64);
+
+// The inner value cannot be `NaN`... probably!
+impl Eq for RoughOrd {}
+
+impl Ord for RoughOrd {
+    fn cmp(&self, rhs: &Self) -> cmp::Ordering {
+        self.partial_cmp(rhs).unwrap()
+    }
+}
+
+let mut set = BTreeSet::new();
+set.insert(RoughOrd(10.0 + 1.1));
+set.insert(RoughOrd(20.0 + 2.2));
+set.insert(RoughOrd(30.0 + 3.3));
+
+assert_eq!(
+    set.iter().map(|RoughOrd(x)| *x).collect::<Vec<_>>(),
+    &[11.1, 22.2, 33.3],
+);
+```
+
+After:
+
+```rust
+use ordered_float::NotNan;
+
+use std::collections::BTreeSet;
+
+let mut set = BTreeSet::new();
+set.insert(NotNan::new(10.0).unwrap() + 1.1); // 実際には入力からの`from_str`でコンストラクトされるだろう。
+set.insert(NotNan::new(30.0).unwrap() + 3.3);
+set.insert(NotNan::new(20.0).unwrap() + 2.2);
+
+assert_eq!(
+    set.iter().cloned().collect::<Vec<_>>(),
+    &[
+        NotNan::new(11.1).unwrap(),
+        NotNan::new(22.2).unwrap(),
+        NotNan::new(33.3).unwrap(),
+    ],
+);
+```
 
 [ordered-float-crate-docs]: https://docs.rs/ordered-float/1.0.2/ordered_float
 [ordered-float-crate-current]: https://crates.io/crates/ordered-float/1.0.2
@@ -867,14 +923,15 @@ xs.sort_by(|a, b| a.partial_cmp(b).unwrap());
 [ordered-float-crate-badge-stars]: https://img.shields.io/github/stars/reem/rust-ordered-float?style=social
 [ordered-float-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/reem/rust-ordered-float?style=social
 
-[ordered-float-not-nan]: https://docs.rs/ordered-float/1/ordered_float/struct.NotNan.html
-[ordered-float-ordered-float]: https://docs.rs/ordered-float/1/ordered_float/struct.OrderedFloat.html
-[ordered-float-crate-partial-eq]: https://doc.rust-lang.org/stable/std/cmp/trait.PartialEq.html
-[ordered-float-crate-partial-ord]: https://doc.rust-lang.org/stable/std/cmp/trait.PartialOrd.html
-[ordered-float-crate-eq]: https://doc.rust-lang.org/stable/std/cmp/trait.Eq.html
-[ordered-float-crate-ord]: https://doc.rust-lang.org/stable/std/cmp/trait.Ord.html
+[ordered-float-not-nan]:            https://docs.rs/ordered-float/1/ordered_float/struct.NotNan.html
+[ordered-float-ordered-float]:      https://docs.rs/ordered-float/1/ordered_float/struct.OrderedFloat.html
+[ordered-float-crate-partial-eq]:   https://doc.rust-lang.org/stable/std/cmp/trait.PartialEq.html
+[ordered-float-crate-partial-ord]:  https://doc.rust-lang.org/stable/std/cmp/trait.PartialOrd.html
+[ordered-float-crate-eq]:           https://doc.rust-lang.org/stable/std/cmp/trait.Eq.html
+[ordered-float-crate-ord]:          https://doc.rust-lang.org/stable/std/cmp/trait.Ord.html
 [ordered-float-crate-qnighys-blog]: https://qnighy.hatenablog.com/entry/20100715/1279160054
-[ordered-float-b-tree-map]: https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html
+[ordered-float-b-tree-map]:         https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html
+[ordered-float-binary-heap]:        https://doc.rust-lang.org/stable/std/collections/struct.BinaryHeap.html
 
 ##### [`ascii` v1.0.0][ascii-crate-current] ([docs][ascii-crate-docs]) (<a id="ascii" href="#ascii">anchor</a>)
 
