@@ -383,7 +383,7 @@ RNG疑似乱数
 
 - `rand_distr` v0.2.2
 - `rand_chacha` v0.2.1
-- `rand_pcg` v0.2.0
+- `rand_pcg` v0.2.1
 - `small_rng` featureが必要（[Slackでのコメント][rand-crate-slack-small-ring]）
 
 ###### Details
@@ -460,7 +460,7 @@ RNG疑似乱数
 [petgraph-crate-csr]:          https://docs.rs/petgraph/0.4/petgraph/csr/struct.Csr.html
 [petgraph-crate-union-find]:   https://docs.rs/petgraph/0.4/petgraph/unionfind/struct.UnionFind.html
 
-##### [`euclid` v0.20.3][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
+##### [`euclid` v0.20.4][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
 
 [![badge][euclid-crate-badge-v]][euclid-crate-latest]
 [![badge][euclid-crate-badge-l]][euclid-crate-latest]
@@ -478,8 +478,8 @@ RNG疑似乱数
 
 TODO
 
-[euclid-crate-docs]:              https://docs.rs/euclid/0.20.3/euclid
-[euclid-crate-current]:           https://crates.io/crates/euclid/0.20.3
+[euclid-crate-docs]:              https://docs.rs/euclid/0.20.4/euclid
+[euclid-crate-current]:           https://crates.io/crates/euclid/0.20.4
 [euclid-crate-latest]:            https://crates.io/crates/euclid
 [euclid-crate-stars]:             https://github.com/servo/euclid/stargazers
 [euclid-crate-open-issues]:       https://github.com/servo/euclid/issues
@@ -1400,7 +1400,7 @@ let map = hashmap!(
 [maplit-crate-rfcs]:         https://github.com/rust-lang/rfcs/issues/542
 [maplit-crate-convert-args]: https://docs.rs/maplit/1/maplit/macro.convert_args.html
 
-##### [`derive_more` v0.99.1][derive-more-crate-current] ([docs][derive-more-crate-docs]) (<a id="derive-more" href="#derive-more">anchor</a>)
+##### [`derive_more` v0.99.2][derive-more-crate-current] ([docs][derive-more-crate-docs]) (<a id="derive-more" href="#derive-more">anchor</a>)
 
 [![badge][derive-more-crate-badge-v]][derive-more-crate-latest]
 [![badge][derive-more-crate-badge-l]][derive-more-crate-latest]
@@ -1422,8 +1422,8 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 バージョンが0.15から0.99に飛んでいるがこれはAPIにbreaking changeを入れる予定はもう無いがdependencyに0未満のものが含まれているからだと思われる。
 (TODO: この慣習どこ由来?)
 
-[derive-more-crate-docs]:              https://docs.rs/derive_more/0.99.1/derive_more
-[derive-more-crate-current]:           https://crates.io/crates/derive_more/0.99.1
+[derive-more-crate-docs]:              https://docs.rs/derive_more/0.99.2/derive_more
+[derive-more-crate-current]:           https://crates.io/crates/derive_more/0.99.2
 [derive-more-crate-latest]:            https://crates.io/crates/derive_more
 [derive-more-crate-stars]:             https://github.com/JelteF/derive_more/stargazers
 [derive-more-crate-open-issues]:       https://github.com/JelteF/derive_more/issues
@@ -1524,7 +1524,7 @@ Rustではいくつかの理由(TODO)でbuilder patternがよく用いられる�
 [either-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/either?style=social
 [either-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/either?style=social
 
-##### [`im-rc` v13.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
+##### [`im-rc` v14.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
 
 [![badge][im-rc-crate-badge-v]][im-rc-crate-latest]
 [![badge][im-rc-crate-badge-l]][im-rc-crate-latest]
@@ -1548,8 +1548,8 @@ Rustではいくつかの理由(TODO)でbuilder patternがよく用いられる�
 AtCoderにおいてはこれは問題にならないと考えられるため、`im`の方は提案から外してある。
 得られる恩恵は"20-25% increase in general performance"だそう。
 
-[im-rc-crate-docs]: https://docs.rs/im-rc/13.0.0/im_rc
-[im-rc-crate-current]: https://crates.io/crates/im-rc/13.0.0
+[im-rc-crate-docs]: https://docs.rs/im-rc/14.0.0/im_rc
+[im-rc-crate-current]: https://crates.io/crates/im-rc/14.0.0
 [im-rc-crate-latest]: https://crates.io/crates/im-rc
 [im-rc-crate-stars]: https://github.com/bodil/im-rs/stargazers
 [im-rc-crate-open-issues]: https://github.com/bodil/im-rs/issues
