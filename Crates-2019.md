@@ -1173,7 +1173,16 @@ TODO: 具体的なコード
 
 ###### Details
 
-これが
+[`if_chain!`][if-chain-crate-if-chain]を提供する。
+
+100行に満たないシンプルな`macro_rules`だが以外と使いどころが多く、長い間使われ続けている。
+`else`節が必要無くともインデントを2段までに抑える効果がある。
+
+難点としてはRustの構文としては不正なため、現在の[`rustfmt`][if-chain-crate-rustfmt]だとフォーマットの対象にならないことである。
+
+###### Examples
+
+Before:
 
 ```rust
 // docsの例
@@ -1188,7 +1197,7 @@ if let Some(y) = x {
 }
 ```
 
-こう書ける。
+After:
 
 ```rust
 // 〃
@@ -1203,11 +1212,6 @@ if_chain! {
 }
 ```
 
-100行に満たないシンプルな`macro_rules`だが以外と使いどころが多く、長い間使われ続けている。
-`else`節が必要無くともインデントを2段までに抑える効果がある。
-
-難点としてはRustの構文としては不正なため、現在の[`rustfmt`][if-chain-crate-rustfmt]だとフォーマットの対象にならないことである。
-
 [if-chain-crate-docs]:              https://docs.rs/if_chain/1.0.0/if_chain
 [if-chain-crate-current]:           https://crates.io/crates/if_chain/1.0.0
 [if-chain-crate-latest]:            https://crates.io/crates/if_chain
@@ -1219,7 +1223,8 @@ if_chain! {
 [if-chain-crate-badge-stars]:       https://img.shields.io/github/stars/lambda-fairy/if_chain?style=social
 [if-chain-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/lambda-fairy/if_chain?style=social
 
-[if-chain-crate-rustfmt]: https://github.com/rust-lang/rustfmt
+[if-chain-crate-if-chain]: https://docs.rs/if_chain/1.0.0/if_chain/macro.if_chain.html
+[if-chain-crate-rustfmt]:  https://github.com/rust-lang/rustfmt
 
 ##### [`maplit` v1.0.2][maplit-crate-current] ([docs][maplit-crate-docs]) (<a id="maplit" href="#maplit">anchor</a>)
 
