@@ -1025,7 +1025,36 @@ TODO
 
 ###### Details
 
-[`ItertoolsNum::cumsum`][itertools-num-crate-itertools-num-cumsum], [`linspace`][itertools-num-crate-linspace]を提供する。
+[`ItertoolsNum::cumsum`][itertools-num-crate-itertools-num-cumsum], [`linspace`][itertools-num-crate-linspace]の2つを提供する。これだけ。
+
+###### Examples
+
+Before:
+
+```rust
+static A: &[u32] = &[1, 2, 3];
+
+let cumsum = A
+    .iter()
+    .cloned()
+    .scan(0, |sum, x| {
+        *sum += x;
+        Some(*sum)
+    })
+    .collect::<Vec<_>>();
+assert_eq!(cumsum, &[1, 3, 6]);
+```
+
+After:
+
+```rust
+use itertools_num::ItertoolsNum as _;
+
+static A: &[u32] = &[1, 2, 3];
+
+let cumsum = A.iter().cloned().cumsum::<u32>().collect::<Vec<_>>();
+assert_eq!(cumsum, &[1, 3, 6]);
+```
 
 [itertools-num-crate-docs]:              https://docs.rs/itertools-num/0.1.3/itertools-num
 [itertools-num-crate-current]:           https://crates.io/crates/itertools-num/0.1.3
