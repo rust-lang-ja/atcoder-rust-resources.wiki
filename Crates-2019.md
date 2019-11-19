@@ -1080,6 +1080,48 @@ TODO
 [take-mut-crate-take-or-recover]:    https://docs.rs/take_mut/0.2/take_mut/fn.take_or_recover.html
 [take-mut-crate-qnighys-hatenablog]: https://qnighy.hatenablog.com/entry/2018/02/18/223000
 
+##### [`defmac` v0.2.1][defmac-crate-current] ([docs][defmac-crate-docs]) (<a id="defmac" href="#defmac">anchor</a>)
+
+[![badge][defmac-crate-badge-v]][defmac-crate-latest]
+[![badge][defmac-crate-badge-l]][defmac-crate-latest]
+[![badge][defmac-crate-badge-d]][defmac-crate-latest]
+[![badge][defmac-crate-badge-stars]][defmac-crate-stars]
+[![badge][defmac-crate-badge-open-issues]][defmac-crate-open-issues]
+
+1行で書ける`macro_rules`
+
+###### How popular
+
+- [@bluss][defmac-crate-bluss]氏が管理している
+
+###### Details
+
+[`defmac!`][defmac-crate-defmac]を提供する。
+
+`$macro_name $($pat),* => $expr`という形式で書く。
+
+"lambda-like"というのに意味はあまりなく、利点は[rustfmt][defmac-crate-rustfmt]下で最低5行を要する`macro_rules`を1行で記述して視覚ノイズを小さくすることが可能なことである。
+
+Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book]closureはその対象を専有できる必要があるが`macro_rules`を使った場合はそうではないため、closureの代用としてよく使われる。
+
+TODO: 具体的なコード
+
+[defmac-crate-docs]:              https://docs.rs/defmac/0.2.1/defmac
+[defmac-crate-current]:           https://crates.io/crates/defmac/0.2.1
+[defmac-crate-latest]:            https://crates.io/crates/defmac
+[defmac-crate-stars]:             https://github.com/bluss/defmac/stargazers
+[defmac-crate-open-issues]:       https://github.com/bluss/defmac/issues
+[defmac-crate-badge-v]:           https://img.shields.io/crates/v/defmac?label=latest
+[defmac-crate-badge-l]:           https://img.shields.io/crates/l/defmac
+[defmac-crate-badge-d]:           https://img.shields.io/crates/d/defmac
+[defmac-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/defmac?style=social
+[defmac-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/defmac?style=social
+
+[defmac-crate-bluss]:     https://github.com/bluss
+[defmac-crate-defmac]:    https://docs.rs/defmac/0.2/defmac/macro.defmac.html
+[defmac-crate-rustfmt]:   https://github.com/rust-lang/rustfmt
+[defmac-crate-rust-book]: https://doc.rust-lang.org/book/ch13-01-closures.html#capturing-the-environment-with-closures
+
 ##### [`mac` v0.1.1][mac-crate-current] ([docs][mac-crate-docs]) (<a id="mac" href="#mac">anchor</a>)
 
 [![badge][mac-crate-badge-v]][mac-crate-latest]
