@@ -1234,21 +1234,47 @@ if_chain! {
 [![badge][maplit-crate-badge-stars]][maplit-crate-stars]
 [![badge][maplit-crate-badge-open-issues]][maplit-crate-open-issues]
 
-`std::collections::{BTreeMap, BTreeSet, HashMap, HashSet}`用のマクロ
+`BTreeMap`, `BTreeSet`, `HashMap`, `HashSet`用のマクロ
 
 ###### How popular
 
-- [RFCsにこんな提案がある。pre 1.0時代からあって現在もcloseされていない。もしかしたら標準ライブラリに入るかもしれない][maplit-crate-rfcs]
 - [@bluss][maplit-crate-bluss]氏が管理している
 
 ###### Details
 
-`Vec<_>`には`vec![a, b, c]`のように構成できるが上記の4つにはそのようなものは無い。
+`Vec<_>`には`vec![a, b, c]`のように構成できるが`std`は現在上記の4つに対してそのようなコンストラクタを提供していない。
 このクレートは`vec!`に似た`btreemap!`, `btreeset!`, `hashmap!`, `hashset!`を提供する。
 
 かなりポピュラーなクレートであり、コレクションっぽいデータ構造を提供するクレートは大抵これに似た形式のmacroを用意している。
+また[RFCsにこんな提案がある][maplit-crate-rfcs]。
+pre 1.0時代からあって現在もcloseされていない。もしかしたら標準ライブラリに似たようなのが入るかもしれない。
 
 各key, valueを指定の関数に通す[`convert_args!`][maplit-crate-convert-args]も地味に便利。
+
+###### Examples
+
+Before:
+
+```rust
+use std::collections::HashMap;
+
+let mut map = HashMap::new();
+map.insert("foo", 10);
+map.insert("bar", 20);
+map.insert("baz", 30);
+```
+
+After:
+
+```rust
+use maplit::hashmap;
+
+let map = hashmap!(
+    "foo" => 10,
+    "bar" => 20,
+    "baz" => 30,
+);
+```
 
 [maplit-crate-docs]:              https://docs.rs/maplit/1.0.2/maplit
 [maplit-crate-current]:           https://crates.io/crates/maplit/1.0.2
@@ -1261,8 +1287,8 @@ if_chain! {
 [maplit-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/maplit?style=social
 [maplit-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/maplit?style=social
 
-[maplit-crate-rfcs]:         https://github.com/rust-lang/rfcs/issues/542
 [maplit-crate-bluss]:        https://github.com/bluss
+[maplit-crate-rfcs]:         https://github.com/rust-lang/rfcs/issues/542
 [maplit-crate-convert-args]: https://docs.rs/maplit/1/maplit/macro.convert_args.html
 
 ##### [`derive_more` v0.99.1][derive-more-crate-current] ([docs][derive-more-crate-docs]) (<a id="derive-more" href="#derive-more">anchor</a>)
