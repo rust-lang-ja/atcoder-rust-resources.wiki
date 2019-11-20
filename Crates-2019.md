@@ -1051,7 +1051,7 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 
 ###### Details
 
-TODO
+[`Iterator`][itertools-crate-iterator]を拡張する[`Itertools`][itertools-crate-itertools]を提供する。
 
 [itertools-crate-docs]: https://docs.rs/itertools/0.8.1/itertools
 [itertools-crate-current]: https://crates.io/crates/itertools/0.8.1
@@ -1067,6 +1067,8 @@ TODO
 [itertools-crate-bluss]:          https://github.com/bluss
 [itertools-crate-rust-lang-rust]: https://github.com/rust-lang/rust
 [itertools-crate-codingame-faq]:  https://www.codingame.com/faq
+[itertools-crate-iterator]:       https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
+[itertools-crate-itertools]:      https://docs.rs/itertools/0.8/itertools/trait.Itertools.html
 
 ##### [`itertools-num` v0.1.3][itertools-num-crate-current] ([docs][itertools-num-crate-docs]) (<a id="itertools-num" href="#itertools-num">anchor</a>)
 
@@ -1082,7 +1084,20 @@ TODO
 
 ###### Details
 
-[`ItertoolsNum::cumsum`][itertools-num-crate-itertools-num-cumsum], [`linspace`][itertools-num-crate-linspace]の2つを提供する。これだけ。
+[`ItertoolsNum::cumsum`][itertools-num-crate-itertools-num-cumsum], [`linspace`][itertools-num-crate-linspace]の2つを提供する。
+これだけ。
+
+それぞれPythonの[`itertools.accumulate`][itertools-num-crate-python-itertools-accumulate] or [`numpy.cumsum`][itertools-num-crate-python-numpy-cumsum], [`numpy.linspace`][itertools-num-crate-python-numpy-linspace]のようなもの。
+
+[`itertools`](#itertools)クレートと同じ作者だが分離されている理由は不明。
+[`itertools`のReadmeのchangelog][itertools-num-crate-recent-changes]を見ると
+
+> - Removed:
+>     - linspace(), moved to crate itertools-num
+
+とある。
+Pythonの`itertools`にも入っている`cumsum`がこちらに分離されている理由として考えられるのは[`num_traits::Zero`][itertools-num-crate-num-traits-zero]を使うためだが、
+`num_traits`は極めて軽量だし『事実上準公式』なクレート同士で依存しあうのが良くないにしても[`Default`][itertools-num-crate-std-default-default]で代用できそうだが..
 
 ###### Examples
 
@@ -1122,9 +1137,15 @@ TODO
 [itertools-num-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/itertools-num?style=social
 [itertools-num-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/itertools-num?style=social
 
-[itertools-num-crate-bluss]:                https://github.com/bluss
-[itertools-num-crate-itertools-num-cumsum]: https://docs.rs/itertools-num/0.1/itertools_num/trait.ItertoolsNum.html#method.cumsum
-[itertools-num-crate-linspace]:             https://docs.rs/itertools-num/0.1/itertools_num/fn.linspace.html
+[itertools-num-crate-bluss]:                       https://github.com/bluss
+[itertools-num-crate-itertools-num-cumsum]:        https://docs.rs/itertools-num/0.1/itertools_num/trait.ItertoolsNum.html#method.cumsum
+[itertools-num-crate-linspace]:                    https://docs.rs/itertools-num/0.1/itertools_num/fn.linspace.html
+[itertools-num-crate-python-itertools-accumulate]: https://docs.python.org/3.8/library/itertools.html#itertools.accumulate
+[itertools-num-crate-python-numpy-cumsum]:         https://numpy.org/doc/1.17/reference/generated/numpy.cumsum.html
+[itertools-num-crate-python-numpy-linspace]:       https://numpy.org/doc/1.17/reference/generated/numpy.linspace.html
+[itertools-num-crate-recent-changes]:              https://github.com/rust-itertools/itertools#recent-changes
+[itertools-num-crate-num-traits-zero]:             https://docs.rs/num-traits/0.2/num_traits/identities/trait.Zero.html
+[itertools-num-crate-std-default-default]:         https://doc.rust-lang.org/stable/std/default/trait.Default.html
 
 ##### [`take_mut` v0.2.2][take-mut-crate-current] ([docs][take-mut-crate-docs]) (<a id="take-mut" href="#take-mut">anchor</a>)
 
