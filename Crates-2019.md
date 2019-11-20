@@ -1096,15 +1096,15 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 >     - linspace(), moved to crate itertools-num
 
 とある。
-Pythonの`itertools`にも入っている`cumsum`がこちらに分離されている理由として考えられるのは[`num_traits::Zero`][itertools-num-crate-num-traits-zero]を使うためだが、
-`num_traits`は極めて軽量だし『事実上準公式』なクレート同士で依存しあうのが良くないにしても[`Default`][itertools-num-crate-std-default-default]で代用できそうだが..
+Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離されている理由として考えられるのは[`num_traits::Zero`][itertools-num-crate-num-traits-zero]を使うためだが、
+`num_traits`は極めて軽量だし『事実上公式』なクレート同士で依存しあうのが良くないにしても[`Default`][itertools-num-crate-std-default-default]で代用できそうだが..
 
 ###### Examples
 
 ```diff
 +use itertools_num::ItertoolsNum as _;
 +
- static XS: &[u32] = &[1, 2, 3];
+ static XS: &[u32] = &[1, 2, 3, 4, 5];
 -let cumsum = XS
 -    .iter()
 -    .cloned()
@@ -1114,16 +1114,16 @@ Pythonの`itertools`にも入っている`cumsum`がこちらに分離されて�
 -    })
 -    .collect::<Vec<_>>();
 +let cumsum = XS.iter().cloned().cumsum().collect::<Vec<u32>>();
- assert_eq!(cumsum, &[1, 3, 6]);
+ assert_eq!(cumsum, &[1, 3, 6, 10, 15]);
 
- const START: f64 = 0.0;
- const END: f64 = 1.0;
- const STEP: usize = 5;
--let linspace = (0..STEP)
--    .map(|i| START + (END - START) * (i as f64) / ((STEP - 1) as f64))
+ const START: f64 = 2.0;
+ const STOP: f64 = 3.0;
+ const NUM: usize = 5;
+-let linspace = (0..NUM)
+-    .map(|i| START + (STOP - START) * (i as f64) / ((NUM - 1) as f64))
 -    .collect::<Vec<_>>();
-+let linspace = itertools_num::linspace(START, END, STEP).collect::<Vec<_>>();
- assert_eq!(linspace, &[0.0, 0.25, 0.5, 0.75, 1.0]);
++let linspace = itertools_num::linspace(START, STOP, NUM).collect::<Vec<_>>();
+ assert_eq!(linspace, &[2.0, 2.25, 2.5, 2.75, 3.0]);
 ```
 
 [itertools-num-crate-docs]:              https://docs.rs/itertools-num/0.1.3/itertools-num
