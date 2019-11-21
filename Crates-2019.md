@@ -1053,6 +1053,8 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 
 [`Iterator`][itertools-crate-iterator]を拡張する[`Itertools`][itertools-crate-itertools]を提供する。
 
+Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のようなもの。
+
 [itertools-crate-docs]: https://docs.rs/itertools/0.8.1/itertools
 [itertools-crate-current]: https://crates.io/crates/itertools/0.8.1
 [itertools-crate-latest]: https://crates.io/crates/itertools
@@ -1064,11 +1066,12 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 [itertools-crate-badge-stars]: https://img.shields.io/github/stars/rust-itertools/itertools?style=social
 [itertools-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-itertools/itertools?style=social
 
-[itertools-crate-bluss]:          https://github.com/bluss
-[itertools-crate-rust-lang-rust]: https://github.com/rust-lang/rust
-[itertools-crate-codingame-faq]:  https://www.codingame.com/faq
-[itertools-crate-iterator]:       https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
-[itertools-crate-itertools]:      https://docs.rs/itertools/0.8/itertools/trait.Itertools.html
+[itertools-crate-bluss]:                 https://github.com/bluss
+[itertools-crate-rust-lang-rust]:        https://github.com/rust-lang/rust
+[itertools-crate-codingame-faq]:         https://www.codingame.com/faq
+[itertools-crate-iterator]:              https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
+[itertools-crate-itertools]:             https://docs.rs/itertools/0.8/itertools/trait.Itertools.html
+[itertools-crate-python-more-itertools]: https://pypi.org/project/more-itertools
 
 ##### [`itertools-num` v0.1.3][itertools-num-crate-current] ([docs][itertools-num-crate-docs]) (<a id="itertools-num" href="#itertools-num">anchor</a>)
 
@@ -1089,15 +1092,13 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 
 それぞれPythonの[`itertools.accumulate`][itertools-num-crate-python-itertools-accumulate] or [`numpy.cumsum`][itertools-num-crate-python-numpy-cumsum], [`numpy.linspace`][itertools-num-crate-python-numpy-linspace]のようなもの。
 
-[`itertools`](#itertools)クレートと同じ作者だが分離されている理由は不明。
-[`itertools`のReadmeのchangelog][itertools-num-crate-recent-changes]を見ると
+[`itertools`](#itertools)クレートと同じ作者だが分離されている理由はよくわからない。
 
-> - Removed:
->     - linspace(), moved to crate itertools-num
+`linspace`のほうは[`itertools` v0.5で削除され、このクレートに移動した][itertools-num-crate-recent-changes]。
 
-とある。
-Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離されている理由として考えられるのは[`num_traits::Zero`][itertools-num-crate-num-traits-zero]を使うためだが、
-`num_traits`は極めて軽量だし『事実上公式』なクレート同士で依存しあうのが良くないにしても[`Default`][itertools-num-crate-std-default-default]で代用できそうだが..
+Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離されている理由として考えられるのは[`num_traits::Zero`][itertools-num-crate-num-traits-zero]を使うためだと思われる。
+パフォーマンスの為には『初期値』があった方がいいし、[`Default`][itertools-num-crate-std-default-default]には「`Add<Self, Output = Self>`であるなら`default`はその単位元でなくてはならない」とは書かれてない。
+`num_traits`は極めて軽量だし`itertools`の方で依存しても良さそうだが『事実上公式』なクレート同士で依存しあうのは良くないと考えたのかもしれない。
 
 ###### Examples
 
