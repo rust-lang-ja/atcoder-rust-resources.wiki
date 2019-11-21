@@ -1583,6 +1583,24 @@ C++の`std::bitset`というよりは[`boost::dynamic_bitset`][fixedbitset-crate
 
 TODO: `bit-vec`, `bitvec`との違い
 
+###### Examples
+
+Before:
+
+```rust
+// 😧
+let mut ps = vec![false; 10000];
+```
+
+After:
+
+```rust
+use fixedbitset::FixedBitSet;
+
+// 😃
+let mut ps = FixedBitSet::with_capacity(10000);
+```
+
 [fixedbitset-crate-docs]: https://docs.rs/fixedbitset/0.2.0/fixedbitset
 [fixedbitset-crate-current]: https://crates.io/crates/fixedbitset/0.2.0
 [fixedbitset-crate-latest]: https://crates.io/crates/fixedbitset
