@@ -1471,38 +1471,6 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 [derive-new-crate-badge-stars]:       https://img.shields.io/github/stars/nrc/derive-new?style=social
 [derive-new-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/nrc/derive-new?style=social
 
-##### [`derive_builder` v0.9.0][derive-builder-crate-current] ([docs][derive-builder-crate-docs]) (<a id="derive-builder" href="#derive-builder">anchor</a>)
-
-[![badge][derive-builder-crate-badge-v]][derive-builder-crate-latest]
-[![badge][derive-builder-crate-badge-l]][derive-builder-crate-latest]
-[![badge][derive-builder-crate-badge-d]][derive-builder-crate-latest]
-[![badge][derive-builder-crate-badge-stars]][derive-builder-crate-stars]
-[![badge][derive-builder-crate-badge-open-issues]][derive-builder-crate-open-issues]
-
-builder pattern用のderive macro
-
-###### How popular
-
--
-
-###### Details
-
-`Builder` derive macroを提供する。
-
-Rustではいくつかの理由(TODO)でbuilder patternがよく用いられる。
-このマクロはbuilder pattern用のボイラープレートを生成する。
-
-[derive-builder-crate-docs]:              https://docs.rs/derive_builder/0.9.0/derive_builder
-[derive-builder-crate-current]:           https://crates.io/crates/derive_builder/0.9.0
-[derive-builder-crate-latest]:            https://crates.io/crates/derive_builder
-[derive-builder-crate-stars]:             https://github.com/colin-kiegel/rust-derive-builder/stargazers
-[derive-builder-crate-open-issues]:       https://github.com/colin-kiegel/rust-derive-builder/issues
-[derive-builder-crate-badge-v]:           https://img.shields.io/crates/v/derive_builder?label=latest
-[derive-builder-crate-badge-l]:           https://img.shields.io/crates/l/derive_builder
-[derive-builder-crate-badge-d]:           https://img.shields.io/crates/d/derive_builder
-[derive-builder-crate-badge-stars]:       https://img.shields.io/github/stars/colin-kiegel/rust-derive-builder?style=social
-[derive-builder-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/colin-kiegel/rust-derive-builder?style=social
-
 ##### [`either` v1.5.3][either-crate-current] ([docs][either-crate-docs]) (<a id="either" href="#either">anchor</a>)
 
 [![badge][either-crate-badge-v]][either-crate-latest]
@@ -2077,71 +2045,6 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 [smallvec-crate-arrayvec-crate]:      https://crates.io/crates/arrayvec
 [smallvec-crate-boost-static-vector]: https://www.boost.org/doc/libs/1_71_0/doc/html/boost/container/static_vector.html
 
-##### [`unchecked-index` v0.2.2][unchecked-index-crate-current] ([docs][unchecked-index-crate-docs]) (<a id="unchecked-index" href="#unchecked-index">anchor</a>)
-
-[![badge][unchecked-index-crate-badge-v]][unchecked-index-crate-latest]
-[![badge][unchecked-index-crate-badge-l]][unchecked-index-crate-latest]
-[![badge][unchecked-index-crate-badge-d]][unchecked-index-crate-latest]
-[![badge][unchecked-index-crate-badge-stars]][unchecked-index-crate-stars]
-[![badge][unchecked-index-crate-badge-open-issues]][unchecked-index-crate-open-issues]
-
-release build時のみ境界チェックをスキップするnewtype
-
-###### How popular
-
-- [@bluss][unchecked-index-crate-bluss]氏が管理している
-
-###### Details
-
-release build時のみ[`Index`][unchecked-index-crate-index]と[`IndexMut`][unchecked-index-crate-index-mut]に対して境界チェックをスキップするnewtype [`UncheckedIndex<_>`][unchecked-index-crate-unchecked-index]を提供する。
-またrelease modeでも境界内かどうかassertするメソッド[`CheckIndex::assert_indexable_with`][unchecked-index-crate-check-index-assert-indexable-with]も提供する。
-
-当然[unsafe][unchecked-index-carte-nomicon]である。
-unsafeなのはコンストラクタのみだが[`UncheckedIndex<_>`が見える場所全体を`unsafe` blockで囲むべきである][unchecked-index-crate-unchecked-index-safety]。
-
-[unchecked-index-crate-docs]:              https://docs.rs/unchecked-index/0.2.2/unchecked-index
-[unchecked-index-crate-current]:           https://crates.io/crates/unchecked-index/0.2.2
-[unchecked-index-crate-latest]:            https://crates.io/crates/unchecked-index
-[unchecked-index-crate-stars]:             https://github.com/bluss/unchecked-index/stargazers
-[unchecked-index-crate-open-issues]:       https://github.com/bluss/unchecked-index/issues
-[unchecked-index-crate-badge-v]:           https://img.shields.io/crates/v/unchecked-index?label=latest
-[unchecked-index-crate-badge-l]:           https://img.shields.io/crates/l/unchecked-index
-[unchecked-index-crate-badge-d]:           https://img.shields.io/crates/d/unchecked-index
-[unchecked-index-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/unchecked-index?style=social
-[unchecked-index-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/unchecked-index?style=social
-
-[unchecked-index-crate-bluss]:                             https://github.com/bluss
-[unchecked-index-crate-index]:                             https://doc.rust-lang.org/stable/std/ops/trait.Index.html
-[unchecked-index-crate-index-mut]:                         https://doc.rust-lang.org/stable/std/ops/trait.IndexMut.html
-[unchecked-index-crate-unchecked-index]:                   https://docs.rs/unchecked-index/0.2/unchecked_index/struct.UncheckedIndex.html
-[unchecked-index-crate-check-index-assert-indexable-with]: https://docs.rs/unchecked-index/0.2/unchecked_index/trait.CheckIndex.html
-[unchecked-index-carte-nomicon]:                           https://doc.rust-lang.org/nomicon/meet-safe-and-unsafe.html
-[unchecked-index-crate-unchecked-index-safety]:            https://docs.rs/unchecked-index/0.2/unchecked_index/fn.unchecked_index.html#safety
-
-###### Examples
-
-Before:
-
-```rust
-let mut xs = [0];
-unsafe {
-    *xs.get_unchecked_mut(0) += 1;
-    assert_eq!(*xs.get_unchecked(0), 1);
-}
-```
-
-After:
-
-```rust
-// こちらはdebug build時には境界チェックが行なわれる。
-
-let mut xs = [0];
-unsafe {
-    let mut xs = unchecked_index::unchecked_index(&mut xs);
-    xs[0] += 1;
-    assert_eq!(xs[0], 1);
-}
-```
 
 ##### [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs]) (<a id="jemallocator" href="#jemallocator">anchor</a>)
 
