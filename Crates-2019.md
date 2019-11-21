@@ -1488,7 +1488,10 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 ###### Details
 
 即席structとしてのtuple `(A, B)`のように即席enumとしての `Either<A, B>`として扱える。
-定義が極めてシンプルで小さいため[`itertools`](#itertools)を含めて様々なところで使われ、re-exportされている。
+定義が極めてシンプルで小さいため様々なところで使われ、re-exportされている。
+というより[`itertools`](#itertools)がre-exportしているのでこのクレートの名前を隠す必要が無い。
+
+[こういうものを専用構文付きで入れようという議論はpre 1.0時代からある][either-crate-rfc]。
 
 [either-crate-docs]:              https://docs.rs/either/1.5.3/either
 [either-crate-current]:           https://crates.io/crates/either/1.5.3
@@ -1500,6 +1503,8 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 [either-crate-badge-d]:           https://img.shields.io/crates/d/either
 [either-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/either?style=social
 [either-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/either?style=social
+
+[either-crate-rfc]: https://github.com/rust-lang/rfcs/issues/2414
 
 ##### [`im-rc` v14.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
 
