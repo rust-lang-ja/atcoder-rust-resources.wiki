@@ -2069,7 +2069,6 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 [smallvec-crate-arrayvec-crate]:      https://crates.io/crates/arrayvec
 [smallvec-crate-boost-static-vector]: https://www.boost.org/doc/libs/1_71_0/doc/html/boost/container/static_vector.html
 
-
 ##### [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs]) (<a id="jemallocator" href="#jemallocator">anchor</a>)
 
 [![badge][jemallocator-crate-badge-v]][jemallocator-crate-latest]
@@ -2084,11 +2083,11 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 
 ###### How popular
 
--
+- [Rust 1.31.1までデフォルトのアロケータだった][jemallocator-crate-rust-1.32.0-release]。
 
 ###### Details
 
-条件によってはシステムアロケータより速い
+いくつもの問題によりRust 1.32.0からシステムアロケータに置きかえられたが、システムアロケータより速くなるケースは依然として存在する。 (TODO: 具体例)
 
 [jemallocator-crate-docs]: https://docs.rs/jemallocator/0.3.2/jemallocator
 [jemallocator-crate-current]: https://crates.io/crates/jemallocator/0.3.2
@@ -2100,3 +2099,5 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 [jemallocator-crate-badge-d]: https://img.shields.io/crates/d/jemallocator
 [jemallocator-crate-badge-stars]: https://img.shields.io/github/stars/gnzlbg/jemallocator?style=social
 [jemallocator-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/gnzlbg/jemallocator?style=social
+
+[jemallocator-crate-rust-1.32.0-release]: https://blog.rust-lang.org/2019/01/17/Rust-1.32.0.html#jemalloc-is-removed-by-default
