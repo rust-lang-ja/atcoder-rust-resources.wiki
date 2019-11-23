@@ -1906,15 +1906,15 @@ fn main() {
 }
 ```
 
-[text-io-crate-docs]: https://docs.rs/text_io/0.1.7/text_io
-[text-io-crate-current]: https://crates.io/crates/text_io/0.3.0
-[text-io-crate-latest]: https://crates.io/crates/text_io
-[text-io-crate-stars]: https://github.com/oli-obk/rust-si/stargazers
-[text-io-crate-open-issues]: https://github.com/oli-obk/rust-si/issues
-[text-io-crate-badge-v]: https://img.shields.io/crates/v/text_io?label=latest
-[text-io-crate-badge-l]: https://img.shields.io/crates/l/text_io
-[text-io-crate-badge-d]: https://img.shields.io/crates/d/text_io
-[text-io-crate-badge-stars]: https://img.shields.io/github/stars/oli-obk/rust-si?style=social
+[text-io-crate-docs]:              https://docs.rs/text_io/0.1.7/text_io
+[text-io-crate-current]:           https://crates.io/crates/text_io/0.1.7
+[text-io-crate-latest]:            https://crates.io/crates/text_io
+[text-io-crate-stars]:             https://github.com/oli-obk/rust-si/stargazers
+[text-io-crate-open-issues]:       https://github.com/oli-obk/rust-si/issues
+[text-io-crate-badge-v]:           https://img.shields.io/crates/v/text_io?label=latest
+[text-io-crate-badge-l]:           https://img.shields.io/crates/l/text_io
+[text-io-crate-badge-d]:           https://img.shields.io/crates/d/text_io
+[text-io-crate-badge-stars]:       https://img.shields.io/github/stars/oli-obk/rust-si?style=social
 [text-io-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/oli-obk/rust-si?style=social
 
 [text-io-crate-license-issue]:  https://github.com/oli-obk/rust-si/issues/17
