@@ -1051,9 +1051,11 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 
 ###### Details
 
-[`Iterator`][itertools-crate-iterator]を拡張する[`Itertools`][itertools-crate-itertools]を提供する。
+[`Iterator`][itertools-crate-iterator]を拡張する[`Itertools`][itertools-crate-itertools]とその他の便利な関数やマクロを提供する。
 
 Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のようなもの。
+ただ(当然ではあるが)`itertools`の名に因んでいるとはいえ単純に対応するものではなく、互いに存在しないものや対応していても名前が違う場合がある。
+(e.g. `Itertools::interleave` ←→ `more_itertools.interleave_longest`, `Itertools::interleave_shortest` ←→ `more_itertools.interleave`)
 
 [itertools-crate-docs]: https://docs.rs/itertools/0.8.1/itertools
 [itertools-crate-current]: https://crates.io/crates/itertools/0.8.1
@@ -1097,8 +1099,8 @@ Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のような�
 `linspace`のほうは[`itertools` v0.5で削除され、このクレートに移動した][itertools-num-crate-recent-changes]。
 
 Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離されている理由として考えられるのは[`num_traits::Zero`][itertools-num-crate-num-traits-zero]を使うためだと思われる。
-パフォーマンスの為には『初期値』があった方がいいし、[`Default`][itertools-num-crate-std-default-default]には「`Add<Self, Output = Self>`であるなら`default`はその単位元でなくてはならない」とは書かれてない。
-`num_traits`は極めて軽量だし`itertools`の方で依存しても良さそうだが『事実上公式』なクレート同士で依存しあうのは良くないと考えたのかもしれない。
+パフォーマンスの為には『初期値』があった方がいいし、[`Default`][itertools-num-crate-std-default-default]のドキュメントには「`Add<Self, Output = Self>`であるなら`default`はその単位元でなくてはならない」とは書かれてない。
+ただ`num_traits`は極めて軽量だし`itertools`の方で依存しても良さそうだが『事実上公式』なクレート同士で依存しあうのは良くないと考えたのかもしれない。
 
 ###### Examples
 
