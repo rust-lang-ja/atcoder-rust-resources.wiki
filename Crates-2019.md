@@ -2012,7 +2012,31 @@ modint
 
 ###### Details
 
-デフォルトの`SipHash`より速いのはもちろん、`FNV`より速いらしい（[hatooさんのツイート][rustc-hash-twitter-rustc-hash-perf]）
+名の通り`rustc`(とFirefox)で使われているハッシュ関数。
+[`fnv`][rustc-hash-crate-fnv-crate]より速いらしい（[hatooさんのツイート][rustc-hash-crate-twitter-rustc-hash-perf]）
+
+なお`nightly-2019-11-05`でベンチしたら以下の通りになった。
+
+```console
+$ cargo +nightly bench 2>/dev/null
+
+running 12 tests
+test bench_default_hasher         ... bench:   1,236,716 ns/iter (+/- 25,412)
+test bench_default_hasher_80bytes ... bench:   5,129,332 ns/iter (+/- 89,715)
+test bench_default_hasher_hashset ... bench:   5,001,261 ns/iter (+/- 87,264)
+test bench_fnv                    ... bench:     916,566 ns/iter (+/- 1,850)
+test bench_fnv_80bytes            ... bench:   9,169,264 ns/iter (+/- 40,484)
+test bench_fnv_hashset            ... bench:   3,925,380 ns/iter (+/- 84,645)
+test bench_metrohash              ... bench:     741,043 ns/iter (+/- 42,943)
+test bench_metrohash_80bytes      ... bench:   4,102,943 ns/iter (+/- 207,716)
+test bench_metrohash_hashset      ... bench:   3,858,755 ns/iter (+/- 71,850)
+test bench_rustc_hash             ... bench:       8,555 ns/iter (+/- 44)
+test bench_rustc_hash_80bytes     ... bench:   1,375,034 ns/iter (+/- 1,796)
+test bench_rustc_hash_hashset     ... bench:   2,547,330 ns/iter (+/- 34,076)
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 12 measured; 0 filtered out
+
+```
 
 [rustc-hash-crate-docs]: https://docs.rs/rustc-hash/1.0.1/rustc_hash
 [rustc-hash-crate-current]: https://crates.io/crates/rustc-hash/1.0.1
@@ -2025,9 +2049,10 @@ modint
 [rustc-hash-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang-nursery/rustc-hash?style=social
 [rustc-hash-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang-nursery/rustc-hash?style=social
 
-[rustc-hash-crate-rust-lang-nursery]: https://github.com/rust-lang-nursery
-[rustc-hash-crate-rust-lang-rust]: https://github.com/rust-lang/rust
-[rustc-hash-twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
+[rustc-hash-crate-rust-lang-nursery]:       https://github.com/rust-lang-nursery
+[rustc-hash-crate-rust-lang-rust]:          https://github.com/rust-lang/rust
+[rustc-hash-crate-fnv-crate]:               https://crates.io/crates/fnv
+[rustc-hash-crate-twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
 
 ##### [`smallvec` v1.0.0][smallvec-crate-current] ([docs][smallvec-crate-docs]) (<a id="smallvec" href="#smallvec">anchor</a>)
 
