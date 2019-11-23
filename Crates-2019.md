@@ -1529,7 +1529,7 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 [`im`][im-rc-crate-im-crate]と`im-rc`に分けられているがその違いはデータ構造に使われる参照カウンタが前者は[`Arc`][im-rc-crate-std-sync-arc]、後者は[`Rc`][im-rc-crate-std-rc-rc]であることである。
 これは`im-rc`のデータ型は[`Sync`][im-rc-crate-std-marker-sync]でも[`Send`][im-rc-crate-std-marker-send]でもなく複数のスレッドから参照するのはもちろん、他スレッドにmoveすることもできないことを意味している。
 AtCoderにおいてはこれは問題にならないと考えられるため、`im`の方は提案から外してある。
-得られる恩恵は"20-25% increase in general performance"だそう。
+`Rc`にすることで得られる恩恵は"20-25% increase in general performance"だそう。
 
 [im-rc-crate-docs]: https://docs.rs/im-rc/14.0.0/im_rc
 [im-rc-crate-current]: https://crates.io/crates/im-rc/14.0.0
