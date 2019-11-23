@@ -568,9 +568,9 @@ TODO: Boostに素数を扱うものがあったような?
 
 [`IndexMap`][indexmap-crate-index-map], [`IndexSet`][indexmap-crate-index-set]とそれらの[`maplit`](#maplit)風のコンストラクタ用マクロ[`indexmap!`][indexmap-crate-indexmap], [`indexset!`][indexmap-crate-indexset]を提供する。
 
-C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-index-containers] (を使ったもの)やPythonの`collections.OrderedDict`のようなもの。
+C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-index-containers] (を使ったもの)やJavaの[`java.util.LinkedHashMap`][indexmap-crate-java-linked-hash-map]、C#の[`System.Collections.Specialized.OrderedDictionary`][indexmap-crate-csharp-ordered-dictionary]、Pythonの[`collections.OrderedDict`][indexmap-crate-python-ordered-dict]のようなもの。
 
-["Feature Highlight"][indexmap-crate-feature-highlights]より
+特徴は["Feature Highlight"][indexmap-crate-feature-highlights]より
 
 - 挿入順を保持する
 - `.sort()`や`.pop()`ができる
@@ -593,11 +593,14 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 
 [indexmap-crate-bluss]:                        https://github.com/bluss
 [indexmap-crate-rust-lang-rust]:               https://github.com/rust-lang/rust
-[indexmap-crate-boost-multi-index-containers]: https://www.boost.org/doc/libs/1_71_0/libs/multi_index/doc/index.html
 [indexmap-crate-index-map]:                    https://docs.rs/indexmap/1/indexmap/map/struct.IndexMap.html
 [indexmap-crate-index-set]:                    https://docs.rs/indexmap/1/indexmap/set/struct.IndexSet.html
 [indexmap-crate-indexmap]:                     https://docs.rs/indexmap/1/indexmap/macro.indexmap.html
 [indexmap-crate-indexset]:                     https://docs.rs/indexmap/1/indexmap/macro.indexset.html
+[indexmap-crate-boost-multi-index-containers]: https://www.boost.org/doc/libs/1_71_0/libs/multi_index/doc/index.html
+[indexmap-crate-java-linked-hash-map]:         https://docs.oracle.com/javase/8/docs/api/java/util/LinkedHashMap.html
+[indexmap-crate-csharp-ordered-dictionary]:    https://docs.microsoft.com/en-us/dotnet/api/system.collections.specialized.ordereddictionary?view=netframework-4.8
+[indexmap-crate-python-ordered-dict]:          https://docs.python.org/3.8/library/collections.html#collections.OrderedDict
 [indexmap-crate-feature-highlights]:           https://docs.rs/indexmap/1.3.0/indexmap/#feature-highlights
 [indexmap-crate-equivalent]:                   https://docs.rs/indexmap/1/indexmap/trait.Equivalent.html
 [indexmap-crate-mutable-keys]:                 https://docs.rs/indexmap/1/indexmap/map/trait.MutableKeys.html
