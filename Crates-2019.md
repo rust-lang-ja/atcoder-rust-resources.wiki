@@ -767,7 +767,74 @@ staticアイテムの遅延初期化
 
 ###### Details
 
+[`lazy_static!`][lazy-static-crate-lazy-static]を提供する。
+
+Rustではthread safetyとmutabilityの制限が厳しいので他の言語のような感覚で使えるグローバル変数というのは無い。
+Rustに慣れていない人にとっては`static mut`がそれのように見えるかもしれないが[2018 editionで『デフォルトでエラー』を越えて構文ごと削除しようと提案された][lazy-static-crate-rust-issue-53639]程度には危険かつ嬉しくないものと見做されている。
+
+Rustに慣れている人はどうなのかというとプログラミングコンテストでもそれ以外でも**基本的には**グローバルな状態を避け、明示的に引数で引き回す傾向にある。(TODO: 直近のコンテストでのRust使いのコードを適当にスクレイピングして確かめる)
+なのでグローバル変数のようなものは他の言語と比べれば見る機会はそう多くはない。
+そうは言っても普段のコンテストのときのような小さいコードを短時間で書くときはグローバル変数が欲しくなるような人はそれなりにいるだろう。
+グローバルな状態を持ちたくなったとき、**その状態に触れるスレッドが一つなら**次の2つの選択肢がある。
+
+1. `static LocalKey<RefCell<_>>`
+2. `static SomethingLazyInitializedSyncWrapper<std::sync::Mutex<_>>`
+
+1.は良さそうだが`LocalKey<RefCell<_>>`は1つ呼ぶごとにネストを一段深くする必要がある。
+そして2.は呼ぶのにネストを重ねる必要は無く、また(競プロ以外で)Rustを使っている人にとってはより馴染み深い方ではあるが`std`のみでやるには少々無理がある。
+`lazy_static`は2.を可能にし、ユーザに選択肢を与える。
+
+ちなみに[`regex`](#regex)では[`lazy_static!`の上で`Regex`のコンパイルを行なうことを推奨][lazy-static-crate-regex-crate-example]している。
+人によってはこれをスニペットにしているかもしれない。
+(TODO: component化以前のclippyの`perf`あたりにこれ関連のルールがあったような.. 記憶違い?)
+
 同様な機能を提供するクレートとして[`once_cell`][lazy-static-crate-once-cell-crate]というのもある。
+
+参考:
+
+[競技プログラミングにてミュータブルなグローバル変数を使ってみたら書くスピードが上がりそう][lazy-static-crate-qiita-happy-static-mut]
+
+↓
+
+[static mutの危険性][lazy-static-crate-qiita-static-mut-is-dangerous]
+
+> In that meeting, we concluded that we generally like a proposal that @RalfJung put forward -- we would deprecate taking references to static mut, but permit `&raw` operations that give you raw pointers. We think this should be done through an RFC.
+
+<https://github.com/rust-lang/rust/issues/53639#issuecomment-543305790>
+
+###### Examples
+
+Before:
+
+```rust
+use std::cell::RefCell;
+
+thread_local! {
+    static VALUES: RefCell<Vec<i32>> = RefCell::new(vec![1, 2, 3]);
+}
+
+VALUES.with(|values| {
+    let mut values = values.borrow_mut();
+    values.push(4);
+    assert_eq!(&*values, &[1, 2, 3, 4]);
+});
+```
+
+After:
+
+```rust
+use lazy_static::lazy_static;
+use std::sync::Mutex;
+
+// thread local storageがmutexになるので当たり前だが少しだけ遅い
+lazy_static! {
+    static ref VALUES: Mutex<Vec<i32>> = Mutex::default();
+}
+
+let mut values = VALUES.lock().unwrap();
+values.push(1);
+assert_eq!(&*values, &[1]);
+```
 
 [lazy-static-crate-docs]: https://docs.rs/lazy_static/1.4.0/lazy_static
 [lazy-static-crate-current]: https://crates.io/crates/lazy_static/1.4.0
@@ -780,10 +847,15 @@ staticアイテムの遅延初期化
 [lazy-static-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang-nursery/lazy-static.rs?style=social
 [lazy-static-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang-nursery/lazy-static.rs?style=social
 
-[lazy-static-crate-rust-lang-nursery]: https://github.com/rust-lang-nursery
-[lazy-static-crate-rust-lang-rust]: https://github.com/rust-lang/rust
-[lazy-static-crate-rust-lang-cargo]: https://github.com/rust-lang/cargo
-[lazy-static-crate-once-cell-crate]: https://crates.io/crates/once_cell
+[lazy-static-crate-rust-lang-nursery]:             https://github.com/rust-lang-nursery
+[lazy-static-crate-rust-lang-rust]:                https://github.com/rust-lang/rust
+[lazy-static-crate-rust-lang-cargo]:               https://github.com/rust-lang/cargo
+[lazy-static-crate-lazy-static]:                   https://docs.rs/lazy_static/1/lazy_static/macro.lazy_static.html
+[lazy-static-crate-rust-issue-53639]:              https://github.com/rust-lang/rust/issues/53639
+[lazy-static-crate-once-cell-crate]:               https://crates.io/crates/once_cell
+[lazy-static-crate-regex-crate-example]:           https://docs.rs/regex/1.3.1/regex/#example-avoid-compiling-the-same-regex-in-a-loop
+[lazy-static-crate-qiita-happy-static-mut]:        https://qiita.com/Cassin01/items/a2b67e200e87b61f41fa
+[lazy-static-crate-qiita-static-mut-is-dangerous]: https://qiita.com/qnighy/items/46dbf8d2aff7c2531f4e
 
 ##### [`approx` v0.3.2][approx-crate-current] ([docs][approx-crate-docs]) (<a id="approx" href="#approx">anchor</a>)
 
