@@ -634,7 +634,10 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 
 ###### Details
 
+`str`用の[`regex::Regex`][regex-crate-regex-regex]と`[u8]`用の[`regex::bytes::Regex`][regex-crate-regex-regex-bytes-regex]を提供する。
+
 通常のコーディングでは下記の`lazy_static`(あるいは[`once_cell`][regex-crate-once-cell-crate])を用いるのが一般的。
+別にそのままコンストラクトしてもClippyに怒られたりはしないが。
 
 [regex-crate-docs]: https://docs.rs/regex/1.3.1/regex
 [regex-crate-current]: https://crates.io/crates/regex/1.3.1
@@ -647,11 +650,13 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 [regex-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang/regex?style=social
 [regex-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang/regex?style=social
 
-[regex-crate-rust-issue]:         https://github.com/rust-lang/rust/pull/21458
-[regex-crate-rust-lang]:          https://github.com/rust-lang
-[regex-crate-clippy-rules-regex]: https://rust-lang.github.io/rust-clippy/master/index.html#regex
-[regex-crate-once-cell-crate]:    https://crates.io/crates/once_cell
-[regex-crate-codingame-faq]:      https://www.codingame.com/faq
+[regex-crate-rust-issue]:              https://github.com/rust-lang/rust/pull/21458
+[regex-crate-rust-lang]:               https://github.com/rust-lang
+[regex-crate-clippy-rules-regex]:      https://rust-lang.github.io/rust-clippy/master/index.html#regex
+[regex-crate-once-cell-crate]:         https://crates.io/crates/once_cell
+[regex-crate-codingame-faq]:           https://www.codingame.com/faq
+[regex-crate-regex-regex]:             https://docs.rs/regex/1/regex/struct.Regex.html
+[regex-crate-regex-regex-bytes-regex]: https://docs.rs/regex/1/regex/bytes/index.html
 
 ##### [`nom` v5.0.1][nom-crate-current] ([docs][nom-crate-docs]) (<a id="nom" href="#nom">anchor</a>)
 
