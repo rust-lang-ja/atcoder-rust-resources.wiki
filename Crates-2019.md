@@ -1201,13 +1201,13 @@ Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離さ�
  static XS: &[u32] = &[1, 2, 3, 4, 5];
 -let cumsum = XS
 -    .iter()
--    .cloned()
+-    .copied()
 -    .scan(0, |sum, x| {
 -        *sum += x;
 -        Some(*sum)
 -    })
 -    .collect::<Vec<_>>();
-+let cumsum = XS.iter().cloned().cumsum().collect::<Vec<u32>>();
++let cumsum = XS.iter().copied().cumsum().collect::<Vec<u32>>();
  assert_eq!(cumsum, &[1, 3, 6, 10, 15]);
 
  const START: f64 = 2.0;
