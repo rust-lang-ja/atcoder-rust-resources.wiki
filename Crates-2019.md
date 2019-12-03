@@ -775,23 +775,30 @@ staticアイテムの遅延初期化
 [`lazy_static!`][lazy-static-crate-lazy-static]を提供する。
 
 Rustではthread safetyとmutabilityの制限が厳しいので他の言語のような感覚で使えるグローバル変数というのは無い。
-Rustに慣れていない人にとっては`static mut`がそれのように見えるかもしれないが[2018 editionで『デフォルトでエラー』を越えて構文ごと削除しようと提案された][lazy-static-crate-rust-issue-53639]程度には危険かつ嬉しくないものと見做されている。
+Rust入門者にとっては`static mut`がそれのように見えるかもしれないが[2018 editionで『デフォルトでエラー』を越えて構文ごと削除しようと提案された][lazy-static-crate-rust-issue-53639]程度には危険かつ嬉しくないものと見做されている。
 
-Rustに慣れている人はどうなのかというとプログラミングコンテストでもそれ以外でも**基本的には**グローバルな状態を避け、明示的に引数で引き回す傾向にある。(TODO: 直近のコンテストでのRust使いのコードを適当にスクレイピングして確かめる)
+では入門者ではない人はどうなのかというとプログラミングコンテストでもそれ以外でも**基本的には**グローバルな状態を避け、明示的に引数で引き回す傾向にある。
+AtCoderの直近のコンテストでのRustのコードを適当にスクレイピングした限り`static mut`も`thread_local!`も使っている人は極僅かだった(TODO: Codeforces等はどうなのか)。
 なのでグローバル変数のようなものは他の言語と比べれば見る機会はそう多くはない。
-そうは言っても普段のコンテストのときのような小さいコードを短時間で書くときはグローバル変数が欲しくなるような人はそれなりにいるだろう。
-グローバルな状態を持ちたくなったとき、**その状態に触れるスレッドが一つなら**次の2つの選択肢がある。
+
+とはいえ普段のコンテストのときのような小さいコードを短時間で書くときはグローバル変数が欲しくなるような人はそれなりにいるだろう。
+特にRust入門者にとっては。
+グローバルな状態を持ちたくなったとき、**その状態に触れるスレッドが一つなら**`static mut`の他に次の2つの選択肢がある。
 
 1. `static LocalKey<RefCell<_>>`
 2. `static SomethingLazyInitializedSyncWrapper<std::sync::Mutex<_>>`
 
-1.は良さそうだが`LocalKey<RefCell<_>>`は1つ呼ぶごとにネストを一段深くする必要がある。
+1.は良さそうだが`LocalKey<RefCell<_>>`は中身を1つ呼ぶごとにネストを一段深くする必要がある。
+なぜならthread localなオブジェクトはスレッドの終了時にデストラクトされなければならなず、`&'static _`の形で持ち出せると困るからである。
+ネストを生じない方法でやる方法はあるにはあるが(例えばメモリリークする)そのようなクレートは今のところ無い。
+(TODO: [あった!!!!!!!!!!!!!!!!!!!](https://docs.rs/ref_thread_local/0.0.0/ref_thread_local/))
+
 そして2.は呼ぶのにネストを重ねる必要は無く、また(競プロ以外で)Rustを使っている人にとってはより馴染み深い方ではあるが`std`のみでやるには少々無理がある。
 `lazy_static`は2.を可能にし、ユーザに選択肢を与える。
 
 ちなみに[`regex`](#regex)では[`lazy_static!`の上で`Regex`のコンパイルを行なうことを推奨][lazy-static-crate-regex-crate-example]している。
 人によってはこれをスニペットにしているかもしれない。
-(TODO: component化以前のclippyの`perf`あたりにこれ関連のルールがあったような.. 記憶違い?)
+(TODO: rustup component化以前のclippyの`perf`あたりにこれ関連のルールがあったような.. 記憶違い? `regex!`のと混同してる?)
 
 同様な機能を提供するクレートとして[`once_cell`][lazy-static-crate-once-cell-crate]というのもある。
 
@@ -801,7 +808,7 @@ Rustに慣れている人はどうなのかというとプログラミングコ�
 
 ↓
 
-[static mutの危険性][lazy-static-crate-qiita-static-mut-is-dangerous]
+[static mutの危険性][lazy-static-crate-qiita-static-mut-is-dangerous] ※ [Rust 1.39で`const_vec_new`は安定化された][lazy-static-crate-playground]
 
 > In that meeting, we concluded that we generally like a proposal that @RalfJung put forward -- we would deprecate taking references to static mut, but permit `&raw` operations that give you raw pointers. We think this should be done through an RFC.
 
@@ -860,6 +867,7 @@ assert_eq!(&*values, &[1]);
 [lazy-static-crate-once-cell-crate]:               https://crates.io/crates/once_cell
 [lazy-static-crate-regex-crate-example]:           https://docs.rs/regex/1.3.1/regex/#example-avoid-compiling-the-same-regex-in-a-loop
 [lazy-static-crate-qiita-happy-static-mut]:        https://qiita.com/Cassin01/items/a2b67e200e87b61f41fa
+[lazy-static-crate-playground]:                    https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=12711de332c244afba865e04b7e8b89e
 [lazy-static-crate-qiita-static-mut-is-dangerous]: https://qiita.com/qnighy/items/46dbf8d2aff7c2531f4e
 
 ##### [`approx` v0.3.2][approx-crate-current] ([docs][approx-crate-docs]) (<a id="approx" href="#approx">anchor</a>)
