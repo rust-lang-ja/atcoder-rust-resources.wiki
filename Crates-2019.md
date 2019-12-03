@@ -1179,7 +1179,18 @@ Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のような�
 `linspace`のほうは[`itertools` v0.5で削除され、このクレートに移動した][itertools-num-crate-recent-changes]。
 
 Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離されている理由として考えられるのは[`num_traits::Zero`][itertools-num-crate-num-traits-zero]を使うためだと思われる。
-パフォーマンスの為には『初期値』があった方がいいし、[`Default`][itertools-num-crate-std-default-default]のドキュメントには「`Add<Self, Output = Self>`であるなら`default`はその単位元でなくてはならない」とは書かれてない。
+パフォーマンスの為には『初期値』があった方がいいし、[`Add`][itertools-num-crate-std-ops-add]と[`Default`][itertools-num-crate-std-default-default]のドキュメントには「`Add<Self, Output = Self>`であるなら`default`はその単位元でなくてはならない」とは書かれてない。
+実際にはそうではない例を見つける方が難しいが。
+
+実は`std`のみで`zero + a == a` (∀ `a`)を満たす`zero`は表現できることはできる。
+[`Iterator::sum`][itertools-num-crate-std-iter-iterator-sum]のドキュメントには
+
+> An empty iterator returns the zero value of the type.
+
+と書かれておりこれはそのような`zero`だと解釈できる。
+つまり`std::iter::empty().sum()`で得ることができる。
+まあそうは言っても[`std::iter::Sum`][itertools-num-crate-std-iter-sum]よりは`num_traits::Zero`を使うほうが自然だろう。
+
 ただ`num_traits`は極めて軽量だし`itertools`の方で依存しても良さそうだが『事実上公式』なクレート同士で依存しあうのは良くないと考えたのかもしれない。
 
 ###### Examples
@@ -1228,7 +1239,10 @@ Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離さ�
 [itertools-num-crate-python-numpy-linspace]:       https://numpy.org/doc/1.17/reference/generated/numpy.linspace.html
 [itertools-num-crate-recent-changes]:              https://github.com/rust-itertools/itertools#recent-changes
 [itertools-num-crate-num-traits-zero]:             https://docs.rs/num-traits/0.2/num_traits/identities/trait.Zero.html
+[itertools-num-crate-std-ops-add]:                 https://doc.rust-lang.org/stable/std/ops/trait.Add.html
 [itertools-num-crate-std-default-default]:         https://doc.rust-lang.org/stable/std/default/trait.Default.html
+[itertools-num-crate-std-iter-iterator-sum]:       https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html#method.sum
+[itertools-num-crate-std-iter-sum]:                https://doc.rust-lang.org/stable/std/iter/trait.Sum.html
 
 ##### [`take_mut` v0.2.2][take-mut-crate-current] ([docs][take-mut-crate-docs]) (<a id="take-mut" href="#take-mut">anchor</a>)
 
