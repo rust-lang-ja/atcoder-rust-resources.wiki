@@ -915,7 +915,7 @@ TODO: 必要となるとき
 
 Rustの比較演算子用のインターフェイスには[`Eq`][ordered-float-crate-partial-eq], [`Ord`][ordered-float-crate-partial-ord]の他に[`PartialEq`][ordered-float-crate-ord], [`PartialEq`][ordered-float-crate-ord]がある。
 具体的な要請はリンク先参照。
-比較演算子には`PartialEq`や`PartialOrd`が使われる。
+比較演算子には`PartialEq`と`PartialOrd`が使われる。
 
 何故このような区分があるのかというと浮動点小数のためである。
 `f32`, `f64`は`PartialEq`, `PartialOrd`であるが`Eq`, `Ord`ではない。
@@ -938,66 +938,58 @@ xs.sort_by(|a, b| a.partial_cmp(b).unwrap());
 `ordered-float`は[`NotNan`][ordered-float-not-nan]と[`OrderedFloat`][ordered-float-ordered-float]を提供する。
 これらは普通に四則演算したりprintできる。
 自分でやるとただラップするだけでも結構しんどい。
-そして本提案リストにある[`num-derive`](#num-derive)や[`derive_more`](#derive-more)はカスタマイズができないので助けにならない。
+そして本提案リストにある[`num-derive`](#num-derive)や[`derive_more`](#derive-more)は実装自体のカスタマイズができないのであまり助けにならない。
 
 `NotNan`は中身として`NaN`を拒否する。
 四則演算の結果`NaN`になったのなら整数型と同様にpanicする。
 ただしこちらはrelease buildでもチェックされる。
 
 `OrderedFloat`は`NaN`を許容するがそれを『最大の値であり、自身と等しい』としている。
-ただこれはIEEE 754の要請に適合する浮動点小数と言えなくなる。
 
 ###### Examples
 
 Before:
 
 ```rust
+use itertools::Itertools as _;
+
 use std::cmp;
 use std::collections::BTreeSet;
 
-#[derive(PartialEq, PartialOrd)]
-struct RoughOrd(f64);
+#[derive(PartialEq, PartialOrd, Debug)]
+struct DirtyOrd(f64);
 
 // The inner value cannot be `NaN`... probably!
-impl Eq for RoughOrd {}
+impl Eq for DirtyOrd {}
 
-impl Ord for RoughOrd {
+impl Ord for DirtyOrd {
     fn cmp(&self, rhs: &Self) -> cmp::Ordering {
         self.partial_cmp(rhs).unwrap()
     }
 }
 
 let mut set = BTreeSet::new();
-set.insert(RoughOrd(10.0 + 1.1));
-set.insert(RoughOrd(20.0 + 2.2));
-set.insert(RoughOrd(30.0 + 3.3));
+set.insert(DirtyOrd(10.0 + 1.1));
+set.insert(DirtyOrd(30.0 + 3.3));
+set.insert(DirtyOrd(20.0 + 2.2));
 
-assert_eq!(
-    set.iter().map(|RoughOrd(x)| *x).collect::<Vec<_>>(),
-    &[11.1, 22.2, 33.3],
-);
+assert_eq!(set.iter().map(|DirtyOrd(x)| x).join(" "), "11.1 22.2 33.3");
 ```
 
 After:
 
 ```rust
+use itertools::Itertools as _;
 use ordered_float::NotNan;
 
 use std::collections::BTreeSet;
 
 let mut set = BTreeSet::new();
-set.insert(NotNan::new(10.0).unwrap() + 1.1); // 実際には入力からの`from_str`でコンストラクトされるだろう。
-set.insert(NotNan::new(30.0).unwrap() + 3.3);
-set.insert(NotNan::new(20.0).unwrap() + 2.2);
+set.insert("10.0".parse::<NotNan<_>>().unwrap() + 1.1);
+set.insert("30.0".parse::<NotNan<_>>().unwrap() + 3.3);
+set.insert("20.0".parse::<NotNan<_>>().unwrap() + 2.2);
 
-assert_eq!(
-    set.iter().cloned().collect::<Vec<_>>(),
-    &[
-        NotNan::new(11.1).unwrap(),
-        NotNan::new(22.2).unwrap(),
-        NotNan::new(33.3).unwrap(),
-    ],
-);
+assert_eq!(set.iter().join(" "), "11.1 22.2 33.3");
 ```
 
 [ordered-float-crate-docs]: https://docs.rs/ordered-float/1.0.2/ordered_float
