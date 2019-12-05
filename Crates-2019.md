@@ -344,10 +344,14 @@ libmのRust実装
 
 - 2019-11-13+09:00現在Rust Playgroundで使用可能
 - リポジトリが[@rust-lang][libm-crate-rust-lang]下にある
+- [コンパイラに使われている][libm-crate-issue-195-508166588]
 
 ###### Details
 
-APIが`cmath`のまんまなのでRust入門者が使いやすい?
+`core` (⊂ `std`)の数値型の関数はLLVMの実装によるものが多いが、このクレートは基本的にplatform independentな結果を返すので[特に浮動点小数を扱うライブラリによく使われている][libm-crate-rev-deps]。
+なのでWindows使いやmacOS使いが浮動点小数を扱う際に手元とジャッジの環境で挙動が異なる、という可能性を潰せるといったメリットがあるかもしれない。
+実際にそのような例は聞いたことが無いが。
+またAPIが`math.h` (⊊ `cmath`)のままなのでRust入門者にとっては使いやすいかもしれない。
 
 [libm-crate-docs]:              https://docs.rs/libm/0.2.1/libm
 [libm-crate-current]:           https://crates.io/crates/libm/0.2.1
@@ -360,7 +364,10 @@ APIが`cmath`のまんまなのでRust入門者が使いやすい?
 [libm-crate-badge-stars]:       https://img.shields.io/github/stars/rust-lang/libm?style=social
 [libm-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang/libm?style=social
 
-[libm-crate-rust-lang]: https://github.com/rust-lang
+[libm-crate-rust-lang]:           https://github.com/rust-lang
+[libm-crate-issue-195-508166588]: https://github.com/rust-lang/libm/issues/195#issuecomment-508166588
+[libm-crate-rev-deps]:            https://crates.io/crates/libm/reverse_dependencies
+[libm-crate-rust-issue-60468]:    https://github.com/rust-lang/rust/issues/60468
 
 ##### [`rand` v0.7.2][rand-crate-current] ([docs][rand-crate-docs]) (<a id="rand" href="#rand">anchor</a>)
 
