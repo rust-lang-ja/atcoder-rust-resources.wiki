@@ -330,7 +330,7 @@ examplesを見る限り共に`use`することを想定されているように�
 [alga-crate-badge-stars]:       https://img.shields.io/github/stars/rustsim/alga?style=social
 [alga-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rustsim/alga?style=social
 
-##### [`libm` v0.1.4][libm-crate-current] ([docs][libm-crate-docs]) (<a id="libm" href="#libm">anchor</a>)
+##### [`libm` v0.2.1][libm-crate-current] ([docs][libm-crate-docs]) (<a id="libm" href="#libm">anchor</a>)
 
 [![badge][libm-crate-badge-v]][libm-crate-latest]
 [![badge][libm-crate-badge-l]][libm-crate-latest]
@@ -349,8 +349,8 @@ libmのRust実装
 
 APIが`cmath`のまんまなのでRust入門者が使いやすい?
 
-[libm-crate-docs]:              https://docs.rs/libm/0.1.4/libm
-[libm-crate-current]:           https://crates.io/crates/libm/0.1.4
+[libm-crate-docs]:              https://docs.rs/libm/0.2.1/libm
+[libm-crate-current]:           https://crates.io/crates/libm/0.2.1
 [libm-crate-latest]:            https://crates.io/crates/libm
 [libm-crate-stars]:             https://github.com/rust-lang/libm/stargazers
 [libm-crate-open-issues]:       https://github.com/rust-lang/libm/issues
@@ -468,7 +468,7 @@ TODO: [Boostのそれ](https://www.boost.org/doc/libs/1_71_0/libs/graph/doc/grap
 [petgraph-crate-node-index]:   https://docs.rs/petgraph/0.4/petgraph/graph/struct.NodeIndex.html
 [petgraph-crate-dot]:          https://docs.rs/petgraph/0.4/petgraph/dot/struct.Dot.html
 
-##### [`euclid` v0.20.4][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
+##### [`euclid` v0.20.5][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
 
 [![badge][euclid-crate-badge-v]][euclid-crate-latest]
 [![badge][euclid-crate-badge-l]][euclid-crate-latest]
@@ -486,8 +486,8 @@ TODO: [Boostのそれ](https://www.boost.org/doc/libs/1_71_0/libs/graph/doc/grap
 
 TODO
 
-[euclid-crate-docs]:              https://docs.rs/euclid/0.20.4/euclid
-[euclid-crate-current]:           https://crates.io/crates/euclid/0.20.4
+[euclid-crate-docs]:              https://docs.rs/euclid/0.20.5/euclid
+[euclid-crate-current]:           https://crates.io/crates/euclid/0.20.5
 [euclid-crate-latest]:            https://crates.io/crates/euclid
 [euclid-crate-stars]:             https://github.com/servo/euclid/stargazers
 [euclid-crate-open-issues]:       https://github.com/servo/euclid/issues
@@ -1120,7 +1120,7 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 [superslice-crate-badge-stars]: https://img.shields.io/github/stars/alkis/superslice-rs?style=social
 [superslice-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/alkis/superslice-rs?style=social
 
-##### [`itertools` v0.8.1][itertools-crate-current] ([docs][itertools-crate-docs]) (<a id="itertools" href="#itertools">anchor</a>)
+##### [`itertools` v0.8.2][itertools-crate-current] ([docs][itertools-crate-docs]) (<a id="itertools" href="#itertools">anchor</a>)
 
 [![badge][itertools-crate-badge-v]][itertools-crate-latest]
 [![badge][itertools-crate-badge-l]][itertools-crate-latest]
@@ -1145,15 +1145,15 @@ Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のような�
 ただ(当然ではあるが)`itertools`の名に因んでいるとはいえ単純に対応するものではなく、互いに存在しないものや対応していても名前が違う場合がある。
 (e.g. `Itertools::interleave` ←→ `more_itertools.interleave_longest`, `Itertools::interleave_shortest` ←→ `more_itertools.interleave`)
 
-[itertools-crate-docs]: https://docs.rs/itertools/0.8.1/itertools
-[itertools-crate-current]: https://crates.io/crates/itertools/0.8.1
-[itertools-crate-latest]: https://crates.io/crates/itertools
-[itertools-crate-stars]: https://github.com/rust-itertools/itertools/stargazers
-[itertools-crate-open-issues]: https://github.com/rust-itertools/itertools/issues
-[itertools-crate-badge-v]: https://img.shields.io/crates/v/itertools?label=latest
-[itertools-crate-badge-l]: https://img.shields.io/crates/l/itertools
-[itertools-crate-badge-d]: https://img.shields.io/crates/d/itertools
-[itertools-crate-badge-stars]: https://img.shields.io/github/stars/rust-itertools/itertools?style=social
+[itertools-crate-docs]:              https://docs.rs/itertools/0.8.2/itertools
+[itertools-crate-current]:           https://crates.io/crates/itertools/0.8.2
+[itertools-crate-latest]:            https://crates.io/crates/itertools
+[itertools-crate-stars]:             https://github.com/rust-itertools/itertools/stargazers
+[itertools-crate-open-issues]:       https://github.com/rust-itertools/itertools/issues
+[itertools-crate-badge-v]:           https://img.shields.io/crates/v/itertools?label=latest
+[itertools-crate-badge-l]:           https://img.shields.io/crates/l/itertools
+[itertools-crate-badge-d]:           https://img.shields.io/crates/d/itertools
+[itertools-crate-badge-stars]:       https://img.shields.io/github/stars/rust-itertools/itertools?style=social
 [itertools-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-itertools/itertools?style=social
 
 [itertools-crate-bluss]:                 https://github.com/bluss
@@ -2014,7 +2014,7 @@ fn main() {
 [text-io-crate-clippy]:         https://github.com/rust-lang/rust-clippy
 [text-io-crate-license-change]: https://github.com/nakeep/rust-si/pull/1
 
-##### [`whiteread` v0.4.4][whiteread-crate-current] ([docs][whiteread-crate-docs]) (<a id="whiteread" href="#whiteread">anchor</a>)
+##### [`whiteread` v0.5.0][whiteread-crate-current] ([docs][whiteread-crate-docs]) (<a id="whiteread" href="#whiteread">anchor</a>)
 
 [![badge][whiteread-crate-badge-v]][whiteread-crate-latest]
 [![badge][whiteread-crate-badge-l]][whiteread-crate-latest]
@@ -2030,8 +2030,8 @@ fn main() {
 
 ###### Details
 
-MSRV (Minimal supported Rust version)が1.15であり、`whiteread`自身を単体のファイルに展開するCLIツール`whiteread-template`が付属している。
-というよりむしろクレートとしての提供がおまけというか[docs.rs][whiteread-crate-docs]が目当てだろう。
+MSRV (Minimal supported Rust version)が~~1.15~~ 1.20 (v0.5.0で)であり、`whiteread`自身を単体のファイルに展開するCLIツール`whiteread-template`が付属している。
+というよりむしろクレートとしての提供がおまけで[docs.rs][whiteread-crate-docs]が目当てだろう。
 競技プログラミングに特化したインターフェイスでありながらbattle-provenな貴重なクレートであるとも言える。
 
 ```rust
@@ -2042,25 +2042,25 @@ use std::io;
 fn main() {
     let stdin = io::stdin();
     let mut rdr = Reader::new(stdin.lock());
-
-    let (n, k): (usize, u64) = rdr.p();
+    let n = rdr.p::<usize>();
+    let k = rdr.p::<u64>();
     let a = (0..n)
-        .map(|_| (0..n).map(|_| rdr.p()).collect())
+        .map(|_| rdr.line().unwrap())
         .collect::<Vec<Vec<u64>>>();
 
     solve(n, k, &a);
 }
 ```
 
-[whiteread-crate-docs]: https://docs.rs/whiteread/0.4.4/whiteread
-[whiteread-crate-current]: https://crates.io/crates/whiteread/0.4.4
-[whiteread-crate-latest]: https://crates.io/crates/whiteread
-[whiteread-crate-stars]: https://github.com/krdln/whiteread/stargazers
-[whiteread-crate-open-issues]: https://github.com/krdln/whiteread/issues
-[whiteread-crate-badge-v]: https://img.shields.io/crates/v/whiteread?label=latest
-[whiteread-crate-badge-l]: https://img.shields.io/crates/l/whiteread
-[whiteread-crate-badge-d]: https://img.shields.io/crates/d/whiteread
-[whiteread-crate-badge-stars]: https://img.shields.io/github/stars/krdln/whiteread?style=social
+[whiteread-crate-docs]:              https://docs.rs/whiteread/0.5.0/whiteread
+[whiteread-crate-current]:           https://crates.io/crates/whiteread/0.5.0
+[whiteread-crate-latest]:            https://crates.io/crates/whiteread
+[whiteread-crate-stars]:             https://github.com/krdln/whiteread/stargazers
+[whiteread-crate-open-issues]:       https://github.com/krdln/whiteread/issues
+[whiteread-crate-badge-v]:           https://img.shields.io/crates/v/whiteread?label=latest
+[whiteread-crate-badge-l]:           https://img.shields.io/crates/l/whiteread
+[whiteread-crate-badge-d]:           https://img.shields.io/crates/d/whiteread
+[whiteread-crate-badge-stars]:       https://img.shields.io/github/stars/krdln/whiteread?style=social
 [whiteread-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/krdln/whiteread?style=social
 
 #### 主に競技プログラミング用を想定したもの
