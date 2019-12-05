@@ -449,11 +449,13 @@ RNG疑似乱数
 
 [`Graph`][petgraph-crate-graph], [`StableGraph`][petgraph-crate-stable-graph], [`GraphMap`][petgraph-crate-graph-map], [`Csr`][petgraph-crate-csr]のほか[`UnionFind`][petgraph-crate-union-find]を提供する。
 
+[Boostのグラフ関連][petgraph-crate-boost]や今回Pythonへの導入が確定した[NetworkX][petgraph-crate-networkx]のようなもの。
+
 節点と辺がindex(デフォルトは`u32`)[**のnewtype**][petgraph-crate-node-index]で管理されているのは良いのだが、各操作は割と冗長。
 
 [グラフをgraphviz形式で表示する][petgraph-crate-dot]機能もあり、グラフの形がわからなくなったときにさっと図示できる。
 
-TODO: [Boostのそれ](https://www.boost.org/doc/libs/1_71_0/libs/graph/doc/graph_concepts.html)との比較
+TODO: BoostやNetworkXとの比較
 
 [petgraph-crate-docs]:              https://docs.rs/petgraph/0.4.13/petgraph
 [petgraph-crate-current]:           https://crates.io/crates/petgraph/0.4.13
@@ -473,6 +475,8 @@ TODO: [Boostのそれ](https://www.boost.org/doc/libs/1_71_0/libs/graph/doc/grap
 [petgraph-crate-csr]:          https://docs.rs/petgraph/0.4/petgraph/csr/struct.Csr.html
 [petgraph-crate-union-find]:   https://docs.rs/petgraph/0.4/petgraph/unionfind/struct.UnionFind.html
 [petgraph-crate-node-index]:   https://docs.rs/petgraph/0.4/petgraph/graph/struct.NodeIndex.html
+[petgraph-crate-boost]:        https://www.boost.org/doc/libs/1_71_0/libs/graph/doc/graph_concepts.html
+[petgraph-crate-networkx]:     https://networkx.github.io/documentation/stable/
 [petgraph-crate-dot]:          https://docs.rs/petgraph/0.4/petgraph/dot/struct.Dot.html
 
 ##### [`euclid` v0.20.5][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
