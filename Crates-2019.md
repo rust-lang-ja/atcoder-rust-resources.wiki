@@ -70,6 +70,75 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 
 ### 導入を提案するクレートの一覧
 
+#### 目次
+
+※ 最終的な提案は[`Cargo.toml`][table-of-contents-cargo-toml]と[`Cargo.lock`][table-of-contents-cargo-lock]です。
+
+- [標準ライブラリを補完するもの / Rust的な普段通りのコーディングで利用するもの](#標準ライブラリを補完するもの--rust的な普段通りのコーディングで利用するもの)
+    - [`num`](#num)
+        - [`num-bigint`](#num)
+        - [`num-complex`](#num)
+        - [`num-integer`](#num)
+        - [`num-iter`](#num)
+        - [`num-rational`](#num)
+        - [`num-traits`](#num)
+    - [`num-derive`](#num-derive)
+    - [`ndarray`](#ndarray)
+    - [`nalgebra`](#nalgebra)
+    - [`alga`](#alga)
+    - [`libm`](#libm)
+    - [`rand`](#rand)
+        - [`getrandom`](#rand)
+        - [`rand_chacha`](#rand)
+        - [`rand_core`](#rand)
+        - [`rand_hc`](#rand)
+        - [`rand_pcg`](#rand)
+    - [`rand-distr`](#rand)
+    - [`petgraph`](#petgraph)
+    - [`euclid`](#euclid)
+    - [`primal`](#primal)
+        - [`primal-check`](#primal)
+        - [`primal-estimate`](#primal)
+        - [`primal-sieve`](#primal)
+    - [`indexmap`](#indexmap)
+    - [`regex`](#regex)
+    - [`nom`](#nom)
+    - [`aho-corasick`](#aho-corasick)
+    - [`strsim`](#strsim)
+    - [`lazy_static`](#lazy-static)
+    - [`approx`](#approx)
+    - [`ordered-float`](#ordered-float)
+    - [`ascii`](#ascii)
+    - [`permutohedron`](#permutohedron)
+    - [`superslice`](#superslice)
+    - [`itertools`](#itertools)
+    - [`itertools-num`](#itertools-num)
+    - [`take_mut`](#take-mut)
+    - [`defmac`](#defmac)
+    - [`mac`](#mac)
+    - [`if_chain`](#if-chain)
+    - [`maplit`](#maplit)
+    - [`derive_more`](#derive-more)
+    - [`derive-new`](#derive-new)
+    - [`either`](#either)
+    - [`im-rc`](#im-rc)
+    - [`fixedbitset`](#fixedbitset)
+    - [`bitset-fixed`](#bitset-fixed)
+- [標準入力を扱うもの](#標準入力を扱うもの)
+    - [`proconio`](#proconio)
+    - [`text_io`](#text-io)
+    - [`whiteread`](#whiteread)
+- [主に競技プログラミング用を想定したもの](#主に競技プログラミング用を想定したもの)
+    - [`modtype`](#modtype)
+- [高速化するもの](#高速化するもの)
+    - [`rustc-hash`](#rustc-hash)
+    - [`smallvec`](#smallvec)
+    - [`jemallocator`](#jemallocator)
+    - [`jemalloc-ctl`](#jemallocator)
+
+[table-of-contents-cargo-toml]: https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/Cargo.toml
+[table-of-contents-cargo-lock]: https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/Cargo.lock
+
 #### 標準ライブラリを補完するもの / Rust的な普段通りのコーディングで利用するもの
 
 このカテゴリに該当するクレートは次のいずれかにあたるものです。
