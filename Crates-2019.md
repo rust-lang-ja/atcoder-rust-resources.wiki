@@ -852,29 +852,47 @@ staticアイテムの遅延初期化
 
 ###### Details
 
+[Rustのstaticいろいろ - 簡潔なQ][lazy-static-crate-hatenablog-static-items]
+
 [`lazy_static!`][lazy-static-crate-lazy-static]を提供する。
 
 Rustではthread safetyとmutabilityの制限が厳しいので他の言語のような感覚で使えるグローバル変数というのは無い。
 Rust入門者にとっては`static mut`がそれのように見えるかもしれないが[2018 editionで『デフォルトでエラー』を越えて構文ごと削除しようと提案された][lazy-static-crate-rust-issue-53639]程度には危険かつ嬉しくないものと見做されている。
 
 では入門者ではない人はどうなのかというとプログラミングコンテストでもそれ以外でも**基本的には**グローバルな状態を避け、明示的に引数で引き回す傾向にある。
-AtCoderの直近のコンテストでのRustのコードを適当にスクレイピングした限り`static mut`も`thread_local!`も使っている人は極僅かだった(TODO: Codeforces等はどうなのか)。
 なのでグローバル変数のようなものは他の言語と比べれば見る機会はそう多くはない。
+実際AtCoderのいくつかのコンテストでのRustのコードを[見た][lazy-static-crate-atcoder-submissions]限り`static mut`も`thread_local!`も使っている人は極僅かだった(TODO: Codeforces等はどうなのか)。
 
 とはいえ普段のコンテストのときのような小さいコードを短時間で書くときはグローバル変数が欲しくなるような人はそれなりにいるだろう。
 特にRust入門者にとっては。
-グローバルな状態を持ちたくなったとき、**その状態に触れるスレッドが一つなら**`static mut`の他に次の2つの選択肢がある。
+グローバルな状態を持ちたくなったとき`static mut`の他には上での記事の分類のうち2つ、その状態に触れるスレッドが一つなら4つの選択肢がある。
 
-1. `static LocalKey<RefCell<_>>`
-2. `static SomethingLazyInitializedSyncWrapper<std::sync::Mutex<_>>`
+- 静的変数 (`static`)
+    - 非スコープ借用される静的変数
+        - 組み込み `static`
+        - `lazy_static!`
+    - スコープ借用される静的変数
+        - `thread_local!`
+        - `scoped_thread_local!`
 
-1.は良さそうだが`LocalKey<RefCell<_>>`は中身を1つ呼ぶごとにネストを一段深くする必要がある。
-なぜならthread localなオブジェクトはスレッドの終了時にデストラクトされなければならなず、`&'static _`の形で持ち出せると困るからである。
-ネストを生じない方法でやる方法はあるにはあるが(例えばメモリリークする)そのようなクレートは今のところ無い。
-(TODO: [あった!!!!!!!!!!!!!!!!!!!](https://docs.rs/ref_thread_local/0.0.0/ref_thread_local/))
+※ 上の記事での分類
 
-そして2.は呼ぶのにネストを重ねる必要は無く、また(競プロ以外で)Rustを使っている人にとってはより馴染み深い方ではあるが`std`のみでやるには少々無理がある。
-`lazy_static`は2.を可能にし、ユーザに選択肢を与える。
+組み込み`static`は`std::sync::atomic::Atomic*`くらいしか使えない。
+
+`thread_local!`は良さそうだが`LocalKey<RefCell<_>>`は中身を1つ呼ぶごとにネストを一段深くする必要がある。
+なぜならthread localなオブジェクトはスレッドの終了時にデストラクトされる**かもしれず**、`&'static _`の形で持ち出せると困るからである。
+ネストを生じない方法でやる方法はあるにはあり、`RefCell`のようなインターフェイスを提供する[`ref_thread_local`][lazy-static-crate-ref-thread-local-crate]というクレートがあるが以下の理由により提案に入れていない。
+
+- `v0.0.0`である。補足すると`cargo new`で作られるパッケージのデフォルトのバージョンは`0.1.0`でありわざわざ下げている。インパクトが強く使う側の不安を誘いそう
+- デザイン自体は安全そうに見えるが実装が本当に完全にsoundかどうか判断がつかない
+- 総DL数が24Kでreverse dependenciesは2。低くはないものの上2つを考えると微妙
+
+逆に(`lazy_static!`と比較しての)メリットとしてはパフォーマンスの向上とデッドロック (TLE)がパニック (RE)になることである。
+
+`scoped_thread_local!`.は(TODO: 不要な気はする)
+
+そして最後に`lazy_static!`.だが他の3つのようなデメリットが無く、また(競プロ以外で)Rustを使っている人にとってはより馴染み深い方ではある。
+`lazy_static`クレートを導入することでユーザに選択肢を与えることができる。
 
 ちなみに[`regex`](#regex)では[`lazy_static!`の上で`Regex`のコンパイルを行なうことを推奨][lazy-static-crate-regex-crate-example]している。
 人によってはこれをスニペットにしているかもしれない。
@@ -884,15 +902,13 @@ AtCoderの直近のコンテストでのRustのコードを適当にスクレイ
 
 参考:
 
+<https://github.com/rust-lang/rust/issues/53639#issuecomment-543305790>
+
 [競技プログラミングにてミュータブルなグローバル変数を使ってみたら書くスピードが上がりそう][lazy-static-crate-qiita-happy-static-mut]
 
 ↓
 
 [static mutの危険性][lazy-static-crate-qiita-static-mut-is-dangerous] ※ [Rust 1.39で`const_vec_new`は安定化された][lazy-static-crate-playground]
-
-> In that meeting, we concluded that we generally like a proposal that @RalfJung put forward -- we would deprecate taking references to static mut, but permit `&raw` operations that give you raw pointers. We think this should be done through an RFC.
-
-<https://github.com/rust-lang/rust/issues/53639#issuecomment-543305790>
 
 ###### Examples
 
@@ -942,13 +958,16 @@ assert_eq!(&*values, &[1]);
 [lazy-static-crate-rust-lang-nursery]:             https://github.com/rust-lang-nursery
 [lazy-static-crate-rust-lang-rust]:                https://github.com/rust-lang/rust
 [lazy-static-crate-rust-lang-cargo]:               https://github.com/rust-lang/cargo
+[lazy-static-crate-hatenablog-static-items]:       https://qnighy.hatenablog.com/entry/2018/06/17/190000
 [lazy-static-crate-lazy-static]:                   https://docs.rs/lazy_static/1/lazy_static/macro.lazy_static.html
 [lazy-static-crate-rust-issue-53639]:              https://github.com/rust-lang/rust/issues/53639
+[lazy-static-crate-atcoder-submissions]:           https://gist.github.com/qryxip/d154944658df7d31e926993d675378a3
+[lazy-static-crate-ref-thread-local-crate]:        https://crates.io/crates/ref_thread_local
 [lazy-static-crate-once-cell-crate]:               https://crates.io/crates/once_cell
 [lazy-static-crate-regex-crate-example]:           https://docs.rs/regex/1.3.1/regex/#example-avoid-compiling-the-same-regex-in-a-loop
 [lazy-static-crate-qiita-happy-static-mut]:        https://qiita.com/Cassin01/items/a2b67e200e87b61f41fa
-[lazy-static-crate-playground]:                    https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=12711de332c244afba865e04b7e8b89e
 [lazy-static-crate-qiita-static-mut-is-dangerous]: https://qiita.com/qnighy/items/46dbf8d2aff7c2531f4e
+[lazy-static-crate-playground]:                    https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=12711de332c244afba865e04b7e8b89e
 
 ##### [`approx` v0.3.2][approx-crate-current] ([docs][approx-crate-docs]) (<a id="approx" href="#approx">anchor</a>)
 
