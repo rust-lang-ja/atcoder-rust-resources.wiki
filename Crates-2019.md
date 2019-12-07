@@ -134,7 +134,7 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
     - [`rustc-hash`](#rustc-hash)
     - [`smallvec`](#smallvec)
     - [`jemallocator`](#jemallocator)
-    - [`jemalloc-ctl`](#jemallocator)
+    - [`jemalloc-ctl`](#jemalloc-ctl)
 
 [table-of-contents-cargo-toml]: https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/Cargo.toml
 [table-of-contents-cargo-lock]: https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/Cargo.lock
@@ -161,21 +161,21 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 
 数値型に対するサポートを充実させるものの詰め合わせ。
 
+###### Sub-crates
+
+- [`num-bigint v0.2.3`][num-crate-num-bigint-crate-current]     [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
+- [`num-complex v0.2.3`][num-crate-num-complex-crate-current]   [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate-latest]    [![badge][num-crate-num-complex-crate-badge-d]][num-crate-num-complex-crate-latest]
+- [`num-integer v0.1.41`][num-crate-num-integer-crate-current]  [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate-latest]    [![badge][num-crate-num-integer-crate-badge-d]][num-crate-num-integer-crate-latest]
+- [`num-iter v0.1.39`][num-crate-num-iter-crate-current]        [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate-latest]          [![badge][num-crate-num-iter-crate-badge-d]][num-crate-num-iter-crate-latest]
+- [`num-rational v0.2.2`][num-crate-num-rational-crate-current] [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate-latest]  [![badge][num-crate-num-rational-crate-badge-d]][num-crate-num-rational-crate-latest]
+- [`num-traits v0.2.10`][num-crate-num-traits-crate-current]    [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate-latest]      [![badge][num-crate-num-traits-crate-badge-d]][num-crate-num-traits-crate-latest]
+
 ###### How popular
 
 - [pre 1.0時代には`libnum`としてRust本体にバンドルされていた][num-crate-rust-issue] ([Slackのコメント][num-crate-slack-comment]) 。
 - 2019-11-12+09:00現在Rust Playgroundで使用可能。
 
 ###### Details
-
-具体的には以下の6つのクレートの詰め合わせ。
-
-- `num-bigint ^0.2.0` [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate]
-- `num-complex ^0.2.0` [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate]
-- `num-integer ^0.1.39` [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate]
-- `num-iter ^0.1.37` [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate]
-- `num-rational ^0.2.1` [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate]
-- `num-traits ^0.2.5` [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate]
 
 `num-bigint`は多倍長整数のサポート。[`BigInt`][num-crate-num-bigint-crate-big-int], [`BigUint`][num-crate-num-bigint-crate-big-uint]と、それらの型の乱数を生成するのに利用する[`RandomBits`][num-crate-num-bigint-crate-random-bits]を提供する。
 
@@ -212,20 +212,33 @@ Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `{
 [num-crate-badge-stars]:       https://img.shields.io/github/stars/rust-num/num?style=social
 [num-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-num/num?style=social
 
+[num-crate-num-bigint-crate-current]:   https://crates.io/crates/num-bigint/0.2.3
+[num-crate-num-complex-crate-current]:  https://crates.io/crates/num-complex/0.2.3
+[num-crate-num-integer-crate-current]:  https://crates.io/crates/num-integer/0.1.41
+[num-crate-num-iter-crate-current]:     https://crates.io/crates/num-iter/0.1.39
+[num-crate-num-rational-crate-current]: https://crates.io/crates/num-rational/0.2.2
+[num-crate-num-traits-crate-current]:   https://crates.io/crates/num-traits/0.2.10
+[num-crate-num-bigint-crate-latest]:    https://crates.io/crates/num-bigint
+[num-crate-num-complex-crate-latest]:   https://crates.io/crates/num-complex
+[num-crate-num-integer-crate-latest]:   https://crates.io/crates/num-integer
+[num-crate-num-iter-crate-latest]:      https://crates.io/crates/num-iter
+[num-crate-num-rational-crate-latest]:  https://crates.io/crates/num-rational
+[num-crate-num-traits-crate-latest]:    https://crates.io/crates/num-traits
+[num-crate-num-bigint-crate-badge-v]:   https://img.shields.io/crates/v/num-bigint?label=latest
+[num-crate-num-complex-crate-badge-v]:  https://img.shields.io/crates/v/num-complex?label=latest
+[num-crate-num-integer-crate-badge-v]:  https://img.shields.io/crates/v/num-integer?label=latest
+[num-crate-num-iter-crate-badge-v]:     https://img.shields.io/crates/v/num-iter?label=latest
+[num-crate-num-rational-crate-badge-v]: https://img.shields.io/crates/v/num-rational?label=latest
+[num-crate-num-traits-crate-badge-v]:   https://img.shields.io/crates/v/num-traits?label=latest
+[num-crate-num-bigint-crate-badge-d]:   https://img.shields.io/crates/d/num-bigint
+[num-crate-num-complex-crate-badge-d]:  https://img.shields.io/crates/d/num-complex
+[num-crate-num-integer-crate-badge-d]:  https://img.shields.io/crates/d/num-integer
+[num-crate-num-iter-crate-badge-d]:     https://img.shields.io/crates/d/num-iter
+[num-crate-num-rational-crate-badge-d]: https://img.shields.io/crates/d/num-rational
+[num-crate-num-traits-crate-badge-d]:   https://img.shields.io/crates/d/num-traits
+
 [num-crate-rust-issue]:                              https://github.com/rust-lang/rust/issues/17580
 [num-crate-slack-comment]:                           https://rust-jp.slack.com/archives/CQ7TLGCGN/p1573002139007600
-[num-crate-num-bigint-crate]:                        https://crates.io/crates/num-bigint
-[num-crate-num-complex-crate]:                       https://crates.io/crates/num-complex
-[num-crate-num-integer-crate]:                       https://crates.io/crates/num-integer
-[num-crate-num-iter-crate]:                          https://crates.io/crates/num-iter
-[num-crate-num-rational-crate]:                      https://crates.io/crates/num-rational
-[num-crate-num-traits-crate]:                        https://crates.io/crates/num-traits
-[num-crate-num-bigint-crate-badge-v]:                https://img.shields.io/crates/v/num-bigint
-[num-crate-num-complex-crate-badge-v]:               https://img.shields.io/crates/v/num-complex
-[num-crate-num-integer-crate-badge-v]:               https://img.shields.io/crates/v/num-integer
-[num-crate-num-iter-crate-badge-v]:                  https://img.shields.io/crates/v/num-iter
-[num-crate-num-rational-crate-badge-v]:              https://img.shields.io/crates/v/num-rational
-[num-crate-num-traits-crate-badge-v]:                https://img.shields.io/crates/v/num-traits
 [num-crate-num-bigint-crate-big-int]:                https://docs.rs/num-bigint/0.2/num_bigint/struct.BigInt.html
 [num-crate-num-bigint-crate-big-uint]:               https://docs.rs/num-bigint/0.2/num_bigint/struct.BigUint.html
 [num-crate-num-bigint-crate-random-bits]:            https://docs.rs/num-bigint/0.2/num_bigint/struct.RandomBits.html
@@ -448,6 +461,16 @@ libmのRust実装
 
 RNG疑似乱数
 
+###### Sub-crates
+
+- [`getrandom v0.1.13`][rand-crate-getrandom-current]     [![badge][rand-crate-getrandom-crate-badge-v]][rand-crate-getrandom-crate-latest]     [![badge][rand-crate-getrandom-crate-badge-d]][rand-crate-getrandom-crate-latest]
+- [`rand_chacha v0.2.1`][rand-crate-rand-chacha-current]  [![badge][rand-crate-rand-chacha-crate-badge-v]][rand-crate-rand-chacha-crate-latest] [![badge][rand-crate-rand-chacha-crate-badge-d]][rand-crate-rand-chacha-crate-latest]
+- [`rand_core v0.5.1`][rand-crate-rand-core-current]      [![badge][rand-crate-rand-core-crate-badge-v]][rand-crate-rand-core-crate-latest]     [![badge][rand-crate-rand-core-crate-badge-d]][rand-crate-rand-core-crate-latest]
+- [`rand_hc v0.2.0`][rand-crate-rand-hc-current]          [![badge][rand-crate-rand-hc-crate-badge-v]][rand-crate-rand-hc-crate-latest]         [![badge][rand-crate-rand-hc-crate-badge-d]][rand-crate-rand-hc-crate-latest]
+- [`rand_pcg v0.2.1`][rand-crate-rand-pcg-current]        [![badge][rand-crate-rand-pcg-crate-badge-v]][rand-crate-rand-pcg-crate-latest]       [![badge][rand-crate-rand-pcg-crate-badge-d]][rand-crate-rand-pcg-crate-latest]
+
+[rand-crate-badge-d]: https://img.shields.io/crates/d/rand
+
 ###### How popular
 
 - 2019-11-12+09:00現在Rust Playgroundで使用可能
@@ -457,20 +480,17 @@ RNG疑似乱数
 
 ###### Requirements
 
-- `rand_distr` v0.2.2
-- `rand_chacha` v0.2.1
-- `rand_pcg` v0.2.1
-- `small_rng` featureが必要（[Slackでのコメント][rand-crate-slack-small-ring]）
+`small_rng` featureが必要（[Slackでのコメント][rand-crate-slack-small-ring]）
 
 ###### Details
 
 以下の乱数を提供する。
 
-- [`OsRng`][rand-core-os-rng] (from `rand_core`)
-- [`SamllRng`][rand-core-small-rng] (from `rand_pcg`) (**feature-gated**)
-- [`StdRng`][rand-core-std-rng] (from `rand_chacha`)
-- [`ThreadRng`][rand-core-thread-rng]
-- [`StepRng`][rand-core-step-rng] (1から順番に吐くテスト用のもの)
+- [`OsRng`][rand-crate-os-rng] (from `rand_core`)
+- [`SamllRng`][rand-crate-small-rng] (from `rand_pcg`) (**feature-gated**)
+- [`StdRng`][rand-crate-std-rng] (from `rand_chacha`)
+- [`ThreadRng`][rand-crate-thread-rng]
+- [`StepRng`][rand-crate-step-rng] (1から順番に吐くテスト用のもの)
 
 このうち競技プログラミング向きなのは`SmallRng`だがこれは0.7になってdefault featuresから外れた。
 使うには`small_rng` featureを付け加える必要がある。
@@ -488,15 +508,37 @@ RNG疑似乱数
 [rand-crate-badge-stars]: https://img.shields.io/github/stars/rust-random/rand?style=social
 [rand-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-random/rand?style=social
 
+[rand-crate-getrandom-current]:         https://crates.io/crates/getrandom/0.1.13
+[rand-crate-rand-chacha-current]:       https://crates.io/crates/rand_chacha/0.2.1
+[rand-crate-rand-core-current]:         https://crates.io/crates/rand_core/0.5.1
+[rand-crate-rand-hc-current]:           https://crates.io/crates/rand_hc/0.2.0
+[rand-crate-rand-pcg-current]:          https://crates.io/crates/rand_pcg/0.2.1
+[rand-crate-getrandom-crate-latest]:    https://crates.io/crates/getrandom
+[rand-crate-rand-chacha-crate-latest]:  https://crates.io/crates/rand_chacha
+[rand-crate-rand-core-crate-latest]:    https://crates.io/crates/rand_core
+[rand-crate-rand-hc-crate-latest]:      https://crates.io/crates/rand_hc
+[rand-crate-rand-pcg-crate-latest]:     https://crates.io/crates/rand_pcg
+[rand-crate-getrandom-crate-badge-v]:   https://img.shields.io/crates/v/getrandom?label=latest
+[rand-crate-rand-chacha-crate-badge-v]: https://img.shields.io/crates/v/rand_chacha?label=latest
+[rand-crate-rand-core-crate-badge-v]:   https://img.shields.io/crates/v/rand_core?label=latest
+[rand-crate-rand-hc-crate-badge-v]:     https://img.shields.io/crates/v/rand_hc?label=latest
+[rand-crate-rand-pcg-crate-badge-v]:    https://img.shields.io/crates/v/rand_pcg?label=latest
+[rand-crate-getrandom-crate-badge-d]:   https://img.shields.io/crates/d/rand
+[rand-crate-rand-chacha-crate-badge-d]: https://img.shields.io/crates/d/getrandom
+[rand-crate-rand-core-crate-badge-d]:   https://img.shields.io/crates/d/rand_chacha
+[rand-crate-rand-hc-crate-badge-d]:     https://img.shields.io/crates/d/rand_core
+[rand-crate-rand-pcg-crate-badge-d]:    https://img.shields.io/crates/d/rand_hc
+
+
 [rand-crate-rust-issue]:       https://github.com/rust-lang/rust/pull/21892
 [rand-crate-rust-lang-rust]:   https://github.com/rust-lang/rust
 [rand-crate-codingame-faq]:    https://www.codingame.com/faq
 [rand-crate-slack-small-ring]: https://rust-jp.slack.com/archives/CK3BA7GFR/p1559112886037200?thread_ts=1559039460.010500&cid=CK3BA7GFR
-[rand-core-os-rng]:            https://docs.rs/rand/0.7/rand/rngs/struct.OsRng.html
-[rand-core-small-rng]:         https://docs.rs/rand/0.7/rand/rngs/struct.SmallRng.html
-[rand-core-std-rng]:           https://docs.rs/rand/0.7/rand/rngs/struct.StdRng.html
-[rand-core-thread-rng]:        https://docs.rs/rand/0.7/rand/rngs/struct.ThreadRng.html
-[rand-core-step-rng]:          https://docs.rs/rand/0.7/rand/rngs/mock/struct.StepRng.html
+[rand-crate-os-rng]:           https://docs.rs/rand/0.7/rand/rngs/struct.OsRng.html
+[rand-crate-small-rng]:        https://docs.rs/rand/0.7/rand/rngs/struct.SmallRng.html
+[rand-crate-std-rng]:          https://docs.rs/rand/0.7/rand/rngs/struct.StdRng.html
+[rand-crate-thread-rng]:       https://docs.rs/rand/0.7/rand/rngs/struct.ThreadRng.html
+[rand-crate-step-rng]:         https://docs.rs/rand/0.7/rand/rngs/mock/struct.StepRng.html
 [rand-crate-rev-deps]:         https://crates.io/crates/rand/reverse_dependencies
 
 ##### [`petgraph` v0.4.13][petgraph-crate-current] ([docs][petgraph-crate-docs]) (<a id="petgraph" href="#petgraph">anchor</a>)
@@ -589,17 +631,18 @@ TODO
 
 素数
 
+###### Sub-crates
+
+
+- [`primal-check v0.2.3`][primal-crate-primal-check-crate-current]       [![badge][primal-crate-primal-check-crate-badge-v]][primal-crate-primal-check-crate-latest]        [![badge][primal-crate-primal-check-crate-badge-d]][primal-crate-primal-check-crate-latest]
+- [`primal-estimate v0.2.1`][primal-crate-primal-estimate-crate-current] [![badge][primal-crate-primal-estimate-crate-badge-v]][primal-crate-primal-estimate-crate-latest]  [![badge][primal-crate-primal-estimate-crate-badge-d]][primal-crate-primal-estimate-crate-latest]
+- [`primal-sieve v0.2.9`][primal-crate-primal-sieve-crate-current]       [![badge][primal-crate-primal-sieve-crate-badge-v]][primal-crate-primal-sieve-crate-latest]        [![badge][primal-crate-primal-sieve-crate-badge-d]][primal-crate-primal-sieve-crate-latest]
+
 ###### How popular
 
 -
 
 ###### Details
-
-以下の3つのクレートの詰め合わせ。
-
-- `primal-check ^0.2` [![badge][primal-crate-primal-check-crate-badge-v]][primal-crate-primal-check-crate]
-- `primal-estimate ^0.2` [![badge][primal-crate-primal-estimate-crate-badge-v]][primal-crate-primal-estimate-crate]
-- `primal-sieve ^0.2` [![badge][primal-crate-primal-sieve-crate-badge-v]][primal-crate-primal-sieve-crate]
 
 `primal-check`は[`miller_rabin`][primal-crate-primal-check-crate-miller-rabin], [`as_prime_power`][primal-crate-primal-check-crate-as-prime-power], [`as_perfect_power`][primal-crate-primal-check-crate-as-perfect-power]を提供する。
 
@@ -619,6 +662,19 @@ TODO: Boostに素数を扱うものがあったような?
 [primal-crate-badge-d]:           https://img.shields.io/crates/d/primal
 [primal-crate-badge-stars]:       https://img.shields.io/github/stars/huonw/primal?style=social
 [primal-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/huonw/primal?style=social
+
+[primal-crate-primal-check-crate-current]:          https://crates.io/crates/primal-check/0.2.3
+[primal-crate-primal-estimate-crate-current]:       https://crates.io/crates/primal-estimate/0.2.1
+[primal-crate-primal-sieve-crate-current]:          https://crates.io/crates/primal-sieve/0.2.9
+[primal-crate-primal-check-crate-latest]:           https://crates.io/crates/primal-check
+[primal-crate-primal-estimate-crate-latest]:        https://crates.io/crates/primal-estimate
+[primal-crate-primal-sieve-crate-latest]:           https://crates.io/crates/primal-sieve
+[primal-crate-primal-check-crate-badge-v]:          https://img.shields.io/crates/v/primal-check?label=latest
+[primal-crate-primal-estimate-crate-badge-v]:       https://img.shields.io/crates/v/primal-estimate?label=latest
+[primal-crate-primal-sieve-crate-badge-v]:          https://img.shields.io/crates/v/primal-sieve?label=latest
+[primal-crate-primal-check-crate-badge-d]:          https://img.shields.io/crates/d/primal-check
+[primal-crate-primal-estimate-crate-badge-d]:       https://img.shields.io/crates/d/primal-estimate
+[primal-crate-primal-sieve-crate-badge-d]:          https://img.shields.io/crates/d/primal-sieve
 
 [primal-crate-primal-check-crate]:                  https://crates.io/crates/primal-check
 [primal-crate-primal-check-crate-badge-v]:          https://img.shields.io/crates/v/primal-check
