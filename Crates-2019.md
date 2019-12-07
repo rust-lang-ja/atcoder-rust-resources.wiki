@@ -2307,15 +2307,13 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 [![badge][jemallocator-crate-badge-stars]][jemallocator-crate-stars]
 [![badge][jemallocator-crate-badge-open-issues]][jemallocator-crate-open-issues]
 
-`jemalloc-ctl` v0.3.3
-
 代替ヒープアロケータ
 
 ###### How popular
 
 - [`apple-darwin`や`unknown-linux-gnu`ではRust 1.31.1までデフォルトのアロケータだった][jemallocator-crate-rust-1.32.0-release]。
 
-##### Requirements
+###### Requirements
 
 `pc-windows-msvc`ではビルドできないため`cfg(not(windows))`で指定。
 [`pc-windows-gnu`向けにはAppVeyorが走っているがずっと真っ赤][jemallocator-crate-appveyor]。(下のほうは緑に見えるが`allow_failures`しただけで中身は赤)
@@ -2337,3 +2335,32 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 
 [jemallocator-crate-rust-1.32.0-release]: https://blog.rust-lang.org/2019/01/17/Rust-1.32.0.html#jemalloc-is-removed-by-default
 [jemallocator-crate-appveyor]:            https://ci.appveyor.com/project/gnzlbg/jemallocator/history
+
+##### [`jemalloc-ctl` v0.3.3][jemalloc-ctl-crate-current] ([docs][jemalloc-ctl-crate-docs]) (<a id="jemalloc-ctl" href="#jemalloc-ctl">anchor</a>)
+
+[![badge][jemalloc-ctl-crate-badge-v]][jemalloc-ctl-crate-latest]
+[![badge][jemalloc-ctl-crate-badge-l]][jemalloc-ctl-crate-latest]
+[![badge][jemalloc-ctl-crate-badge-d]][jemalloc-ctl-crate-latest]
+[![badge][jemalloc-ctl-crate-badge-stars]][jemalloc-ctl-crate-stars]
+[![badge][jemalloc-ctl-crate-badge-open-issues]][jemalloc-ctl-crate-open-issues]
+
+> A safe wrapper over `jemalloc`'s `mallctl*()` control and introspection APIs.
+
+###### Requirements
+
+[`jemallocator`](#jemallocator)と同様。
+
+###### Details
+
+TODO
+
+[jemalloc-ctl-crate-docs]:              https://docs.rs/jemalloc-ctl/0.3.3/jemalloc-ctl
+[jemalloc-ctl-crate-current]:           https://crates.io/crates/jemalloc-ctl/0.3.3
+[jemalloc-ctl-crate-latest]:            https://crates.io/crates/jemalloc-ctl
+[jemalloc-ctl-crate-stars]:             https://github.com/gnzlbg/jemallocator/stargazers
+[jemalloc-ctl-crate-open-issues]:       https://github.com/gnzlbg/jemallocator/issues
+[jemalloc-ctl-crate-badge-v]:           https://img.shields.io/crates/v/jemalloc-ctl?label=latest
+[jemalloc-ctl-crate-badge-l]:           https://img.shields.io/crates/l/jemalloc-ctl
+[jemalloc-ctl-crate-badge-d]:           https://img.shields.io/crates/d/jemalloc-ctl
+[jemalloc-ctl-crate-badge-stars]:       https://img.shields.io/github/stars/gnzlbg/jemallocator?style=social
+[jemalloc-ctl-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/gnzlbg/jemallocator?style=social
