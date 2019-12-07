@@ -76,30 +76,30 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 
 - [標準ライブラリを補完するもの / Rust的な普段通りのコーディングで利用するもの](#標準ライブラリを補完するもの--rust的な普段通りのコーディングで利用するもの)
     - [`num`](#num)
-        - [`num-bigint`](#num)
-        - [`num-complex`](#num)
-        - [`num-integer`](#num)
-        - [`num-iter`](#num)
-        - [`num-rational`](#num)
-        - [`num-traits`](#num)
+        - `num-bigint`
+        - `num-complex`
+        - `num-integer`
+        - `num-iter`
+        - `num-rational`
+        - `num-traits`
     - [`num-derive`](#num-derive)
     - [`ndarray`](#ndarray)
     - [`nalgebra`](#nalgebra)
     - [`alga`](#alga)
     - [`libm`](#libm)
     - [`rand`](#rand)
-        - [`getrandom`](#rand)
-        - [`rand_chacha`](#rand)
-        - [`rand_core`](#rand)
-        - [`rand_hc`](#rand)
-        - [`rand_pcg`](#rand)
+        - `getrandom`
+        - `rand_chacha`
+        - `rand_core`
+        - `rand_hc`
+        - `rand_pcg`
     - [`rand-distr`](#rand)
     - [`petgraph`](#petgraph)
     - [`euclid`](#euclid)
     - [`primal`](#primal)
-        - [`primal-check`](#primal)
-        - [`primal-estimate`](#primal)
-        - [`primal-sieve`](#primal)
+        - `primal-check`
+        - `primal-estimate`
+        - `primal-sieve`
     - [`indexmap`](#indexmap)
     - [`regex`](#regex)
     - [`nom`](#nom)
@@ -1194,7 +1194,11 @@ ASCII文字列
 
 [`AsciiChar`][ascii-crate-ascii-char], [`AsciiStr`][ascii-crate-ascii-str], [`AsciiString`][ascii-crate-ascii-string]を提供する。
 それぞれの表現は`u8`, `[u8]`, `Vec<u8>`であり、チェック以外のオーバーヘッドは生じない。
-`[u8]`のようにインデックスでアクセスしたり、`str`のようにsubstringを作ったり空白文字をtrimしたりできる。
+
+`std`の範囲でASCII文字列を持つ方法には`str`, `String`と`[u8]`, `Vec<u8>`の2通りがある。
+前者では`.as_bytes()[i]`とすれば`i`番目の文字を読むことができるが書き換えるのは面倒。
+後者では楽にランダムアクセスできるが[`str`が持つメソッド][ascii-crate-str]が使えない。
+`AsciiStr`, `AsciiString`はこの両方の長所を持つ。
 
 [ascii-crate-docs]: https://docs.rs/ascii/1.0.0/ascii
 [ascii-crate-current]: https://crates.io/crates/ascii/1.0.0
@@ -1207,10 +1211,11 @@ ASCII文字列
 [ascii-crate-badge-stars]: https://img.shields.io/github/stars/tomprogrammer/rust-ascii?style=social
 [ascii-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/tomprogrammer/rust-ascii?style=social
 
-[ascii-crate-history]: https://github.com/tomprogrammer/rust-ascii#history
-[ascii-crate-ascii-char]: https://docs.rs/ascii/1/ascii/enum.AsciiChar.html
-[ascii-crate-ascii-str]: https://docs.rs/ascii/1/ascii/enum.AsciiStr.html
+[ascii-crate-history]:      https://github.com/tomprogrammer/rust-ascii#history
+[ascii-crate-ascii-char]:   https://docs.rs/ascii/1/ascii/enum.AsciiChar.html
+[ascii-crate-ascii-str]:    https://docs.rs/ascii/1/ascii/enum.AsciiStr.html
 [ascii-crate-ascii-string]: https://docs.rs/ascii/1/ascii/enum.AsciiString.html
+[ascii-crate-str]:          https://doc.rust-lang.org/stable/std/primitive.str.html
 
 ##### [`permutohedron` v0.2.4][permutohedron-crate-current] ([docs][permutohedron-crate-docs]) (<a id="permutohedron" href="#permutohedron">anchor</a>)
 
