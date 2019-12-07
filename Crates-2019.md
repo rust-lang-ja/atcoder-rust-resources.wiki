@@ -1523,8 +1523,15 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
 
 ###### Details
 
-[`matches!`][mac-crate-matches], [`inspect!`][mac-crate-inspect], [`do_while!`][mac-crate-do-while]等シンプルで便利なマクロを多数提供する。
-`matches!`については[`matches`][mac-crate-matches-crate]というクレートが全く同じ名前と定義のマクロを提供している。
+シンプルで便利なマクロを多数提供するのだが現在のRustでかつ競技プログラミングで使えるそうなものが[`matches!`][mac-crate-matches], [`do_while!`][mac-crate-do-while]の2つしかない。
+
+`matches!`については[`matches`][mac-crate-matches-crate]というクレートが全く同じ名前と定義のマクロを提供していて、こちらのクレートの方が7倍のDL数である。
+ただ`do_while!`は全く使わないかというとそうでもなく悩ましい。
+
+参考:
+
+- [`matches!`の実装][mac-crate-matches-src]
+- [`do_while!`の実装][mac-crate-do-while-src]
 
 [mac-crate-docs]:              https://docs.rs/mac/0.1.1/mac
 [mac-crate-current]:           https://crates.io/crates/mac/0.1.1
@@ -1541,6 +1548,8 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
 [mac-crate-inspect]:       https://docs.rs/mac/0.1/mac/macro.inspect.html
 [mac-crate-do-while]:      https://docs.rs/mac/0.1/mac/macro.do_while.html
 [mac-crate-matches-crate]: https://crates.io/crates/matches
+[mac-crate-matches-src]:   https://docs.rs/mac/0.1.1/src/mac/matches.rs.html#18-35
+[mac-crate-do-while-src]:  https://docs.rs/mac/0.1.1/src/mac/lib.rs.html#67-71
 
 ##### [`if_chain` v1.0.0][if-chain-crate-current] ([docs][if-chain-crate-docs]) (<a id="if-chain" href="#if-chain">anchor</a>)
 
