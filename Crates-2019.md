@@ -1408,11 +1408,10 @@ Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離さ�
 マクロを生み出すマクロ[`defmac!`][defmac-crate-defmac]を提供する。
 
 このマクロにより[rustfmt][defmac-crate-rustfmt]下で最低5行を要する`macro_rules`を1行で記述し、視認性を高めることが可能になる。
-また引数を[パターン][defmac-crate-rust-book-ch-18]で与えることもできる。
+また[パターン][defmac-crate-rust-book-ch-18]で引数を与えることもできる。
 (`match (..) { (..) => .. }`と展開するマクロになる)
 
-Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]closureはその対象を専有できる必要があるが`macro_rules`を使った場合はそうではないため、closureの代用としてよく使われる。
-手軽に使えるグローバル変数が無いので競技プログラミングでは尚更必要になる。
+Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャはその対象を専有できる必要があるが`macro_rules`を使った場合はそうではないため、競技プログラミングに限らずともclosureの代用としてよく使われる。
 
 ###### Examples
 
