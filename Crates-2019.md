@@ -2313,7 +2313,12 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 
 ###### How popular
 
-- [Rust 1.31.1までデフォルトのアロケータだった][jemallocator-crate-rust-1.32.0-release]。
+- [`apple-darwin`や`unknown-linux-gnu`ではRust 1.31.1までデフォルトのアロケータだった][jemallocator-crate-rust-1.32.0-release]。
+
+##### Requirements
+
+`pc-windows-msvc`ではビルドできないため`cfg(not(windows))`で指定。
+[`pc-windows-gnu`向けにはAppVeyorが走っているがずっと真っ赤][jemallocator-crate-appveyor]。(下のほうは緑に見えるが`allow_failures`しただけで中身は赤)
 
 ###### Details
 
@@ -2331,3 +2336,4 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 [jemallocator-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/gnzlbg/jemallocator?style=social
 
 [jemallocator-crate-rust-1.32.0-release]: https://blog.rust-lang.org/2019/01/17/Rust-1.32.0.html#jemalloc-is-removed-by-default
+[jemallocator-crate-appveyor]:            https://ci.appveyor.com/project/gnzlbg/jemallocator/history
