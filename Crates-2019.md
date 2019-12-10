@@ -1349,17 +1349,13 @@ Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のような�
 Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離されている理由として考えられるのは[`num_traits::Zero`][itertools-num-crate-num-traits-zero]を使うためだと思われる。
 パフォーマンスの為には『初期値』があった方がいいし、[`Add`][itertools-num-crate-std-ops-add]と[`Default`][itertools-num-crate-std-default-default]のドキュメントには「`Add<Self, Output = Self>`であるなら`default`はその単位元でなくてはならない」とは書かれてない。
 実際にはそうではない例を見つける方が難しいが。
-
-実は`std`のみで`zero + a == a` (∀ `a`)を満たす`zero`は表現できることはできる。
-[`Iterator::sum`][itertools-num-crate-std-iter-iterator-sum]のドキュメントには
+また[`Iterator::sum`][itertools-num-crate-std-iter-iterator-sum]のドキュメントには
 
 > An empty iterator returns the zero value of the type.
 
-と書かれておりこれはそのような`zero`だと解釈できる。
-つまり`std::iter::empty().sum()`で得ることができる。
-まあそうは言っても[`std::iter::Sum`][itertools-num-crate-std-iter-sum]よりは`num_traits::Zero`を使うほうが自然だろう。
+と書かれておりこれは単位元と解釈できそうだがどのみち`Add`が制約として必要だし（[`Sum`][itertools-num-crate-std-iter-sum]は`Add`のサブセットではない）`Zero`を使うほうが自然だろう。
 
-ただ`num_traits`は極めて軽量だし`itertools`の方で依存しても良さそうだが『事実上公式』なクレート同士で依存しあうのは良くないと考えたのかもしれない。
+ただ`num_traits`は極めて軽量だしfeature-gateなりして`itertools`の方で依存しても良さそうだが『事実上公式』なクレート同士で依存しあうのは良くないと考えたのかもしれない。
 
 ###### Examples
 
