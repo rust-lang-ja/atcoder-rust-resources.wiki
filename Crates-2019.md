@@ -1233,9 +1233,12 @@ Permutation生成
 
 ###### Details
 
-`[T]` (`T: Ord`)に対して拡張メソッド`{prev, next}_permutation`を提供する。
+`[T]` (`T: Ord`)の拡張メソッド`{prev, next}_permutation`と関数[`heap_recursive`][permutohedron-crate-heap-recursive]を提供する。
 
-TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.heap_recursive.html)
+`heap_recursive`は名の通りHeapのアルゴリズムを使うもので`next_permutation`を連打するより少しだけパフォーマンスが良い。
+また元の並びを最小として値の順序を要求しないので浮動点小数でもそのまま使える。（[`ordered-float`の項](#ordered-float)を参照）
+Rustにはdo while文は無い（[`mac::do_while!`のようなこと][permutohedron-crate-mac-do-while-src]はできるが）のでこちらを主に使うことになるだろう。
+この関数は下で紹介する`superslice`には無い。
 
 [permutohedron-crate-docs]: https://docs.rs/permutation/0.2.4/permutation
 [permutohedron-crate-current]: https://crates.io/crates/permutohedron/0.2.4
@@ -1248,7 +1251,9 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 [permutohedron-crate-badge-stars]: https://img.shields.io/github/stars/bluss/permutohedron?style=social
 [permutohedron-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/permutohedron?style=social
 
-[permutohedron-crate-bluss]: https://github.com/bluss
+[permutohedron-crate-bluss]:            https://github.com/bluss
+[permutohedron-crate-heap-recursive]:   https://docs.rs/permutohedron/0.2/permutohedron/fn.heap_recursive.html
+[permutohedron-crate-mac-do-while-src]: https://docs.rs/mac/0.1.1/src/mac/lib.rs.html#67-71
 
 ##### [`superslice` v1.0.0][superslice-crate-current] ([docs][superslice-crate-docs]) (<a id="superslice" href="#superslice">anchor</a>)
 
@@ -1267,7 +1272,9 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 ###### Details
 
 `[T]` (`T: Ord`)に対して`{lower, upper}_bound`をはじめとした拡張メソッドを提供する。
-これには`{prev, next}_permutation`が含まれている。
+これには`{prev, next}_permutation`が含まれているが`permutohedron::heap_resursive`のようなものは無い。
+
+ちなみに前身の[`ordslice`][superslice-crate-ordslice-crate]は448kのDL数。
 
 [superslice-crate-docs]: https://docs.rs/superslice/1.0.0/superslice
 [superslice-crate-current]: https://crates.io/crates/superslice/1.0.0
@@ -1279,6 +1286,8 @@ TODO: [`heap_recursive`](https://docs.rs/permutohedron/0.2.4/permutohedron/fn.he
 [superslice-crate-badge-d]: https://img.shields.io/crates/d/superslice
 [superslice-crate-badge-stars]: https://img.shields.io/github/stars/alkis/superslice-rs?style=social
 [superslice-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/alkis/superslice-rs?style=social
+
+[superslice-crate-ordslice-crate]: https://crates.io/crates/ordslice
 
 ##### [`itertools` v0.8.2][itertools-crate-current] ([docs][itertools-crate-docs]) (<a id="itertools" href="#itertools">anchor</a>)
 
