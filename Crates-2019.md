@@ -1237,7 +1237,7 @@ Permutation生成
 
 `heap_recursive`は名の通りHeapのアルゴリズムを使うもので`next_permutation`を連打するより少しだけパフォーマンスが良い。
 また元の並びを最小として値の順序を要求しないので浮動点小数でもそのまま使える。（[`ordered-float`の項](#ordered-float)を参照）
-Rustにはdo while文は無い（[`mac::do_while!`のようなこと][permutohedron-crate-mac-do-while-src]はできるが）のでこちらを主に使うことになるだろう。
+Rustにはdo while文は無い（[`mac::do_while!`のようなこと][permutohedron-crate-mac-do-while-src]はできるが）ので順序が重要でなければこちらを使うことになるだろう。
 この関数は下で紹介する`superslice`には無い。
 
 [permutohedron-crate-docs]: https://docs.rs/permutation/0.2.4/permutation
