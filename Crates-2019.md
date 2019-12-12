@@ -189,7 +189,7 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 `num-rational`は有理数型のサポート。[`Ratio`][num-crate-num-rational-crate-ratio]を提供する。
 
 `num-traits`は[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のトレイトを提供する。
-Rustの整数型, 浮動点小数型には多くの同名のメソッド(e.g. `{min, max}_value`, `count_{zeros, ones}`, `pow`)があるがそれらはトレイトで抽象化されていない。
+Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g. `{min, max}_value`, `count_{zeros, ones}`, `pow`)があるがそれらはトレイトで抽象化されていない。
 `num-traits`はこれらをトレイトで統一して扱えるようにする。
 またトレイトを『まとめる』トレイトを提供する。
 (e.g. `+-*/%`に対応するトレイトを『まとめる』[`NumOps`][num-crate-num-traits-crate-num-ops])
@@ -410,8 +410,8 @@ libmのRust実装
 
 ###### Details
 
-`core` (⊂ `std`)の数値型の関数はLLVMの実装によるものが多いが、このクレートは基本的にplatform independentな結果を返すので[特に浮動点小数を扱うライブラリによく使われている][libm-crate-rev-deps]。
-なのでWindows使いやmacOS使いが浮動点小数を扱う際に手元とジャッジの環境で挙動が異なる、という可能性を潰せるといったメリットがあるかもしれない。
+`core` (⊂ `std`)の数値型の関数はLLVMの実装によるものが多いが、このクレートは基本的にplatform independentな結果を返すので[特に浮動小数点数を扱うライブラリによく使われている][libm-crate-rev-deps]。
+なのでWindows使いやmacOS使いが浮動小数点数を扱う際に手元とジャッジの環境で挙動が異なる、という可能性を潰せるといったメリットがあるかもしれない。
 実際にそのような例は聞いたことが無いが。
 またAPIが`math.h` (⊊ `cmath`)のままなのでRust入門者にとっては使いやすいかもしれない。
 
@@ -1013,7 +1013,7 @@ assert_eq!(&*values, &[1]);
 [![badge][approx-crate-badge-stars]][approx-crate-stars]
 [![badge][approx-crate-badge-open-issues]][approx-crate-open-issues]
 
-浮動点小数の比較
+浮動小数点数の比較
 
 ###### How popular
 
@@ -1060,14 +1060,14 @@ Rustの比較演算子用のインターフェイスには[`Eq`][ordered-float-c
 具体的な要請はリンク先参照。
 比較演算子には`PartialEq`と`PartialOrd`が使われる。
 
-何故このような区分があるのかというと浮動点小数のためである。
+何故このような区分があるのかというと浮動小数点数のためである。
 `f32`, `f64`は`PartialEq`, `PartialOrd`であるが`Eq`, `Ord`ではない。
 というのもIEEE 754においては`==`の反射律すら期待してはならないからである。
 他の言語においても配列のソートや順序を使うデータ構造の構築に`NaN`を混ぜるとその結果は保証されない。
 [C++に至っては鼻から悪魔が出てくる][ordered-float-crate-qnighys-blog]。
 
-Rustではこのような関数やデータ構造に要素がtotal orderであることを要求することで『浮動点小数をソートしたら何か変』という事態を防いでいる。
-で、我々Rustユーザーがソート等にどうやって浮動点小数を使うのかというと..ソートに関しては以下のようにすればいい。
+Rustではこのような関数やデータ構造に要素がtotal orderであることを要求することで『浮動小数点数をソートしたら何か変』という事態を防いでいる。
+で、我々Rustユーザーがソート等にどうやって浮動小数点数を使うのかというと..ソートに関しては以下のようにすればいい。
 この場合、`NaN`が混じっていると`.unwrap()`の部分でpanicする。
 
 ```rust
@@ -1216,9 +1216,26 @@ Permutation生成
 `[T]` (`T: Ord`)の拡張メソッド`{prev, next}_permutation`と関数[`heap_recursive`][permutohedron-crate-heap-recursive]を提供する。
 
 `heap_recursive`は名の通りHeapのアルゴリズムを使うもので`next_permutation`を連打するより少しだけパフォーマンスが良い。
-また元の並びを最小として値の順序を要求しないので浮動点小数でもそのまま使える。（[`ordered-float`の項](#ordered-float)を参照）
-Rustにはdo while文は無い（[`mac::do_while!`のようなこと][permutohedron-crate-mac-do-while-src]はできるが）ので順序が重要でなければこちらを使うことになるだろう。
+また値の順序を要求しないので浮動小数点数でもそのまま使える（[`ordered-float`の項](#ordered-float)を参照）。
+Rustにはdo-while文自体はないものの、下の例のような書きかたができるので順序が重要でない場合もどちらを使うかは好みと言えるだろう。
 この関数は下で紹介する`superslice`には無い。
+
+###### Examples
+
+```rust
+use permutohedron::LexicalPermutation as _;
+
+let mut values = [1, 2, 3];
+while {
+    eprintln!("{:?}", values);
+    values.next_permutation()
+} {}
+```
+
+```rust
+let mut values = [1, 2, 3];
+permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
+```
 
 [permutohedron-crate-docs]: https://docs.rs/permutation/0.2.4/permutation
 [permutohedron-crate-current]: https://crates.io/crates/permutohedron/0.2.4
@@ -1231,9 +1248,8 @@ Rustにはdo while文は無い（[`mac::do_while!`のようなこと][permutohed
 [permutohedron-crate-badge-stars]: https://img.shields.io/github/stars/bluss/permutohedron?style=social
 [permutohedron-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/permutohedron?style=social
 
-[permutohedron-crate-bluss]:            https://github.com/bluss
-[permutohedron-crate-heap-recursive]:   https://docs.rs/permutohedron/0.2/permutohedron/fn.heap_recursive.html
-[permutohedron-crate-mac-do-while-src]: https://docs.rs/mac/0.1.1/src/mac/lib.rs.html#67-71
+[permutohedron-crate-bluss]:          https://github.com/bluss
+[permutohedron-crate-heap-recursive]: https://docs.rs/permutohedron/0.2/permutohedron/fn.heap_recursive.html
 
 ##### [`superslice` v1.0.0][superslice-crate-current] ([docs][superslice-crate-docs]) (<a id="superslice" href="#superslice">anchor</a>)
 
