@@ -1213,7 +1213,7 @@ Permutation生成
 
 ###### Details
 
-`[T]` (`T: Ord`)の拡張メソッド`{prev, next}_permutation`と関数[`heap_recursive`][permutohedron-crate-heap-recursive]を提供する。
+`[T] where T: Ord`の拡張メソッド`{prev, next}_permutation`と関数[`heap_recursive`][permutohedron-crate-heap-recursive]を提供する。
 
 `heap_recursive`は名の通りHeapのアルゴリズムを使うもので`next_permutation`を連打するより少しだけパフォーマンスが良い。
 また値の順序を要求しないので浮動小数点数でもそのまま使える（[`ordered-float`の項](#ordered-float)を参照）。
@@ -1237,15 +1237,15 @@ let mut values = [1, 2, 3];
 permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 ```
 
-[permutohedron-crate-docs]: https://docs.rs/permutation/0.2.4/permutation
-[permutohedron-crate-current]: https://crates.io/crates/permutohedron/0.2.4
-[permutohedron-crate-latest]: https://crates.io/crates/permutohedron
-[permutohedron-crate-stars]: https://github.com/bluss/permutohedron/stargazers
-[permutohedron-crate-open-issues]: https://github.com/bluss/permutohedron/issues
-[permutohedron-crate-badge-v]: https://img.shields.io/crates/v/permutohedron?label=latest
-[permutohedron-crate-badge-l]: https://img.shields.io/crates/l/permutohedron
-[permutohedron-crate-badge-d]: https://img.shields.io/crates/d/permutohedron
-[permutohedron-crate-badge-stars]: https://img.shields.io/github/stars/bluss/permutohedron?style=social
+[permutohedron-crate-docs]:              https://docs.rs/permutohedron/0.2.4/permutohedron
+[permutohedron-crate-current]:           https://crates.io/crates/permutohedron/0.2.4
+[permutohedron-crate-latest]:            https://crates.io/crates/permutohedron
+[permutohedron-crate-stars]:             https://github.com/bluss/permutohedron/stargazers
+[permutohedron-crate-open-issues]:       https://github.com/bluss/permutohedron/issues
+[permutohedron-crate-badge-v]:           https://img.shields.io/crates/v/permutohedron?label=latest
+[permutohedron-crate-badge-l]:           https://img.shields.io/crates/l/permutohedron
+[permutohedron-crate-badge-d]:           https://img.shields.io/crates/d/permutohedron
+[permutohedron-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/permutohedron?style=social
 [permutohedron-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/permutohedron?style=social
 
 [permutohedron-crate-bluss]:          https://github.com/bluss
@@ -1267,8 +1267,31 @@ permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 
 ###### Details
 
-`[T]` (`T: Ord`)に対して`{lower, upper}_bound`をはじめとした拡張メソッドを提供する。
-これには`{prev, next}_permutation`が含まれているが`permutohedron::heap_resursive`のようなものは無い。
+スライスに対して以下の拡張メソッドを提供する。
+
+- <code>&lt;\[\_\] as [Ext][superslice-crate-ext]&gt;::{lower, upper}\_bound{, \_by, \_by\_key}</code>
+
+    Rust 1.17から[`BTreeSet::range`][superslice-crate-b-tree-set-range]が使えるのでC++のそれらよりは出番が無いかもしれない。
+
+- <code>&lt;\[\_\] as [Ext][superslice-crate-ext]&gt;::equal\_range{, \_by, \_by\_key}</code>
+
+    lower bound以上upper bound以下の範囲を返す。
+
+- <code>&lt;\[\_\] as [Ext][superslice-crate-ext]&gt;::{next, prev}\_permutation</code>
+
+    `permutohedron::heap_resursive`のようなものは提供していない。
+
+- <code>&lt;\[\_\] as [Ext][superslice-crate-ext]&gt;::apply\_permutation</code>
+
+     組み合わせ（`[isize]`）を『適用』する。
+
+- <code>&lt;\[\_\] as [Ext][superslice-crate-ext]&gt;::apply\_inverse\_permutation</code>
+
+     inverse permutation（`[isize]`）を『適用』する。
+
+- <code>&lt;\[isize\] as [Ext2][superslice-crate-ext2]&gt;::invert\_permutation</code>
+
+    inverse permutationを返す。
 
 ちなみに前身の[`ordslice`][superslice-crate-ordslice-crate]は448kのDL数。
 
@@ -1283,7 +1306,10 @@ permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 [superslice-crate-badge-stars]: https://img.shields.io/github/stars/alkis/superslice-rs?style=social
 [superslice-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/alkis/superslice-rs?style=social
 
-[superslice-crate-ordslice-crate]: https://crates.io/crates/ordslice
+[superslice-crate-ext]:              https://docs.rs/superslice/1/superslice/trait.Ext.html
+[superslice-crate-ext2]:             https://docs.rs/superslice/1/superslice/trait.Ext2.html
+[superslice-crate-b-tree-set-range]: https://doc.rust-lang.org/stable/std/collections/struct.BTreeSet.html#method.range
+[superslice-crate-ordslice-crate]:   https://crates.io/crates/ordslice
 
 ##### [`itertools` v0.8.2][itertools-crate-current] ([docs][itertools-crate-docs]) (<a id="itertools" href="#itertools">anchor</a>)
 
