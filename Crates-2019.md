@@ -124,6 +124,7 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
     - [`im-rc`](#im-rc)
     - [`fixedbitset`](#fixedbitset)
     - [`bitset-fixed`](#bitset-fixed)
+    - [`union-find`](#union-find)
 - [標準入力を扱うもの](#標準入力を扱うもの)
     - [`proconio`](#proconio)
     - [`text_io`](#text-io)
@@ -546,6 +547,8 @@ RNG疑似乱数
 
 [グラフをgraphviz形式で表示する][petgraph-crate-dot]機能もあり、グラフの形がわからなくなったときにさっと図示できる。
 
+なお`UnionFind`はfindとunifyしかできないので例えば[このような問題][petgraph-crate-abc-120-d]で`sizes: Vec<usize>`のようなものでサイズをメモする必要がある。
+
 TODO: BoostやNetworkXとの比較
 
 [petgraph-crate-docs]:              https://docs.rs/petgraph/0.4.13/petgraph
@@ -569,6 +572,7 @@ TODO: BoostやNetworkXとの比較
 [petgraph-crate-boost]:        https://www.boost.org/doc/libs/1_71_0/libs/graph/doc/graph_concepts.html
 [petgraph-crate-networkx]:     https://networkx.github.io/documentation/stable/
 [petgraph-crate-dot]:          https://docs.rs/petgraph/0.4/petgraph/dot/struct.Dot.html
+[petgraph-crate-abc-120-d]:    https://atcoder.jp/contests/abc120/tasks/abc120_d
 
 ##### [`euclid` v0.20.5][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
 
@@ -1958,6 +1962,47 @@ TODO
 [bitset-fixed-crate-badge-d]: https://img.shields.io/crates/d/bitset-fixed
 [bitset-fixed-crate-badge-stars]: https://img.shields.io/github/stars/hatoo/bitset-fixed?style=social
 [bitset-fixed-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/hatoo/bitset-fixed?style=social
+
+##### [`union-find` v0.3.2][union-find-crate-current] ([docs][union-find-crate-docs]) (<a id="union-find" href="#union-find">anchor</a>)
+
+[![badge][union-find-crate-badge-v]][union-find-crate-latest]
+[![badge][union-find-crate-badge-l]][union-find-crate-latest]
+[![badge][union-find-crate-badge-d]][union-find-crate-latest]
+[![badge][union-find-crate-badge-stars]][union-find-crate-stars]
+[![badge][union-find-crate-badge-open-issues]][union-find-crate-open-issues]
+
+union-find (a.k.a. disjoint-set)
+
+###### How popular
+
+-
+
+###### Details
+
+[union-find][union-find-crate-union-find]として[`QuickFindUf`][union-find-crate-quick-find-uf]と[`QuickUnionUf`][union-find-crate-quick-union-uf]、[各union][union-find-crate-union]として[`UnionByRank`][union-find-crate-union-by-rank]と[`UnionByRankSize`][union-find-crate-union-by-rank-size], [`UnionBySize`][union-find-crate-union-by-size], [`UnionBySizeRank`][union-find-crate-union-by-size-rank]を提供する。
+
+[`petgraph`の`UnionFind`][union-find-crate-petgraph-unionfind-union-find]と違いsizeやrankを得ることができる上、実装としていくつかの種類を選べる。
+
+[union-find-crate-docs]:              https://docs.rs/union-find/0.3.2/bitset_fixed
+[union-find-crate-current]:           https://crates.io/crates/union-find/0.3.2
+[union-find-crate-latest]:            https://crates.io/crates/union-find
+[union-find-crate-stars]:             https://github.com/gifnksm/union-find-rs/stargazers
+[union-find-crate-open-issues]:       https://github.com/gifnksm/union-find-rs/issues
+[union-find-crate-badge-v]:           https://img.shields.io/crates/v/union-find?label=latest
+[union-find-crate-badge-l]:           https://img.shields.io/crates/l/union-find
+[union-find-crate-badge-d]:           https://img.shields.io/crates/d/union-find
+[union-find-crate-badge-stars]:       https://img.shields.io/github/stars/gifnksm/union-find-rs?style=social
+[union-find-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/gifnksm/union-find-rs?style=social
+
+[union-find-crate-union-find]:                    https://docs.rs/union-find/0.3/union_find/trait.UnionFind.html
+[union-find-crate-union]:                         https://docs.rs/union-find/0.3/union_find/trait.Union.html
+[union-find-crate-quick-find-uf]:                 https://docs.rs/union-find/0.3/union_find/struct.QuickFindUf.html
+[union-find-crate-quick-union-uf]:                https://docs.rs/union-find/0.3/union_find/struct.QuickUnionUf.html
+[union-find-crate-union-by-rank]:                 https://docs.rs/union-find/0.3/union_find/struct.UnionByRank.html
+[union-find-crate-union-by-rank-size]:            https://docs.rs/union-find/0.3/union_find/struct.UnionByRankSize.html
+[union-find-crate-union-by-size]:                 https://docs.rs/union-find/0.3/union_find/struct.UnionBySize.html
+[union-find-crate-union-by-size-rank]:            https://docs.rs/union-find/0.3/union_find/struct.UnionBySizeRank.html
+[union-find-crate-petgraph-unionfind-union-find]: https://docs.rs/petgraph/0.4/petgraph/unionfind/struct.UnionFind.html
 
 #### 標準入力を扱うもの
 
