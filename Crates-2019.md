@@ -85,7 +85,7 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
     - [`num-derive`](#num-derive)
     - [`ndarray`](#ndarray)
     - [`nalgebra`](#nalgebra)
-    - [`alga`](#alga)
+        - `alga`
     - [`libm`](#libm)
     - [`rand`](#rand)
         - `getrandom`
@@ -364,6 +364,10 @@ Pythonにおける`numpy.ndarray`に相当するもの。通常Rustで二次元�
 
 線形代数
 
+###### Sub-crates
+
+- [`alga v0.9.2`][nalgebra-crate-alga-crate-current] [![badge][nalgebra-crate-alga-crate-badge-v]][nalgebra-crate-alga-crate-latest] [![badge][nalgebra-crate-alga-crate-badge-d]][nalgebra-crate-alga-crate-latest]
+
 ###### How popular
 
 - 2019-11-12+09:00現在Rust Playgroundで使用可能
@@ -372,45 +376,21 @@ Pythonにおける`numpy.ndarray`に相当するもの。通常Rustで二次元�
 
 (競プロにおいては)`ndarray`ほどの手軽さは無いが`ndarray`が提供していないような関数が多数ある。
 
-[nalgebra-crate-docs]: https://docs.rs/nalgebra/0.19.0/nalgebra
-[nalgebra-crate-current]: https://crates.io/crates/nalgebra/0.19.0
-[nalgebra-crate-latest]: https://crates.io/crates/nalgebra
-[nalgebra-crate-stars]: https://github.com/rustsim/nalgebra/stargazers
-[nalgebra-crate-open-issues]: https://github.com/rustsim/nalgebra/issues
-[nalgebra-crate-badge-v]: https://img.shields.io/crates/v/nalgebra?label=latest
-[nalgebra-crate-badge-l]: https://img.shields.io/crates/l/nalgebra
-[nalgebra-crate-badge-d]: https://img.shields.io/crates/d/nalgebra
-[nalgebra-crate-badge-stars]: https://img.shields.io/github/stars/rustsim/nalgebra?style=social
+[nalgebra-crate-docs]:              https://docs.rs/nalgebra/0.19.0/nalgebra
+[nalgebra-crate-current]:           https://crates.io/crates/nalgebra/0.19.0
+[nalgebra-crate-latest]:            https://crates.io/crates/nalgebra
+[nalgebra-crate-stars]:             https://github.com/rustsim/nalgebra/stargazers
+[nalgebra-crate-open-issues]:       https://github.com/rustsim/nalgebra/issues
+[nalgebra-crate-badge-v]:           https://img.shields.io/crates/v/nalgebra?label=latest
+[nalgebra-crate-badge-l]:           https://img.shields.io/crates/l/nalgebra
+[nalgebra-crate-badge-d]:           https://img.shields.io/crates/d/nalgebra
+[nalgebra-crate-badge-stars]:       https://img.shields.io/github/stars/rustsim/nalgebra?style=social
 [nalgebra-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rustsim/nalgebra?style=social
 
-##### [`alga` v0.9.2][alga-crate-current] ([docs][alga-crate-docs]) (<a id="alga" href="#alga">anchor</a>)
-
-[![badge][alga-crate-badge-v]][alga-crate-latest]
-[![badge][alga-crate-badge-l]][alga-crate-latest]
-[![badge][alga-crate-badge-d]][alga-crate-latest]
-[![badge][alga-crate-badge-stars]][alga-crate-stars]
-[![badge][alga-crate-badge-open-issues]][alga-crate-open-issues]
-
-###### How popular
-
-- 2019-11-13+09:00現在Rust Playgroundで使用可能
-
-###### Details
-
-[`num-traits`や`num-complex`](#num)を拡張するトレイトを多数提供する。
-[`nalgebra`](#nalgebra)の一部ではあるが完全にはre-exportされてない。
-examplesを見る限り共に`use`することを想定されているようにも見える。
-
-[alga-crate-docs]:              https://docs.rs/alga/0.9.2/alga
-[alga-crate-current]:           https://crates.io/crates/alga/0.9.2
-[alga-crate-latest]:            https://crates.io/crates/alga
-[alga-crate-stars]:             https://github.com/rustsim/alga/stargazers
-[alga-crate-open-issues]:       https://github.com/rustsim/alga/issues
-[alga-crate-badge-v]:           https://img.shields.io/crates/v/alga?label=latest
-[alga-crate-badge-l]:           https://img.shields.io/crates/l/alga
-[alga-crate-badge-d]:           https://img.shields.io/crates/d/alga
-[alga-crate-badge-stars]:       https://img.shields.io/github/stars/rustsim/alga?style=social
-[alga-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rustsim/alga?style=social
+[nalgebra-crate-alga-crate-current]: https://crates.io/crates/alga/0.9.2
+[nalgebra-crate-alga-crate-latest]:  https://crates.io/crates/alga
+[nalgebra-crate-alga-crate-badge-v]: https://img.shields.io/crates/v/alga?label=latest
+[nalgebra-crate-alga-crate-badge-d]: https://img.shields.io/crates/d/alga
 
 ##### [`libm` v0.2.1][libm-crate-current] ([docs][libm-crate-docs]) (<a id="libm" href="#libm">anchor</a>)
 
