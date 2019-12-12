@@ -921,7 +921,7 @@ Rust入門者にとっては`static mut`がそれのように見えるかもし�
 
 - `v0.0.0`である。補足すると`cargo new`で作られるパッケージのデフォルトのバージョンは`0.1.0`でありわざわざ下げている。インパクトが強く使う側の不安を誘いそう
 - デザイン自体は安全そうに見えるが実装が本当に完全にsoundかどうか判断がつかない
-- 総DL数が24Kでreverse dependenciesは2。低くはないものの上2つを考えると微妙
+- 総DL数が[![badge][lazy-static-crate-ref-thread-local-crate-badge-d]][lazy-static-crate-ref-thread-local-crate]でreverse dependenciesは2。低くはないものの上2つを考えると微妙
 
 逆に(`lazy_static!`と比較しての)メリットとしてはパフォーマンスの向上とデッドロック (TLE)がパニック (RE)になることである。
 
@@ -999,6 +999,7 @@ assert_eq!(&*values, &[1]);
 [lazy-static-crate-rust-issue-53639]:              https://github.com/rust-lang/rust/issues/53639
 [lazy-static-crate-atcoder-submissions]:           https://gist.github.com/qryxip/d154944658df7d31e926993d675378a3
 [lazy-static-crate-ref-thread-local-crate]:        https://crates.io/crates/ref_thread_local
+[lazy-static-crate-ref-thread-local-crate-badge-d]: https://img.shields.io/crates/d/ref_thread_local?label=
 [lazy-static-crate-once-cell-crate]:               https://crates.io/crates/once_cell
 [lazy-static-crate-regex-crate-example]:           https://docs.rs/regex/1.3.1/regex/#example-avoid-compiling-the-same-regex-in-a-loop
 [lazy-static-crate-qiita-happy-static-mut]:        https://qiita.com/Cassin01/items/a2b67e200e87b61f41fa
@@ -1293,7 +1294,7 @@ permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 
     inverse permutationを返す。
 
-ちなみに前身の[`ordslice`][superslice-crate-ordslice-crate]は448kのDL数。
+ちなみに前身の[`ordslice`][superslice-crate-ordslice-crate]のDL数は[![badge][superslice-crate-ordslice-crate-badge-d]][superslice-crate-ordslice-crate]。
 
 [superslice-crate-docs]: https://docs.rs/superslice/1.0.0/superslice
 [superslice-crate-current]: https://crates.io/crates/superslice/1.0.0
@@ -1306,10 +1307,11 @@ permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 [superslice-crate-badge-stars]: https://img.shields.io/github/stars/alkis/superslice-rs?style=social
 [superslice-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/alkis/superslice-rs?style=social
 
-[superslice-crate-ext]:              https://docs.rs/superslice/1/superslice/trait.Ext.html
-[superslice-crate-ext2]:             https://docs.rs/superslice/1/superslice/trait.Ext2.html
-[superslice-crate-b-tree-set-range]: https://doc.rust-lang.org/stable/std/collections/struct.BTreeSet.html#method.range
-[superslice-crate-ordslice-crate]:   https://crates.io/crates/ordslice
+[superslice-crate-ext]:                    https://docs.rs/superslice/1/superslice/trait.Ext.html
+[superslice-crate-ext2]:                   https://docs.rs/superslice/1/superslice/trait.Ext2.html
+[superslice-crate-b-tree-set-range]:       https://doc.rust-lang.org/stable/std/collections/struct.BTreeSet.html#method.range
+[superslice-crate-ordslice-crate]:         https://crates.io/crates/ordslice
+[superslice-crate-ordslice-crate-badge-d]: https://img.shields.io/crates/d/ordslice?label=
 
 ##### [`itertools` v0.8.2][itertools-crate-current] ([docs][itertools-crate-docs]) (<a id="itertools" href="#itertools">anchor</a>)
 
