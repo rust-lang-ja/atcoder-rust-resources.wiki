@@ -1538,6 +1538,66 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
 [defmac-crate-rust-book-ch-18]: https://doc.rust-lang.org/book/ch18-00-patterns.html
 [defmac-crate-rust-book-ch-13]: https://doc.rust-lang.org/book/ch13-01-closures.html#capturing-the-environment-with-closures
 
+##### [`matches` v0.1.8][matches-crate-current] ([docs][matches-crate-docs]) (<a id="matches" href="#matches">anchor</a>)
+
+[![badge][matches-crate-badge-v]][matches-crate-latest]
+[![badge][matches-crate-badge-l]][matches-crate-latest]
+[![badge][matches-crate-badge-d]][matches-crate-latest]
+[![badge][matches-crate-badge-stars]][matches-crate-stars]
+[![badge][matches-crate-badge-open-issues]][matches-crate-open-issues]
+
+パターンを`bool`式に
+
+###### How popular
+
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
+
+###### Details
+
+[`matches!`][matches-crate-matches], [`assert_matches!`][matches-crate-assert-matches], [`debug_assert_matches!`][matches-crate-debug-assert-matches]を提供する。このマクロは
+
+```rust
+let p = match x {
+    $pat => true,
+    _ => false,
+};
+```
+
+のようなものを
+
+```rust
+let p = matches!(x, $pat);
+```
+
+のようにできる。
+このようなことがしたいケースは以外とある。
+
+[実装は非常に簡素][matches-crate-matches-src]。
+多分本提案リストのなかで最小。
+
+###### Examples
+
+```diff
+-let p = 'a' <= c && 'z' <= c || '0' <= c && c <= '9' || c == '-' || c == '_';
++let p = matches::matches!(c, 'a'..='z' | '0'..='9' | '-' | '_');
+```
+
+[matches-crate-docs]:              https://docs.rs/matches/0.1.8/matches
+[matches-crate-current]:           https://crates.io/crates/matches/0.1.8
+[matches-crate-latest]:            https://crates.io/crates/matches
+[matches-crate-stars]:             https://github.com/SimonSapin/rust-std-candidates/stargazers
+[matches-crate-open-issues]:       https://github.com/SimonSapin/rust-std-candidates/issues
+[matches-crate-badge-v]:           https://img.shields.io/crates/v/matches?label=latest
+[matches-crate-badge-l]:           https://img.shields.io/crates/l/matches
+[matches-crate-badge-d]:           https://img.shields.io/crates/d/matches
+[matches-crate-badge-stars]:       https://img.shields.io/github/stars/SimonSapin/rust-std-candidates?style=social
+[matches-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/SimonSapin/rust-std-candidates?style=social
+
+[matches-crate-matches]:              https://docs.rs/matches/0.1/matches/macro.matches.html
+[matches-crate-assert-matches]:       https://docs.rs/matches/0.1.8/matches/macro.assert_matches.html
+[matches-crate-debug-assert-matches]: https://docs.rs/matches/0.1.8/matches/macro.debug_assert_matches.html
+[matches-crate-matches-src]:          https://docs.rs/matches/0.1.8/src/matches/lib.rs.html#31-38
+
 ##### [`mac` v0.1.1][mac-crate-current] ([docs][mac-crate-docs]) (<a id="mac" href="#mac">anchor</a>)
 
 [![badge][mac-crate-badge-v]][mac-crate-latest]
