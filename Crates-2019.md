@@ -793,7 +793,17 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 
 ###### Details
 
-TODO
+v5より前はマクロによるDSLで記述する形だったがv5から関数で構成する形になった。
+
+対抗馬として[`combine`][nom-crate-combine-crate]というクレートがある。
+`nom v5`はこのクレートに比べて
+
+- 4倍以上の総DL数
+- 型が簡略化されている。`combine`はメソッドチェーン1つごとに型がラップされていくので型合わせが失敗するとエラーメッセージがわからなくなる
+- ↑によりコンパイルの負担が小さい
+- 無理にパーサーをコンビネートしなくても途中から手続き型のように書ける
+
+という利点がある。
 
 [nom-crate-docs]:              https://docs.rs/nom/5.0.1/nom
 [nom-crate-current]:           https://crates.io/crates/nom/5.0.1
@@ -805,6 +815,8 @@ TODO
 [nom-crate-badge-d]:           https://img.shields.io/crates/d/nom
 [nom-crate-badge-stars]:       https://img.shields.io/github/stars/Geal/nom?style=social
 [nom-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/Geal/nom?style=social
+
+[nom-crate-combine-crate]: https://crates.io/crates/combine
 
 ##### [`aho-corasick` v0.7.6][aho-corasick-crate-current] ([docs][aho-corasick-crate-docs]) (<a id="aho-corasick" href="#aho-corasick">anchor</a>)
 
