@@ -115,6 +115,7 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
     - [`itertools-num`](#itertools-num)
     - [`take_mut`](#take-mut)
     - [`defmac`](#defmac)
+    - [`matches`](#matches)
     - [`mac`](#mac)
     - [`if_chain`](#if-chain)
     - [`maplit`](#maplit)
@@ -1554,7 +1555,9 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
 
 ###### Details
 
-[`matches!`][matches-crate-matches], [`assert_matches!`][matches-crate-assert-matches], [`debug_assert_matches!`][matches-crate-debug-assert-matches]を提供する。このマクロは
+[`matches!`][matches-crate-matches], [`assert_matches!`][matches-crate-assert-matches], [`debug_assert_matches!`][matches-crate-debug-assert-matches]を提供する。
+
+`matches!`により
 
 ```rust
 let p = match x {
@@ -1570,9 +1573,12 @@ let p = matches!(x, $pat);
 ```
 
 のようにできる。
-このようなことがしたいケースは以外とある。
 
-[実装は非常に簡素][matches-crate-matches-src]。
+`(debug_)assert_matches!`は`(debug_)assert!(matches!(..))`のショートカット。
+失敗時に対象の式の値を表示してくれる点が異なる。
+
+[実装は非常に簡素][matches-crate-github-master-main-rs]。
+テストを抜けば29行しかない（9 + 9 + 11）。
 多分本提案リストのなかで最小。
 
 ###### Examples
@@ -1593,10 +1599,10 @@ let p = matches!(x, $pat);
 [matches-crate-badge-stars]:       https://img.shields.io/github/stars/SimonSapin/rust-std-candidates?style=social
 [matches-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/SimonSapin/rust-std-candidates?style=social
 
-[matches-crate-matches]:              https://docs.rs/matches/0.1/matches/macro.matches.html
-[matches-crate-assert-matches]:       https://docs.rs/matches/0.1.8/matches/macro.assert_matches.html
-[matches-crate-debug-assert-matches]: https://docs.rs/matches/0.1.8/matches/macro.debug_assert_matches.html
-[matches-crate-matches-src]:          https://docs.rs/matches/0.1.8/src/matches/lib.rs.html#31-38
+[matches-crate-matches]:               https://docs.rs/matches/0.1/matches/macro.matches.html
+[matches-crate-assert-matches]:        https://docs.rs/matches/0.1/matches/macro.assert_matches.html
+[matches-crate-debug-assert-matches]:  https://docs.rs/matches/0.1/matches/macro.debug_assert_matches.html
+[matches-crate-github-master-main-rs]: https://github.com/SimonSapin/rust-std-candidates/blob/master/matches/lib.rs
 
 ##### [`mac` v0.1.1][mac-crate-current] ([docs][mac-crate-docs]) (<a id="mac" href="#mac">anchor</a>)
 
@@ -1614,15 +1620,7 @@ let p = matches!(x, $pat);
 
 ###### Details
 
-シンプルで便利なマクロを多数提供するのだが現在のRustでかつ競技プログラミングで使えるそうなものが[`matches!`][mac-crate-matches], [`do_while!`][mac-crate-do-while]の2つしかない。
-
-`matches!`については[`matches`][mac-crate-matches-crate]というクレートが全く同じ名前と定義のマクロを提供していて、こちらのクレートの方が7倍のDL数である。
-ただ`do_while!`は全く使わないかというとそうでもなく悩ましい。
-
-参考:
-
-- [`matches!`の実装][mac-crate-matches-src]
-- [`do_while!`の実装][mac-crate-do-while-src]
+<https://github.com/rust-lang-ja/atcoder-rust-base/pull/35>
 
 [mac-crate-docs]:              https://docs.rs/mac/0.1.1/mac
 [mac-crate-current]:           https://crates.io/crates/mac/0.1.1
@@ -1634,13 +1632,6 @@ let p = matches!(x, $pat);
 [mac-crate-badge-d]:           https://img.shields.io/crates/d/mac
 [mac-crate-badge-stars]:       https://img.shields.io/github/stars/reem/rust-mac?style=social
 [mac-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/reem/rust-mac?style=social
-
-[mac-crate-matches]:       https://docs.rs/mac/0.1/mac/macro.matches.html
-[mac-crate-inspect]:       https://docs.rs/mac/0.1/mac/macro.inspect.html
-[mac-crate-do-while]:      https://docs.rs/mac/0.1/mac/macro.do_while.html
-[mac-crate-matches-crate]: https://crates.io/crates/matches
-[mac-crate-matches-src]:   https://docs.rs/mac/0.1.1/src/mac/matches.rs.html#18-35
-[mac-crate-do-while-src]:  https://docs.rs/mac/0.1.1/src/mac/lib.rs.html#67-71
 
 ##### [`if_chain` v1.0.0][if-chain-crate-current] ([docs][if-chain-crate-docs]) (<a id="if-chain" href="#if-chain">anchor</a>)
 
