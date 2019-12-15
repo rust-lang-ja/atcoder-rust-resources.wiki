@@ -203,6 +203,10 @@ Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g.
 実際上記の`NumOps`の定義は[これ][num-crate-num-traits-crate-num-ops-src]である。
 ボイラープレートを書かなくてはならないなら`macro_rules`がある。
 
+###### Examples
+
+- [`examples/atc002-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc002-b.rs)
+
 [num-crate-docs]:              https://docs.rs/num/0.2.0/num
 [num-crate-current]:           https://crates.io/crates/num/0.2.0
 [num-crate-latest]:            https://crates.io/crates/num
@@ -550,6 +554,10 @@ RNG疑似乱数
 
 TODO: BoostやNetworkXとの比較
 
+###### Examples
+
+- [`examples/atc001-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc001-b.rs)
+
 [petgraph-crate-docs]:              https://docs.rs/petgraph/0.4.13/petgraph
 [petgraph-crate-current]:           https://crates.io/crates/petgraph/0.4.13
 [petgraph-crate-latest]:            https://crates.io/crates/petgraph
@@ -758,6 +766,10 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 通常のコーディングでは下記の`lazy_static`(あるいは[`once_cell`][regex-crate-once-cell-crate])を用いるのが一般的。
 別にそのままコンストラクトしてもClippyに怒られたりはしないが。
 
+###### Examples
+
+- [`examples/arc065-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/arc065-c.rs)
+
 [regex-crate-docs]: https://docs.rs/regex/1.3.1/regex
 [regex-crate-current]: https://crates.io/crates/regex/1.3.1
 [regex-crate-latest]: https://crates.io/crates/regex
@@ -804,6 +816,10 @@ v5より前はマクロによるDSLで記述する形だったがv5から関数�
 - 無理にパーサーをコンビネートしなくても途中から手続き型のように書ける
 
 という利点がある。
+
+###### Examples
+
+- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
 
 [nom-crate-docs]:              https://docs.rs/nom/5.0.1/nom
 [nom-crate-current]:           https://crates.io/crates/nom/5.0.1
@@ -994,6 +1010,8 @@ let mut values = VALUES.lock().unwrap();
 values.push(1);
 assert_eq!(&*values, &[1]);
 ```
+
+- [`examples/arc065-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/arc065-c.rs)
 
 [lazy-static-crate-docs]: https://docs.rs/lazy_static/1.4.0/lazy_static
 [lazy-static-crate-current]: https://crates.io/crates/lazy_static/1.4.0
@@ -1353,6 +1371,10 @@ Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のような�
 ただ(当然ではあるが)`itertools`の名に因んでいるとはいえ単純に対応するものではなく、互いに存在しないものや対応していても名前が違う場合がある。
 (e.g. `Itertools::interleave` ←→ `more_itertools.interleave_longest`, `Itertools::interleave_shortest` ←→ `more_itertools.interleave`)
 
+###### Examples
+
+- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+
 [itertools-crate-docs]:              https://docs.rs/itertools/0.8.2/itertools
 [itertools-crate-current]:           https://crates.io/crates/itertools/0.8.2
 [itertools-crate-latest]:            https://crates.io/crates/itertools
@@ -1600,6 +1622,8 @@ let p = matches!(x, $pat);
 +let p = matches::matches!(c, 'a'..='z' | '0'..='9' | '-' | '_');
 ```
 
+- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+
 [matches-crate-docs]:              https://docs.rs/matches/0.1.8/matches
 [matches-crate-current]:           https://crates.io/crates/matches/0.1.8
 [matches-crate-latest]:            https://crates.io/crates/matches
@@ -1763,6 +1787,10 @@ let map = hashmap!(
     "baz" => 30,
 );
 ```
+
+###### Examples
+
+- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
 
 [maplit-crate-docs]:              https://docs.rs/maplit/1.0.2/maplit
 [maplit-crate-current]:           https://crates.io/crates/maplit/1.0.2
@@ -1976,6 +2004,8 @@ use fixedbitset::FixedBitSet;
 let mut ps = FixedBitSet::with_capacity(10000);
 ```
 
+- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+
 [fixedbitset-crate-docs]: https://docs.rs/fixedbitset/0.2.0/fixedbitset
 [fixedbitset-crate-current]: https://crates.io/crates/fixedbitset/0.2.0
 [fixedbitset-crate-latest]: https://crates.io/crates/fixedbitset
@@ -2043,6 +2073,10 @@ union-find (a.k.a. disjoint-set)
 [union-find][union-find-crate-union-find]として[`QuickFindUf`][union-find-crate-quick-find-uf]と[`QuickUnionUf`][union-find-crate-quick-union-uf]、[各union][union-find-crate-union]として[`UnionByRank`][union-find-crate-union-by-rank]と[`UnionByRankSize`][union-find-crate-union-by-rank-size], [`UnionBySize`][union-find-crate-union-by-size], [`UnionBySizeRank`][union-find-crate-union-by-size-rank]を提供する。
 
 [`petgraph`の`UnionFind`][union-find-crate-petgraph-unionfind-union-find]と違いsizeやrankを得ることができる上、実装としていくつかの種類を選べる。
+
+###### Examples
+
+- [`examples/abc120-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc120-d.rs)
 
 [union-find-crate-docs]:              https://docs.rs/union-find/0.3.2/bitset_fixed
 [union-find-crate-current]:           https://crates.io/crates/union-find/0.3.2
