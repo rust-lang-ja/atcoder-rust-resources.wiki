@@ -37,23 +37,23 @@ rust-jpのメンバーがAtCoderの2019年言語アップデート以降で利�
     - `tokio`(トップ100)のdependencyである`tokio-fs`が入ってないなどいくつか漏れがあるように見えますが[手作業ではない][rust-playground-master-top-crates]ようので謎。
     - ビルドされるときにdependencyをDLするのでだいたいDL数上位300のような品揃えになっていると思われます。
 
-2019-11-12+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで325個のクレートが利用可能です。
+2019-12-15+09:00現在、バージョン違いや`winapi`, `wasm_bindgen`のような実質使えないものを含んで335個のクレートが利用可能です。
 
 ```console
 $ date +%Y-%m-%d%:z
-2019-11-12+09:00
+2019-12-15+09:00
 $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/crate-information.json | jq length
-325
+335
 $ # バージョン違いのみ除く
 $ curl -s https://raw.githubusercontent.com/integer32llc/rust-playground/master/compiler/base/crate-information.json | jq 'map(.name) | unique | length'
-295
+296
 ```
 
 Rust Playgroundで利用されるクレートは知名度が保証されていると言ってもいいでしょう。以下で紹介するクレートのいくつかはこれに含まれています。
 
 また今回提案するクレートリストをPlaygroundのものにしようという案もありました (スプレッドシートの"Rust (Playground)", [Slackのコメント][rust-playground-slack-comment]) が、以下の問題点があるため見送っています。
 
-- 325個のクレートのうち、競技プログラミングにおいて僅かでも使えそうなものがせいぜい二割程度しかない。
+- 335個のクレートのうち、競技プログラミングにおいて僅かでも使えそうなものがせいぜい二割程度しかない。
     - 全分野のRustユーザーでのダウンロード数に基くので、Web系やファイルIO、特殊なビルドでしか使わないものなどを含めて多数ある。
     - コンテストに役立つようなアルゴリズムを提供するものや高速化を可能にするものは以外と多く含まれているが、肝心のコーディングをやりやすくするもの(categoryが[`rust-patterns`][rust-playground-rust-patterns]のようなもの)があまり無い。
 - それらにも既にdeprecatedなものがある。
@@ -174,7 +174,7 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 ###### How popular
 
 - [pre 1.0時代には`libnum`としてRust本体にバンドルされていた][num-crate-rust-issue] ([Slackのコメント][num-crate-slack-comment]) 。
-- 2019-11-12+09:00現在Rust Playgroundで使用可能。
+- 2019-12-15+09:00現在Rust Playgroundで使用可能。
 
 ###### Details
 
@@ -272,7 +272,7 @@ Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g.
 
 ###### How popular
 
-- 2019-11-13+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 
 ###### Requirements
 
@@ -338,7 +338,7 @@ fn main() {
 
 ###### How popular
 
-- 2019-11-12+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 
 ###### Details
 
@@ -371,7 +371,7 @@ Pythonにおける`numpy.ndarray`に相当するもの。通常Rustで二次元�
 
 ###### How popular
 
-- 2019-11-12+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 
 ###### Details
 
@@ -405,7 +405,7 @@ libmのRust実装
 
 ###### How popular
 
-- 2019-11-13+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 - リポジトリが[@rust-lang][libm-crate-rust-lang]下にある
 - [コンパイラに使われている][libm-crate-issue-195-508166588]
 
@@ -450,11 +450,9 @@ RNG疑似乱数
 - [`rand_hc v0.2.0`][rand-crate-rand-hc-current]          [![badge][rand-crate-rand-hc-crate-badge-v]][rand-crate-rand-hc-crate-latest]         [![badge][rand-crate-rand-hc-crate-badge-d]][rand-crate-rand-hc-crate-latest]
 - [`rand_pcg v0.2.1`][rand-crate-rand-pcg-current]        [![badge][rand-crate-rand-pcg-crate-badge-v]][rand-crate-rand-pcg-crate-latest]       [![badge][rand-crate-rand-pcg-crate-badge-d]][rand-crate-rand-pcg-crate-latest]
 
-[rand-crate-badge-d]: https://img.shields.io/crates/d/rand
-
 ###### How popular
 
-- 2019-11-12+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 - [pre 1.0時代に`std`の一部だった歴史を持つ][rand-crate-rust-issue]
 - [rust-lang/rust][rand-crate-rust-lang-rust]で使われている
 - [CodinGameで使用可能][rand-crate-codingame-faq]
@@ -476,7 +474,7 @@ RNG疑似乱数
 このうち競技プログラミング向きなのは`SmallRng`だがこれは0.7になってdefault featuresから外れた。
 使うには`small_rng` featureを付け加える必要がある。
 
-[ありとあらゆる所に使われている][rand-crate-rev-deps]クレートであり、2019-11-06+09:00現在総DL数1位に輝いている。
+[ありとあらゆる所に使われている][rand-crate-rev-deps]クレートであり、2019-12-15+09:00現在総DL数1位に輝いている。
 
 [rand-crate-docs]: https://docs.rs/rand/0.7.2/rand
 [rand-crate-current]: https://crates.io/crates/rand/0.7.2
@@ -534,7 +532,7 @@ RNG疑似乱数
 
 ###### How popular
 
-- 2019-11-12+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 - [@bluss][petgraph-crate-bluss]氏が管理している
 
 ###### Details
@@ -688,7 +686,7 @@ TODO: Boostに素数を扱うものがあったような?
 
 ###### How popular
 
-- 2019-11-12+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 - [@bluss][indexmap-crate-bluss]氏が管理している
 - [rust-lang/rust][indexmap-crate-rust-lang-rust]で使われている
 
@@ -706,7 +704,7 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 - [`MutableKeys`][indexmap-crate-mutable-keys]というtraitでkeyとvalueの`&mut`が取れる。ただしkeyの`hash`や`equivalent`の結果を変えるような変更をした場合動作は保証されない
   (unsoundではないが)
 
-前は[`ordermap`][indexmap-crate-ordermap-crate]という名前のクレートだった。こちらも2019-11-11+09:00現在、Playgroundで利用可能である。
+前は[`ordermap`][indexmap-crate-ordermap-crate]という名前のクレートだった。こちらも2019-12-15+09:00現在、Playgroundで利用可能である。
 
 [indexmap-crate-docs]:              https://docs.rs/indexmap/1.3.0/indexmap
 [indexmap-crate-current]:           https://crates.io/crates/indexmap/1.3.0
@@ -746,7 +744,7 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 
 ###### How popular
 
-- 2019-11-12+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 - [pre 1.0時代に`libregex`としてRust本体にバンドルされていた][regex-crate-rust-issue]
 - リポジトリが[@rust-lang][regex-crate-rust-lang]にある
 - [clippy(公式のlinter)にこのクレート用のルールがある][regex-crate-clippy-rules-regex]
@@ -790,7 +788,7 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 
 ###### How popular
 
-- 2019-11-13+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 
 ###### Details
 
@@ -819,7 +817,7 @@ Aho–Corasick
 
 ###### How popular
 
-- 2019-11-13+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 - [@BurntSushi][aho-corasick-crate-burntsushi]氏が管理している
 
 ###### Details
@@ -856,7 +854,7 @@ Aho–Corasick
 
 ###### How popular
 
-- 2019-11-13+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 
 ###### Details
 
@@ -885,7 +883,7 @@ staticアイテムの遅延初期化
 
 ###### How popular
 
-- 2019-11-12+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 - [@rust-lang-nursery][lazy-static-crate-rust-lang-nursery]下で管理されている
 - [rust-lang/rust][lazy-static-crate-rust-lang-rust]で使われている
 - [rust-lang/cargo][lazy-static-crate-rust-lang-cargo]で使われている
@@ -1022,7 +1020,7 @@ assert_eq!(&*values, &[1]);
 
 ###### How popular
 
-- 2019-11-13+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 
 ###### Details
 
@@ -1057,7 +1055,7 @@ TODO: 必要となるとき
 
 ###### How popular
 
-- 2019-11-12+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 
 ###### Details
 
@@ -1329,7 +1327,7 @@ permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 
 ###### How popular
 
-- 2019-11-12+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 - [@bluss][itertools-crate-bluss]氏が管理している
 - [rust-lang/rust][itertools-crate-rust-lang-rust]で使われている
 - [CodinGameで使用可能][itertools-crate-codingame-faq]
@@ -1552,7 +1550,7 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
 
 ###### How popular
 
-- 2019-11-13+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 
 ###### Details
 
@@ -1792,7 +1790,7 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 
 ###### How popular
 
-- 2019-11-13+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 
 ###### Details
 
@@ -1879,7 +1877,7 @@ AtCoderにおいてはこれは問題にならないと考えられるため、`
 
 ###### How popular
 
-- 2019-11-12+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 - [@bluss][fixedbitset-crate-bluss]氏が管理している
 
 ###### Details
@@ -2415,7 +2413,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 12 measured; 0 filtered out
 
 ###### How popular
 
-- 2019-11-12+09:00現在Rust Playgroundで使用可能
+- 2019-12-15+09:00現在Rust Playgroundで使用可能
 - リポジトリが[@servo][smallvec-crate-servo]下にある
 - [rust-lang/rust][smallvec-crate-rust-lang-rust]で使われている
 
