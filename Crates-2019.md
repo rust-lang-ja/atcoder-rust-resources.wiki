@@ -1609,12 +1609,15 @@ let p = matches!(x, $pat);
 
 のようにできる。
 
-`(debug_)assert_matches!`は`(debug_)assert!(matches!(..))`のショートカット。
+`(debug_)assert_matches!`は`(debug_)assert!(matches!(..))`のショートカットのようなもの。
 失敗時に対象の式の値を表示してくれる点が異なる。
 
 [実装は非常に簡素][matches-crate-github-master-main-rs]。
-テストを抜けば29行しかない（9 + 9 + 11）。
+テストを抜けば29（= 9 + 9 + 11）行しかない。
 多分本提案リストのなかで最小。
+
+また[現在`std::matches!`というのが提案されていてnightlyのRustで使用可能][matches-crate-rust-issue-65721]。
+こちらは`if`節ガートがサポートされている。
 
 ###### Examples
 
@@ -1640,6 +1643,7 @@ let p = matches!(x, $pat);
 [matches-crate-assert-matches]:        https://docs.rs/matches/0.1/matches/macro.assert_matches.html
 [matches-crate-debug-assert-matches]:  https://docs.rs/matches/0.1/matches/macro.debug_assert_matches.html
 [matches-crate-github-master-main-rs]: https://github.com/SimonSapin/rust-std-candidates/blob/master/matches/lib.rs
+[matches-crate-rust-issue-65721]:      https://github.com/rust-lang/rust/issues/65721
 
 ##### [`mac` v0.1.1][mac-crate-current] ([docs][mac-crate-docs]) (<a id="mac" href="#mac">anchor</a>)
 
