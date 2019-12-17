@@ -582,7 +582,7 @@ TODO: BoostやNetworkXとの比較
 [petgraph-crate-dot]:          https://docs.rs/petgraph/0.4/petgraph/dot/struct.Dot.html
 [petgraph-crate-abc-120-d]:    https://atcoder.jp/contests/abc120/tasks/abc120_d
 
-##### [`euclid` v0.20.5][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
+##### [`euclid` v0.20.7][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
 
 [![badge][euclid-crate-badge-v]][euclid-crate-latest]
 [![badge][euclid-crate-badge-l]][euclid-crate-latest]
@@ -600,8 +600,8 @@ TODO: BoostやNetworkXとの比較
 
 TODO
 
-[euclid-crate-docs]:              https://docs.rs/euclid/0.20.5/euclid
-[euclid-crate-current]:           https://crates.io/crates/euclid/0.20.5
+[euclid-crate-docs]:              https://docs.rs/euclid/0.20.7/euclid
+[euclid-crate-current]:           https://crates.io/crates/euclid/0.20.7
 [euclid-crate-latest]:            https://crates.io/crates/euclid
 [euclid-crate-stars]:             https://github.com/servo/euclid/stargazers
 [euclid-crate-open-issues]:       https://github.com/servo/euclid/issues
@@ -872,7 +872,7 @@ Aho–Corasick
 [aho-corasick-crate-aho-corasick-builder]: https://docs.rs/aho-corasick/0.7.6/aho_corasick/struct.AhoCorasickBuilder.html
 [aho-corasick-crate-rev-deps]:             https://crates.io/crates/aho-corasick/reverse_dependencies
 
-##### [`strsim` v0.9.2][strsim-crate-current] ([docs][strsim-crate-docs]) (<a id="strsim" href="#strsim">anchor</a>)
+##### [`strsim` v0.9.3][strsim-crate-current] ([docs][strsim-crate-docs]) (<a id="strsim" href="#strsim">anchor</a>)
 
 [![badge][strsim-crate-badge-v]][strsim-crate-latest]
 [![badge][strsim-crate-badge-l]][strsim-crate-latest]
@@ -890,8 +890,8 @@ Aho–Corasick
 
 `hamming`や`jaro`等2つの`str`の"similarity"を計算する関数を多数提供する。
 
-[strsim-crate-docs]:              https://docs.rs/strsim/0.9.2/strsim
-[strsim-crate-current]:           https://crates.io/crates/strsim/0.9.2
+[strsim-crate-docs]:              https://docs.rs/strsim/0.9.3/strsim
+[strsim-crate-current]:           https://crates.io/crates/strsim/0.9.3
 [strsim-crate-latest]:            https://crates.io/crates/strsim
 [strsim-crate-stars]:             https://github.com/dguo/strsim-rs/stargazers
 [strsim-crate-open-issues]:       https://github.com/dguo/strsim-rs/issues
@@ -1909,7 +1909,7 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 
 [either-crate-rfc]: https://github.com/rust-lang/rfcs/issues/2414
 
-##### [`im-rc` v14.0.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
+##### [`im-rc` v14.1.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
 
 [![badge][im-rc-crate-badge-v]][im-rc-crate-latest]
 [![badge][im-rc-crate-badge-l]][im-rc-crate-latest]
@@ -1933,8 +1933,8 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 AtCoderにおいてはこれは問題にならないと考えられるため、`im`の方は提案から外してある。
 `Rc`にすることで得られる恩恵は"20-25% increase in general performance"だそう。
 
-[im-rc-crate-docs]: https://docs.rs/im-rc/14.0.0/im_rc
-[im-rc-crate-current]: https://crates.io/crates/im-rc/14.0.0
+[im-rc-crate-docs]: https://docs.rs/im-rc/14.1.0/im_rc
+[im-rc-crate-current]: https://crates.io/crates/im-rc/14.1.0
 [im-rc-crate-latest]: https://crates.io/crates/im-rc
 [im-rc-crate-stars]: https://github.com/bodil/im-rs/stargazers
 [im-rc-crate-open-issues]: https://github.com/bodil/im-rs/issues
