@@ -558,6 +558,7 @@ TODO: BoostやNetworkXとの比較
 ###### Examples
 
 - [`examples/atc001-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc001-b.rs)
+- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
 
 [petgraph-crate-docs]:              https://docs.rs/petgraph/0.4.13/petgraph
 [petgraph-crate-current]:           https://crates.io/crates/petgraph/0.4.13
@@ -643,6 +644,10 @@ TODO
 `primal-sieve`は[`Primes`][primal-crate-primal-sieve-crate-primes], [`Sieve`][primal-crate-primal-sieve-crate-sieve], [`SievePrimes`][primal-crate-primal-sieve-crate-sieve-primes], [`StreamingSieve`][primal-crate-primal-sieve-crate-streaming-sieve]を提供する。
 
 TODO: Boostに素数を扱うものがあったような?
+
+###### Examples
+
+- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
 
 [primal-crate-docs]:              https://docs.rs/primal/0.2.3/primal
 [primal-crate-current]:           https://crates.io/crates/primal/0.2.3
@@ -1272,6 +1277,8 @@ let mut values = [1, 2, 3];
 permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 ```
 
+- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+
 [permutohedron-crate-docs]:              https://docs.rs/permutohedron/0.2.4/permutohedron
 [permutohedron-crate-current]:           https://crates.io/crates/permutohedron/0.2.4
 [permutohedron-crate-latest]:            https://crates.io/crates/permutohedron
@@ -1454,6 +1461,8 @@ Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離さ�
 +let linspace = itertools_num::linspace(START, STOP, NUM).collect::<Vec<_>>();
  assert_eq!(linspace, &[2.0, 2.25, 2.5, 2.75, 3.0]);
 ```
+
+- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
 
 [itertools-num-crate-docs]:              https://docs.rs/itertools-num/0.1.3/itertools-num
 [itertools-num-crate-current]:           https://crates.io/crates/itertools-num/0.1.3
