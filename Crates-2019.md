@@ -116,7 +116,6 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
     - [`take_mut`](#take-mut)
     - [`defmac`](#defmac)
     - [`matches`](#matches)
-    - [`mac`](#mac)
     - [`if_chain`](#if-chain)
     - [`maplit`](#maplit)
     - [`derive_more`](#derive-more)
@@ -1652,35 +1651,6 @@ let p = matches!(x, $pat);
 [matches-crate-debug-assert-matches]:  https://docs.rs/matches/0.1/matches/macro.debug_assert_matches.html
 [matches-crate-github-master-main-rs]: https://github.com/SimonSapin/rust-std-candidates/blob/master/matches/lib.rs
 [matches-crate-rust-issue-65721]:      https://github.com/rust-lang/rust/issues/65721
-
-##### [`mac` v0.1.1][mac-crate-current] ([docs][mac-crate-docs]) (<a id="mac" href="#mac">anchor</a>)
-
-[![badge][mac-crate-badge-v]][mac-crate-latest]
-[![badge][mac-crate-badge-l]][mac-crate-latest]
-[![badge][mac-crate-badge-d]][mac-crate-latest]
-[![badge][mac-crate-badge-stars]][mac-crate-stars]
-[![badge][mac-crate-badge-open-issues]][mac-crate-open-issues]
-
-シンプルなマクロの詰め合せ
-
-###### How popular
-
-- 2019-12-15+09:00現在Rust Playgroundで使用可能
-
-###### Details
-
-<https://github.com/rust-lang-ja/atcoder-rust-base/pull/35>
-
-[mac-crate-docs]:              https://docs.rs/mac/0.1.1/mac
-[mac-crate-current]:           https://crates.io/crates/mac/0.1.1
-[mac-crate-latest]:            https://crates.io/crates/mac
-[mac-crate-stars]:             https://github.com/reem/rust-mac/stargazers
-[mac-crate-open-issues]:       https://github.com/reem/rust-mac/issues
-[mac-crate-badge-v]:           https://img.shields.io/crates/v/mac?label=latest
-[mac-crate-badge-l]:           https://img.shields.io/crates/l/mac
-[mac-crate-badge-d]:           https://img.shields.io/crates/d/mac
-[mac-crate-badge-stars]:       https://img.shields.io/github/stars/reem/rust-mac?style=social
-[mac-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/reem/rust-mac?style=social
 
 ##### [`if_chain` v1.0.0][if-chain-crate-current] ([docs][if-chain-crate-docs]) (<a id="if-chain" href="#if-chain">anchor</a>)
 
