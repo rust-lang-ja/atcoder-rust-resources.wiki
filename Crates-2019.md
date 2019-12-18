@@ -2068,9 +2068,9 @@ union-find (a.k.a. disjoint-set)
 
 ###### Details
 
-[union-find][union-find-crate-union-find]として[`QuickFindUf`][union-find-crate-quick-find-uf]と[`QuickUnionUf`][union-find-crate-quick-union-uf]、[各union][union-find-crate-union]として[`UnionByRank`][union-find-crate-union-by-rank]と[`UnionByRankSize`][union-find-crate-union-by-rank-size], [`UnionBySize`][union-find-crate-union-by-size], [`UnionBySizeRank`][union-find-crate-union-by-size-rank]を提供する。
+[union-find][union-find-crate-union-find]として[`QuickFindUf`][union-find-crate-quick-find-uf]と[`QuickUnionUf`][union-find-crate-quick-union-uf]、[各unionの表現][union-find-crate-union]として[`UnionByRank`][union-find-crate-union-by-rank]と[`UnionByRankSize`][union-find-crate-union-by-rank-size], [`UnionBySize`][union-find-crate-union-by-size], [`UnionBySizeRank`][union-find-crate-union-by-size-rank]を提供する。
 
-[`petgraph`の`UnionFind`][union-find-crate-petgraph-unionfind-union-find]と違いsizeやrankを得ることができる上、実装としていくつかの種類を選べる。
+[`petgraph`の`UnionFind`][union-find-crate-petgraph-unionfind-union-find]と違い実装を2×4通りから選べる上、各unionのサイズを取得できる（`UnionByRank`以外なら）。
 
 ###### Examples
 
