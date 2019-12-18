@@ -625,7 +625,6 @@ TODO
 
 ###### Sub-crates
 
-
 - [`primal-check v0.2.3`][primal-crate-primal-check-crate-current]       [![badge][primal-crate-primal-check-crate-badge-v]][primal-crate-primal-check-crate-latest]        [![badge][primal-crate-primal-check-crate-badge-d]][primal-crate-primal-check-crate-latest]
 - [`primal-estimate v0.2.1`][primal-crate-primal-estimate-crate-current] [![badge][primal-crate-primal-estimate-crate-badge-v]][primal-crate-primal-estimate-crate-latest]  [![badge][primal-crate-primal-estimate-crate-badge-d]][primal-crate-primal-estimate-crate-latest]
 - [`primal-sieve v0.2.9`][primal-crate-primal-sieve-crate-current]       [![badge][primal-crate-primal-sieve-crate-badge-v]][primal-crate-primal-sieve-crate-latest]        [![badge][primal-crate-primal-sieve-crate-badge-d]][primal-crate-primal-sieve-crate-latest]
@@ -640,11 +639,25 @@ TODO
 
 `primal-estimate`は[`nth_prime`][primal-crate-primal-estimate-crate-nth-prime], [`prime_pi`][primal-crate-primal-estimate-crate-prime-pi]を提供する。
 
-`primal-sieve`は[`Primes`][primal-crate-primal-sieve-crate-primes], [`Sieve`][primal-crate-primal-sieve-crate-sieve], [`SievePrimes`][primal-crate-primal-sieve-crate-sieve-primes], [`StreamingSieve`][primal-crate-primal-sieve-crate-streaming-sieve]を提供する。
+`primal-sieve`は[`Primes`][primal-crate-primal-sieve-crate-primes], [`Sieve`][primal-crate-primal-sieve-crate-sieve],  [`StreamingSieve`][primal-crate-primal-sieve-crate-streaming-sieve]を提供する。
 
-TODO: Boostに素数を扱うものがあったような?
+Playground入りのものに比べれば総DL数の桁が1つ落ちるものの結構使われているクレート。
+『標準ライブラリの補完』かといえばかなり微妙だが多倍長整数や行列演算やグラフと同じようなものだろうと考え、提案に入れた。
+一応Boostには[Miller-Rabin testの機能がある][primal-crate-boost-primality-testing]し[10000番目までの素数が格納されて][primal-crate-boost-prime-numbers]いる。
 
 ###### Examples
+
+```rust
+use primal::Sieve;
+
+let sieve = Sieve::new(100);
+
+assert!(sieve.is_prime(97));
+assert_eq!(sieve.nth_prime(25), 97);
+assert_eq!(sieve.prime_pi(97), 25);
+itertools::assert_equal(sieve.primes_from(10).take(3), vec![11, 13, 17]);
+assert_eq!(sieve.factor(991 << 54), Ok(vec![(2, 54), (991, 1)]));
+```
 
 - [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
 
@@ -685,8 +698,10 @@ TODO: Boostに素数を扱うものがあったような?
 [primal-crate-primal-sieve-crate-badge-v]:          https://img.shields.io/crates/v/primal-sieve
 [primal-crate-primal-sieve-crate-primes]:           https://docs.rs/primal-sieve/0.2/primal_sieve/struct.Primes.html
 [primal-crate-primal-sieve-crate-sieve]:            https://docs.rs/primal-sieve/0.2/primal_sieve/struct.Sieve.html
-[primal-crate-primal-sieve-crate-sieve-primes]:     https://docs.rs/primal-sieve/0.2/primal_sieve/struct.SievePrimes.html
 [primal-crate-primal-sieve-crate-streaming-sieve]:  https://docs.rs/primal-sieve/0.2/primal_sieve/struct.StreamingSieve.html
+
+[primal-crate-boost-primality-testing]: https://www.boost.org/doc/libs/1_72_0/libs/multiprecision/doc/html/boost_multiprecision/tut/primetest.html
+[primal-crate-boost-prime-numbers]:     https://www.boost.org/doc/libs/1_72_0/libs/math/doc/html/math_toolkit/number_series/primes.html
 
 ##### [`indexmap` v1.3.0][indexmap-crate-current] ([docs][indexmap-crate-docs]) (<a id="indexmap" href="#indexmap">anchor</a>)
 
