@@ -205,6 +205,7 @@ Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g.
 ###### Examples
 
 - [`examples/atc002-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc002-b.rs)
+- [`examples/abc142-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc142-d.rs)
 
 [num-crate-docs]:              https://docs.rs/num/0.2.0/num
 [num-crate-current]:           https://crates.io/crates/num/0.2.0
@@ -557,7 +558,7 @@ TODO: BoostやNetworkXとの比較
 ###### Examples
 
 - [`examples/atc001-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc001-b.rs)
-- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+- [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs)
 
 [petgraph-crate-docs]:              https://docs.rs/petgraph/0.4.13/petgraph
 [petgraph-crate-current]:           https://crates.io/crates/petgraph/0.4.13
@@ -658,7 +659,8 @@ itertools::assert_equal(sieve.primes_from(10).take(3), vec![11, 13, 17]);
 assert_eq!(sieve.factor(991 << 54), Ok(vec![(2, 54), (991, 1)]));
 ```
 
-- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+- [`examples/abc084-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc084-d.rs)
+- [`examples/abc142-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc142-d.rs)
 
 [primal-crate-docs]:              https://docs.rs/primal/0.2.3/primal
 [primal-crate-current]:           https://crates.io/crates/primal/0.2.3
@@ -838,7 +840,7 @@ v5より前はマクロによるDSLで記述する形だったがv5から関数�
 
 ###### Examples
 
-- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+- [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
 
 [nom-crate-docs]:              https://docs.rs/nom/5.0.1/nom
 [nom-crate-current]:           https://crates.io/crates/nom/5.0.1
@@ -1292,7 +1294,7 @@ let mut values = [1, 2, 3];
 permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 ```
 
-- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+- [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs)
 
 [permutohedron-crate-docs]:              https://docs.rs/permutohedron/0.2.4/permutohedron
 [permutohedron-crate-current]:           https://crates.io/crates/permutohedron/0.2.4
@@ -1396,7 +1398,8 @@ Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のような�
 
 ###### Examples
 
-- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+- [`examples/apg4b-ex25.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex25.rs)
+- [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
 
 [itertools-crate-docs]:              https://docs.rs/itertools/0.8.2/itertools
 [itertools-crate-current]:           https://crates.io/crates/itertools/0.8.2
@@ -1476,7 +1479,7 @@ Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離さ�
  assert_eq!(linspace, &[2.0, 2.25, 2.5, 2.75, 3.0]);
 ```
 
-- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+- [`examples/abc084-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc084-d.rs)
 
 [itertools-num-crate-docs]:              https://docs.rs/itertools-num/0.1.3/itertools-num
 [itertools-num-crate-current]:           https://crates.io/crates/itertools-num/0.1.3
@@ -1649,7 +1652,7 @@ let p = matches!(x, $pat);
 +let p = matches::matches!(c, 'a'..='z' | '0'..='9' | '-' | '_');
 ```
 
-- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+- [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
 
 [matches-crate-docs]:              https://docs.rs/matches/0.1.8/matches
 [matches-crate-current]:           https://crates.io/crates/matches/0.1.8
@@ -1790,7 +1793,7 @@ let map = hashmap!(
 
 ###### Examples
 
-- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+- [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
 
 [maplit-crate-docs]:              https://docs.rs/maplit/1.0.2/maplit
 [maplit-crate-current]:           https://crates.io/crates/maplit/1.0.2
@@ -2004,7 +2007,7 @@ use fixedbitset::FixedBitSet;
 let mut ps = FixedBitSet::with_capacity(10000);
 ```
 
-- [rust-lang-ja/atcoder-rust-base#37](https://github.com/rust-lang-ja/atcoder-rust-base/pull/37)
+- [`examples/apg4b-ex25.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex25.rs)
 
 [fixedbitset-crate-docs]: https://docs.rs/fixedbitset/0.2.0/fixedbitset
 [fixedbitset-crate-current]: https://crates.io/crates/fixedbitset/0.2.0
