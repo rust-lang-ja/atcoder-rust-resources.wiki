@@ -1623,7 +1623,7 @@ let p = matches!(x, $pat);
 テストを抜けば29（= 9 + 9 + 11）行しかない。
 多分本提案リストのなかで最小。
 
-また[現在`std::matches!`というのが提案されていてnightlyのRustで使用可能][matches-crate-rust-issue-65721]。
+また現在[`core::matches!` (i.e. `std::matches!`)][matches-crate-core-matches]というのが[提案][matches-crate-rust-issue-65721]されていてnightlyのRustで使用可能。
 こちらは`if`節ガートがサポートされている。
 
 ###### Examples
@@ -1650,6 +1650,7 @@ let p = matches!(x, $pat);
 [matches-crate-assert-matches]:        https://docs.rs/matches/0.1/matches/macro.assert_matches.html
 [matches-crate-debug-assert-matches]:  https://docs.rs/matches/0.1/matches/macro.debug_assert_matches.html
 [matches-crate-github-master-main-rs]: https://github.com/SimonSapin/rust-std-candidates/blob/master/matches/lib.rs
+[matches-crate-core-matches]:          https://doc.rust-lang.org/nightly/core/macro.matches.html
 [matches-crate-rust-issue-65721]:      https://github.com/rust-lang/rust/issues/65721
 
 ##### [`if_chain` v1.0.0][if-chain-crate-current] ([docs][if-chain-crate-docs]) (<a id="if-chain" href="#if-chain">anchor</a>)
