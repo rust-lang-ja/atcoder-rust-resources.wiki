@@ -542,15 +542,15 @@ RNG疑似乱数
 
 ###### Details
 
-[`Graph`][petgraph-crate-graph], [`StableGraph`][petgraph-crate-stable-graph], [`GraphMap`][petgraph-crate-graph-map], [`Csr`][petgraph-crate-csr]のほか[`UnionFind`][petgraph-crate-union-find]を提供する。
+[`Graph`][petgraph-crate-graph], [`StableGraph`][petgraph-crate-stable-graph], [`GraphMap`][petgraph-crate-graph-map], [`Csr`][petgraph-crate-csr]に加え[`UnionFind`][petgraph-crate-union-find]を提供する。
 
-[Boostのグラフ関連][petgraph-crate-boost]や今回Pythonへの導入が確定した[NetworkX][petgraph-crate-networkx]のようなもの。
+[Boostのグラフ関連][petgraph-crate-boost]や今回Pythonへの導入が確定（？）した[NetworkX][petgraph-crate-networkx]のようなもの。
 
 節点と辺がindex(デフォルトは`u32`)[**のnewtype**][petgraph-crate-node-index]で管理されているのは良いのだが、各操作は割と冗長。
 
 [グラフをgraphviz形式で表示する][petgraph-crate-dot]機能もあり、グラフの形がわからなくなったときにさっと図示できる。
 
-なお`UnionFind`はfindとunifyしかできないので例えば[このような問題][petgraph-crate-abc-120-d]で`sizes: Vec<usize>`のようなものでサイズをメモする必要がある。
+なお`UnionFind`は各unionのサイズを覚えていないので必要な場合`sizes: Vec<usize>`のようなものでメモする必要がある。
 
 TODO: BoostやNetworkXとの比較
 
@@ -580,7 +580,6 @@ TODO: BoostやNetworkXとの比較
 [petgraph-crate-boost]:        https://www.boost.org/doc/libs/1_71_0/libs/graph/doc/graph_concepts.html
 [petgraph-crate-networkx]:     https://networkx.github.io/documentation/stable/
 [petgraph-crate-dot]:          https://docs.rs/petgraph/0.4/petgraph/dot/struct.Dot.html
-[petgraph-crate-abc-120-d]:    https://atcoder.jp/contests/abc120/tasks/abc120_d
 
 ##### [`euclid` v0.20.7][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
 
