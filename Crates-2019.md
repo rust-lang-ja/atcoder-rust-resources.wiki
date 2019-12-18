@@ -872,7 +872,8 @@ Aho–Corasick
 
 [`AhoCorasick`][aho-corasick-crate-aho-corasick], [`AhoCorasickBuilder`][aho-corasick-crate-aho-corasick-builder]を提供する。
 
-[`regex`](#regex)のdependency。
+[`regex`](#regex)の依存。
+外すこともできるが[その場合マッチが数倍遅くなるらしい][aho-corasick-crate-performance-features]。
 
 [aho-corasick-crate-docs]:              https://docs.rs/aho-corasick/0.7.6/aho-corasick
 [aho-corasick-crate-current]:           https://crates.io/crates/aho-corasick/0.7.6
@@ -889,6 +890,7 @@ Aho–Corasick
 [aho-corasick-crate-aho-corasick]:         https://docs.rs/aho-corasick/0.7.6/aho_corasick/struct.AhoCorasick.html
 [aho-corasick-crate-aho-corasick-builder]: https://docs.rs/aho-corasick/0.7.6/aho_corasick/struct.AhoCorasickBuilder.html
 [aho-corasick-crate-rev-deps]:             https://crates.io/crates/aho-corasick/reverse_dependencies
+[aho-corasick-crate-performance-features]: https://docs.rs/regex/1.3.1/regex/index.html#performance-features
 
 ##### [`strsim` v0.9.3][strsim-crate-current] ([docs][strsim-crate-docs]) (<a id="strsim" href="#strsim">anchor</a>)
 
