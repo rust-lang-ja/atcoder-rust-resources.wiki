@@ -2501,7 +2501,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 12 measured; 0 filtered out
 [rustc-hash-crate-fnv-crate]:               https://crates.io/crates/fnv
 [rustc-hash-crate-twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
 
-##### [`smallvec` v1.0.0][smallvec-crate-current] ([docs][smallvec-crate-docs]) (<a id="smallvec" href="#smallvec">anchor</a>)
+##### [`smallvec` v1.1.0][smallvec-crate-current] ([docs][smallvec-crate-docs]) (<a id="smallvec" href="#smallvec">anchor</a>)
 
 [![badge][smallvec-crate-badge-v]][smallvec-crate-latest]
 [![badge][smallvec-crate-badge-l]][smallvec-crate-latest]
@@ -2524,8 +2524,8 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 
 [`boost::container::static_vector`][smallvec-crate-boost-static-vector]のようなものを提供する[`arrayvec`][smallvec-crate-arrayvec-crate]というクレートがあり、こちらもPlaygroundで使用可能であるが`smallvec`で代用できると判断したため提案からは外してある。
 
-[smallvec-crate-docs]: https://docs.rs/smallvec/1.0.0/smallvec
-[smallvec-crate-current]: https://crates.io/crates/smallvec/1.0.0
+[smallvec-crate-docs]: https://docs.rs/smallvec/1.1.0/smallvec
+[smallvec-crate-current]: https://crates.io/crates/smallvec/1.1.0
 [smallvec-crate-latest]: https://crates.io/crates/smallvec
 [smallvec-crate-stars]: https://github.com/servo/rust-smallvec/stargazers
 [smallvec-crate-open-issues]: https://github.com/servo/rust-smallvec/issues
