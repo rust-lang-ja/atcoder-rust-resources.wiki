@@ -1613,12 +1613,13 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
 ###### How popular
 
 - 2019-12-15+09:00現在Rust Playgroundで使用可能
+- [Rust 1.42から`std::matches!`が使えるようになる予定][matches-crate-rust-pull-67659]
 
 ###### Details
 
 [`matches!`][matches-crate-matches], [`assert_matches!`][matches-crate-assert-matches], [`debug_assert_matches!`][matches-crate-debug-assert-matches]を提供する。
 
-`matches!`により
+`matches!`によって
 
 ```rust
 let p = match x {
@@ -1642,7 +1643,7 @@ let p = matches!(x, $pat);
 テストを抜けば29（= 9 + 9 + 11）行しかない。
 多分本提案リストのなかで最小。
 
-また現在[`core::matches!` (i.e. `std::matches!`)][matches-crate-core-matches]というのが[提案][matches-crate-rust-issue-65721]されていてnightlyのRustで使用可能。
+また[`core::matches!` (i.e. `std::matches!`)][matches-crate-core-matches]というのが[Rust 1.42から使える予定][matches-crate-rust-pull-67659]。現在のnightlyのRustで使うことができる。
 こちらは`if`節ガートがサポートされている。
 
 ###### Examples
@@ -1665,12 +1666,12 @@ let p = matches!(x, $pat);
 [matches-crate-badge-stars]:       https://img.shields.io/github/stars/SimonSapin/rust-std-candidates?style=social
 [matches-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/SimonSapin/rust-std-candidates?style=social
 
+[matches-crate-rust-pull-67659]:       https://github.com/rust-lang/rust/pull/67659
 [matches-crate-matches]:               https://docs.rs/matches/0.1/matches/macro.matches.html
 [matches-crate-assert-matches]:        https://docs.rs/matches/0.1/matches/macro.assert_matches.html
 [matches-crate-debug-assert-matches]:  https://docs.rs/matches/0.1/matches/macro.debug_assert_matches.html
 [matches-crate-github-master-main-rs]: https://github.com/SimonSapin/rust-std-candidates/blob/master/matches/lib.rs
 [matches-crate-core-matches]:          https://doc.rust-lang.org/nightly/core/macro.matches.html
-[matches-crate-rust-issue-65721]:      https://github.com/rust-lang/rust/issues/65721
 
 ##### [`if_chain` v1.0.0][if-chain-crate-current] ([docs][if-chain-crate-docs]) (<a id="if-chain" href="#if-chain">anchor</a>)
 
