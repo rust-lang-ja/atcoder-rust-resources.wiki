@@ -526,7 +526,7 @@ RNG疑似乱数
 [rand-crate-step-rng]:         https://docs.rs/rand/0.7/rand/rngs/mock/struct.StepRng.html
 [rand-crate-rev-deps]:         https://crates.io/crates/rand/reverse_dependencies
 
-##### [`petgraph` v0.4.13][petgraph-crate-current] ([docs][petgraph-crate-docs]) (<a id="petgraph" href="#petgraph">anchor</a>)
+##### [`petgraph` v0.5.0][petgraph-crate-current] ([docs][petgraph-crate-docs]) (<a id="petgraph" href="#petgraph">anchor</a>)
 
 [![badge][petgraph-crate-badge-v]][petgraph-crate-latest]
 [![badge][petgraph-crate-badge-l]][petgraph-crate-latest]
@@ -544,6 +544,7 @@ RNG疑似乱数
 ###### Details
 
 [`Graph`][petgraph-crate-graph], [`StableGraph`][petgraph-crate-stable-graph], [`GraphMap`][petgraph-crate-graph-map], [`Csr`][petgraph-crate-csr]に加え[`UnionFind`][petgraph-crate-union-find]を提供する。
+またv0.5.0で[`MatrixGraph`][petgraph-crate-matrix-graph]が追加された。
 
 [Boostのグラフ関連][petgraph-crate-boost]や今回Pythonへの導入が確定（？）した[NetworkX][petgraph-crate-networkx]のようなもの。
 
@@ -560,8 +561,8 @@ TODO: BoostやNetworkXとの比較
 - [`examples/atc001-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc001-b.rs)
 - [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs)
 
-[petgraph-crate-docs]:              https://docs.rs/petgraph/0.4.13/petgraph
-[petgraph-crate-current]:           https://crates.io/crates/petgraph/0.4.13
+[petgraph-crate-docs]:              https://docs.rs/petgraph/0.5.0/petgraph
+[petgraph-crate-current]:           https://crates.io/crates/petgraph/0.5.0
 [petgraph-crate-latest]:            https://crates.io/crates/petgraph
 [petgraph-crate-stars]:             https://github.com/petgraph/petgraph/stargazers
 [petgraph-crate-open-issues]:       https://github.com/petgraph/petgraph/issues
@@ -572,15 +573,16 @@ TODO: BoostやNetworkXとの比較
 [petgraph-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/petgraph/petgraph?style=social
 
 [petgraph-crate-bluss]:        https://github.com/bluss
-[petgraph-crate-graph]:        https://docs.rs/petgraph/0.4/petgraph/graph/struct.Graph.html
-[petgraph-crate-stable-graph]: https://docs.rs/petgraph/0.4/petgraph/stable_graph/struct.StableGraph.html
-[petgraph-crate-graph-map]:    https://docs.rs/petgraph/0.4/petgraph/graphmap/struct.GraphMap.html
-[petgraph-crate-csr]:          https://docs.rs/petgraph/0.4/petgraph/csr/struct.Csr.html
-[petgraph-crate-union-find]:   https://docs.rs/petgraph/0.4/petgraph/unionfind/struct.UnionFind.html
-[petgraph-crate-node-index]:   https://docs.rs/petgraph/0.4/petgraph/graph/struct.NodeIndex.html
+[petgraph-crate-graph]:        https://docs.rs/petgraph/0.5/petgraph/graph/struct.Graph.html
+[petgraph-crate-stable-graph]: https://docs.rs/petgraph/0.5/petgraph/stable_graph/struct.StableGraph.html
+[petgraph-crate-graph-map]:    https://docs.rs/petgraph/0.5/petgraph/graphmap/struct.GraphMap.html
+[petgraph-crate-matrix-graph]: https://docs.rs/petgraph/0.5/petgraph/matrix_graph/struct.MatrixGraph.html
+[petgraph-crate-csr]:          https://docs.rs/petgraph/0.5/petgraph/csr/struct.Csr.html
+[petgraph-crate-union-find]:   https://docs.rs/petgraph/0.5/petgraph/unionfind/struct.UnionFind.html
+[petgraph-crate-node-index]:   https://docs.rs/petgraph/0.5/petgraph/graph/struct.NodeIndex.html
 [petgraph-crate-boost]:        https://www.boost.org/doc/libs/1_71_0/libs/graph/doc/graph_concepts.html
 [petgraph-crate-networkx]:     https://networkx.github.io/documentation/stable/
-[petgraph-crate-dot]:          https://docs.rs/petgraph/0.4/petgraph/dot/struct.Dot.html
+[petgraph-crate-dot]:          https://docs.rs/petgraph/0.5/petgraph/dot/struct.Dot.html
 
 ##### [`euclid` v0.20.7][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
 
