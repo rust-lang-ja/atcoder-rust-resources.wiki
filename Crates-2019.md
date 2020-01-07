@@ -164,7 +164,7 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 
 ###### Sub-crates
 
-- [`num-bigint v0.2.3`][num-crate-num-bigint-crate-current]     [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
+- [`num-bigint v0.2.4`][num-crate-num-bigint-crate-current]     [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
 - [`num-complex v0.2.3`][num-crate-num-complex-crate-current]   [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate-latest]    [![badge][num-crate-num-complex-crate-badge-d]][num-crate-num-complex-crate-latest]
 - [`num-integer v0.1.41`][num-crate-num-integer-crate-current]  [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate-latest]    [![badge][num-crate-num-integer-crate-badge-d]][num-crate-num-integer-crate-latest]
 - [`num-iter v0.1.39`][num-crate-num-iter-crate-current]        [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate-latest]          [![badge][num-crate-num-iter-crate-badge-d]][num-crate-num-iter-crate-latest]
