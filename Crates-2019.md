@@ -93,7 +93,7 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
         - `rand_core`
         - `rand_hc`
         - `rand_pcg`
-    - [`rand-distr`](#rand)
+    - [`rand_distr`](#rand-distr)
     - [`petgraph`](#petgraph)
     - [`euclid`](#euclid)
     - [`primal`](#primal)
@@ -525,6 +525,39 @@ RNG疑似乱数
 [rand-crate-thread-rng]:       https://docs.rs/rand/0.7/rand/rngs/struct.ThreadRng.html
 [rand-crate-step-rng]:         https://docs.rs/rand/0.7/rand/rngs/mock/struct.StepRng.html
 [rand-crate-rev-deps]:         https://crates.io/crates/rand/reverse_dependencies
+
+##### [`rand_distr` v0.2.2][rand-distr-crate-current] ([docs][rand-distr-crate-docs]) (<a id="rand-distr" href="#rand-distr">anchor</a>)
+
+[![badge][rand-distr-crate-badge-v]][rand-distr-crate-latest]
+[![badge][rand-distr-crate-badge-l]][rand-distr-crate-latest]
+[![badge][rand-distr-crate-badge-d]][rand-distr-crate-latest]
+[![badge][rand-distr-crate-badge-stars]][rand-distr-crate-stars]
+[![badge][rand-distr-crate-badge-open-issues]][rand-distr-crate-open-issues]
+
+分布に従った乱数を生成
+
+###### How popular
+
+- 2020-01-07+09:00現在Rust Playgroundで使用可能
+
+###### Details
+
+[`rand::distribution`][rand-distr-crate-rand-distributions]を拡張したもの。色々な分布が用意されているらしい。
+
+[@rust-random](https://github.com/rust-random)のクレートの中で唯一[`rand`](#rand)に含まれていない。
+
+[rand-distr-crate-docs]:              https://docs.rs/rand_distr/0.2.2/rand_distr
+[rand-distr-crate-current]:           https://crates.io/crates/rand_distr/0.2.2
+[rand-distr-crate-latest]:            https://crates.io/crates/rand_distr
+[rand-distr-crate-stars]:             https://github.com/rust-random/rand/stargazers
+[rand-distr-crate-open-issues]:       https://github.com/rust-random/rand/issues
+[rand-distr-crate-badge-v]:           https://img.shields.io/crates/v/rand_distr?label=latest
+[rand-distr-crate-badge-l]:           https://img.shields.io/crates/l/rand_distr
+[rand-distr-crate-badge-d]:           https://img.shields.io/crates/d/rand_distr
+[rand-distr-crate-badge-stars]:       https://img.shields.io/github/stars/rust-random/rand?style=social
+[rand-distr-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-random/rand?style=social
+
+[rand-distr-crate-rand-distributions]: https://docs.rs/rand/0.7/rand/distributions/index.html
 
 ##### [`petgraph` v0.5.0][petgraph-crate-current] ([docs][petgraph-crate-docs]) (<a id="petgraph" href="#petgraph">anchor</a>)
 
