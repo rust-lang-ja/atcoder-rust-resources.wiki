@@ -1,8 +1,3 @@
-<!--
-  更新時の注意:
-  現在一つのクレート項目につきバージョンが**3回**表われます。
--->
-
 ## 利用可能にするクレート案
 
 rust-jpのメンバーがAtCoderの2019年言語アップデート以降で利用したいと考えているクレートの一覧です。
@@ -1536,9 +1531,18 @@ v0.8.2
 
 [`Iterator`][itertools-crate-iterator]を拡張する[`Itertools`][itertools-crate-itertools]とその他の便利な関数やマクロを提供する。
 
-Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のようなもの。
-ただ(当然ではあるが)`itertools`の名に因んでいるとはいえ単純に対応するものではなく、互いに存在しないものや対応していても名前が違う場合がある。
-(e.g. `Itertools::interleave` ←→ `more_itertools.interleave_longest`, `Itertools::interleave_shortest` ←→ `more_itertools.interleave`)
+Pythonの[more-itertools][itertools-crate-python-more-itertools]のようなもの。
+itertoolsの名に因んでいるとはいえ単純に対応するものではなく、互いに存在しないものや対応していても名前が違う場合がある。
+
+Pythonの標準ライブラリの方のitertoolsにもある[`permutations`][itertools-crate-itertools-permutations], [`combinations`][itertools-crate-itertools-combinations], [`zip_longest`][itertools-crate-itertools-zip-longest]の他[`more_itertools.ichunked`][itertools-crate-more-itertools-ichunked]のような[`chunks`][itertools-crate-itertools-chunks],
+[`more_itertools.intersperse`][itertools-crate-more-itertools-intersperse]のような[`intersperse`][itertools-crate-itertools-intersperse],
+[`more_itertools.padded`][itertools-crate-more-itertools-padded]のような[`pad_using`][itertools-crate-itertools-pad-using],
+[`more_itertools.interleave`][itertools-crate-more-itertools-interleave]と[`more_itertools.interleave_longest`][itertools-crate-more-itertools-interleave-longest]のような[`interleave_shortest`][itertools-crate-itertools-interleave-shortest]と[`interleave`][itertools-crate-itertools-interleave],
+Rustならではの[`coalesce`][itertools-crate-itertools-coalesce], [`set_from`][itertools-crate-itertools-set-from],
+単純な略式メソッドの[`collect_vec`][itertools-crate-itertools-collect-vec]等々多彩なメソッドが使えるようになる。
+
+- [itertoolsの紹介 - κeenのHappy Hacκing Blog](https://keens.github.io/blog/2019/12/06/itertoolsnoshoukai/)
+- [Pythonで競プロをやる時にそこそこ使う書き方（itertools編） - Qiita](https://qiita.com/uni745e/items/9823ce5cd9c279a12d8a)
 
 ###### Examples
 
@@ -1556,12 +1560,28 @@ Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のような�
 [itertools-crate-badge-stars]:       https://img.shields.io/github/stars/rust-itertools/itertools?style=social
 [itertools-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-itertools/itertools?style=social
 
-[itertools-crate-bluss]:                 https://github.com/bluss
-[itertools-crate-rust-lang-rust]:        https://github.com/rust-lang/rust
-[itertools-crate-codingame-faq]:         https://www.codingame.com/faq
-[itertools-crate-iterator]:              https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
-[itertools-crate-itertools]:             https://docs.rs/itertools/0.8/itertools/trait.Itertools.html
-[itertools-crate-python-more-itertools]: https://pypi.org/project/more-itertools
+[itertools-crate-bluss]:                             https://github.com/bluss
+[itertools-crate-rust-lang-rust]:                    https://github.com/rust-lang/rust
+[itertools-crate-codingame-faq]:                     https://www.codingame.com/faq
+[itertools-crate-iterator]:                          https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
+[itertools-crate-itertools]:                         https://docs.rs/itertools/0.8/itertools/trait.Itertools.html
+[itertools-crate-python-more-itertools]:             https://pypi.org/project/more-itertools
+[itertools-crate-itertools-permutations]:            https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.permutations
+[itertools-crate-itertools-combinations]:            https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.combinations
+[itertools-crate-itertools-zip-longest]:             https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.zip_longest
+[itertools-crate-more-itertools-ichunked]:           https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.ichunked
+[itertools-crate-itertools-chunks]:                  https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.chunks
+[itertools-crate-more-itertools-intersperse]:        https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.intersperse
+[itertools-crate-itertools-intersperse]:             https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.intersperse
+[itertools-crate-more-itertools-padded]:             https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.padded
+[itertools-crate-itertools-pad-using]:               https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.pad_using
+[itertools-crate-more-itertools-interleave]:         https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.interleave
+[itertools-crate-more-itertools-interleave-longest]: https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.interleave_longest
+[itertools-crate-itertools-interleave-shortest]:     https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.interleave_shortest
+[itertools-crate-itertools-interleave]:              https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.interleave
+[itertools-crate-itertools-set-from]:                https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.set_from
+[itertools-crate-itertools-coalesce]:                https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.coalesce
+[itertools-crate-itertools-collect-vec]:             https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.collect_vec
 
 ##### itertools-num
 
