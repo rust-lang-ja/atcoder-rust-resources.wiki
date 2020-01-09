@@ -75,67 +75,67 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 ※ 最終的な提案は[`Cargo.toml`][table-of-contents-cargo-toml]と[`Cargo.lock`][table-of-contents-cargo-lock]です。
 
 - [標準ライブラリを補完するもの / Rust的な普段通りのコーディングで利用するもの](#標準ライブラリを補完するもの--rust的な普段通りのコーディングで利用するもの)
-    - [`num`](#num)
-        - `num-bigint`
-        - `num-complex`
-        - `num-integer`
-        - `num-iter`
-        - `num-rational`
-        - `num-traits`
-    - [`num-derive`](#num-derive)
-    - [`ndarray`](#ndarray)
-    - [`nalgebra`](#nalgebra)
-        - `alga`
-    - [`libm`](#libm)
-    - [`rand`](#rand)
-        - `getrandom`
-        - `rand_chacha`
-        - `rand_core`
-        - `rand_hc`
-        - `rand_pcg`
-    - [`rand_distr`](#rand-distr)
-    - [`petgraph`](#petgraph)
-    - [`euclid`](#euclid)
-    - [`primal`](#primal)
-        - `primal-check`
-        - `primal-estimate`
-        - `primal-sieve`
-    - [`indexmap`](#indexmap)
-    - [`regex`](#regex)
-    - [`nom`](#nom)
-    - [`aho-corasick`](#aho-corasick)
-    - [`strsim`](#strsim)
-    - [`lazy_static`](#lazy-static)
-    - [`approx`](#approx)
-    - [`ordered-float`](#ordered-float)
-    - [`ascii`](#ascii)
-    - [`permutohedron`](#permutohedron)
-    - [`superslice`](#superslice)
-    - [`itertools`](#itertools)
-    - [`itertools-num`](#itertools-num)
-    - [`take_mut`](#take-mut)
-    - [`defmac`](#defmac)
-    - [`matches`](#matches)
-    - [`if_chain`](#if-chain)
-    - [`maplit`](#maplit)
-    - [`derive_more`](#derive-more)
-    - [`derive-new`](#derive-new)
-    - [`either`](#either)
-    - [`im-rc`](#im-rc)
-    - [`fixedbitset`](#fixedbitset)
-    - [`bitset-fixed`](#bitset-fixed)
-    - [`union-find`](#union-find)
+    - [num](#num)
+        - num-bigint
+        - num-complex
+        - num-integer
+        - num-iter
+        - num-rational
+        - num-traits
+    - [num-derive](#num-derive)
+    - [ndarray](#ndarray)
+    - [nalgebra](#nalgebra)
+        - alga
+    - [libm](#libm)
+    - [rand](#rand)
+        - getrandom
+        - rand\_chacha
+        - rand\_core
+        - rand\_hc
+        - rand\_pcg
+    - [rand\_distr](#rand_distr)
+    - [petgraph](#petgraph)
+    - [euclid](#euclid)
+    - [primal](#primal)
+        - primal-check
+        - primal-estimate
+        - primal-sieve
+    - [indexmap](#indexmap)
+    - [regex](#regex)
+    - [nom](#nom)
+    - [aho-corasick](#aho-corasick)
+    - [strsim](#strsim)
+    - [lazy\_static](#lazy_static)
+    - [approx](#approx)
+    - [ordered-float](#ordered-float)
+    - [ascii](#ascii)
+    - [permutohedron](#permutohedron)
+    - [superslice](#superslice)
+    - [itertools](#itertools)
+    - [itertools-num](#itertools-num)
+    - [take\_mut](#take_mut)
+    - [defmac](#defmac)
+    - [matches](#matches)
+    - [if\_chain](#if_chain)
+    - [maplit](#maplit)
+    - [derive_more](#derive_more)
+    - [derive-new](#derive-new)
+    - [either](#either)
+    - [im-rc](#im-rc)
+    - [fixedbitset](#fixedbitset)
+    - [bitset-fixed](#bitset-fixed)
+    - [union-find](#union-find)
 - [標準入力を扱うもの](#標準入力を扱うもの)
-    - [`proconio`](#proconio)
-    - [`text_io`](#text-io)
-    - [`whiteread`](#whiteread)
+    - [proconio](#proconio)
+    - [text\_io](#text_io)
+    - [whiteread](#whiteread)
 - [主に競技プログラミング用を想定したもの](#主に競技プログラミング用を想定したもの)
-    - [`modtype`](#modtype)
+    - [modtype](#modtype)
 - [高速化するもの](#高速化するもの)
-    - [`rustc-hash`](#rustc-hash)
-    - [`smallvec`](#smallvec)
-    - [`jemallocator`](#jemallocator)
-    - [`jemalloc-ctl`](#jemalloc-ctl)
+    - [rustc-hash](#rustc-hash)
+    - [smallvec](#smallvec)
+    - [jemallocator](#jemallocator)
+    - [jemalloc-ctl](#jemalloc-ctl)
 
 [table-of-contents-cargo-toml]: https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/Cargo.toml
 [table-of-contents-cargo-lock]: https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/Cargo.lock
@@ -152,9 +152,10 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 
 このカテゴリのクレートの説明には、しばしば「かつて`std` (標準ライブラリ) の一部だった」「かつてRust本体にバンドルされていた」のような表現が現れます。これは現在でも標準ライブラリに準じる存在だということを意味します。これらがユーザークレートになった理由は不評や利用者の少なさなどによるものではありません。`cargo`や`crates.io`のような強力なパッケージ管理システムを前提に、言語とライブラリの成長を分離する目的で意図的に標準ライブラリを小さくしているからです。
 
-##### [`num` v0.2.0][num-crate-current] ([docs][num-crate-docs]) (<a id="num" href="#num">anchor</a>)
+##### num
 
 [![badge][num-crate-badge-v]][num-crate-latest]
+[![badge][num-crate-badge-docs]][num-crate-docs]
 [![badge][num-crate-badge-l]][num-crate-latest]
 [![badge][num-crate-badge-d]][num-crate-latest]
 [![badge][num-crate-badge-stars]][num-crate-stars]
@@ -162,14 +163,18 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 
 数値型に対するサポートを充実させるものの詰め合わせ。
 
+###### Version
+
+v0.2.0
+
 ###### Sub-crates
 
-- [`num-bigint v0.2.4`][num-crate-num-bigint-crate-current]     [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
-- [`num-complex v0.2.3`][num-crate-num-complex-crate-current]   [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate-latest]    [![badge][num-crate-num-complex-crate-badge-d]][num-crate-num-complex-crate-latest]
-- [`num-integer v0.1.41`][num-crate-num-integer-crate-current]  [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate-latest]    [![badge][num-crate-num-integer-crate-badge-d]][num-crate-num-integer-crate-latest]
-- [`num-iter v0.1.39`][num-crate-num-iter-crate-current]        [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate-latest]          [![badge][num-crate-num-iter-crate-badge-d]][num-crate-num-iter-crate-latest]
-- [`num-rational v0.2.2`][num-crate-num-rational-crate-current] [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate-latest]  [![badge][num-crate-num-rational-crate-badge-d]][num-crate-num-rational-crate-latest]
-- [`num-traits v0.2.10`][num-crate-num-traits-crate-current]    [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate-latest]      [![badge][num-crate-num-traits-crate-badge-d]][num-crate-num-traits-crate-latest]
+- num-bigint v0.2.4   [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
+- num-complex v0.2.3  [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate-latest]    [![badge][num-crate-num-complex-crate-badge-d]][num-crate-num-complex-crate-latest]
+- num-integer v0.1.41 [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate-latest]    [![badge][num-crate-num-integer-crate-badge-d]][num-crate-num-integer-crate-latest]
+- num-iter v0.1.39    [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate-latest]          [![badge][num-crate-num-iter-crate-badge-d]][num-crate-num-iter-crate-latest]
+- num-rational v0.2.2 [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate-latest]  [![badge][num-crate-num-rational-crate-badge-d]][num-crate-num-rational-crate-latest]
+- num-traits v0.2.10  [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate-latest]      [![badge][num-crate-num-traits-crate-badge-d]][num-crate-num-traits-crate-latest]
 
 ###### How popular
 
@@ -209,23 +214,17 @@ Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g.
 - [`examples/atc002-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc002-b.rs)
 - [`examples/abc142-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc142-d.rs)
 
-[num-crate-docs]:              https://docs.rs/num/0.2.0/num
-[num-crate-current]:           https://crates.io/crates/num/0.2.0
 [num-crate-latest]:            https://crates.io/crates/num
+[num-crate-docs]:              https://docs.rs/num
 [num-crate-stars]:             https://github.com/rust-num/num/stargazers
 [num-crate-open-issues]:       https://github.com/rust-num/num/issues
 [num-crate-badge-v]:           https://img.shields.io/crates/v/num?label=latest
+[num-crate-badge-docs]:        https://docs.rs/num/badge.svg
 [num-crate-badge-l]:           https://img.shields.io/crates/l/num
 [num-crate-badge-d]:           https://img.shields.io/crates/d/num
 [num-crate-badge-stars]:       https://img.shields.io/github/stars/rust-num/num?style=social
 [num-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-num/num?style=social
 
-[num-crate-num-bigint-crate-current]:   https://crates.io/crates/num-bigint/0.2.4
-[num-crate-num-complex-crate-current]:  https://crates.io/crates/num-complex/0.2.3
-[num-crate-num-integer-crate-current]:  https://crates.io/crates/num-integer/0.1.41
-[num-crate-num-iter-crate-current]:     https://crates.io/crates/num-iter/0.1.39
-[num-crate-num-rational-crate-current]: https://crates.io/crates/num-rational/0.2.2
-[num-crate-num-traits-crate-current]:   https://crates.io/crates/num-traits/0.2.10
 [num-crate-num-bigint-crate-latest]:    https://crates.io/crates/num-bigint
 [num-crate-num-complex-crate-latest]:   https://crates.io/crates/num-complex
 [num-crate-num-integer-crate-latest]:   https://crates.io/crates/num-integer
@@ -270,15 +269,20 @@ Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g.
 [num-crate-num-traits-crate-num-ops]:                https://docs.rs/num-traits/0.2/num_traits/trait.NumOps.html
 [num-crate-num-traits-crate-num-ops-src]:            https://docs.rs/num-traits/0.2.9/src/num_traits/lib.rs.html#84-103
 
-##### [`num-derive` v0.3.0][num-derive-crate-current] ([docs][num-derive-crate-docs]) (<a id="num-derive" href="#num-derive">anchor</a>)
+##### num-derive
 
 [![badge][num-derive-crate-badge-v]][num-derive-crate-latest]
+[![badge][num-derive-crate-badge-docs]][num-derive-crate-docs]
 [![badge][num-derive-crate-badge-l]][num-derive-crate-latest]
 [![badge][num-derive-crate-badge-d]][num-derive-crate-latest]
 [![badge][num-derive-crate-badge-stars]][num-derive-crate-stars]
 [![badge][num-derive-crate-badge-open-issues]][num-derive-crate-open-issues]
 
 > Procedural macros to derive numeric traits in Rust.
+
+###### Version
+
+v0.3.0
 
 ###### How popular
 
@@ -322,12 +326,12 @@ fn main() {
 
 [`num`](#num)には含まれていない。
 
-[num-derive-crate-docs]:              https://docs.rs/num-derive/0.3.0/num-derive
-[num-derive-crate-current]:           https://crates.io/crates/num-derive/0.3.0
 [num-derive-crate-latest]:            https://crates.io/crates/num-derive
+[num-derive-crate-docs]:              https://docs.rs/num-derive
 [num-derive-crate-stars]:             https://github.com/rust-num/num-derive/stargazers
 [num-derive-crate-open-issues]:       https://github.com/rust-num/num-derive/issues
 [num-derive-crate-badge-v]:           https://img.shields.io/crates/v/num-derive?label=latest
+[num-derive-crate-badge-docs]:        https://docs.rs/num-derive/badge.svg
 [num-derive-crate-badge-l]:           https://img.shields.io/crates/l/num-derive
 [num-derive-crate-badge-d]:           https://img.shields.io/crates/d/num-derive
 [num-derive-crate-badge-stars]:       https://img.shields.io/github/stars/rust-num/num-derive?style=social
@@ -336,15 +340,20 @@ fn main() {
 [num-derive-crate-issue-34]: https://github.com/rust-num/num-derive/issues/34
 [num-derive-crate-pull-35]:  https://github.com/rust-num/num-derive/pull/35
 
-##### [`ndarray` v0.13.0][ndarray-crate-current] ([docs][ndarray-crate-docs]) (<a id="ndarray" href="#ndarray">anchor</a>)
+##### ndarray
 
 [![badge][ndarray-crate-badge-v]][ndarray-crate-latest]
+[![badge][ndarray-crate-badge-docs]][ndarray-crate-docs]
 [![badge][ndarray-crate-badge-l]][ndarray-crate-latest]
 [![badge][ndarray-crate-badge-d]][ndarray-crate-latest]
 [![badge][ndarray-crate-badge-stars]][ndarray-crate-stars]
 [![badge][ndarray-crate-badge-open-issues]][ndarray-crate-open-issues]
 
 多次元配列のサポート。
+
+###### Version
+
+v0.13.0
 
 ###### How popular
 
@@ -354,26 +363,31 @@ fn main() {
 
 Pythonにおける`numpy.ndarray`に相当するもの。通常Rustで二次元以上の配列を扱うときは`Vec<Vec<...>>`の形で扱うが、ただのJAG配列なので各種の不便がある。例えば、全要素に対する変更などを扱いにくい。`ndarray`を利用すれば、多次元配列の形状変更やスライス、多次元配列同士の演算などの様々な機能を持つ`Array`構造体が定義される。
 
-[ndarray-crate-docs]: https://docs.rs/ndarray/0.13.0/ndarray
-[ndarray-crate-current]: https://crates.io/crates/ndarray/0.13.0
-[ndarray-crate-latest]: https://crates.io/crates/ndarray
-[ndarray-crate-stars]: https://github.com/rust-ndarray/ndarray/stargazers
-[ndarray-crate-open-issues]: https://github.com/rust-ndarray/ndarray/issues
-[ndarray-crate-badge-v]: https://img.shields.io/crates/v/ndarray?label=latest
-[ndarray-crate-badge-l]: https://img.shields.io/crates/l/ndarray
-[ndarray-crate-badge-d]: https://img.shields.io/crates/d/ndarray
-[ndarray-crate-badge-stars]: https://img.shields.io/github/stars/rust-ndarray/ndarray?style=social
+[ndarray-crate-latest]:            https://crates.io/crates/ndarray
+[ndarray-crate-docs]:              https://docs.rs/ndarray
+[ndarray-crate-stars]:             https://github.com/rust-ndarray/ndarray/stargazers
+[ndarray-crate-open-issues]:       https://github.com/rust-ndarray/ndarray/issues
+[ndarray-crate-badge-v]:           https://img.shields.io/crates/v/ndarray?label=latest
+[ndarray-crate-badge-docs]:        https://docs.rs/ndarray/badge.svg
+[ndarray-crate-badge-l]:           https://img.shields.io/crates/l/ndarray
+[ndarray-crate-badge-d]:           https://img.shields.io/crates/d/ndarray
+[ndarray-crate-badge-stars]:       https://img.shields.io/github/stars/rust-ndarray/ndarray?style=social
 [ndarray-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-ndarray/ndarray?style=social
 
-##### [`nalgebra` v0.19.0][nalgebra-crate-current] ([docs][nalgebra-crate-docs]) (<a id="nalgebra" href="#nalgebra">anchor</a>)
+##### nalgebra
 
 [![badge][nalgebra-crate-badge-v]][nalgebra-crate-latest]
+[![badge][nalgebra-crate-badge-docs]][nalgebra-crate-docs]
 [![badge][nalgebra-crate-badge-l]][nalgebra-crate-latest]
 [![badge][nalgebra-crate-badge-d]][nalgebra-crate-latest]
 [![badge][nalgebra-crate-badge-stars]][nalgebra-crate-stars]
 [![badge][nalgebra-crate-badge-open-issues]][nalgebra-crate-open-issues]
 
 線形代数
+
+###### Version
+
+v0.19.0
 
 ###### Sub-crates
 
@@ -387,12 +401,12 @@ Pythonにおける`numpy.ndarray`に相当するもの。通常Rustで二次元�
 
 (競プロにおいては)`ndarray`ほどの手軽さは無いが`ndarray`が提供していないような関数が多数ある。
 
-[nalgebra-crate-docs]:              https://docs.rs/nalgebra/0.19.0/nalgebra
-[nalgebra-crate-current]:           https://crates.io/crates/nalgebra/0.19.0
 [nalgebra-crate-latest]:            https://crates.io/crates/nalgebra
+[nalgebra-crate-docs]:              https://docs.rs/nalgebra
 [nalgebra-crate-stars]:             https://github.com/rustsim/nalgebra/stargazers
 [nalgebra-crate-open-issues]:       https://github.com/rustsim/nalgebra/issues
 [nalgebra-crate-badge-v]:           https://img.shields.io/crates/v/nalgebra?label=latest
+[nalgebra-crate-badge-docs]:        https://docs.rs/nalgebra/badge.svg
 [nalgebra-crate-badge-l]:           https://img.shields.io/crates/l/nalgebra
 [nalgebra-crate-badge-d]:           https://img.shields.io/crates/d/nalgebra
 [nalgebra-crate-badge-stars]:       https://img.shields.io/github/stars/rustsim/nalgebra?style=social
@@ -403,15 +417,20 @@ Pythonにおける`numpy.ndarray`に相当するもの。通常Rustで二次元�
 [nalgebra-crate-alga-crate-badge-v]: https://img.shields.io/crates/v/alga?label=latest
 [nalgebra-crate-alga-crate-badge-d]: https://img.shields.io/crates/d/alga
 
-##### [`libm` v0.2.1][libm-crate-current] ([docs][libm-crate-docs]) (<a id="libm" href="#libm">anchor</a>)
+##### libm
 
 [![badge][libm-crate-badge-v]][libm-crate-latest]
+[![badge][libm-crate-badge-docs]][libm-crate-docs]
 [![badge][libm-crate-badge-l]][libm-crate-latest]
 [![badge][libm-crate-badge-d]][libm-crate-latest]
 [![badge][libm-crate-badge-stars]][libm-crate-stars]
 [![badge][libm-crate-badge-open-issues]][libm-crate-open-issues]
 
 libmのRust実装
+
+###### Version
+
+v0.2.1
 
 ###### How popular
 
@@ -426,12 +445,12 @@ libmのRust実装
 
 [このコメント][libm-crate-issue-195-508161017]によれば重要な役割を持ち始めたのは最近のよう。
 
-[libm-crate-docs]:              https://docs.rs/libm/0.2.1/libm
-[libm-crate-current]:           https://crates.io/crates/libm/0.2.1
 [libm-crate-latest]:            https://crates.io/crates/libm
+[libm-crate-docs]:              https://docs.rs/libm
 [libm-crate-stars]:             https://github.com/rust-lang/libm/stargazers
 [libm-crate-open-issues]:       https://github.com/rust-lang/libm/issues
 [libm-crate-badge-v]:           https://img.shields.io/crates/v/libm?label=latest
+[libm-crate-badge-docs]:        https://docs.rs/libm/badge.svg
 [libm-crate-badge-l]:           https://img.shields.io/crates/l/libm
 [libm-crate-badge-d]:           https://img.shields.io/crates/d/libm
 [libm-crate-badge-stars]:       https://img.shields.io/github/stars/rust-lang/libm?style=social
@@ -443,9 +462,10 @@ libmのRust実装
 [libm-crate-rev-deps]:            https://crates.io/crates/libm/reverse_dependencies
 [libm-crate-issue-195-508161017]: https://github.com/rust-lang/libm/issues/195#issuecomment-508161017
 
-##### [`rand` v0.7.2][rand-crate-current] ([docs][rand-crate-docs]) (<a id="rand" href="#rand">anchor</a>)
+##### rand
 
 [![badge][rand-crate-badge-v]][rand-crate-latest]
+[![badge][rand-crate-badge-docs]][rand-crate-docs]
 [![badge][rand-crate-badge-l]][rand-crate-latest]
 [![badge][rand-crate-badge-d]][rand-crate-latest]
 [![badge][rand-crate-badge-stars]][rand-crate-stars]
@@ -453,13 +473,17 @@ libmのRust実装
 
 RNG疑似乱数
 
+###### Version
+
+v0.7.2
+
 ###### Sub-crates
 
-- [`getrandom v0.1.13`][rand-crate-getrandom-current]     [![badge][rand-crate-getrandom-crate-badge-v]][rand-crate-getrandom-crate-latest]     [![badge][rand-crate-getrandom-crate-badge-d]][rand-crate-getrandom-crate-latest]
-- [`rand_chacha v0.2.1`][rand-crate-rand-chacha-current]  [![badge][rand-crate-rand-chacha-crate-badge-v]][rand-crate-rand-chacha-crate-latest] [![badge][rand-crate-rand-chacha-crate-badge-d]][rand-crate-rand-chacha-crate-latest]
-- [`rand_core v0.5.1`][rand-crate-rand-core-current]      [![badge][rand-crate-rand-core-crate-badge-v]][rand-crate-rand-core-crate-latest]     [![badge][rand-crate-rand-core-crate-badge-d]][rand-crate-rand-core-crate-latest]
-- [`rand_hc v0.2.0`][rand-crate-rand-hc-current]          [![badge][rand-crate-rand-hc-crate-badge-v]][rand-crate-rand-hc-crate-latest]         [![badge][rand-crate-rand-hc-crate-badge-d]][rand-crate-rand-hc-crate-latest]
-- [`rand_pcg v0.2.1`][rand-crate-rand-pcg-current]        [![badge][rand-crate-rand-pcg-crate-badge-v]][rand-crate-rand-pcg-crate-latest]       [![badge][rand-crate-rand-pcg-crate-badge-d]][rand-crate-rand-pcg-crate-latest]
+- getrandom v0.1.13  [![badge][rand-crate-getrandom-crate-badge-v]][rand-crate-getrandom-crate-latest]     [![badge][rand-crate-getrandom-crate-badge-d]][rand-crate-getrandom-crate-latest]
+- rand_chacha v0.2.1 [![badge][rand-crate-rand-chacha-crate-badge-v]][rand-crate-rand-chacha-crate-latest] [![badge][rand-crate-rand-chacha-crate-badge-d]][rand-crate-rand-chacha-crate-latest]
+- rand_core v0.5.1   [![badge][rand-crate-rand-core-crate-badge-v]][rand-crate-rand-core-crate-latest]     [![badge][rand-crate-rand-core-crate-badge-d]][rand-crate-rand-core-crate-latest]
+- rand_hc v0.2.0     [![badge][rand-crate-rand-hc-crate-badge-v]][rand-crate-rand-hc-crate-latest]         [![badge][rand-crate-rand-hc-crate-badge-d]][rand-crate-rand-hc-crate-latest]
+- rand_pcg v0.2.1    [![badge][rand-crate-rand-pcg-crate-badge-v]][rand-crate-rand-pcg-crate-latest]       [![badge][rand-crate-rand-pcg-crate-badge-d]][rand-crate-rand-pcg-crate-latest]
 
 ###### How popular
 
@@ -487,15 +511,15 @@ RNG疑似乱数
 
 [ありとあらゆる所に使われている][rand-crate-rev-deps]クレートであり、2020-01-07+09:00現在総DL数1位に輝いている。
 
-[rand-crate-docs]: https://docs.rs/rand/0.7.2/rand
-[rand-crate-current]: https://crates.io/crates/rand/0.7.2
-[rand-crate-latest]: https://crates.io/crates/rand
-[rand-crate-stars]: https://github.com/rust-random/rand/stargazers
-[rand-crate-open-issues]: https://github.com/rust-random/rand/issues
-[rand-crate-badge-v]: https://img.shields.io/crates/v/rand?label=latest
-[rand-crate-badge-l]: https://img.shields.io/crates/l/rand
-[rand-crate-badge-d]: https://img.shields.io/crates/d/rand
-[rand-crate-badge-stars]: https://img.shields.io/github/stars/rust-random/rand?style=social
+[rand-crate-latest]:            https://crates.io/crates/rand
+[rand-crate-docs]:              https://docs.rs/rand
+[rand-crate-stars]:             https://github.com/rust-random/rand/stargazers
+[rand-crate-open-issues]:       https://github.com/rust-random/rand/issues
+[rand-crate-badge-v]:           https://img.shields.io/crates/v/rand?label=latest
+[rand-crate-badge-docs]:        https://docs.rs/rand/badge.svg
+[rand-crate-badge-l]:           https://img.shields.io/crates/l/rand
+[rand-crate-badge-d]:           https://img.shields.io/crates/d/rand
+[rand-crate-badge-stars]:       https://img.shields.io/github/stars/rust-random/rand?style=social
 [rand-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-random/rand?style=social
 
 [rand-crate-getrandom-current]:         https://crates.io/crates/getrandom/0.1.13
@@ -519,7 +543,6 @@ RNG疑似乱数
 [rand-crate-rand-hc-crate-badge-d]:     https://img.shields.io/crates/d/rand_core
 [rand-crate-rand-pcg-crate-badge-d]:    https://img.shields.io/crates/d/rand_hc
 
-
 [rand-crate-rust-issue]:       https://github.com/rust-lang/rust/pull/21892
 [rand-crate-rust-lang-rust]:   https://github.com/rust-lang/rust
 [rand-crate-codingame-faq]:    https://www.codingame.com/faq
@@ -531,15 +554,20 @@ RNG疑似乱数
 [rand-crate-step-rng]:         https://docs.rs/rand/0.7/rand/rngs/mock/struct.StepRng.html
 [rand-crate-rev-deps]:         https://crates.io/crates/rand/reverse_dependencies
 
-##### [`rand_distr` v0.2.2][rand-distr-crate-current] ([docs][rand-distr-crate-docs]) (<a id="rand-distr" href="#rand-distr">anchor</a>)
+##### rand\_distr
 
 [![badge][rand-distr-crate-badge-v]][rand-distr-crate-latest]
+[![badge][rand-distr-crate-badge-docs]][rand-distr-crate-docs]
 [![badge][rand-distr-crate-badge-l]][rand-distr-crate-latest]
 [![badge][rand-distr-crate-badge-d]][rand-distr-crate-latest]
 [![badge][rand-distr-crate-badge-stars]][rand-distr-crate-stars]
 [![badge][rand-distr-crate-badge-open-issues]][rand-distr-crate-open-issues]
 
 分布に従った乱数を生成
+
+###### Version
+
+v0.2.2
 
 ###### How popular
 
@@ -551,12 +579,12 @@ RNG疑似乱数
 
 [@rust-random](https://github.com/rust-random)のクレートの中で唯一[`rand`](#rand)に含まれていない。
 
-[rand-distr-crate-docs]:              https://docs.rs/rand_distr/0.2.2/rand_distr
-[rand-distr-crate-current]:           https://crates.io/crates/rand_distr/0.2.2
 [rand-distr-crate-latest]:            https://crates.io/crates/rand_distr
+[rand-distr-crate-docs]:              https://docs.rs/rand_distr
 [rand-distr-crate-stars]:             https://github.com/rust-random/rand/stargazers
 [rand-distr-crate-open-issues]:       https://github.com/rust-random/rand/issues
 [rand-distr-crate-badge-v]:           https://img.shields.io/crates/v/rand_distr?label=latest
+[rand-distr-crate-badge-docs]:        https://docs.rs/rand_distr/badge.svg
 [rand-distr-crate-badge-l]:           https://img.shields.io/crates/l/rand_distr
 [rand-distr-crate-badge-d]:           https://img.shields.io/crates/d/rand_distr
 [rand-distr-crate-badge-stars]:       https://img.shields.io/github/stars/rust-random/rand?style=social
@@ -564,15 +592,20 @@ RNG疑似乱数
 
 [rand-distr-crate-rand-distributions]: https://docs.rs/rand/0.7/rand/distributions/index.html
 
-##### [`petgraph` v0.5.0][petgraph-crate-current] ([docs][petgraph-crate-docs]) (<a id="petgraph" href="#petgraph">anchor</a>)
+##### petgraph
 
 [![badge][petgraph-crate-badge-v]][petgraph-crate-latest]
+[![badge][petgraph-crate-badge-docs]][petgraph-crate-docs]
 [![badge][petgraph-crate-badge-l]][petgraph-crate-latest]
 [![badge][petgraph-crate-badge-d]][petgraph-crate-latest]
 [![badge][petgraph-crate-badge-stars]][petgraph-crate-stars]
 [![badge][petgraph-crate-badge-open-issues]][petgraph-crate-open-issues]
 
 グラフ
+
+###### Version
+
+v0.5.0
 
 ###### How popular
 
@@ -599,12 +632,12 @@ TODO: BoostやNetworkXとの比較
 - [`examples/atc001-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc001-b.rs)
 - [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs)
 
-[petgraph-crate-docs]:              https://docs.rs/petgraph/0.5.0/petgraph
-[petgraph-crate-current]:           https://crates.io/crates/petgraph/0.5.0
 [petgraph-crate-latest]:            https://crates.io/crates/petgraph
+[petgraph-crate-docs]:              https://docs.rs/petgraph
 [petgraph-crate-stars]:             https://github.com/petgraph/petgraph/stargazers
 [petgraph-crate-open-issues]:       https://github.com/petgraph/petgraph/issues
 [petgraph-crate-badge-v]:           https://img.shields.io/crates/v/petgraph?label=latest
+[petgraph-crate-badge-docs]:        https://docs.rs/petgraph/badge.svg
 [petgraph-crate-badge-l]:           https://img.shields.io/crates/l/petgraph
 [petgraph-crate-badge-d]:           https://img.shields.io/crates/d/petgraph
 [petgraph-crate-badge-stars]:       https://img.shields.io/github/stars/petgraph/petgraph?style=social
@@ -622,15 +655,20 @@ TODO: BoostやNetworkXとの比較
 [petgraph-crate-networkx]:     https://networkx.github.io/documentation/stable/
 [petgraph-crate-dot]:          https://docs.rs/petgraph/0.5/petgraph/dot/struct.Dot.html
 
-##### [`euclid` v0.20.7][euclid-crate-current] ([docs][euclid-crate-docs]) (<a id="euclid" href="#euclid">anchor</a>)
+##### euclid
 
 [![badge][euclid-crate-badge-v]][euclid-crate-latest]
+[![badge][euclid-crate-badge-docs]][euclid-crate-docs]
 [![badge][euclid-crate-badge-l]][euclid-crate-latest]
 [![badge][euclid-crate-badge-d]][euclid-crate-latest]
 [![badge][euclid-crate-badge-stars]][euclid-crate-stars]
 [![badge][euclid-crate-badge-open-issues]][euclid-crate-open-issues]
 
 幾何
+
+###### Version
+
+v0.20.7
 
 ###### How popular
 
@@ -640,12 +678,12 @@ TODO: BoostやNetworkXとの比較
 
 TODO
 
-[euclid-crate-docs]:              https://docs.rs/euclid/0.20.7/euclid
-[euclid-crate-current]:           https://crates.io/crates/euclid/0.20.7
 [euclid-crate-latest]:            https://crates.io/crates/euclid
+[euclid-crate-docs]:              https://docs.rs/euclid
 [euclid-crate-stars]:             https://github.com/servo/euclid/stargazers
 [euclid-crate-open-issues]:       https://github.com/servo/euclid/issues
 [euclid-crate-badge-v]:           https://img.shields.io/crates/v/euclid?label=latest
+[euclid-crate-badge-docs]:        https://docs.rs/euclid/badge.svg
 [euclid-crate-badge-l]:           https://img.shields.io/crates/l/euclid
 [euclid-crate-badge-d]:           https://img.shields.io/crates/d/euclid
 [euclid-crate-badge-stars]:       https://img.shields.io/github/stars/servo/euclid?style=social
@@ -653,9 +691,10 @@ TODO
 
 [euclid-crate-servo]: https://github.com/servo
 
-##### [`primal` v0.2.3][primal-crate-current] ([docs][primal-crate-docs]) (<a id="primal" href="#primal">anchor</a>)
+##### primal
 
 [![badge][primal-crate-badge-v]][primal-crate-latest]
+[![badge][primal-crate-badge-docs]][primal-crate-docs]
 [![badge][primal-crate-badge-l]][primal-crate-latest]
 [![badge][primal-crate-badge-d]][primal-crate-latest]
 [![badge][primal-crate-badge-stars]][primal-crate-stars]
@@ -663,11 +702,15 @@ TODO
 
 素数
 
+###### Version
+
+v0.2.3
+
 ###### Sub-crates
 
-- [`primal-check v0.2.3`][primal-crate-primal-check-crate-current]       [![badge][primal-crate-primal-check-crate-badge-v]][primal-crate-primal-check-crate-latest]        [![badge][primal-crate-primal-check-crate-badge-d]][primal-crate-primal-check-crate-latest]
-- [`primal-estimate v0.2.1`][primal-crate-primal-estimate-crate-current] [![badge][primal-crate-primal-estimate-crate-badge-v]][primal-crate-primal-estimate-crate-latest]  [![badge][primal-crate-primal-estimate-crate-badge-d]][primal-crate-primal-estimate-crate-latest]
-- [`primal-sieve v0.2.9`][primal-crate-primal-sieve-crate-current]       [![badge][primal-crate-primal-sieve-crate-badge-v]][primal-crate-primal-sieve-crate-latest]        [![badge][primal-crate-primal-sieve-crate-badge-d]][primal-crate-primal-sieve-crate-latest]
+- primal-check v0.2.3    [![badge][primal-crate-primal-check-crate-badge-v]][primal-crate-primal-check-crate-latest]        [![badge][primal-crate-primal-check-crate-badge-d]][primal-crate-primal-check-crate-latest]
+- primal-estimate v0.2.1 [![badge][primal-crate-primal-estimate-crate-badge-v]][primal-crate-primal-estimate-crate-latest]  [![badge][primal-crate-primal-estimate-crate-badge-d]][primal-crate-primal-estimate-crate-latest]
+- primal-sieve v0.2.9    [![badge][primal-crate-primal-sieve-crate-badge-v]][primal-crate-primal-sieve-crate-latest]        [![badge][primal-crate-primal-sieve-crate-badge-d]][primal-crate-primal-sieve-crate-latest]
 
 ###### How popular
 
@@ -701,12 +744,12 @@ assert_eq!(sieve.factor(991 << 54), Ok(vec![(2, 54), (991, 1)]));
 - [`examples/abc084-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc084-d.rs)
 - [`examples/abc142-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc142-d.rs)
 
-[primal-crate-docs]:              https://docs.rs/primal/0.2.3/primal
-[primal-crate-current]:           https://crates.io/crates/primal/0.2.3
 [primal-crate-latest]:            https://crates.io/crates/primal
+[primal-crate-docs]:              https://docs.rs/primal
 [primal-crate-stars]:             https://github.com/huonw/primal/stargazers
 [primal-crate-open-issues]:       https://github.com/huonw/primal/issues
 [primal-crate-badge-v]:           https://img.shields.io/crates/v/primal?label=latest
+[primal-crate-badge-docs]:        https://docs.rs/primal/badge.svg
 [primal-crate-badge-l]:           https://img.shields.io/crates/l/primal
 [primal-crate-badge-d]:           https://img.shields.io/crates/d/primal
 [primal-crate-badge-stars]:       https://img.shields.io/github/stars/huonw/primal?style=social
@@ -745,15 +788,20 @@ assert_eq!(sieve.factor(991 << 54), Ok(vec![(2, 54), (991, 1)]));
 [primal-crate-boost-primality-testing]: https://www.boost.org/doc/libs/1_72_0/libs/multiprecision/doc/html/boost_multiprecision/tut/primetest.html
 [primal-crate-boost-prime-numbers]:     https://www.boost.org/doc/libs/1_72_0/libs/math/doc/html/math_toolkit/number_series/primes.html
 
-##### [`indexmap` v1.3.0][indexmap-crate-current] ([docs][indexmap-crate-docs]) (<a id="indexmap" href="#indexmap">anchor</a>)
+##### indexmap
 
 [![badge][indexmap-crate-badge-v]][indexmap-crate-latest]
+[![badge][indexmap-crate-badge-docs]][indexmap-crate-docs]
 [![badge][indexmap-crate-badge-l]][indexmap-crate-latest]
 [![badge][indexmap-crate-badge-d]][indexmap-crate-latest]
 [![badge][indexmap-crate-badge-stars]][indexmap-crate-stars]
 [![badge][indexmap-crate-badge-open-issues]][indexmap-crate-open-issues]
 
 挿入順を保持するhash table
+
+###### Version
+
+v1.3.0
 
 ###### How popular
 
@@ -777,12 +825,12 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 
 前は[`ordermap`][indexmap-crate-ordermap-crate]という名前のクレートだった。~~こちらも2019-12-15+09:00現在、Playgroundで利用可能である。~~
 
-[indexmap-crate-docs]:              https://docs.rs/indexmap/1.3.0/indexmap
-[indexmap-crate-current]:           https://crates.io/crates/indexmap/1.3.0
 [indexmap-crate-latest]:            https://crates.io/crates/indexmap
+[indexmap-crate-docs]:              https://docs.rs/indexmap
 [indexmap-crate-stars]:             https://github.com/bluss/indexmap/stargazers
 [indexmap-crate-open-issues]:       https://github.com/bluss/indexmap/issues
 [indexmap-crate-badge-v]:           https://img.shields.io/crates/v/indexmap?label=latest
+[indexmap-crate-badge-docs]:        https://docs.rs/indexmap/badge.svg
 [indexmap-crate-badge-l]:           https://img.shields.io/crates/l/indexmap
 [indexmap-crate-badge-d]:           https://img.shields.io/crates/d/indexmap
 [indexmap-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/indexmap?style=social
@@ -803,15 +851,20 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 [indexmap-crate-mutable-keys]:                 https://docs.rs/indexmap/1/indexmap/map/trait.MutableKeys.html
 [indexmap-crate-ordermap-crate]:               https://crates.io/crates/ordermap
 
-##### [`regex` v1.3.1][regex-crate-current] ([docs][regex-crate-docs]) (<a id="regex" href="#regex">anchor</a>)
+##### regex
 
 [![badge][regex-crate-badge-v]][regex-crate-latest]
+[![badge][regex-crate-badge-docs]][regex-crate-docs]
 [![badge][regex-crate-badge-l]][regex-crate-latest]
 [![badge][regex-crate-badge-d]][regex-crate-latest]
 [![badge][regex-crate-badge-stars]][regex-crate-stars]
 [![badge][regex-crate-badge-open-issues]][regex-crate-open-issues]
 
 正規表現
+
+###### Version
+
+v1.3.1
 
 ###### How popular
 
@@ -832,15 +885,15 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 
 - [`examples/arc065-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/arc065-c.rs)
 
-[regex-crate-docs]: https://docs.rs/regex/1.3.1/regex
-[regex-crate-current]: https://crates.io/crates/regex/1.3.1
-[regex-crate-latest]: https://crates.io/crates/regex
-[regex-crate-stars]: https://github.com/rust-lang/regex/stargazers
-[regex-crate-open-issues]: https://github.com/rust-lang/regex/issues
-[regex-crate-badge-v]: https://img.shields.io/crates/v/regex?label=latest
-[regex-crate-badge-l]: https://img.shields.io/crates/l/regex
-[regex-crate-badge-d]: https://img.shields.io/crates/d/regex
-[regex-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang/regex?style=social
+[regex-crate-latest]:            https://crates.io/crates/regex
+[regex-crate-docs]:              https://docs.rs/regex
+[regex-crate-stars]:             https://github.com/rust-lang/regex/stargazers
+[regex-crate-open-issues]:       https://github.com/rust-lang/regex/issues
+[regex-crate-badge-v]:           https://img.shields.io/crates/v/regex?label=latest
+[regex-crate-badge-docs]:        https://docs.rs/regex/badge.svg
+[regex-crate-badge-l]:           https://img.shields.io/crates/l/regex
+[regex-crate-badge-d]:           https://img.shields.io/crates/d/regex
+[regex-crate-badge-stars]:       https://img.shields.io/github/stars/rust-lang/regex?style=social
 [regex-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang/regex?style=social
 
 [regex-crate-rust-issue]:              https://github.com/rust-lang/rust/pull/21458
@@ -851,15 +904,20 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 [regex-crate-regex-regex]:             https://docs.rs/regex/1/regex/struct.Regex.html
 [regex-crate-regex-regex-bytes-regex]: https://docs.rs/regex/1/regex/bytes/index.html
 
-##### [`nom` v5.0.1][nom-crate-current] ([docs][nom-crate-docs]) (<a id="nom" href="#nom">anchor</a>)
+##### nom
 
 [![badge][nom-crate-badge-v]][nom-crate-latest]
+[![badge][nom-crate-badge-docs]][nom-crate-docs]
 [![badge][nom-crate-badge-l]][nom-crate-latest]
 [![badge][nom-crate-badge-d]][nom-crate-latest]
 [![badge][nom-crate-badge-stars]][nom-crate-stars]
 [![badge][nom-crate-badge-open-issues]][nom-crate-open-issues]
 
 パーサーコンビネータ
+
+###### Version
+
+v5.0.1
 
 ###### How popular
 
@@ -883,12 +941,12 @@ v5より前はマクロによるDSLで記述する形だったがv5から関数�
 
 - [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
 
-[nom-crate-docs]:              https://docs.rs/nom/5.0.1/nom
-[nom-crate-current]:           https://crates.io/crates/nom/5.0.1
 [nom-crate-latest]:            https://crates.io/crates/nom
+[nom-crate-docs]:              https://docs.rs/nom
 [nom-crate-stars]:             https://github.com/Geal/nom/stargazers
 [nom-crate-open-issues]:       https://github.com/Geal/nom/issues
 [nom-crate-badge-v]:           https://img.shields.io/crates/v/nom?label=latest
+[nom-crate-badge-docs]:        https://docs.rs/nom/badge.svg
 [nom-crate-badge-l]:           https://img.shields.io/crates/l/nom
 [nom-crate-badge-d]:           https://img.shields.io/crates/d/nom
 [nom-crate-badge-stars]:       https://img.shields.io/github/stars/Geal/nom?style=social
@@ -896,15 +954,20 @@ v5より前はマクロによるDSLで記述する形だったがv5から関数�
 
 [nom-crate-combine-crate]: https://crates.io/crates/combine
 
-##### [`aho-corasick` v0.7.6][aho-corasick-crate-current] ([docs][aho-corasick-crate-docs]) (<a id="aho-corasick" href="#aho-corasick">anchor</a>)
+##### aho-corasick
 
 [![badge][aho-corasick-crate-badge-v]][aho-corasick-crate-latest]
+[![badge][aho-corasick-crate-badge-docs]][aho-corasick-crate-docs]
 [![badge][aho-corasick-crate-badge-l]][aho-corasick-crate-latest]
 [![badge][aho-corasick-crate-badge-d]][aho-corasick-crate-latest]
 [![badge][aho-corasick-crate-badge-stars]][aho-corasick-crate-stars]
 [![badge][aho-corasick-crate-badge-open-issues]][aho-corasick-crate-open-issues]
 
 Aho–Corasick
+
+###### Version
+
+v0.7.6
 
 ###### How popular
 
@@ -918,12 +981,12 @@ Aho–Corasick
 [`regex`](#regex)の依存。
 外すこともできるが[その場合マッチが数倍遅くなるらしい][aho-corasick-crate-performance-features]。
 
-[aho-corasick-crate-docs]:              https://docs.rs/aho-corasick/0.7.6/aho-corasick
-[aho-corasick-crate-current]:           https://crates.io/crates/aho-corasick/0.7.6
 [aho-corasick-crate-latest]:            https://crates.io/crates/aho-corasick
+[aho-corasick-crate-docs]:              https://docs.rs/aho-corasick
 [aho-corasick-crate-stars]:             https://github.com/BurntSushi/aho-corasick/stargazers
 [aho-corasick-crate-open-issues]:       https://github.com/BurntSushi/aho-corasick/issues
 [aho-corasick-crate-badge-v]:           https://img.shields.io/crates/v/aho-corasick?label=latest
+[aho-corasick-crate-badge-docs]:        https://docs.rs/aho-corasick/badge.svg
 [aho-corasick-crate-badge-l]:           https://img.shields.io/crates/l/aho-corasick
 [aho-corasick-crate-badge-d]:           https://img.shields.io/crates/d/aho-corasick
 [aho-corasick-crate-badge-stars]:       https://img.shields.io/github/stars/BurntSushi/aho-corasick?style=social
@@ -935,15 +998,20 @@ Aho–Corasick
 [aho-corasick-crate-rev-deps]:             https://crates.io/crates/aho-corasick/reverse_dependencies
 [aho-corasick-crate-performance-features]: https://docs.rs/regex/1.3.1/regex/index.html#performance-features
 
-##### [`strsim` v0.9.3][strsim-crate-current] ([docs][strsim-crate-docs]) (<a id="strsim" href="#strsim">anchor</a>)
+##### strsim
 
 [![badge][strsim-crate-badge-v]][strsim-crate-latest]
+[![badge][strsim-crate-badge-docs]][strsim-crate-docs]
 [![badge][strsim-crate-badge-l]][strsim-crate-latest]
 [![badge][strsim-crate-badge-d]][strsim-crate-latest]
 [![badge][strsim-crate-badge-stars]][strsim-crate-stars]
 [![badge][strsim-crate-badge-open-issues]][strsim-crate-open-issues]
 
 > Implementations of string similarity metrics.
+
+###### Version
+
+v0.9.3
 
 ###### How popular
 
@@ -953,26 +1021,31 @@ Aho–Corasick
 
 `hamming`や`jaro`等2つの`str`の"similarity"を計算する関数を多数提供する。
 
-[strsim-crate-docs]:              https://docs.rs/strsim/0.9.3/strsim
-[strsim-crate-current]:           https://crates.io/crates/strsim/0.9.3
 [strsim-crate-latest]:            https://crates.io/crates/strsim
+[strsim-crate-docs]:              https://docs.rs/strsim
 [strsim-crate-stars]:             https://github.com/dguo/strsim-rs/stargazers
 [strsim-crate-open-issues]:       https://github.com/dguo/strsim-rs/issues
 [strsim-crate-badge-v]:           https://img.shields.io/crates/v/strsim?label=latest
+[strsim-crate-badge-docs]:        https://docs.rs/strsim/badge.svg
 [strsim-crate-badge-l]:           https://img.shields.io/crates/l/strsim
 [strsim-crate-badge-d]:           https://img.shields.io/crates/d/strsim
 [strsim-crate-badge-stars]:       https://img.shields.io/github/stars/dguo/strsim-rs?style=social
 [strsim-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/dguo/strsim-rs?style=social
 
-##### [`lazy_static` v1.4.0][lazy-static-crate-current] ([docs][lazy-static-crate-docs]) (<a id="lazy-static" href="#lazy-static">anchor</a>)
+##### lazy\_static
 
 [![badge][lazy-static-crate-badge-v]][lazy-static-crate-latest]
+[![badge][lazy-static-crate-badge-docs]][lazy-static-crate-docs]
 [![badge][lazy-static-crate-badge-l]][lazy-static-crate-latest]
 [![badge][lazy-static-crate-badge-d]][lazy-static-crate-latest]
 [![badge][lazy-static-crate-badge-stars]][lazy-static-crate-stars]
 [![badge][lazy-static-crate-badge-open-issues]][lazy-static-crate-open-issues]
 
 staticアイテムの遅延初期化
+
+###### Version
+
+v1.4.0
 
 ###### How popular
 
@@ -1077,15 +1150,15 @@ assert_eq!(&*values, &[1]);
 
 - [`examples/arc065-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/arc065-c.rs)
 
-[lazy-static-crate-docs]: https://docs.rs/lazy_static/1.4.0/lazy_static
-[lazy-static-crate-current]: https://crates.io/crates/lazy_static/1.4.0
-[lazy-static-crate-latest]: https://crates.io/crates/lazy_static
-[lazy-static-crate-stars]: https://github.com/rust-lang-nursery/lazy-static.rs/stargazers
-[lazy-static-crate-open-issues]: https://github.com/rust-lang-nursery/lazy-static.rs/issues
-[lazy-static-crate-badge-v]: https://img.shields.io/crates/v/lazy_static?label=latest
-[lazy-static-crate-badge-l]: https://img.shields.io/crates/l/lazy_static
-[lazy-static-crate-badge-d]: https://img.shields.io/crates/d/lazy_static
-[lazy-static-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang-nursery/lazy-static.rs?style=social
+[lazy-static-crate-docs]:              https://docs.rs/lazy_static
+[lazy-static-crate-latest]:            https://crates.io/crates/lazy_static
+[lazy-static-crate-stars]:             https://github.com/rust-lang-nursery/lazy-static.rs/stargazers
+[lazy-static-crate-open-issues]:       https://github.com/rust-lang-nursery/lazy-static.rs/issues
+[lazy-static-crate-badge-v]:           https://img.shields.io/crates/v/lazy_static?label=latest
+[lazy-static-crate-badge-docs]:        https://docs.rs/lazy_static/badge.svg
+[lazy-static-crate-badge-l]:           https://img.shields.io/crates/l/lazy_static
+[lazy-static-crate-badge-d]:           https://img.shields.io/crates/d/lazy_static
+[lazy-static-crate-badge-stars]:       https://img.shields.io/github/stars/rust-lang-nursery/lazy-static.rs?style=social
 [lazy-static-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang-nursery/lazy-static.rs?style=social
 
 [lazy-static-crate-rust-lang-nursery]:             https://github.com/rust-lang-nursery
@@ -1103,15 +1176,20 @@ assert_eq!(&*values, &[1]);
 [lazy-static-crate-qiita-static-mut-is-dangerous]: https://qiita.com/qnighy/items/46dbf8d2aff7c2531f4e
 [lazy-static-crate-playground]:                    https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=12711de332c244afba865e04b7e8b89e
 
-##### [`approx` v0.3.2][approx-crate-current] ([docs][approx-crate-docs]) (<a id="approx" href="#approx">anchor</a>)
+##### approx
 
 [![badge][approx-crate-badge-v]][approx-crate-latest]
+[![badge][approx-crate-badge-docs]][approx-crate-docs]
 [![badge][approx-crate-badge-l]][approx-crate-latest]
 [![badge][approx-crate-badge-d]][approx-crate-latest]
 [![badge][approx-crate-badge-stars]][approx-crate-stars]
 [![badge][approx-crate-badge-open-issues]][approx-crate-open-issues]
 
 浮動小数点数の比較
+
+###### Version
+
+v0.3.2
 
 ###### How popular
 
@@ -1123,12 +1201,12 @@ assert_eq!(&*values, &[1]);
 
 TODO: 必要となるとき
 
-[approx-crate-docs]:              https://docs.rs/approx/0.3.2/approx
-[approx-crate-current]:           https://crates.io/crates/approx/0.3.2
 [approx-crate-latest]:            https://crates.io/crates/approx
+[approx-crate-docs]:              https://docs.rs/approx
 [approx-crate-stars]:             https://github.com/brendanzab/approx/stargazers
 [approx-crate-open-issues]:       https://github.com/brendanzab/approx/issues
 [approx-crate-badge-v]:           https://img.shields.io/crates/v/approx?label=latest
+[approx-crate-badge-docs]:        https://docs.rs/approx/badge.svg
 [approx-crate-badge-l]:           https://img.shields.io/crates/l/approx
 [approx-crate-badge-d]:           https://img.shields.io/crates/d/approx
 [approx-crate-badge-stars]:       https://img.shields.io/github/stars/brendanzab/approx?style=social
@@ -1138,15 +1216,20 @@ TODO: 必要となるとき
 [approx-crate-relative-eq]: https://docs.rs/approx/0.3/approx/trait.RelativeEq.html
 [approx-crate-ulps-eq]:     https://docs.rs/approx/0.3/approx/trait.UlpsEq.html
 
-##### [`ordered-float` v1.0.2][ordered-float-crate-current] ([docs][ordered-float-crate-docs]) (<a id="ordered-float" href="#ordered-float">anchor</a>)
+##### ordered-float
 
 [![badge][ordered-float-crate-badge-v]][ordered-float-crate-latest]
+[![badge][ordered-float-crate-badge-docs]][ordered-float-crate-docs]
 [![badge][ordered-float-crate-badge-l]][ordered-float-crate-latest]
 [![badge][ordered-float-crate-badge-d]][ordered-float-crate-latest]
 [![badge][ordered-float-crate-badge-stars]][ordered-float-crate-stars]
 [![badge][ordered-float-crate-badge-open-issues]][ordered-float-crate-open-issues]
 
 `Ord`/`Eq`を実装する[`NotNan<f64>`][ordered-float-not-nan], [`OrderedFloat<f64>`][ordered-float-ordered-float]
+
+###### Version
+
+v1.0.2
 
 ###### How popular
 
@@ -1179,7 +1262,7 @@ xs.sort_by(|a, b| a.partial_cmp(b).unwrap());
 `ordered-float`は[`NotNan`][ordered-float-not-nan]と[`OrderedFloat`][ordered-float-ordered-float]を提供する。
 これらは普通に四則演算したりprintできる。
 自分でやるとただラップするだけでも結構しんどい。
-そして本提案リストにある[`num-derive`](#num-derive)や[`derive_more`](#derive-more)は実装自体のカスタマイズができないのであまり助けにならない。
+そして本提案リストにある[`num-derive`](#num-derive)や[`derive_more`](#derive_more)は実装自体のカスタマイズができないのであまり助けにならない。
 
 `NotNan`は中身として`NaN`を拒否する。
 四則演算の結果`NaN`になったのなら整数型と同様にpanicする。
@@ -1233,15 +1316,15 @@ set.insert("20.0".parse::<NotNan<_>>().unwrap() + 2.2);
 assert_eq!(set.iter().join(" "), "11.1 22.2 33.3");
 ```
 
-[ordered-float-crate-docs]: https://docs.rs/ordered-float/1.0.2/ordered_float
-[ordered-float-crate-current]: https://crates.io/crates/ordered-float/1.0.2
-[ordered-float-crate-latest]: https://crates.io/crates/ordered-float
-[ordered-float-crate-stars]: https://github.com/reem/rust-ordered-float/stargazers
-[ordered-float-crate-open-issues]: https://github.com/reem/rust-ordered-float/issues
-[ordered-float-crate-badge-v]: https://img.shields.io/crates/v/ordered-float?label=latest
-[ordered-float-crate-badge-l]: https://img.shields.io/crates/l/ordered-float
-[ordered-float-crate-badge-d]: https://img.shields.io/crates/d/ordered-float
-[ordered-float-crate-badge-stars]: https://img.shields.io/github/stars/reem/rust-ordered-float?style=social
+[ordered-float-crate-latest]:            https://crates.io/crates/ordered-float
+[ordered-float-crate-docs]:              https://docs.rs/ordered-float
+[ordered-float-crate-stars]:             https://github.com/reem/rust-ordered-float/stargazers
+[ordered-float-crate-open-issues]:       https://github.com/reem/rust-ordered-float/issues
+[ordered-float-crate-badge-v]:           https://img.shields.io/crates/v/ordered-float?label=latest
+[ordered-float-crate-badge-docs]:        https://docs.rs/ordered-float/badge.svg
+[ordered-float-crate-badge-l]:           https://img.shields.io/crates/l/ordered-float
+[ordered-float-crate-badge-d]:           https://img.shields.io/crates/d/ordered-float
+[ordered-float-crate-badge-stars]:       https://img.shields.io/github/stars/reem/rust-ordered-float?style=social
 [ordered-float-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/reem/rust-ordered-float?style=social
 
 [ordered-float-not-nan]:            https://docs.rs/ordered-float/1/ordered_float/struct.NotNan.html
@@ -1254,15 +1337,20 @@ assert_eq!(set.iter().join(" "), "11.1 22.2 33.3");
 [ordered-float-b-tree-map]:         https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html
 [ordered-float-binary-heap]:        https://doc.rust-lang.org/stable/std/collections/struct.BinaryHeap.html
 
-##### [`ascii` v1.0.0][ascii-crate-current] ([docs][ascii-crate-docs]) (<a id="ascii" href="#ascii">anchor</a>)
+##### ascii
 
 [![badge][ascii-crate-badge-v]][ascii-crate-latest]
+[![badge][ascii-crate-badge-docs]][ascii-crate-docs]
 [![badge][ascii-crate-badge-l]][ascii-crate-latest]
 [![badge][ascii-crate-badge-d]][ascii-crate-latest]
 [![badge][ascii-crate-badge-stars]][ascii-crate-stars]
 [![badge][ascii-crate-badge-open-issues]][ascii-crate-open-issues]
 
 ASCII文字列
+
+###### Version
+
+v1.0.0
 
 ###### How popular
 
@@ -1278,15 +1366,15 @@ ASCII文字列
 後者では楽にランダムアクセスできるが[`str`が持つメソッド][ascii-crate-str]が使えない。
 `AsciiStr`, `AsciiString`はこの両方の長所を持つ。
 
-[ascii-crate-docs]: https://docs.rs/ascii/1.0.0/ascii
-[ascii-crate-current]: https://crates.io/crates/ascii/1.0.0
-[ascii-crate-latest]: https://crates.io/crates/ascii
-[ascii-crate-stars]: https://github.com/tomprogrammer/rust-ascii/stargazers
-[ascii-crate-open-issues]: https://github.com/tomprogrammer/rust-ascii/issues
-[ascii-crate-badge-v]: https://img.shields.io/crates/v/ascii?label=latest
-[ascii-crate-badge-l]: https://img.shields.io/crates/l/ascii
-[ascii-crate-badge-d]: https://img.shields.io/crates/d/ascii
-[ascii-crate-badge-stars]: https://img.shields.io/github/stars/tomprogrammer/rust-ascii?style=social
+[ascii-crate-latest]:            https://crates.io/crates/ascii
+[ascii-crate-docs]:              https://docs.rs/ascii
+[ascii-crate-stars]:             https://github.com/tomprogrammer/rust-ascii/stargazers
+[ascii-crate-open-issues]:       https://github.com/tomprogrammer/rust-ascii/issues
+[ascii-crate-badge-v]:           https://img.shields.io/crates/v/ascii?label=latest
+[ascii-crate-badge-docs]:        https://docs.rs/ascii/badge.svg
+[ascii-crate-badge-l]:           https://img.shields.io/crates/l/ascii
+[ascii-crate-badge-d]:           https://img.shields.io/crates/d/ascii
+[ascii-crate-badge-stars]:       https://img.shields.io/github/stars/tomprogrammer/rust-ascii?style=social
 [ascii-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/tomprogrammer/rust-ascii?style=social
 
 [ascii-crate-history]:      https://github.com/tomprogrammer/rust-ascii#history
@@ -1295,15 +1383,20 @@ ASCII文字列
 [ascii-crate-ascii-string]: https://docs.rs/ascii/1/ascii/enum.AsciiString.html
 [ascii-crate-str]:          https://doc.rust-lang.org/stable/std/primitive.str.html
 
-##### [`permutohedron` v0.2.4][permutohedron-crate-current] ([docs][permutohedron-crate-docs]) (<a id="permutohedron" href="#permutohedron">anchor</a>)
+##### permutohedron
 
 [![badge][permutohedron-crate-badge-v]][permutohedron-crate-latest]
+[![badge][permutohedron-crate-badge-docs]][permutohedron-crate-docs]
 [![badge][permutohedron-crate-badge-l]][permutohedron-crate-latest]
 [![badge][permutohedron-crate-badge-d]][permutohedron-crate-latest]
 [![badge][permutohedron-crate-badge-stars]][permutohedron-crate-stars]
 [![badge][permutohedron-crate-badge-open-issues]][permutohedron-crate-open-issues]
 
 Permutation生成
+
+###### Version
+
+v0.2.4
 
 ###### How popular
 
@@ -1337,12 +1430,12 @@ permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 
 - [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs)
 
-[permutohedron-crate-docs]:              https://docs.rs/permutohedron/0.2.4/permutohedron
-[permutohedron-crate-current]:           https://crates.io/crates/permutohedron/0.2.4
 [permutohedron-crate-latest]:            https://crates.io/crates/permutohedron
+[permutohedron-crate-docs]:              https://docs.rs/permutohedron
 [permutohedron-crate-stars]:             https://github.com/bluss/permutohedron/stargazers
 [permutohedron-crate-open-issues]:       https://github.com/bluss/permutohedron/issues
 [permutohedron-crate-badge-v]:           https://img.shields.io/crates/v/permutohedron?label=latest
+[permutohedron-crate-badge-docs]:        https://docs.rs/permutohedron/badge.svg
 [permutohedron-crate-badge-l]:           https://img.shields.io/crates/l/permutohedron
 [permutohedron-crate-badge-d]:           https://img.shields.io/crates/d/permutohedron
 [permutohedron-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/permutohedron?style=social
@@ -1351,15 +1444,20 @@ permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 [permutohedron-crate-bluss]:          https://github.com/bluss
 [permutohedron-crate-heap-recursive]: https://docs.rs/permutohedron/0.2/permutohedron/fn.heap_recursive.html
 
-##### [`superslice` v1.0.0][superslice-crate-current] ([docs][superslice-crate-docs]) (<a id="superslice" href="#superslice">anchor</a>)
+##### superslice
 
 [![badge][superslice-crate-badge-v]][superslice-crate-latest]
+[![badge][superslice-crate-badge-docs]][superslice-crate-docs]
 [![badge][superslice-crate-badge-l]][superslice-crate-latest]
 [![badge][superslice-crate-badge-d]][superslice-crate-latest]
 [![badge][superslice-crate-badge-stars]][superslice-crate-stars]
 [![badge][superslice-crate-badge-open-issues]][superslice-crate-open-issues]
 
 スライスの強化
+
+###### Version
+
+v1.0.0
 
 ###### How popular
 
@@ -1395,15 +1493,15 @@ permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 
 ちなみに前身の[`ordslice`][superslice-crate-ordslice-crate]のDL数は[![badge][superslice-crate-ordslice-crate-badge-d]][superslice-crate-ordslice-crate]。
 
-[superslice-crate-docs]: https://docs.rs/superslice/1.0.0/superslice
-[superslice-crate-current]: https://crates.io/crates/superslice/1.0.0
-[superslice-crate-latest]: https://crates.io/crates/superslice
-[superslice-crate-stars]: https://github.com/alkis/superslice-rs/stargazers
-[superslice-crate-open-issues]: https://github.com/alkis/superslice-rs/issues
-[superslice-crate-badge-v]: https://img.shields.io/crates/v/superslice?label=latest
-[superslice-crate-badge-l]: https://img.shields.io/crates/l/superslice
-[superslice-crate-badge-d]: https://img.shields.io/crates/d/superslice
-[superslice-crate-badge-stars]: https://img.shields.io/github/stars/alkis/superslice-rs?style=social
+[superslice-crate-latest]:            https://crates.io/crates/superslice
+[superslice-crate-docs]:              https://docs.rs/superslice
+[superslice-crate-stars]:             https://github.com/alkis/superslice-rs/stargazers
+[superslice-crate-open-issues]:       https://github.com/alkis/superslice-rs/issues
+[superslice-crate-badge-v]:           https://img.shields.io/crates/v/superslice?label=latest
+[superslice-crate-badge-docs]:        https://docs.rs/superslice/badge.svg
+[superslice-crate-badge-l]:           https://img.shields.io/crates/l/superslice
+[superslice-crate-badge-d]:           https://img.shields.io/crates/d/superslice
+[superslice-crate-badge-stars]:       https://img.shields.io/github/stars/alkis/superslice-rs?style=social
 [superslice-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/alkis/superslice-rs?style=social
 
 [superslice-crate-ext]:                    https://docs.rs/superslice/1/superslice/trait.Ext.html
@@ -1412,15 +1510,20 @@ permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 [superslice-crate-ordslice-crate]:         https://crates.io/crates/ordslice
 [superslice-crate-ordslice-crate-badge-d]: https://img.shields.io/crates/d/ordslice?label=
 
-##### [`itertools` v0.8.2][itertools-crate-current] ([docs][itertools-crate-docs]) (<a id="itertools" href="#itertools">anchor</a>)
+##### itertools
 
 [![badge][itertools-crate-badge-v]][itertools-crate-latest]
+[![badge][itertools-crate-badge-docs]][itertools-crate-docs]
 [![badge][itertools-crate-badge-l]][itertools-crate-latest]
 [![badge][itertools-crate-badge-d]][itertools-crate-latest]
 [![badge][itertools-crate-badge-stars]][itertools-crate-stars]
 [![badge][itertools-crate-badge-open-issues]][itertools-crate-open-issues]
 
 イテレータの強化
+
+###### Version
+
+v0.8.2
 
 ###### How popular
 
@@ -1442,12 +1545,12 @@ Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のような�
 - [`examples/apg4b-ex25.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex25.rs)
 - [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
 
-[itertools-crate-docs]:              https://docs.rs/itertools/0.8.2/itertools
-[itertools-crate-current]:           https://crates.io/crates/itertools/0.8.2
 [itertools-crate-latest]:            https://crates.io/crates/itertools
+[itertools-crate-docs]:              https://docs.rs/itertools
 [itertools-crate-stars]:             https://github.com/rust-itertools/itertools/stargazers
 [itertools-crate-open-issues]:       https://github.com/rust-itertools/itertools/issues
 [itertools-crate-badge-v]:           https://img.shields.io/crates/v/itertools?label=latest
+[itertools-crate-badge-docs]:        https://docs.rs/itertools/badge.svg
 [itertools-crate-badge-l]:           https://img.shields.io/crates/l/itertools
 [itertools-crate-badge-d]:           https://img.shields.io/crates/d/itertools
 [itertools-crate-badge-stars]:       https://img.shields.io/github/stars/rust-itertools/itertools?style=social
@@ -1460,13 +1563,18 @@ Pythonの[`more-itertools`][itertools-crate-python-more-itertools]のような�
 [itertools-crate-itertools]:             https://docs.rs/itertools/0.8/itertools/trait.Itertools.html
 [itertools-crate-python-more-itertools]: https://pypi.org/project/more-itertools
 
-##### [`itertools-num` v0.1.3][itertools-num-crate-current] ([docs][itertools-num-crate-docs]) (<a id="itertools-num" href="#itertools-num">anchor</a>)
+##### itertools-num
 
 [![badge][itertools-num-crate-badge-v]][itertools-num-crate-latest]
+[![badge][itertools-num-crate-badge-docs]][itertools-num-crate-docs]
 [![badge][itertools-num-crate-badge-l]][itertools-num-crate-latest]
 [![badge][itertools-num-crate-badge-d]][itertools-num-crate-latest]
 [![badge][itertools-num-crate-badge-stars]][itertools-num-crate-stars]
 [![badge][itertools-num-crate-badge-open-issues]][itertools-num-crate-open-issues]
+
+###### Version
+
+v0.1.3
 
 ###### How popular
 
@@ -1522,12 +1630,12 @@ Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離さ�
 
 - [`examples/abc084-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc084-d.rs)
 
-[itertools-num-crate-docs]:              https://docs.rs/itertools-num/0.1.3/itertools-num
-[itertools-num-crate-current]:           https://crates.io/crates/itertools-num/0.1.3
 [itertools-num-crate-latest]:            https://crates.io/crates/itertools-num
+[itertools-num-crate-docs]:              https://docs.rs/itertools-num
 [itertools-num-crate-stars]:             https://github.com/bluss/itertools-num/stargazers
 [itertools-num-crate-open-issues]:       https://github.com/bluss/itertools-num/issues
 [itertools-num-crate-badge-v]:           https://img.shields.io/crates/v/itertools-num?label=latest
+[itertools-num-crate-badge-docs]:        https://docs.rs/itertools-num/badge.svg
 [itertools-num-crate-badge-l]:           https://img.shields.io/crates/l/itertools-num
 [itertools-num-crate-badge-d]:           https://img.shields.io/crates/d/itertools-num
 [itertools-num-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/itertools-num?style=social
@@ -1546,15 +1654,20 @@ Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離さ�
 [itertools-num-crate-std-iter-iterator-sum]:       https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html#method.sum
 [itertools-num-crate-std-iter-sum]:                https://doc.rust-lang.org/stable/std/iter/trait.Sum.html
 
-##### [`take_mut` v0.2.2][take-mut-crate-current] ([docs][take-mut-crate-docs]) (<a id="take-mut" href="#take-mut">anchor</a>)
+##### take\_mut
 
 [![badge][take-mut-crate-badge-v]][take-mut-crate-latest]
+[![badge][take-mut-crate-badge-docs]][take-mut-crate-docs]
 [![badge][take-mut-crate-badge-l]][take-mut-crate-latest]
 [![badge][take-mut-crate-badge-d]][take-mut-crate-latest]
 [![badge][take-mut-crate-badge-stars]][take-mut-crate-stars]
 [![badge][take-mut-crate-badge-open-issues]][take-mut-crate-open-issues]
 
 `&mut T`から`T`を『借りる』
+
+###### Version
+
+v0.2.2
 
 ###### How popular
 
@@ -1569,12 +1682,12 @@ Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離さ�
 
 参考: [Rustのパニック機構][take-mut-crate-qnighys-hatenablog]
 
-[take-mut-crate-docs]:              https://docs.rs/take_mut/0.2.2/take_mut
-[take-mut-crate-current]:           https://crates.io/crates/take_mut/0.2.2
 [take-mut-crate-latest]:            https://crates.io/crates/take_mut
+[take-mut-crate-docs]:              https://docs.rs/take_mut
 [take-mut-crate-stars]:             https://github.com/Sgeo/take_mut/stargazers
 [take-mut-crate-open-issues]:       https://github.com/Sgeo/take_mut/issues
 [take-mut-crate-badge-v]:           https://img.shields.io/crates/v/take_mut?label=latest
+[take-mut-crate-badge-docs]:        https://docs.rs/take_mut/badge.svg
 [take-mut-crate-badge-l]:           https://img.shields.io/crates/l/take_mut
 [take-mut-crate-badge-d]:           https://img.shields.io/crates/d/take_mut
 [take-mut-crate-badge-stars]:       https://img.shields.io/github/stars/Sgeo/take_mut?style=social
@@ -1584,15 +1697,20 @@ Pythonの`itertools`にも入っている`cumsum`の方がこちらに分離さ�
 [take-mut-crate-take-or-recover]:    https://docs.rs/take_mut/0.2/take_mut/fn.take_or_recover.html
 [take-mut-crate-qnighys-hatenablog]: https://qnighy.hatenablog.com/entry/2018/02/18/223000
 
-##### [`defmac` v0.2.1][defmac-crate-current] ([docs][defmac-crate-docs]) (<a id="defmac" href="#defmac">anchor</a>)
+##### defmac
 
 [![badge][defmac-crate-badge-v]][defmac-crate-latest]
+[![badge][defmac-crate-badge-docs]][defmac-crate-docs]
 [![badge][defmac-crate-badge-l]][defmac-crate-latest]
 [![badge][defmac-crate-badge-d]][defmac-crate-latest]
 [![badge][defmac-crate-badge-stars]][defmac-crate-stars]
 [![badge][defmac-crate-badge-open-issues]][defmac-crate-open-issues]
 
 1行で書ける`macro_rules`
+
+###### Version
+
+v0.2.1
 
 ###### How popular
 
@@ -1624,12 +1742,12 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
  assert_eq!(st, 1);
 ```
 
-[defmac-crate-docs]:              https://docs.rs/defmac/0.2.1/defmac
-[defmac-crate-current]:           https://crates.io/crates/defmac/0.2.1
 [defmac-crate-latest]:            https://crates.io/crates/defmac
+[defmac-crate-docs]:              https://docs.rs/defmac
 [defmac-crate-stars]:             https://github.com/bluss/defmac/stargazers
 [defmac-crate-open-issues]:       https://github.com/bluss/defmac/issues
 [defmac-crate-badge-v]:           https://img.shields.io/crates/v/defmac?label=latest
+[defmac-crate-badge-docs]:        https://docs.rs/defmac/badge.svg
 [defmac-crate-badge-l]:           https://img.shields.io/crates/l/defmac
 [defmac-crate-badge-d]:           https://img.shields.io/crates/d/defmac
 [defmac-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/defmac?style=social
@@ -1641,15 +1759,20 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
 [defmac-crate-rust-book-ch-18]: https://doc.rust-lang.org/book/ch18-00-patterns.html
 [defmac-crate-rust-book-ch-13]: https://doc.rust-lang.org/book/ch13-01-closures.html#capturing-the-environment-with-closures
 
-##### [`matches` v0.1.8][matches-crate-current] ([docs][matches-crate-docs]) (<a id="matches" href="#matches">anchor</a>)
+##### matches
 
 [![badge][matches-crate-badge-v]][matches-crate-latest]
+[![badge][matches-crate-badge-docs]][matches-crate-docs]
 [![badge][matches-crate-badge-l]][matches-crate-latest]
 [![badge][matches-crate-badge-d]][matches-crate-latest]
 [![badge][matches-crate-badge-stars]][matches-crate-stars]
 [![badge][matches-crate-badge-open-issues]][matches-crate-open-issues]
 
 パターンを`bool`式に
+
+###### Version
+
+v0.1.8
 
 ###### How popular
 
@@ -1696,12 +1819,12 @@ let p = matches!(x, $pat);
 
 - [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
 
-[matches-crate-docs]:              https://docs.rs/matches/0.1.8/matches
-[matches-crate-current]:           https://crates.io/crates/matches/0.1.8
 [matches-crate-latest]:            https://crates.io/crates/matches
+[matches-crate-docs]:              https://docs.rs/matches
 [matches-crate-stars]:             https://github.com/SimonSapin/rust-std-candidates/stargazers
 [matches-crate-open-issues]:       https://github.com/SimonSapin/rust-std-candidates/issues
 [matches-crate-badge-v]:           https://img.shields.io/crates/v/matches?label=latest
+[matches-crate-badge-docs]:        https://docs.rs/matches/badge.svg
 [matches-crate-badge-l]:           https://img.shields.io/crates/l/matches
 [matches-crate-badge-d]:           https://img.shields.io/crates/d/matches
 [matches-crate-badge-stars]:       https://img.shields.io/github/stars/SimonSapin/rust-std-candidates?style=social
@@ -1714,15 +1837,20 @@ let p = matches!(x, $pat);
 [matches-crate-github-master-main-rs]: https://github.com/SimonSapin/rust-std-candidates/blob/master/matches/lib.rs
 [matches-crate-core-matches]:          https://doc.rust-lang.org/nightly/core/macro.matches.html
 
-##### [`if_chain` v1.0.0][if-chain-crate-current] ([docs][if-chain-crate-docs]) (<a id="if-chain" href="#if-chain">anchor</a>)
+##### if\_chain
 
 [![badge][if-chain-crate-badge-v]][if-chain-crate-latest]
+[![badge][if-chain-crate-badge-docs]][if-chain-crate-docs]
 [![badge][if-chain-crate-badge-l]][if-chain-crate-latest]
 [![badge][if-chain-crate-badge-d]][if-chain-crate-latest]
 [![badge][if-chain-crate-badge-stars]][if-chain-crate-stars]
 [![badge][if-chain-crate-badge-open-issues]][if-chain-crate-open-issues]
 
 `if`と`if let`を『まとめる』マクロ`if_chain!`
+
+###### Version
+
+v1.0.0
 
 ###### How popular
 
@@ -1769,12 +1897,12 @@ if_chain! {
 }
 ```
 
-[if-chain-crate-docs]:              https://docs.rs/if_chain/1.0.0/if_chain
-[if-chain-crate-current]:           https://crates.io/crates/if_chain/1.0.0
 [if-chain-crate-latest]:            https://crates.io/crates/if_chain
+[if-chain-crate-docs]:              https://docs.rs/if_chain
 [if-chain-crate-stars]:             https://github.com/lambda-fairy/if_chain/stargazers
 [if-chain-crate-open-issues]:       https://github.com/lambda-fairy/if_chain/issues
 [if-chain-crate-badge-v]:           https://img.shields.io/crates/v/if_chain?label=latest
+[if-chain-crate-badge-docs]:        https://docs.rs/if_chain/badge.svg
 [if-chain-crate-badge-l]:           https://img.shields.io/crates/l/if_chain
 [if-chain-crate-badge-d]:           https://img.shields.io/crates/d/if_chain
 [if-chain-crate-badge-stars]:       https://img.shields.io/github/stars/lambda-fairy/if_chain?style=social
@@ -1783,15 +1911,20 @@ if_chain! {
 [if-chain-crate-if-chain]: https://docs.rs/if_chain/1.0.0/if_chain/macro.if_chain.html
 [if-chain-crate-rustfmt]:  https://github.com/rust-lang/rustfmt
 
-##### [`maplit` v1.0.2][maplit-crate-current] ([docs][maplit-crate-docs]) (<a id="maplit" href="#maplit">anchor</a>)
+##### maplit
 
 [![badge][maplit-crate-badge-v]][maplit-crate-latest]
+[![badge][maplit-crate-badge-docs]][maplit-crate-docs]
 [![badge][maplit-crate-badge-l]][maplit-crate-latest]
 [![badge][maplit-crate-badge-d]][maplit-crate-latest]
 [![badge][maplit-crate-badge-stars]][maplit-crate-stars]
 [![badge][maplit-crate-badge-open-issues]][maplit-crate-open-issues]
 
 `BTreeMap`, `BTreeSet`, `HashMap`, `HashSet`用のマクロ
+
+###### Version
+
+v1.0.2
 
 ###### How popular
 
@@ -1837,12 +1970,12 @@ let map = hashmap!(
 
 - [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
 
-[maplit-crate-docs]:              https://docs.rs/maplit/1.0.2/maplit
-[maplit-crate-current]:           https://crates.io/crates/maplit/1.0.2
 [maplit-crate-latest]:            https://crates.io/crates/maplit
+[maplit-crate-docs]:              https://docs.rs/maplit
 [maplit-crate-stars]:             https://github.com/bluss/maplit/stargazers
 [maplit-crate-open-issues]:       https://github.com/bluss/maplit/issues
 [maplit-crate-badge-v]:           https://img.shields.io/crates/v/maplit?label=latest
+[maplit-crate-badge-docs]:        https://docs.rs/maplit/badge.svg
 [maplit-crate-badge-l]:           https://img.shields.io/crates/l/maplit
 [maplit-crate-badge-d]:           https://img.shields.io/crates/d/maplit
 [maplit-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/maplit?style=social
@@ -1852,15 +1985,20 @@ let map = hashmap!(
 [maplit-crate-rfcs]:         https://github.com/rust-lang/rfcs/issues/542
 [maplit-crate-convert-args]: https://docs.rs/maplit/1/maplit/macro.convert_args.html
 
-##### [`derive_more` v0.99.2][derive-more-crate-current] ([docs][derive-more-crate-docs]) (<a id="derive-more" href="#derive-more">anchor</a>)
+##### derive\_more
 
 [![badge][derive-more-crate-badge-v]][derive-more-crate-latest]
+[![badge][derive-more-crate-badge-docs]][derive-more-crate-docs]
 [![badge][derive-more-crate-badge-l]][derive-more-crate-latest]
 [![badge][derive-more-crate-badge-d]][derive-more-crate-latest]
 [![badge][derive-more-crate-badge-stars]][derive-more-crate-stars]
 [![badge][derive-more-crate-badge-open-issues]][derive-more-crate-open-issues]
 
 `std`のトレイトに対応するderive macro
+
+###### Version
+
+v0.99.2
 
 ###### How popular
 
@@ -1874,26 +2012,31 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 バージョンが0.15から0.99に飛んでいるがこれはAPIにbreaking changeを入れる予定はもう無いがdependencyに0未満のものが含まれているからだと思われる。
 (TODO: この慣習どこ由来?)
 
-[derive-more-crate-docs]:              https://docs.rs/derive_more/0.99.2/derive_more
-[derive-more-crate-current]:           https://crates.io/crates/derive_more/0.99.2
 [derive-more-crate-latest]:            https://crates.io/crates/derive_more
+[derive-more-crate-docs]:              https://docs.rs/derive_more
 [derive-more-crate-stars]:             https://github.com/JelteF/derive_more/stargazers
 [derive-more-crate-open-issues]:       https://github.com/JelteF/derive_more/issues
 [derive-more-crate-badge-v]:           https://img.shields.io/crates/v/derive_more?label=latest
+[derive-more-crate-badge-docs]:        https://docs.rs/derive_more/badge.svg
 [derive-more-crate-badge-l]:           https://img.shields.io/crates/l/derive_more
 [derive-more-crate-badge-d]:           https://img.shields.io/crates/d/derive_more
 [derive-more-crate-badge-stars]:       https://img.shields.io/github/stars/JelteF/derive_more?style=social
 [derive-more-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/JelteF/derive_more?style=social
 
-##### [`derive-new` v0.5.8][derive-new-crate-current] ([docs][derive-new-crate-docs]) (<a id="derive-new" href="#derive-new">anchor</a>)
+##### derive-new
 
 [![badge][derive-new-crate-badge-v]][derive-new-crate-latest]
+[![badge][derive-new-crate-badge-docs]][derive-new-crate-docs]
 [![badge][derive-new-crate-badge-l]][derive-new-crate-latest]
 [![badge][derive-new-crate-badge-d]][derive-new-crate-latest]
 [![badge][derive-new-crate-badge-stars]][derive-new-crate-stars]
 [![badge][derive-new-crate-badge-open-issues]][derive-new-crate-open-issues]
 
 メソッド`new`を生やすderive macro
+
+###### Version
+
+v0.5.8
 
 ###### How popular
 
@@ -1903,26 +2046,31 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 
 `#[derive(derive_new::new)]`でメソッド`new`が生える。`#[derive(Default)]`とは違いカスタマイズできる。
 
-[derive-new-crate-docs]:              https://docs.rs/derive-new/0.5.8/derive-new
-[derive-new-crate-current]:           https://crates.io/crates/derive-new/0.5.8
 [derive-new-crate-latest]:            https://crates.io/crates/derive-new
+[derive-new-crate-docs]:              https://docs.rs/derive-new
 [derive-new-crate-stars]:             https://github.com/nrc/derive-new/stargazers
 [derive-new-crate-open-issues]:       https://github.com/nrc/derive-new/issues
 [derive-new-crate-badge-v]:           https://img.shields.io/crates/v/derive-new?label=latest
+[derive-new-crate-badge-docs]:        https://docs.rs/derive-new/badge.svg
 [derive-new-crate-badge-l]:           https://img.shields.io/crates/l/derive-new
 [derive-new-crate-badge-d]:           https://img.shields.io/crates/d/derive-new
 [derive-new-crate-badge-stars]:       https://img.shields.io/github/stars/nrc/derive-new?style=social
 [derive-new-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/nrc/derive-new?style=social
 
-##### [`either` v1.5.3][either-crate-current] ([docs][either-crate-docs]) (<a id="either" href="#either">anchor</a>)
+##### either
 
 [![badge][either-crate-badge-v]][either-crate-latest]
+[![badge][either-crate-badge-docs]][either-crate-docs]
 [![badge][either-crate-badge-l]][either-crate-latest]
 [![badge][either-crate-badge-d]][either-crate-latest]
 [![badge][either-crate-badge-stars]][either-crate-stars]
 [![badge][either-crate-badge-open-issues]][either-crate-open-issues]
 
 即席enum `Either<L, R>`
+
+###### Version
+
+v1.5.3
 
 ###### How popular
 
@@ -1936,12 +2084,12 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 
 ちなみに[即席直和型を専用構文付きで入れようという議論がpre 1.0時代からある][either-crate-rfc]。
 
-[either-crate-docs]:              https://docs.rs/either/1.5.3/either
-[either-crate-current]:           https://crates.io/crates/either/1.5.3
 [either-crate-latest]:            https://crates.io/crates/either
+[either-crate-docs]:              https://docs.rs/either
 [either-crate-stars]:             https://github.com/bluss/either/stargazers
 [either-crate-open-issues]:       https://github.com/bluss/either/issues
 [either-crate-badge-v]:           https://img.shields.io/crates/v/either?label=latest
+[either-crate-badge-docs]:        https://docs.rs/either/badge.svg
 [either-crate-badge-l]:           https://img.shields.io/crates/l/either
 [either-crate-badge-d]:           https://img.shields.io/crates/d/either
 [either-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/either?style=social
@@ -1949,15 +2097,20 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 
 [either-crate-rfc]: https://github.com/rust-lang/rfcs/issues/2414
 
-##### [`im-rc` v14.1.0][im-rc-crate-current] ([docs][im-rc-crate-docs]) (<a id="im-rc" href="#im-rc">anchor</a>)
+##### im-rc
 
 [![badge][im-rc-crate-badge-v]][im-rc-crate-latest]
+[![badge][im-rc-crate-badge-docs]][im-rc-crate-docs]
 [![badge][im-rc-crate-badge-l]][im-rc-crate-latest]
 [![badge][im-rc-crate-badge-d]][im-rc-crate-latest]
 [![badge][im-rc-crate-badge-stars]][im-rc-crate-stars]
 [![badge][im-rc-crate-badge-open-issues]][im-rc-crate-open-issues]
 
 永続データ構造
+
+###### Version
+
+v14.1.0
 
 ###### How popular
 
@@ -1973,15 +2126,15 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 AtCoderにおいてはこれは問題にならないと考えられるため、`im`の方は提案から外してある。
 `Rc`にすることで得られる恩恵は"20-25% increase in general performance"だそう。
 
-[im-rc-crate-docs]: https://docs.rs/im-rc/14.1.0/im_rc
-[im-rc-crate-current]: https://crates.io/crates/im-rc/14.1.0
-[im-rc-crate-latest]: https://crates.io/crates/im-rc
-[im-rc-crate-stars]: https://github.com/bodil/im-rs/stargazers
-[im-rc-crate-open-issues]: https://github.com/bodil/im-rs/issues
-[im-rc-crate-badge-v]: https://img.shields.io/crates/v/im-rc?label=latest
-[im-rc-crate-badge-l]: https://img.shields.io/crates/l/im-rc
-[im-rc-crate-badge-d]: https://img.shields.io/crates/d/im-rc
-[im-rc-crate-badge-stars]: https://img.shields.io/github/stars/bodil/im-rs?style=social
+[im-rc-crate-latest]:            https://crates.io/crates/im-rc
+[im-rc-crate-docs]:              https://docs.rs/im-rc
+[im-rc-crate-stars]:             https://github.com/bodil/im-rs/stargazers
+[im-rc-crate-open-issues]:       https://github.com/bodil/im-rs/issues
+[im-rc-crate-badge-v]:           https://img.shields.io/crates/v/im-rc?label=latest
+[im-rc-crate-badge-docs]:        https://docs.rs/im-rc/badge.svg
+[im-rc-crate-badge-l]:           https://img.shields.io/crates/l/im-rc
+[im-rc-crate-badge-d]:           https://img.shields.io/crates/d/im-rc
+[im-rc-crate-badge-stars]:       https://img.shields.io/github/stars/bodil/im-rs?style=social
 [im-rc-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bodil/im-rs?style=social
 
 [im-rc-crate-rust-lang-cargo]:            https://github.com/rust-lang/cargo
@@ -2001,15 +2154,20 @@ AtCoderにおいてはこれは問題にならないと考えられるため、`
 [im-rc-crate-std-marker-sync]:            https://doc.rust-lang.org/stable/std/marker/trait.Sync.html
 [im-rc-crate-std-marker-send]:            https://doc.rust-lang.org/stable/std/marker/trait.Send.html
 
-##### [`fixedbitset` v0.2.0][fixedbitset-crate-current] ([docs][fixedbitset-crate-docs]) (<a id="fixedbitset" href="#fixedbitset">anchor</a>)
+##### fixedbitset
 
 [![badge][fixedbitset-crate-badge-v]][fixedbitset-crate-latest]
+[![badge][fixedbitset-crate-badge-docs]][fixedbitset-crate-docs]
 [![badge][fixedbitset-crate-badge-l]][fixedbitset-crate-latest]
 [![badge][fixedbitset-crate-badge-d]][fixedbitset-crate-latest]
 [![badge][fixedbitset-crate-badge-stars]][fixedbitset-crate-stars]
 [![badge][fixedbitset-crate-badge-open-issues]][fixedbitset-crate-open-issues]
 
 可変長bit set
+
+###### Version
+
+v0.2.0
 
 ###### How popular
 
@@ -2051,15 +2209,15 @@ let mut ps = FixedBitSet::with_capacity(10000);
 
 - [`examples/apg4b-ex25.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex25.rs)
 
-[fixedbitset-crate-docs]: https://docs.rs/fixedbitset/0.2.0/fixedbitset
-[fixedbitset-crate-current]: https://crates.io/crates/fixedbitset/0.2.0
-[fixedbitset-crate-latest]: https://crates.io/crates/fixedbitset
-[fixedbitset-crate-stars]: https://github.com/bluss/fixedbitset/stargazers
-[fixedbitset-crate-open-issues]: https://github.com/bluss/fixedbitset/issues
-[fixedbitset-crate-badge-v]: https://img.shields.io/crates/v/fixedbitset?label=latest
-[fixedbitset-crate-badge-l]: https://img.shields.io/crates/l/fixedbitset
-[fixedbitset-crate-badge-d]: https://img.shields.io/crates/d/fixedbitset
-[fixedbitset-crate-badge-stars]: https://img.shields.io/github/stars/bluss/fixedbitset?style=social
+[fixedbitset-crate-latest]:            https://crates.io/crates/fixedbitset
+[fixedbitset-crate-docs]:              https://docs.rs/fixedbitset
+[fixedbitset-crate-stars]:             https://github.com/bluss/fixedbitset/stargazers
+[fixedbitset-crate-open-issues]:       https://github.com/bluss/fixedbitset/issues
+[fixedbitset-crate-badge-v]:           https://img.shields.io/crates/v/fixedbitset?label=latest
+[fixedbitset-crate-badge-docs]:        https://docs.rs/fixedbitset/badge.svg
+[fixedbitset-crate-badge-l]:           https://img.shields.io/crates/l/fixedbitset
+[fixedbitset-crate-badge-d]:           https://img.shields.io/crates/d/fixedbitset
+[fixedbitset-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/fixedbitset?style=social
 [fixedbitset-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/fixedbitset?style=social
 
 [fixedbitset-crate-bluss]:                https://github.com/bluss
@@ -2070,15 +2228,20 @@ let mut ps = FixedBitSet::with_capacity(10000);
 [fixedbitset-crate-bit-vec-crate]:        https://crates.io/crates/bit-vec
 [fixedbitset-crate-bitvec-crate]:         https://crates.io/crates/bitvec
 
-##### [`bitset-fixed` v0.1.0][bitset-fixed-crate-current] ([docs][bitset-fixed-crate-docs]) (<a id="bitset-fixed" href="#bitset-fixed">anchor</a>)
+##### bitset-fixed
 
 [![badge][bitset-fixed-crate-badge-v]][bitset-fixed-crate-latest]
+[![badge][bitset-fixed-crate-badge-docs]][bitset-fixed-crate-docs]
 [![badge][bitset-fixed-crate-badge-l]][bitset-fixed-crate-latest]
 [![badge][bitset-fixed-crate-badge-d]][bitset-fixed-crate-latest]
 [![badge][bitset-fixed-crate-badge-stars]][bitset-fixed-crate-stars]
 [![badge][bitset-fixed-crate-badge-open-issues]][bitset-fixed-crate-open-issues]
 
 可変長bit set
+
+###### Version
+
+v0.1.0
 
 ###### How popular
 
@@ -2088,26 +2251,31 @@ let mut ps = FixedBitSet::with_capacity(10000);
 
 TODO
 
-[bitset-fixed-crate-docs]: https://docs.rs/bitset-fixed/0.1.0/bitset_fixed
-[bitset-fixed-crate-current]: https://crates.io/crates/bitset-fixed/0.1.0
-[bitset-fixed-crate-latest]: https://crates.io/crates/bitset-fixed
-[bitset-fixed-crate-stars]: https://github.com/hatoo/bitset-fixed/stargazers
-[bitset-fixed-crate-open-issues]: https://github.com/hatoo/bitset-fixed/issues
-[bitset-fixed-crate-badge-v]: https://img.shields.io/crates/v/bitset-fixed?label=latest
-[bitset-fixed-crate-badge-l]: https://img.shields.io/crates/l/bitset-fixed
-[bitset-fixed-crate-badge-d]: https://img.shields.io/crates/d/bitset-fixed
-[bitset-fixed-crate-badge-stars]: https://img.shields.io/github/stars/hatoo/bitset-fixed?style=social
+[bitset-fixed-crate-latest]:            https://crates.io/crates/bitset-fixed
+[bitset-fixed-crate-docs]:              https://docs.rs/bitset-fixed
+[bitset-fixed-crate-stars]:             https://github.com/hatoo/bitset-fixed/stargazers
+[bitset-fixed-crate-open-issues]:       https://github.com/hatoo/bitset-fixed/issues
+[bitset-fixed-crate-badge-v]:           https://img.shields.io/crates/v/bitset-fixed?label=latest
+[bitset-fixed-crate-badge-docs]:        https://docs.rs/bitset-fixed/badge.svg
+[bitset-fixed-crate-badge-l]:           https://img.shields.io/crates/l/bitset-fixed
+[bitset-fixed-crate-badge-d]:           https://img.shields.io/crates/d/bitset-fixed
+[bitset-fixed-crate-badge-stars]:       https://img.shields.io/github/stars/hatoo/bitset-fixed?style=social
 [bitset-fixed-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/hatoo/bitset-fixed?style=social
 
-##### [`union-find` v0.3.2][union-find-crate-current] ([docs][union-find-crate-docs]) (<a id="union-find" href="#union-find">anchor</a>)
+##### union-find
 
 [![badge][union-find-crate-badge-v]][union-find-crate-latest]
+[![badge][union-find-crate-badge-docs]][union-find-crate-docs]
 [![badge][union-find-crate-badge-l]][union-find-crate-latest]
 [![badge][union-find-crate-badge-d]][union-find-crate-latest]
 [![badge][union-find-crate-badge-stars]][union-find-crate-stars]
 [![badge][union-find-crate-badge-open-issues]][union-find-crate-open-issues]
 
 union-find (a.k.a. disjoint-set)
+
+###### Version
+
+v0.3.2
 
 ###### How popular
 
@@ -2123,12 +2291,12 @@ union-find (a.k.a. disjoint-set)
 
 - [`examples/abc120-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc120-d.rs)
 
-[union-find-crate-docs]:              https://docs.rs/union-find/0.3.2/bitset_fixed
-[union-find-crate-current]:           https://crates.io/crates/union-find/0.3.2
 [union-find-crate-latest]:            https://crates.io/crates/union-find
+[union-find-crate-docs]:              https://docs.rs/union-find
 [union-find-crate-stars]:             https://github.com/gifnksm/union-find-rs/stargazers
 [union-find-crate-open-issues]:       https://github.com/gifnksm/union-find-rs/issues
 [union-find-crate-badge-v]:           https://img.shields.io/crates/v/union-find?label=latest
+[union-find-crate-badge-docs]:        https://docs.rs/union-find/badge.svg
 [union-find-crate-badge-l]:           https://img.shields.io/crates/l/union-find
 [union-find-crate-badge-d]:           https://img.shields.io/crates/d/union-find
 [union-find-crate-badge-stars]:       https://img.shields.io/github/stars/gifnksm/union-find-rs?style=social
@@ -2228,15 +2396,20 @@ fn main() {
 [crates-that-handle-stdin-tatsuya6502s-qiita-article]: https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_reference-e19bea9b7408ca0ce322
 [crates-that-handle-stdin-qryxips-input]:              https://gist.github.com/qryxip/fde7c4608a4674580220f16e35a63ba2
 
-##### [`proconio` v0.3.4][proconio-crate-current] ([docs][proconio-crate-docs]) (<a id="proconio" href="#proconio">anchor</a>)
+##### proconio
 
 [![badge][proconio-crate-badge-v]][proconio-crate-latest]
+[![badge][proconio-crate-badge-docs]][proconio-crate-docs]
 [![badge][proconio-crate-badge-l]][proconio-crate-latest]
 [![badge][proconio-crate-badge-d]][proconio-crate-latest]
 [![badge][proconio-crate-badge-stars]][proconio-crate-stars]
 [![badge][proconio-crate-badge-open-issues]][proconio-crate-open-issues]
 
 [`input!`][proconio-crate-input]マクロを提供。
+
+###### Version
+
+v0.3.4
 
 ###### How popular
 
@@ -2315,12 +2488,12 @@ fn main() {
 }
 ```
 
-[proconio-crate-docs]:              https://docs.rs/proconio/0.3.4/proconio
-[proconio-crate-current]:           https://crates.io/crates/proconio/0.3.4
 [proconio-crate-latest]:            https://crates.io/crates/proconio
+[proconio-crate-docs]:              https://docs.rs/proconio
 [proconio-crate-stars]:             https://github.com/statiolake/proconio-rs/stargazers
 [proconio-crate-open-issues]:       https://github.com/statiolake/proconio-rs/issues
 [proconio-crate-badge-v]:           https://img.shields.io/crates/v/proconio?label=latest
+[proconio-crate-badge-docs]:        https://docs.rs/proconio/badge.svg
 [proconio-crate-badge-l]:           https://img.shields.io/crates/l/proconio
 [proconio-crate-badge-d]:           https://img.shields.io/crates/d/proconio
 [proconio-crate-badge-stars]:       https://img.shields.io/github/stars/statiolake/proconio-rs?style=social
@@ -2336,15 +2509,20 @@ fn main() {
 [proconio-crate-readable]:                 https://docs.rs/proconio/0.3/proconio/source/trait.Readable.html
 [proconio-crate-from-str]:                 https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
 
-##### [`text_io` v0.1.7][text-io-crate-current] ([docs][text-io-crate-docs]) (<a id="text-io" href="#text-io">anchor</a>)
+##### text\_io
 
 [![badge][text-io-crate-badge-v]][text-io-crate-latest]
+[![badge][text-io-crate-badge-docs]][text-io-crate-docs]
 [![badge][text-io-crate-badge-l]][text-io-crate-latest]
 [![badge][text-io-crate-badge-d]][text-io-crate-latest]
 [![badge][text-io-crate-badge-stars]][text-io-crate-stars]
 [![badge][text-io-crate-badge-open-issues]][text-io-crate-open-issues]
 
 [`read!`][text-io-crate-read]マクロを提供。
+
+###### Version
+
+v0.1.7
 
 ###### How popular
 
@@ -2379,12 +2557,12 @@ fn main() {
 }
 ```
 
-[text-io-crate-docs]:              https://docs.rs/text_io/0.1.7/text_io
-[text-io-crate-current]:           https://crates.io/crates/text_io/0.1.7
 [text-io-crate-latest]:            https://crates.io/crates/text_io
+[text-io-crate-docs]:              https://docs.rs/text_io
 [text-io-crate-stars]:             https://github.com/oli-obk/rust-si/stargazers
 [text-io-crate-open-issues]:       https://github.com/oli-obk/rust-si/issues
 [text-io-crate-badge-v]:           https://img.shields.io/crates/v/text_io?label=latest
+[text-io-crate-badge-docs]:        https://docs.rs/text_io/badge.svg
 [text-io-crate-badge-l]:           https://img.shields.io/crates/l/text_io
 [text-io-crate-badge-d]:           https://img.shields.io/crates/d/text_io
 [text-io-crate-badge-stars]:       https://img.shields.io/github/stars/oli-obk/rust-si?style=social
@@ -2396,15 +2574,20 @@ fn main() {
 [text-io-crate-clippy]:         https://github.com/rust-lang/rust-clippy
 [text-io-crate-license-change]: https://github.com/nakeep/rust-si/pull/1
 
-##### [`whiteread` v0.5.0][whiteread-crate-current] ([docs][whiteread-crate-docs]) (<a id="whiteread" href="#whiteread">anchor</a>)
+##### whiteread
 
 [![badge][whiteread-crate-badge-v]][whiteread-crate-latest]
+[![badge][whiteread-crate-badge-docs]][whiteread-crate-docs]
 [![badge][whiteread-crate-badge-l]][whiteread-crate-latest]
 [![badge][whiteread-crate-badge-d]][whiteread-crate-latest]
 [![badge][whiteread-crate-badge-stars]][whiteread-crate-stars]
 [![badge][whiteread-crate-badge-open-issues]][whiteread-crate-open-issues]
 
 `std::cin`の使い勝手を再現したらしい。
+
+###### Version
+
+v0.5.0
 
 ###### How popular
 
@@ -2434,12 +2617,12 @@ fn main() {
 }
 ```
 
-[whiteread-crate-docs]:              https://docs.rs/whiteread/0.5.0/whiteread
-[whiteread-crate-current]:           https://crates.io/crates/whiteread/0.5.0
 [whiteread-crate-latest]:            https://crates.io/crates/whiteread
+[whiteread-crate-docs]:              https://docs.rs/whiteread
 [whiteread-crate-stars]:             https://github.com/krdln/whiteread/stargazers
 [whiteread-crate-open-issues]:       https://github.com/krdln/whiteread/issues
 [whiteread-crate-badge-v]:           https://img.shields.io/crates/v/whiteread?label=latest
+[whiteread-crate-badge-docs]:        https://docs.rs/whiteread/badge.svg
 [whiteread-crate-badge-l]:           https://img.shields.io/crates/l/whiteread
 [whiteread-crate-badge-d]:           https://img.shields.io/crates/d/whiteread
 [whiteread-crate-badge-stars]:       https://img.shields.io/github/stars/krdln/whiteread?style=social
@@ -2449,15 +2632,20 @@ fn main() {
 
 このカテゴリに該当するクレートは、上の二つと後述する高速化に当てはまらないものです。利用範囲が主には競技プログラミングに限られるものの、競技プログラミングの面白さを損なわない範囲（ズルにならない範囲）で便利になるものになります。このカテゴリのクレートは利便性の面から導入を希望しますが、強く希望するものではありません。
 
-##### [`modtype` v0.7.0][modtype-crate-current] ([docs][modtype-crate-docs]) (<a id="modtype" href="#modtype">anchor</a>)
+##### modtype
 
 [![badge][modtype-crate-badge-v]][modtype-crate-latest]
+[![badge][modtype-crate-badge-docs]][modtype-crate-docs]
 [![badge][modtype-crate-badge-l]][modtype-crate-latest]
 [![badge][modtype-crate-badge-d]][modtype-crate-latest]
 [![badge][modtype-crate-badge-stars]][modtype-crate-stars]
 [![badge][modtype-crate-badge-open-issues]][modtype-crate-open-issues]
 
 modint
+
+###### Version
+
+v0.7.0
 
 ###### How popular
 
@@ -2467,15 +2655,15 @@ modint
 
 普通の整数型などと同じ感覚で扱うだけで自動的に`mod`を取ってくれる (参考: [C++での使用例][modtype-crate-example])
 
-[modtype-crate-docs]: https://docs.rs/modtype/0.7.0/modtype
-[modtype-crate-current]: https://crates.io/crates/modtype/0.7.0
-[modtype-crate-latest]: https://crates.io/crates/modtype
-[modtype-crate-stars]: https://github.com/qryxip/modtype/stargazers
-[modtype-crate-open-issues]: https://github.com/qryxip/modtype/issues
-[modtype-crate-badge-v]: https://img.shields.io/crates/v/modtype?label=latest
-[modtype-crate-badge-l]: https://img.shields.io/crates/l/modtype
-[modtype-crate-badge-d]: https://img.shields.io/crates/d/modtype
-[modtype-crate-badge-stars]: https://img.shields.io/github/stars/qryxip/modtype?style=social
+[modtype-crate-latest]:            https://crates.io/crates/modtype
+[modtype-crate-docs]:              https://docs.rs/modtype
+[modtype-crate-stars]:             https://github.com/qryxip/modtype/stargazers
+[modtype-crate-open-issues]:       https://github.com/qryxip/modtype/issues
+[modtype-crate-badge-v]:           https://img.shields.io/crates/v/modtype?label=latest
+[modtype-crate-badge-docs]:        https://docs.rs/modtype/badge.svg
+[modtype-crate-badge-l]:           https://img.shields.io/crates/l/modtype
+[modtype-crate-badge-d]:           https://img.shields.io/crates/d/modtype
+[modtype-crate-badge-stars]:       https://img.shields.io/github/stars/qryxip/modtype?style=social
 [modtype-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/qryxip/modtype?style=social
 
 [modtype-crate-example]: http://noshi91.hatenablog.com/entry/2019/03/31/174006
@@ -2484,15 +2672,20 @@ modint
 
 このカテゴリに該当するクレートは、Rustに標準で同等の機能をもつものが存在してもセキュリティなどの理由から高速性が犠牲になっている機能を置き換えるものです。利用シーンとしては主にマラソン形式のコンテストが想定されます。このカテゴリのクレートは今回のアップデートの趣旨に沿わない可能性が高いと認識しています。マラソンに対する扱いに変化があったときに再考していただけるよう、残してあります。
 
-##### [`rustc-hash` v1.0.1][rustc-hash-crate-current] ([docs][rustc-hash-crate-docs]) (<a id="rustc-hash" href="#rustc-hash">anchor</a>)
+##### rustc-hash
 
 [![badge][rustc-hash-crate-badge-v]][rustc-hash-crate-latest]
+[![badge][rustc-hash-crate-badge-docs]][rustc-hash-crate-docs]
 [![badge][rustc-hash-crate-badge-l]][rustc-hash-crate-latest]
 [![badge][rustc-hash-crate-badge-d]][rustc-hash-crate-latest]
 [![badge][rustc-hash-crate-badge-stars]][rustc-hash-crate-stars]
 [![badge][rustc-hash-crate-badge-open-issues]][rustc-hash-crate-open-issues]
 
 高速なハッシュ関数
+
+###### Version
+
+v1.0.1
 
 ###### How popular
 
@@ -2527,15 +2720,15 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 12 measured; 0 filtered out
 
 ```
 
-[rustc-hash-crate-docs]: https://docs.rs/rustc-hash/1.0.1/rustc_hash
-[rustc-hash-crate-current]: https://crates.io/crates/rustc-hash/1.0.1
-[rustc-hash-crate-latest]: https://crates.io/crates/rustc-hash
-[rustc-hash-crate-stars]: https://github.com/rust-lang-nursery/rustc-hash/stargazers
-[rustc-hash-crate-open-issues]: https://github.com/rust-lang-nursery/rustc-hash/issues
-[rustc-hash-crate-badge-v]: https://img.shields.io/crates/v/rustc-hash?label=latest
-[rustc-hash-crate-badge-l]: https://img.shields.io/crates/l/rustc-hash
-[rustc-hash-crate-badge-d]: https://img.shields.io/crates/d/rustc-hash
-[rustc-hash-crate-badge-stars]: https://img.shields.io/github/stars/rust-lang-nursery/rustc-hash?style=social
+[rustc-hash-crate-latest]:            https://crates.io/crates/rustc-hash
+[rustc-hash-crate-docs]:              https://docs.rs/rustc-hash
+[rustc-hash-crate-stars]:             https://github.com/rust-lang-nursery/rustc-hash/stargazers
+[rustc-hash-crate-open-issues]:       https://github.com/rust-lang-nursery/rustc-hash/issues
+[rustc-hash-crate-badge-v]:           https://img.shields.io/crates/v/rustc-hash?label=latest
+[rustc-hash-crate-badge-docs]:        https://docs.rs/rustc-hash/badge.svg
+[rustc-hash-crate-badge-l]:           https://img.shields.io/crates/l/rustc-hash
+[rustc-hash-crate-badge-d]:           https://img.shields.io/crates/d/rustc-hash
+[rustc-hash-crate-badge-stars]:       https://img.shields.io/github/stars/rust-lang-nursery/rustc-hash?style=social
 [rustc-hash-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang-nursery/rustc-hash?style=social
 
 [rustc-hash-crate-rust-lang-nursery]:       https://github.com/rust-lang-nursery
@@ -2543,15 +2736,20 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 12 measured; 0 filtered out
 [rustc-hash-crate-fnv-crate]:               https://crates.io/crates/fnv
 [rustc-hash-crate-twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
 
-##### [`smallvec` v1.1.0][smallvec-crate-current] ([docs][smallvec-crate-docs]) (<a id="smallvec" href="#smallvec">anchor</a>)
+##### smallvec
 
 [![badge][smallvec-crate-badge-v]][smallvec-crate-latest]
+[![badge][smallvec-crate-badge-docs]][smallvec-crate-docs]
 [![badge][smallvec-crate-badge-l]][smallvec-crate-latest]
 [![badge][smallvec-crate-badge-d]][smallvec-crate-latest]
 [![badge][smallvec-crate-badge-stars]][smallvec-crate-stars]
 [![badge][smallvec-crate-badge-open-issues]][smallvec-crate-open-issues]
 
 ある長さまで要素を『直に』持ち、残りをヒープアロケートする可変長配列
+
+###### Version
+
+v1.1.0
 
 ###### How popular
 
@@ -2566,15 +2764,15 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 
 [`boost::container::static_vector`][smallvec-crate-boost-static-vector]のようなものを提供する[`arrayvec`][smallvec-crate-arrayvec-crate]というクレートがあり、こちらもPlaygroundで使用可能であるが`smallvec`で代用できると判断したため提案からは外してある。
 
-[smallvec-crate-docs]: https://docs.rs/smallvec/1.1.0/smallvec
-[smallvec-crate-current]: https://crates.io/crates/smallvec/1.1.0
-[smallvec-crate-latest]: https://crates.io/crates/smallvec
-[smallvec-crate-stars]: https://github.com/servo/rust-smallvec/stargazers
-[smallvec-crate-open-issues]: https://github.com/servo/rust-smallvec/issues
-[smallvec-crate-badge-v]: https://img.shields.io/crates/v/smallvec?label=latest
-[smallvec-crate-badge-l]: https://img.shields.io/crates/l/smallvec
-[smallvec-crate-badge-d]: https://img.shields.io/crates/d/smallvec
-[smallvec-crate-badge-stars]: https://img.shields.io/github/stars/servo/rust-smallvec?style=social
+[smallvec-crate-latest]:            https://crates.io/crates/smallvec
+[smallvec-crate-docs]:              https://docs.rs/smallvec
+[smallvec-crate-stars]:             https://github.com/servo/rust-smallvec/stargazers
+[smallvec-crate-open-issues]:       https://github.com/servo/rust-smallvec/issues
+[smallvec-crate-badge-v]:           https://img.shields.io/crates/v/smallvec?label=latest
+[smallvec-crate-badge-docs]:        https://docs.rs/smallvec/badge.svg
+[smallvec-crate-badge-l]:           https://img.shields.io/crates/l/smallvec
+[smallvec-crate-badge-d]:           https://img.shields.io/crates/d/smallvec
+[smallvec-crate-badge-stars]:       https://img.shields.io/github/stars/servo/rust-smallvec?style=social
 [smallvec-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/servo/rust-smallvec?style=social
 
 [smallvec-crate-servo]:               https://github.com/servo
@@ -2583,15 +2781,20 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 [smallvec-crate-arrayvec-crate]:      https://crates.io/crates/arrayvec
 [smallvec-crate-boost-static-vector]: https://www.boost.org/doc/libs/1_71_0/doc/html/boost/container/static_vector.html
 
-##### [`jemallocator` v0.3.2][jemallocator-crate-current] ([docs][jemallocator-crate-docs]) (<a id="jemallocator" href="#jemallocator">anchor</a>)
+##### jemallocator
 
 [![badge][jemallocator-crate-badge-v]][jemallocator-crate-latest]
+[![badge][jemallocator-crate-badge-docs]][jemallocator-crate-docs]
 [![badge][jemallocator-crate-badge-l]][jemallocator-crate-latest]
 [![badge][jemallocator-crate-badge-d]][jemallocator-crate-latest]
 [![badge][jemallocator-crate-badge-stars]][jemallocator-crate-stars]
 [![badge][jemallocator-crate-badge-open-issues]][jemallocator-crate-open-issues]
 
 代替ヒープアロケータ
+
+###### Version
+
+v0.3.2
 
 ###### How popular
 
@@ -2606,29 +2809,34 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 
 いくつもの問題によりRust 1.32.0からシステムアロケータに置きかえられたが、システムアロケータより速くなるケースは依然として存在する。 (TODO: 具体例)
 
-[jemallocator-crate-docs]: https://docs.rs/jemallocator/0.3.2/jemallocator
-[jemallocator-crate-current]: https://crates.io/crates/jemallocator/0.3.2
-[jemallocator-crate-latest]: https://crates.io/crates/jemallocator
-[jemallocator-crate-stars]: https://github.com/gnzlbg/jemallocator/stargazers
-[jemallocator-crate-open-issues]: https://github.com/gnzlbg/jemallocator/issues
-[jemallocator-crate-badge-v]: https://img.shields.io/crates/v/jemallocator?label=latest
-[jemallocator-crate-badge-l]: https://img.shields.io/crates/l/jemallocator
-[jemallocator-crate-badge-d]: https://img.shields.io/crates/d/jemallocator
-[jemallocator-crate-badge-stars]: https://img.shields.io/github/stars/gnzlbg/jemallocator?style=social
+[jemallocator-crate-latest]:            https://crates.io/crates/jemallocator
+[jemallocator-crate-docs]:              https://docs.rs/jemallocator
+[jemallocator-crate-stars]:             https://github.com/gnzlbg/jemallocator/stargazers
+[jemallocator-crate-open-issues]:       https://github.com/gnzlbg/jemallocator/issues
+[jemallocator-crate-badge-v]:           https://img.shields.io/crates/v/jemallocator?label=latest
+[jemallocator-crate-badge-docs]:        https://docs.rs/jemallocator/badge.svg
+[jemallocator-crate-badge-l]:           https://img.shields.io/crates/l/jemallocator
+[jemallocator-crate-badge-d]:           https://img.shields.io/crates/d/jemallocator
+[jemallocator-crate-badge-stars]:       https://img.shields.io/github/stars/gnzlbg/jemallocator?style=social
 [jemallocator-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/gnzlbg/jemallocator?style=social
 
 [jemallocator-crate-rust-1.32.0-release]: https://blog.rust-lang.org/2019/01/17/Rust-1.32.0.html#jemalloc-is-removed-by-default
 [jemallocator-crate-appveyor]:            https://ci.appveyor.com/project/gnzlbg/jemallocator/history
 
-##### [`jemalloc-ctl` v0.3.3][jemalloc-ctl-crate-current] ([docs][jemalloc-ctl-crate-docs]) (<a id="jemalloc-ctl" href="#jemalloc-ctl">anchor</a>)
+##### jemalloc-ctl
 
 [![badge][jemalloc-ctl-crate-badge-v]][jemalloc-ctl-crate-latest]
+[![badge][jemalloc-ctl-crate-badge-docs]][jemalloc-ctl-crate-docs]
 [![badge][jemalloc-ctl-crate-badge-l]][jemalloc-ctl-crate-latest]
 [![badge][jemalloc-ctl-crate-badge-d]][jemalloc-ctl-crate-latest]
 [![badge][jemalloc-ctl-crate-badge-stars]][jemalloc-ctl-crate-stars]
 [![badge][jemalloc-ctl-crate-badge-open-issues]][jemalloc-ctl-crate-open-issues]
 
 > A safe wrapper over `jemalloc`'s `mallctl*()` control and introspection APIs.
+
+###### Version
+
+v0.3.3
 
 ###### Requirements
 
@@ -2638,12 +2846,12 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 
 TODO
 
-[jemalloc-ctl-crate-docs]:              https://docs.rs/jemalloc-ctl/0.3.3/jemalloc-ctl
-[jemalloc-ctl-crate-current]:           https://crates.io/crates/jemalloc-ctl/0.3.3
 [jemalloc-ctl-crate-latest]:            https://crates.io/crates/jemalloc-ctl
+[jemalloc-ctl-crate-docs]:              https://docs.rs/jemalloc-ctl
 [jemalloc-ctl-crate-stars]:             https://github.com/gnzlbg/jemallocator/stargazers
 [jemalloc-ctl-crate-open-issues]:       https://github.com/gnzlbg/jemallocator/issues
 [jemalloc-ctl-crate-badge-v]:           https://img.shields.io/crates/v/jemalloc-ctl?label=latest
+[jemalloc-ctl-crate-badge-docs]:        https://docs.rs/jemalloc-ctl/badge.svg
 [jemalloc-ctl-crate-badge-l]:           https://img.shields.io/crates/l/jemalloc-ctl
 [jemalloc-ctl-crate-badge-d]:           https://img.shields.io/crates/d/jemalloc-ctl
 [jemalloc-ctl-crate-badge-stars]:       https://img.shields.io/github/stars/gnzlbg/jemallocator?style=social
