@@ -178,11 +178,15 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 
 ###### Details
 
+上記のsub crate6つ（e.g.  `num_bigint` → `num::bigint`）といくつかのアイテム（e.g.  `num_bigint::BigInt` → `num::BigInt`）をre-exportしている。
+[このクレート上で実装されているものは無い][num-crate-lib-rs]。
+以下sub crateについて説明する。
+
 `num-bigint`は多倍長整数のサポート。[`BigInt`][num-crate-num-bigint-crate-big-int], [`BigUint`][num-crate-num-bigint-crate-big-uint]と、それらの型の乱数を生成するのに利用する[`RandomBits`][num-crate-num-bigint-crate-random-bits]を提供する。
 
 `num-complex`は複素数型のサポート。[`Complex<_>`][num-crate-num-complex-crate-complex], [`ComplexDistribution<_, _>`][num-crate-num-complex-crate-complex-distribution]を提供する。
 
-`num-integer`は整数関連のサポートの強化。整数を拡張するトレイト[`Integer`][num-crate-num-integer-crate-integer], [`Roots`][num-crate-num-integer-crate-roots]の他、これらを使った関数 (`gcd`, `sqrt`, `binomial`等) を提供する。
+`num-integer`は整数関連のサポートの強化。整数を拡張するトレイト[`Integer`][num-crate-num-integer-crate-integer], [`Roots`][num-crate-num-integer-crate-roots]の他、これらを使った関数 (`gcd`, `sqrt`, [`binomial`][num-crate-num-integer-crate-binomial]等) を提供する。
 
 `num-iter`は`Add<Output = Self> + PartialOrd + Clone + ToPrimitive`を実装するようなgenericな整数型やカスタム整数型へのイテレータのサポート。[`Range`][num-crate-num-iter-crate-num-iter-range], [`RangeInclusive`][num-crate-num-iter-crate-num-iter-range-inclusive], [`Step`][num-crate-num-iter-crate-num-iter-step], [`StepInclusive`][num-crate-num-iter-crate-num-iter-step-inclusive]とこれらを使った関数`range`, `range_inclusive`, `step`, `step_inclusive`を提供する。
 [`std::iter::Step`][num-crate-num-iter-crate-std-iter-step]がunstableなので`a: T, b: T where T: PrimInt`のような`a`, `b`に対して`a..b`(`: std::ops::Range<T>`)のように書いても[`Iterator`][num-crate-num-iter-crate-std-iter-iterator]にはならないが、これらの関数なら代用になる。
@@ -191,13 +195,14 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 
 `num-traits`は[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のトレイトを提供する。
 Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g. `{min, max}_value`, `count_{zeros, ones}`, `pow`)があるがそれらは現在のところ、トレイトによる抽象化はされていない。
-また数値型を雑にキャストするのに使う[`as`][num-crate-num-traits-crate-as]もトレイトで定義されていない。
+また数値型を（雑に）キャストするのに使う[`as`][num-crate-num-traits-crate-as]もトレイトで定義されていない。
 `num-traits`はこれらをトレイトで統一して扱えるようにする。
 さらにトレイトを『まとめる』トレイト（e.g. `+-*/%`に対応するトレイトをまとめる[`NumOps`][num-crate-num-traits-crate-num-ops]）を提供する。
 コンテスト中の利用というよりは**AtCoderだけで使う**競プロライブラリを整備する際の利用が想定される。
 当然可搬性は無いのでCodeforces等に参加する人はまず利用しないと考えられる。
 （CodinGameのようにクレートを導入しているところが増えればそうでもなくなるかもしれない。）
-そのため多くの人が利用するかどうかには疑問も残るが、他の`num-*`系クレートを含むこのWiki上のいくつかのクレートの依存にもなっているので、外す意味はあまり無い。
+そのため多くの人が直接利用するかどうかには疑問も残る。
+ただし他の`num-*`系クレートを含むこのWiki上のいくつかのクレートの依存にもなっており、dependency graph上に残るのでこのクレートの名前をわざわざ隠す必要はあまり無いと考えている。
 
 ###### Examples
 
@@ -242,6 +247,7 @@ Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g.
 
 [num-crate-rust-issue]:                              https://github.com/rust-lang/rust/issues/17580
 [num-crate-slack-comment]:                           https://rust-jp.slack.com/archives/CQ7TLGCGN/p1573002139007600
+[num-crate-lib-rs]:                                  https://docs.rs/num/0.2/src/num/lib.rs.html
 [num-crate-num-bigint-crate-big-int]:                https://docs.rs/num-bigint/0.2/num_bigint/struct.BigInt.html
 [num-crate-num-bigint-crate-big-uint]:               https://docs.rs/num-bigint/0.2/num_bigint/struct.BigUint.html
 [num-crate-num-bigint-crate-random-bits]:            https://docs.rs/num-bigint/0.2/num_bigint/struct.RandomBits.html
@@ -249,6 +255,7 @@ Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g.
 [num-crate-num-complex-crate-complex-distribution]:  https://docs.rs/num-complex/0.2/num_complex/struct.ComplexDistribution.html
 [num-crate-num-integer-crate-integer]:               https://docs.rs/num-integer/0.1/num_integer/trait.Integer.html
 [num-crate-num-integer-crate-roots]:                 https://docs.rs/num-integer/0.1/num_integer/trait.Roots.html
+[num-crate-num-integer-crate-binomial]:              https://docs.rs/num-integer/0.1/num_integer/fn.binomial.html
 [num-crate-num-iter-crate-num-iter-range]:           https://docs.rs/num-iter/0.1/num_iter/struct.Range.html
 [num-crate-num-iter-crate-num-iter-range-inclusive]: https://docs.rs/num-iter/0.1/num_iter/struct.RangeInclusive.html
 [num-crate-num-iter-crate-num-iter-step]:            https://docs.rs/num-iter/0.1/num_iter/struct.RangeStep.html
