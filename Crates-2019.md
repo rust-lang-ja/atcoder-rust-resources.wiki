@@ -160,16 +160,16 @@ Rust Playgroundで利用されるクレートは知名度が保証されてい�
 
 ###### Version
 
-v0.2.1
+v0.2.0
 
 ###### Sub-crates
 
-- num-bigint v0.2.5   [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
-- num-complex v0.2.4  [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate-latest]    [![badge][num-crate-num-complex-crate-badge-d]][num-crate-num-complex-crate-latest]
-- num-integer v0.1.42 [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate-latest]    [![badge][num-crate-num-integer-crate-badge-d]][num-crate-num-integer-crate-latest]
-- num-iter v0.1.40    [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate-latest]          [![badge][num-crate-num-iter-crate-badge-d]][num-crate-num-iter-crate-latest]
-- num-rational v0.2.3 [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate-latest]  [![badge][num-crate-num-rational-crate-badge-d]][num-crate-num-rational-crate-latest]
-- num-traits v0.2.11  [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate-latest]      [![badge][num-crate-num-traits-crate-badge-d]][num-crate-num-traits-crate-latest]
+- num-bigint v0.2.4   [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
+- num-complex v0.2.3  [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate-latest]    [![badge][num-crate-num-complex-crate-badge-d]][num-crate-num-complex-crate-latest]
+- num-integer v0.1.41 [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate-latest]    [![badge][num-crate-num-integer-crate-badge-d]][num-crate-num-integer-crate-latest]
+- num-iter v0.1.39    [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate-latest]          [![badge][num-crate-num-iter-crate-badge-d]][num-crate-num-iter-crate-latest]
+- num-rational v0.2.2 [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate-latest]  [![badge][num-crate-num-rational-crate-badge-d]][num-crate-num-rational-crate-latest]
+- num-traits v0.2.10  [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate-latest]      [![badge][num-crate-num-traits-crate-badge-d]][num-crate-num-traits-crate-latest]
 
 ###### How popular
 
@@ -206,8 +206,10 @@ Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g.
 
 ###### Examples
 
-- [`examples/atc002-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc002-b.rs)
-- [`examples/abc142-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc142-d.rs)
+- [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
+- [`examples/abc142-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc142-d.rs)
+- [`examples/abc150-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc150-d.rs)
+- [`examples/atc002-b.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/atc002-b.rs)
 
 [num-crate-latest]:            https://crates.io/crates/num
 [num-crate-docs]:              https://docs.rs/num
@@ -321,6 +323,10 @@ fn main() {
 
 [`num`](#num)には含まれていない。
 
+###### Examples
+
+- [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
+
 [num-derive-crate-latest]:            https://crates.io/crates/num-derive
 [num-derive-crate-docs]:              https://docs.rs/num-derive
 [num-derive-crate-stars]:             https://github.com/rust-num/num-derive/stargazers
@@ -357,6 +363,10 @@ v0.13.0
 ###### Details
 
 Pythonにおける`numpy.ndarray`に相当するもの。通常Rustで二次元以上の配列を扱うときは`Vec<Vec<...>>`の形で扱うが、ただのJAG配列なので各種の不便がある。例えば、全要素に対する変更などを扱いにくい。`ndarray`を利用すれば、多次元配列の形状変更やスライス、多次元配列同士の演算などの様々な機能を持つ`Array`構造体が定義される。
+
+###### Examples
+
+- [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
 
 [ndarray-crate-latest]:            https://crates.io/crates/ndarray
 [ndarray-crate-docs]:              https://docs.rs/ndarray
@@ -440,6 +450,10 @@ v0.2.1
 
 [このコメント][libm-crate-issue-195-508161017]によれば重要な役割を持ち始めたのは最近のよう。
 
+###### Examples
+
+- [`examples/abc144-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc144-d.rs)
+
 [libm-crate-latest]:            https://crates.io/crates/libm
 [libm-crate-docs]:              https://docs.rs/libm
 [libm-crate-stars]:             https://github.com/rust-lang/libm/stargazers
@@ -470,7 +484,7 @@ RNG疑似乱数
 
 ###### Version
 
-v0.7.3
+v0.7.2
 
 ###### Sub-crates
 
@@ -624,8 +638,8 @@ TODO: BoostやNetworkXとの比較
 
 ###### Examples
 
-- [`examples/atc001-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc001-b.rs)
-- [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs)
+- [`examples/atc001-b.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/atc001-b.rs)
+- [`examples/abc054-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc054-c.rs)
 
 [petgraph-crate-latest]:            https://crates.io/crates/petgraph
 [petgraph-crate-docs]:              https://docs.rs/petgraph
@@ -736,8 +750,8 @@ itertools::assert_equal(sieve.primes_from(10).take(3), vec![11, 13, 17]);
 assert_eq!(sieve.factor(991 << 54), Ok(vec![(2, 54), (991, 1)]));
 ```
 
-- [`examples/abc084-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc084-d.rs)
-- [`examples/abc142-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc142-d.rs)
+- [`examples/abc084-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc084-d.rs)
+- [`examples/abc142-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc142-d.rs)
 
 [primal-crate-latest]:            https://crates.io/crates/primal
 [primal-crate-docs]:              https://docs.rs/primal
@@ -859,7 +873,7 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 
 ###### Version
 
-v1.3.3
+v1.3.1
 
 ###### How popular
 
@@ -878,7 +892,7 @@ v1.3.3
 
 ###### Examples
 
-- [`examples/arc065-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/arc065-c.rs)
+- [`examples/arc065-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/arc065-c.rs)
 
 [regex-crate-latest]:            https://crates.io/crates/regex
 [regex-crate-docs]:              https://docs.rs/regex
@@ -934,7 +948,7 @@ v5より前はマクロによるDSLで記述する形だったがv5から関数�
 
 ###### Examples
 
-- [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
+- [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
 
 [nom-crate-latest]:            https://crates.io/crates/nom
 [nom-crate-docs]:              https://docs.rs/nom
@@ -1143,7 +1157,7 @@ values.push(1);
 assert_eq!(&*values, &[1]);
 ```
 
-- [`examples/arc065-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/arc065-c.rs)
+- [`examples/arc065-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/arc065-c.rs)
 
 [lazy-static-crate-docs]:              https://docs.rs/lazy_static
 [lazy-static-crate-latest]:            https://crates.io/crates/lazy_static
@@ -1423,7 +1437,7 @@ let mut values = [1, 2, 3];
 permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 ```
 
-- [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs)
+- [`examples/abc054-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc054-c.rs)
 
 [permutohedron-crate-latest]:            https://crates.io/crates/permutohedron
 [permutohedron-crate-docs]:              https://docs.rs/permutohedron
@@ -1488,6 +1502,10 @@ v1.0.0
 
 ちなみに前身の[`ordslice`][superslice-crate-ordslice-crate]のDL数は[![badge][superslice-crate-ordslice-crate-badge-d]][superslice-crate-ordslice-crate]。
 
+###### Examples
+
+- [`examples/arc084-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/arc084-c.rs)
+
 [superslice-crate-latest]:            https://crates.io/crates/superslice
 [superslice-crate-docs]:              https://docs.rs/superslice
 [superslice-crate-stars]:             https://github.com/alkis/superslice-rs/stargazers
@@ -1546,8 +1564,9 @@ Rustならではの[`coalesce`][itertools-crate-itertools-coalesce], [`set_from`
 
 ###### Examples
 
-- [`examples/apg4b-ex25.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex25.rs)
-- [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
+- [`examples/abc150-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc150-d.rs)
+- [`examples/apg4b-ex25.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex25.rs)
+- [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
 
 [itertools-crate-latest]:            https://crates.io/crates/itertools
 [itertools-crate-docs]:              https://docs.rs/itertools
@@ -1634,7 +1653,7 @@ v0.1.3
  assert_eq!(linspace, &[2.0, 2.25, 2.5, 2.75, 3.0]);
 ```
 
-- [`examples/abc084-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc084-d.rs)
+- [`examples/abc084-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc084-d.rs)
 
 [itertools-num-crate-latest]:            https://crates.io/crates/itertools-num
 [itertools-num-crate-docs]:              https://docs.rs/itertools-num
@@ -1742,6 +1761,12 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
  assert_eq!(st, 1);
 ```
 
+- [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
+- [`examples/abc142-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc142-d.rs)
+- [`examples/abc144-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc144-d.rs)
+- [`examples/atc002-b.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/atc002-b.rs)
+- [`examples/sumitrust2019-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/sumitrust2019-c.rs)
+
 [defmac-crate-latest]:            https://crates.io/crates/defmac
 [defmac-crate-docs]:              https://docs.rs/defmac
 [defmac-crate-stars]:             https://github.com/bluss/defmac/stargazers
@@ -1817,7 +1842,7 @@ let p = matches!(x, $pat);
 +let p = matches::matches!(c, 'a'..='z' | '0'..='9' | '-' | '_');
 ```
 
-- [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
+- [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
 
 [matches-crate-latest]:            https://crates.io/crates/matches
 [matches-crate-docs]:              https://docs.rs/matches
@@ -1968,7 +1993,7 @@ let map = hashmap!(
 
 ###### Examples
 
-- [`examples/apg4b-ex26.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex26.rs)
+- [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
 
 [maplit-crate-latest]:            https://crates.io/crates/maplit
 [maplit-crate-docs]:              https://docs.rs/maplit
@@ -2011,6 +2036,10 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 
 バージョンが0.15から0.99に飛んでいるがこれはAPIにbreaking changeを入れる予定はもう無いがdependencyに0未満のものが含まれているからだと思われる。
 (TODO: この慣習どこ由来?)
+
+###### Examples
+
+- [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
 
 [derive-more-crate-latest]:            https://crates.io/crates/derive_more
 [derive-more-crate-docs]:              https://docs.rs/derive_more
@@ -2207,7 +2236,8 @@ use fixedbitset::FixedBitSet;
 let mut ps = FixedBitSet::with_capacity(10000);
 ```
 
-- [`examples/apg4b-ex25.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex25.rs)
+- [`examples/apg4b-ex25.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex25.rs)
+- [`examples/sumitrust2019-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/sumitrust2019-c.rs)
 
 [fixedbitset-crate-latest]:            https://crates.io/crates/fixedbitset
 [fixedbitset-crate-docs]:              https://docs.rs/fixedbitset
@@ -2289,7 +2319,7 @@ v0.3.2
 
 ###### Examples
 
-- [`examples/abc120-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc120-d.rs)
+- [`examples/abc120-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc120-d.rs)
 
 [union-find-crate-latest]:            https://crates.io/crates/union-find
 [union-find-crate-docs]:              https://docs.rs/union-find
@@ -2488,6 +2518,13 @@ fn main() {
 }
 ```
 
+###### Examples
+
+- [`examples/abc057-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc057-b-proconio.rs)
+- [`examples/abc118-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-proconio.rs)
+- [`examples/abc121-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-proconio.rs)
+- [`examples/abc141-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc141-c.rs)
+
 [proconio-crate-latest]:            https://crates.io/crates/proconio
 [proconio-crate-docs]:              https://docs.rs/proconio
 [proconio-crate-stars]:             https://github.com/statiolake/proconio-rs/stargazers
@@ -2557,6 +2594,12 @@ fn main() {
 }
 ```
 
+###### Examples
+
+- [`examples/abc057-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc057-b-text-io.rs)
+- [`examples/abc118-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-text-io.rs)
+- [`examples/abc121-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-text-io.rs)
+
 [text-io-crate-latest]:            https://crates.io/crates/text_io
 [text-io-crate-docs]:              https://docs.rs/text_io
 [text-io-crate-stars]:             https://github.com/oli-obk/rust-si/stargazers
@@ -2616,6 +2659,12 @@ fn main() {
     solve(n, k, &a);
 }
 ```
+
+###### Examples
+
+- [`examples/abc057-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc057-b-whiteread.rs)
+- [`examples/abc118-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-whiteread.rs)
+- [`examples/abc121-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-whiteread.rs)
 
 [whiteread-crate-latest]:            https://crates.io/crates/whiteread
 [whiteread-crate-docs]:              https://docs.rs/whiteread
