@@ -2813,6 +2813,10 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 
 [`boost::container::static_vector`][smallvec-crate-boost-static-vector]のようなものを提供する[`arrayvec`][smallvec-crate-arrayvec-crate]というクレートがあり、こちらもPlaygroundで使用可能であるが`smallvec`で代用できると判断したため提案からは外してある。
 
+###### Examples
+
+- [`examples/abc151-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc151-d.rs)
+
 [smallvec-crate-latest]:            https://crates.io/crates/smallvec
 [smallvec-crate-docs]:              https://docs.rs/smallvec
 [smallvec-crate-stars]:             https://github.com/servo/rust-smallvec/stargazers
