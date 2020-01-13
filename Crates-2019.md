@@ -2344,87 +2344,35 @@ v0.3.2
 
 #### 標準入力を扱うもの
 
-このカテゴリに該当するクレートは標準入出力を改善するものです。このカテゴリのクレートはいずれか一つが導入されることを希望しますが、上にあるものの方が希望順位が高くなるように並べてあります。
+このカテゴリに該当するクレートは標準入出力を改善するものです。
 
-`std::cin`や`java.util.Scanner`のような、空白文字区切りの文字列として渡される値を先頭から読むためのもの。
-プログラミングコンテストでの必要性は言うに及ばず、それ以外でもこのようなものが必要になることが多々ある。
+proconio, text\_io, whitereadの3つのクレートを提案します。
+これらのうち高々一つが導入されることを想定していますが、whitereadよりtext\_io, text\_ioよりproconioが導入されることを希望しています。
 
-このようなクレートは複数あるがどれも十分な"知名度"があるとは言えない。
-それでもこのようなクレートを提案する理由はRust入門者(競プロ初心者とは限らない)にとって標準入力の読み取りは結構な負担になっているという現状があるからである。
+これらを使った例を載せておきます。
+(`-naive`は比較の為のクレートを使わない例です)
 
-<https://twitter.com/search?q=rust%20標準入力&src=typed_query&f=live>
+- [ABC057: B - Checkpoints](https://atcoder.jp/contests/abc057/tasks/abc057_b)
+    - [`examples/abc057-b-naive.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc057-b-naive.rs)
+    - [`examples/abc057-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc057-b-proconio.rs)
+    - [`examples/abc057-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc057-b-text-io.rs)
+    - [`examples/abc057-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc057-b-whiteread.rs)
+- [ABC118: B - Foods Loved by Everyone](https://atcoder.jp/contests/abc118/tasks/abc118_b)
+    - [`examples/abc118-b-naive.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-naive.rs)
+    - [`examples/abc118-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-proconio.rs)
+    - [`examples/abc118-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-text-io.rs)
+    - [`examples/abc118-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-whiteread.rs)
+- [ABC121: B - Can you solve this?](https://atcoder.jp/contests/abc121/tasks/abc121_b)
+    - [`examples/abc121-b-naive.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-naive.rs)
+    - [`examples/abc121-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-proconio.rs)
+    - [`examples/abc121-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-text-io.rs)
+    - [`examples/abc121-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-whiteread.rs)
 
-"DPまとめコンテスト"の["R - Wark"][crates-that-handle-stdin-dp-r]の入力を読むことを考える。
-『素朴な』やりかただとこのようになる。
+また他の候補としては[scan-rules][crates-that-handle-stdin-scan-rules-crate], [scanlex][crates-that-handle-stdin-scanlex-crate], [scanner-rust][crates-that-handle-stdin-scanner-rust-crate]がありました。
 
-```rust
-use std::io::{self, Read as _};
-
-fn main() {
-    let mut input = "".to_owned();
-    io::stdin().read_to_string(&mut input).unwrap();
-    let mut input = input.split_whitespace();
-
-    let n = input.next().unwrap().parse::<usize>().unwrap();
-    let k = input.next().unwrap().parse::<u64>().unwrap();
-    let a = (0..n)
-        .map(|_| {
-            (0..n)
-                .map(|_| input.next().unwrap().parse().unwrap())
-                .collect()
-        })
-        .collect::<Vec<Vec<u64>>>();
-
-    solve(n, k, &a);
-}
-```
-
-この煩わしさから解放されるには簡潔に入力を読む関数を自分で書かなくてはならない。
-これはちょっとRustに触れてみようと考えた人にとってはつらい。
-もちろん複数人が各々の入力ヘルパーを公開しているが(後で言及するtanakh氏のを含め)
-なまじ冗長でも躓かずに書けてしまうのでこれらを使ってみようと思う人はあまり多くはない。
-しかしAtCoderで**何も用意せずに**使えるならばその限りではないだろう。
-
-このセクションでは`proconio`, `text_io`, `whiteread`の3つのクレートを提案する。
-(空白文字区切りの値を読むにあたっては)`proconio`が最も利便性, ドキュメントの充実度共に優れていると我々は考えているが知名度で言えば`text_io`, `whiteread`の方が上である。
-
-他の候補としては次の3つがあった。
-
-- [`scan-rules`][crates-that-handle-stdin-scan-rules-crate] [![badge][crates-that-handle-stdin-scan-rules-crate-badge-v]][crates-that-handle-stdin-scan-rules-crate]
-- [`scanlex`][crates-that-handle-stdin-scanlex-crate] [![badge][crates-that-handle-stdin-scanlex-crate-badge-v]][crates-that-handle-stdin-scanlex-crate]
-- [`scanner-rust`][crates-that-handle-stdin-scanner-rust-crate] [![badge][crates-that-handle-stdin-scanner-rust-crate-badge-v]][crates-that-handle-stdin-scanner-rust-crate]
-
-[Rustの競プロ向け入力関数やマクロを高速化できるかやってみた][crates-that-handle-stdin-tatsuya6502s-qiita-article]という記事と同様の方法で性能評価するとこのようになった。
-
-| プログラム        | 内容                                                                               | 所要時間(秒) |
-| ----------------- | ---------------------------------------------------------------------------------- | -----------: |
-| main1a            | (記事本編) `read()`関数                                                            |        7.751 |
-| main1b            | (記事本編) 改良版`reads()`, `readl()`メソッド                                      |        2.308 |
-| main1b改          | (記事本編) `main1b`で`str::from_utf8_unchecked()`を使用                            |        1.953 |
-| main2a            | (記事本編) `get!()`マクロ                                                          |        2.550 |
-| main2b            | (記事本編) 改良版`get!()`マクロ                                                    |        2.127 |
-| main3a            | (コメント欄) `InputScanner<R: BufRead>`                                            |        1.895 |
-| main3b            | (コメント欄) `InputScanOnce`                                                       |        1.658 |
-| tanakh-input-once | @tanakh氏のオリジナルの`input!` (EOFまで一度に)                                    |        2.021 |
-| tanakh-input-line | @tanakh氏のオリジナルの`input!` (行ごと)                                           |        5.996 |
-| qryxip-input      | [筆者(@qryxip)の`input!`][crates-that-handle-stdin-qryxips-input] (main3bをベース) |        1.920 |
-| proconio          | `proconio`クレート                                                                 |        2.039 |
-| text-io           | `text_io`クレート                                                                  |       14.544 |
-| whiteread         | `whiteread`クレート                                                                |        2.523 |
-| iostream          | C++ (g++ 9.2.0 with `-std=c++17 -O2`)の`iostream`                                   |        3.791 |
-| cstdio            | C++ (g++ 9.2.0 with `-std=c++17 -O2`)の`cstdio`                                     |        3.223 |
-
-以下["R - Wark"][crates-that-handle-stdin-dp-r]の用サンプルをそれぞれの末尾に載せる。
-
-[crates-that-handle-stdin-dp-r]:                       https://atcoder.jp/contests/dp/tasks/dp_r
 [crates-that-handle-stdin-scan-rules-crate]:           https://crates.io/crates/scan-rules
 [crates-that-handle-stdin-scanlex-crate]:              https://crates.io/crates/scanlex
 [crates-that-handle-stdin-scanner-rust-crate]:         https://crates.io/crates/scanner-rust
-[crates-that-handle-stdin-scan-rules-crate-badge-v]:   https://img.shields.io/crates/v/scan-rules?label=latest
-[crates-that-handle-stdin-scanlex-crate-badge-v]:      https://img.shields.io/crates/v/scanlex?label=latest
-[crates-that-handle-stdin-scanner-rust-crate-badge-v]: https://img.shields.io/crates/v/scanner-rust?label=latest
-[crates-that-handle-stdin-tatsuya6502s-qiita-article]: https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_reference-e19bea9b7408ca0ce322
-[crates-that-handle-stdin-qryxips-input]:              https://gist.github.com/qryxip/fde7c4608a4674580220f16e35a63ba2
 
 ##### proconio
 
@@ -2435,7 +2383,7 @@ fn main() {
 [![badge][proconio-crate-badge-stars]][proconio-crate-stars]
 [![badge][proconio-crate-badge-open-issues]][proconio-crate-open-issues]
 
-[`input!`][proconio-crate-input]マクロを提供。
+`input!`と`println!`の自動バッファリング
 
 ###### Version
 
@@ -2447,9 +2395,11 @@ v0.3.4
 
 ###### Details
 
+[`input!`][proconio-crate-input]と[`fastout!`][proconio-crate-fastout]を提供。
+
 tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-crate-qiita-tanakh-read-macros]を参考に作られている。
 なお氏の`input!`マクロは[現在Mit Licenseで公開されている][proconio-crate-tanakh-competitive-rs]。
-オリジナルの`input!`に加え以下の特長を持つ。
+`proconio::input!`はオリジナルの`input!`に加え以下の特長を持つ。
 
 - 入力を[行ごとに][proconio-crate-line-source]読むのか[EOFまで一度に][proconio-crate-once-source]読むのかを選べる。
 
@@ -2457,8 +2407,7 @@ tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-cr
 
 - 読む入力を`str`や`File`に替えることができる。
 
-    人によっては[`oj`][proconio-crate-oj]のようなツールを使っていてこの機能の出番は無いかもしれない。
-    ただLLDB等のデバッガは使いやすくなる。
+    人によっては[`oj`][proconio-crate-oj]のようなツールを使っていてこの機能の出番は無いかもしれないが、LLDB等のデバッガが使いやすくなる。
 
     ```rust
     use proconio::input;
@@ -2498,25 +2447,13 @@ tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-cr
 
     input! {
         from OnceSource::from("3\n2 1 2"),
-        n: usize,
-        g: [Usize1; n],
+        g: [Usize1],
     }
     assert_eq!(g, &[1, 0, 1]);
     ```
 
-```rust
-use proconio::input;
-
-fn main() {
-    input! {
-        n: usize,
-        k: u64,
-        a: [[u64; n]; n],
-    }
-
-    solve(n, k, &a);
-}
-```
+また`fastout!`は[Rustで高速な標準出力 - κeenのHappy Hacκing Blog][proconio-crate-rustdekousokunahyoujunshutsuryoku]で紹介されているような`BufWriter`を使う方法を自動でやるようにできるマクロ。
+関数内の`print!`と`println!`を置き換える。
 
 ###### Examples
 
@@ -2536,15 +2473,17 @@ fn main() {
 [proconio-crate-badge-stars]:       https://img.shields.io/github/stars/statiolake/proconio-rs?style=social
 [proconio-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/statiolake/proconio-rs?style=social
 
-[proconio-crate-input]:                    https://docs.rs/proconio/0.3/proconio/macro.input.html
-[proconio-crate-qiita-tanakh-read-macros]: https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
-[proconio-crate-tanakh-competitive-rs]:    https://github.com/tanakh/competitive-rs
-[proconio-crate-line-source]:              https://docs.rs/proconio/0.3/proconio/source/line/struct.LineSource.html
-[proconio-crate-once-source]:              https://docs.rs/proconio/0.3/proconio/source/once/struct.OnceSource.html
-[proconio-crate-auto]:                     https://docs.rs/proconio/0.3/proconio/source/auto/index.html
-[proconio-crate-oj]:                       https://pypi.org/project/online-judge-tools
-[proconio-crate-readable]:                 https://docs.rs/proconio/0.3/proconio/source/trait.Readable.html
-[proconio-crate-from-str]:                 https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
+[proconio-crate-input]:                             https://docs.rs/proconio/0.3/proconio/macro.input.html
+[proconio-crate-fastout]:                           https://docs.rs/proconio-derive/0.1/proconio_derive/attr.fastout.html
+[proconio-crate-qiita-tanakh-read-macros]:          https://qiita.com/tanakh/items/0ba42c7ca36cd29d0ac8
+[proconio-crate-tanakh-competitive-rs]:             https://github.com/tanakh/competitive-rs
+[proconio-crate-line-source]:                       https://docs.rs/proconio/0.3/proconio/source/line/struct.LineSource.html
+[proconio-crate-once-source]:                       https://docs.rs/proconio/0.3/proconio/source/once/struct.OnceSource.html
+[proconio-crate-auto]:                              https://docs.rs/proconio/0.3/proconio/source/auto/index.html
+[proconio-crate-oj]:                                https://pypi.org/project/online-judge-tools
+[proconio-crate-readable]:                          https://docs.rs/proconio/0.3/proconio/source/trait.Readable.html
+[proconio-crate-from-str]:                          https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
+[proconio-crate-rustdekousokunahyoujunshutsuryoku]: https://keens.github.io/blog/2017/10/05/rustdekousokunahyoujunshutsuryoku
 
 ##### text\_io
 
@@ -2572,27 +2511,35 @@ v0.1.7
 `read!()` (引数無し)で[`FromStr`][text-io-crate-from-str]な値を1つずつ読める。
 `scanf`っぽいことができるが空白文字区切りなら`read!()`しか使わないだろう。
 
-Rust 1.38 (2018 edition)で使って即座にわかる問題点として
+問題点としては
 
-- `#[macro_use] extern crate text_io;`とするかglob importするか下のように`try_read, try_scan`ごと`use`する必要がある
+- 仕組み上遅い
+
+    [Rustの競プロ向け入力関数やマクロを高速化できるかやってみた][text-io-crate-tatsuya6502s-qiita-article]という記事と同様の方法で性能評価するとこうなった。
+
+    | プログラム        | 内容                                                     | 所要時間(秒) |
+    | ----------------- | -------------------------------------------------------- | -----------: |
+    | main1a            | (記事本編) `read()`関数                                  |        7.751 |
+    | main1b            | (記事本編) 改良版`reads()`, `readl()`メソッド            |        2.308 |
+    | main1b改          | (記事本編) `main1b`で`str::from_utf8_unchecked()`を使用  |        1.953 |
+    | main2a            | (記事本編) `get!()`マクロ                                |        2.550 |
+    | main2b            | (記事本編) 改良版`get!()`マクロ                          |        2.127 |
+    | main3a            | (コメント欄) `InputScanner<R: BufRead>`                  |        1.895 |
+    | main3b            | (コメント欄) `InputScanOnce`                             |        1.658 |
+    | tanakh-input-once | @tanakh氏のオリジナルの`input!` (EOFまで一度に)          |        2.021 |
+    | tanakh-input-line | @tanakh氏のオリジナルの`input!` (行ごと)                 |        5.996 |
+    | proconio          | `proconio`クレート                                       |        2.039 |
+    | text-io           | `text_io`クレート                                        |       14.544 |
+    | whiteread         | `whiteread`クレート                                      |        2.523 |
+    | iostream          | C++ (g++ 9.2.0 with `-std=c++17 -O2`)の`iostream`        |        3.791 |
+    | cstdio            | C++ (g++ 9.2.0 with `-std=c++17 -O2`)の`cstdio`          |        3.223 |
+
+    また`read!()`は[実装上も単なる`read!("{}")`のエイリアス][text-io-crate-src]であり、パフォーマンスのための特殊化はされていない。
+- 使うには`#[macro_use] extern crate text_io;`とするかglob importするか下のように`try_read, try_scan`ごと`use`する必要がある
 - [Clippy][text-io-crate-clippy]のwarningを踏む。黙らせるには下のように`#allow(clippy::try_err)`とする必要がある
 
-というのがあり、筆者(@qryxip)がこれらを解決するPull Requestを出してマージされたがおそらく[これ][text-io-crate-license-change]に反応があるまでversion bumpは行なわれないだろう。
+というのがあり、下2つは筆者(@qryxip)がこれらを解決するPull Requestを出してマージされたがおそらく[これ][text-io-crate-license-change]に反応があるまでversion bumpは行なわれないと思われる。
 
-```rust
-use text_io::{read, try_read, try_scan};
-
-#[allow(clippy::try_err)]
-fn main() {
-    let n: usize = read!();
-    let k: u64 = read!();
-    let a = (0..n)
-        .map(|_| (0..n).map(|_| read!()).collect())
-        .collect::<Vec<Vec<u64>>>();
-
-    solve(n, k, &a);
-}
-```
 
 ###### Examples
 
@@ -2611,11 +2558,13 @@ fn main() {
 [text-io-crate-badge-stars]:       https://img.shields.io/github/stars/oli-obk/rust-si?style=social
 [text-io-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/oli-obk/rust-si?style=social
 
-[text-io-crate-license-issue]:  https://github.com/oli-obk/rust-si/issues/17
-[text-io-crate-read]:           https://docs.rs/text_io/0.1/text_io/macro.read.html
-[text-io-crate-from-str]:       https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
-[text-io-crate-clippy]:         https://github.com/rust-lang/rust-clippy
-[text-io-crate-license-change]: https://github.com/nakeep/rust-si/pull/1
+[text-io-crate-read]:                       https://docs.rs/text_io/0.1/text_io/macro.read.html
+[text-io-crate-license-issue]:              https://github.com/oli-obk/rust-si/issues/17
+[text-io-crate-from-str]:                   https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
+[text-io-crate-tatsuya6502s-qiita-article]: https://qiita.com/tatsuya6502/items/cd448486f7ef7b5b8c7e#_reference-e19bea9b7408ca0ce322
+[text-io-crate-src]:                        https://docs.rs/text_io/0.1.7/src/text_io/lib.rs.html#149
+[text-io-crate-clippy]:                     https://github.com/rust-lang/rust-clippy
+[text-io-crate-license-change]:             https://github.com/nakeep/rust-si/pull/1
 
 ##### whiteread
 
@@ -2639,26 +2588,8 @@ v0.5.0
 ###### Details
 
 MSRV (Minimal supported Rust version)が~~1.15~~ 1.20 (v0.5.0で)であり、`whiteread`自身を単体のファイルに展開するCLIツール`whiteread-template`が付属している。
-というよりむしろクレートとしての提供がおまけで[docs.rs][whiteread-crate-docs]が目当てだろう。
-競技プログラミングに特化したインターフェイスでありながらbattle-provenな貴重なクレートであるとも言える。
-
-```rust
-use whiteread::Reader;
-
-use std::io;
-
-fn main() {
-    let stdin = io::stdin();
-    let mut rdr = Reader::new(stdin.lock());
-    let n = rdr.p::<usize>();
-    let k = rdr.p::<u64>();
-    let a = (0..n)
-        .map(|_| rdr.line().unwrap())
-        .collect::<Vec<Vec<u64>>>();
-
-    solve(n, k, &a);
-}
-```
+というよりむしろクレートとして提供されているのは[docs.rs][whiteread-crate-docs]に載せるためだけだと思われる。
+競技プログラミングに特化したインターフェイスでありながら『実戦証明』された貴重なクレートであるとも言える。
 
 ###### Examples
 
