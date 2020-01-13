@@ -628,8 +628,6 @@ v0.5.0
 
 [Boostのグラフ関連][petgraph-crate-boost]や今回Pythonへの導入が確定（？）した[NetworkX][petgraph-crate-networkx]のようなもの。
 
-節点と辺がindex(デフォルトは`u32`)[**のnewtype**][petgraph-crate-node-index]で管理されているのは良いのだが、各操作は割と冗長。
-
 [グラフをgraphviz形式で表示する][petgraph-crate-dot]機能もあり、グラフの形がわからなくなったときにさっと図示できる。
 
 なお`UnionFind`は各unionのサイズを覚えていないので必要な場合`sizes: Vec<usize>`のようなものでメモする必要がある。
@@ -659,7 +657,6 @@ TODO: BoostやNetworkXとの比較
 [petgraph-crate-matrix-graph]: https://docs.rs/petgraph/0.5/petgraph/matrix_graph/struct.MatrixGraph.html
 [petgraph-crate-csr]:          https://docs.rs/petgraph/0.5/petgraph/csr/struct.Csr.html
 [petgraph-crate-union-find]:   https://docs.rs/petgraph/0.5/petgraph/unionfind/struct.UnionFind.html
-[petgraph-crate-node-index]:   https://docs.rs/petgraph/0.5/petgraph/graph/struct.NodeIndex.html
 [petgraph-crate-boost]:        https://www.boost.org/doc/libs/1_71_0/libs/graph/doc/graph_concepts.html
 [petgraph-crate-networkx]:     https://networkx.github.io/documentation/stable/
 [petgraph-crate-dot]:          https://docs.rs/petgraph/0.5/petgraph/dot/struct.Dot.html
@@ -1075,7 +1072,7 @@ Rust入門者にとっては`static mut`がそれのように見えるかもし�
 なのでグローバル変数のようなものは他の言語と比べれば見る機会はそう多くはない。
 実際AtCoderのいくつかのコンテストでのRustのコードを[見た][lazy-static-crate-atcoder-submissions]限り`static mut`も`thread_local!`も使っている人は極僅かだった(TODO: Codeforces等はどうなのか)。
 
-とはいえ普段のコンテストのときのような小さいコードを短時間で書くときはグローバル変数が欲しくなるような人はそれなりにいるだろう。
+とはいえ普段のコンテストのときのような小さいコードを短時間で書くときはグローバル変数が欲しくなるような人はそれなりにいると考えられる。
 特にRust入門者にとっては。
 グローバルな状態を持ちたくなったとき`static mut`の他には上での記事の分類のうち2つ、その状態に触れるスレッドが一つなら4つの選択肢がある。
 
@@ -1127,17 +1124,12 @@ Rust入門者にとっては`static mut`がそれのように見えるかもし�
 Before:
 
 ```rust
-use std::cell::RefCell;
+static mut VALUES: Vec<i32> = Vec::new();
 
-thread_local! {
-    static VALUES: RefCell<Vec<i32>> = RefCell::new(vec![1, 2, 3]);
+unsafe {
+    VALUES.extend_from_slice(&[1, 2, 3, 4]);
+    assert_eq!(&*VALUES, &[1, 2, 3, 4]);
 }
-
-VALUES.with(|values| {
-    let mut values = values.borrow_mut();
-    values.push(4);
-    assert_eq!(&*values, &[1, 2, 3, 4]);
-});
 ```
 
 After:
@@ -1146,14 +1138,13 @@ After:
 use lazy_static::lazy_static;
 use std::sync::Mutex;
 
-// thread local storageがmutexになるので当たり前だが少しだけ遅い
 lazy_static! {
     static ref VALUES: Mutex<Vec<i32>> = Mutex::default();
 }
 
 let mut values = VALUES.lock().unwrap();
-values.push(1);
-assert_eq!(&*values, &[1]);
+values.extend_from_slice(&[1, 2, 3, 4]);
+assert_eq!(&*values, &[1, 2, 3, 4]);
 ```
 
 - [`examples/arc065-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/arc065-c.rs)
@@ -1169,20 +1160,20 @@ assert_eq!(&*values, &[1]);
 [lazy-static-crate-badge-stars]:       https://img.shields.io/github/stars/rust-lang-nursery/lazy-static.rs?style=social
 [lazy-static-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang-nursery/lazy-static.rs?style=social
 
-[lazy-static-crate-rust-lang-nursery]:             https://github.com/rust-lang-nursery
-[lazy-static-crate-rust-lang-rust]:                https://github.com/rust-lang/rust
-[lazy-static-crate-rust-lang-cargo]:               https://github.com/rust-lang/cargo
-[lazy-static-crate-hatenablog-static-items]:       https://qnighy.hatenablog.com/entry/2018/06/17/190000
-[lazy-static-crate-lazy-static]:                   https://docs.rs/lazy_static/1/lazy_static/macro.lazy_static.html
-[lazy-static-crate-rust-issue-53639]:              https://github.com/rust-lang/rust/issues/53639
-[lazy-static-crate-atcoder-submissions]:           https://gist.github.com/qryxip/d154944658df7d31e926993d675378a3
-[lazy-static-crate-ref-thread-local-crate]:        https://crates.io/crates/ref_thread_local
+[lazy-static-crate-rust-lang-nursery]:              https://github.com/rust-lang-nursery
+[lazy-static-crate-rust-lang-rust]:                 https://github.com/rust-lang/rust
+[lazy-static-crate-rust-lang-cargo]:                https://github.com/rust-lang/cargo
+[lazy-static-crate-hatenablog-static-items]:        https://qnighy.hatenablog.com/entry/2018/06/17/190000
+[lazy-static-crate-lazy-static]:                    https://docs.rs/lazy_static/1/lazy_static/macro.lazy_static.html
+[lazy-static-crate-rust-issue-53639]:               https://github.com/rust-lang/rust/issues/53639
+[lazy-static-crate-atcoder-submissions]:            https://gist.github.com/qryxip/d154944658df7d31e926993d675378a3
+[lazy-static-crate-ref-thread-local-crate]:         https://crates.io/crates/ref_thread_local
 [lazy-static-crate-ref-thread-local-crate-badge-d]: https://img.shields.io/crates/d/ref_thread_local?label=
-[lazy-static-crate-once-cell-crate]:               https://crates.io/crates/once_cell
-[lazy-static-crate-regex-crate-example]:           https://docs.rs/regex/1.3.1/regex/#example-avoid-compiling-the-same-regex-in-a-loop
-[lazy-static-crate-qiita-happy-static-mut]:        https://qiita.com/Cassin01/items/a2b67e200e87b61f41fa
-[lazy-static-crate-qiita-static-mut-is-dangerous]: https://qiita.com/qnighy/items/46dbf8d2aff7c2531f4e
-[lazy-static-crate-playground]:                    https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=12711de332c244afba865e04b7e8b89e
+[lazy-static-crate-once-cell-crate]:                https://crates.io/crates/once_cell
+[lazy-static-crate-regex-crate-example]:            https://docs.rs/regex/1.3.1/regex/#example-avoid-compiling-the-same-regex-in-a-loop
+[lazy-static-crate-qiita-happy-static-mut]:         https://qiita.com/Cassin01/items/a2b67e200e87b61f41fa
+[lazy-static-crate-qiita-static-mut-is-dangerous]:  https://qiita.com/qnighy/items/46dbf8d2aff7c2531f4e
+[lazy-static-crate-playground]:                     https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=12711de332c244afba865e04b7e8b89e
 
 ##### approx
 
@@ -1373,6 +1364,19 @@ v1.0.0
 前者では`.as_bytes()[i]`とすれば`i`番目の文字を読むことができるが書き換えるのは面倒。
 後者では楽にランダムアクセスできるが[`str`が持つメソッド][ascii-crate-str]が使えない。
 `AsciiStr`, `AsciiString`はこの両方の長所を持つ。
+
+###### Example
+
+```rust
+use ascii::{AsciiChar, AsciiStr};
+
+let mut s = AsciiStr::from_ascii("abcde\n").unwrap().to_owned();
+s[2] = AsciiChar::C;
+assert_eq!(s, "abCde\n");
+assert_eq!(s.trim_end(), "abCde");
+```
+
+TODO: 実際に嬉しい例が見つからない!
 
 [ascii-crate-latest]:            https://crates.io/crates/ascii
 [ascii-crate-docs]:              https://docs.rs/ascii
@@ -1751,12 +1755,13 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
 +
  let mut st = 0;
 -macro_rules! incr {
--    () => {
--        st += 1;
+-    ($n:expr) => {
+-        st += $n;
 -    };
 -}
-+defmac!(incr => st += 1);
- incr!();
++defmac!(incr n => st += n);
+
+ incr!(1);
  assert_eq!(st, 1);
 ```
 
@@ -1887,36 +1892,38 @@ v1.0.0
 100行に満たないシンプルな`macro_rules`だが以外と使いどころが多く、長い間使われ続けている。
 `else`節が必要無くともインデントを2段までに抑える効果がある。
 
-難点としてはRustの構文としては不正なため、現在の[`rustfmt`][if-chain-crate-rustfmt]だとフォーマットの対象にならないことである。
-
 ###### Examples
 
 Before:
 
 ```rust
-// docsの例
-if let Some(y) = x {
-    if let Some(z) = y {
-        do_stuff_with(z)
+let x: Option<i32> = todo!();
+
+if let Some(x) = x {
+    if p(x) {
+        f(x);
     } else {
-        do_something_else()
+        g();
     }
 } else {
-    do_something_else()
+    g();
 }
 ```
 
 After:
 
 ```rust
-// 〃
+use if_chain::if_chain;
+
+let x: Option<i32> = todo!();
+
 if_chain! {
-    if let Some(y) = x;
-    if let Some(z) = y;
+    if let Some(x) = x;
+    if p(x);
     then {
-        do_stuff_with(z)
+        f(x);
     } else {
-        do_something_else()
+        g();
     }
 }
 ```
@@ -1932,8 +1939,7 @@ if_chain! {
 [if-chain-crate-badge-stars]:       https://img.shields.io/github/stars/lambda-fairy/if_chain?style=social
 [if-chain-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/lambda-fairy/if_chain?style=social
 
-[if-chain-crate-if-chain]: https://docs.rs/if_chain/1.0.0/if_chain/macro.if_chain.html
-[if-chain-crate-rustfmt]:  https://github.com/rust-lang/rustfmt
+[if-chain-crate-if-chain]: https://docs.rs/if_chain/1/if_chain/macro.if_chain.html
 
 ##### maplit
 
@@ -1959,35 +1965,27 @@ v1.0.2
 `Vec<_>`には`vec![a, b, c]`のように構成できるが`std`は現在上記の4つに対してそのようなコンストラクタを提供していない。
 このクレートは`vec!`に似た`btreemap!`, `btreeset!`, `hashmap!`, `hashset!`を提供する。
 
+また各key, valueを指定の関数に通す[`convert_args!`][maplit-crate-convert-args]も提供する。
+
 かなりポピュラーなクレートであり、コレクションっぽいデータ構造を提供するクレートは大抵これに似た形式のmacroを用意している。
 また[RFCsにこんな提案がある][maplit-crate-rfcs]。
 pre 1.0時代からあって現在もcloseされていない。もしかしたら標準ライブラリに似たようなのが入るかもしれない。
 
-各key, valueを指定の関数に通す[`convert_args!`][maplit-crate-convert-args]も地味に便利。
-
 ###### Examples
 
-Before:
+```diff
+-use std::collections::HashMap;
++use maplit::hashmap;
 
-```rust
-use std::collections::HashMap;
-
-let mut map = HashMap::new();
-map.insert("foo", 10);
-map.insert("bar", 20);
-map.insert("baz", 30);
-```
-
-After:
-
-```rust
-use maplit::hashmap;
-
-let map = hashmap!(
-    "foo" => 10,
-    "bar" => 20,
-    "baz" => 30,
-);
+-let mut map = HashMap::new();
+-map.insert("foo", 10);
+-map.insert("bar", 20);
+-map.insert("baz", 30);
++let map = hashmap!(
++    "foo" => 10,
++    "bar" => 20,
++    "baz" => 30,
++);
 ```
 
 ###### Examples
@@ -2006,8 +2004,8 @@ let map = hashmap!(
 [maplit-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/maplit?style=social
 
 [maplit-crate-bluss]:        https://github.com/bluss
-[maplit-crate-rfcs]:         https://github.com/rust-lang/rfcs/issues/542
 [maplit-crate-convert-args]: https://docs.rs/maplit/1/maplit/macro.convert_args.html
+[maplit-crate-rfcs]:         https://github.com/rust-lang/rfcs/issues/542
 
 ##### derive\_more
 
@@ -2037,6 +2035,21 @@ structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderive
 (TODO: この慣習どこ由来?)
 
 ###### Examples
+
+```diff
+-use std::fmt;
++use derive_more::Display;
+
++#[derive(Display)]
++#[display(fmt = "({}, {})", _0, _1)]
+ struct Point2(f64, f64);
+-
+-impl fmt::Display for Point2 {
+-    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+-        write!(fmt, "({}, {})", self.0, self.1)
+-    }
+-}
+```
 
 - [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
 
@@ -2073,6 +2086,25 @@ v0.5.8
 ###### Details
 
 `#[derive(derive_new::new)]`でメソッド`new`が生える。`#[derive(Default)]`とは違いカスタマイズできる。
+
+###### Examples
+
+```diff
+-use derive_new::new;
+
++#[derive(new)]
+ struct Item {
+     param: u64,
+ }
+
+-impl Item {
+-    fn new(param: u64) -> Self {
+-        Self { param }
+-    }
+-}
+-
+ let item = Item::new(42);
+```
 
 [derive-new-crate-latest]:            https://crates.io/crates/derive-new
 [derive-new-crate-docs]:              https://docs.rs/derive-new
@@ -2111,6 +2143,16 @@ v1.5.3
 というより[`itertools`](#itertools)がre-exportしているのでこのクレートの名前を隠す必要が無い。
 
 ちなみに[即席直和型を専用構文付きで入れようという議論がpre 1.0時代からある][either-crate-rfc]。
+
+###### Examples
+
+```diff
+-enum Either<L, R> {
+-    Left(L),
+-    Right(L),
+-}
++use either::Either;
+```
 
 [either-crate-latest]:            https://crates.io/crates/either
 [either-crate-docs]:              https://docs.rs/either
@@ -2153,6 +2195,15 @@ v14.1.0
 これは`im-rc`のデータ型は[`Sync`][im-rc-crate-std-marker-sync]でも[`Send`][im-rc-crate-std-marker-send]でもなく複数のスレッドから参照するのはもちろん、他スレッドにmoveすることもできないことを意味している。
 AtCoderにおいてはこれは問題にならないと考えられるため、`im`の方は提案から外してある。
 `Rc`にすることで得られる恩恵は"20-25% increase in general performance"だそう。
+
+###### Examples
+
+```diff
+-let mut map = maplit::hashmap!();
+-map.insert("foo", 42);
++let map = im::hashmap!();
++let map = map.update("foo", 42);
+```
 
 [im-rc-crate-latest]:            https://crates.io/crates/im-rc
 [im-rc-crate-docs]:              https://docs.rs/im-rc
@@ -2744,6 +2795,17 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 [`boost::container::static_vector`][smallvec-crate-boost-static-vector]のようなものを提供する[`arrayvec`][smallvec-crate-arrayvec-crate]というクレートがあり、こちらもPlaygroundで使用可能であるが`smallvec`で代用できると判断したため提案からは外してある。
 
 ###### Examples
+
+```diff
++use smallvec::SmallVec;
++
+ use std::iter;
+
+ let probably_single_values = (0..100)
+     .map(|i| generate_values(i).collect())
+-    .collect::<Vec<Vec<_>>>();
++    .collect::<Vec<SmallVec<[_; 1]>>>();
+```
 
 - [`examples/abc151-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc151-d.rs)
 
