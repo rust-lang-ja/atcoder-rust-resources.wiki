@@ -733,9 +733,6 @@ v0.2.3
 
 `primal-sieve`は[`Primes`][primal-crate-primal-sieve-crate-primes], [`Sieve`][primal-crate-primal-sieve-crate-sieve],  [`StreamingSieve`][primal-crate-primal-sieve-crate-streaming-sieve]を提供する。
 
-一応参考としてJuliaには[`Primes`][primal-crate-primes-jl]の[導入が確定][primal-crate-spreadsheet]している。
-またBoostには[Miller-Rabin testの機能がある][primal-crate-boost-primality-testing]し[10000番目までの素数が格納されて][primal-crate-boost-prime-numbers]いる。
-
 ###### Examples
 
 ```rust
@@ -792,11 +789,6 @@ assert_eq!(sieve.factor(991 << 54), Ok(vec![(2, 54), (991, 1)]));
 [primal-crate-primal-sieve-crate-sieve]:            https://docs.rs/primal-sieve/0.2/primal_sieve/struct.Sieve.html
 [primal-crate-primal-sieve-crate-streaming-sieve]:  https://docs.rs/primal-sieve/0.2/primal_sieve/struct.StreamingSieve.html
 
-[primal-crate-primes-jl]:               http://juliamath.github.io/Primes.jl/stable/api.html
-[primal-crate-spreadsheet]:             https://docs.google.com/spreadsheets/d/1PmsqufkF3wjKN6g1L0STS80yP4a6u-VdGiEv5uOHe0M/edit#gid=299133921
-[primal-crate-boost-primality-testing]: https://www.boost.org/doc/libs/1_72_0/libs/multiprecision/doc/html/boost_multiprecision/tut/primetest.html
-[primal-crate-boost-prime-numbers]:     https://www.boost.org/doc/libs/1_72_0/libs/math/doc/html/math_toolkit/number_series/primes.html
-
 ##### indexmap
 
 [![badge][indexmap-crate-badge-v]][indexmap-crate-latest]
@@ -832,7 +824,7 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 - [`MutableKeys`][indexmap-crate-mutable-keys]というtraitでkeyとvalueの`&mut`が取れる。ただしkeyの`hash`や`equivalent`の結果を変えるような変更をした場合動作は保証されない
   (unsoundではないが)
 
-前は[`ordermap`][indexmap-crate-ordermap-crate]という名前のクレートだった。~~こちらも2019-12-15+09:00現在、Playgroundで利用可能である。~~
+前は[ordermap][indexmap-crate-ordermap-crate]という名前のクレートだった。~~こちらも2019-12-15+09:00現在、Playgroundで利用可能である。~~
 
 [indexmap-crate-latest]:            https://crates.io/crates/indexmap
 [indexmap-crate-docs]:              https://docs.rs/indexmap
@@ -935,8 +927,8 @@ v5.0.1
 
 v5より前はマクロによるDSLで記述する形だったがv5から関数で構成する形になった。
 
-対抗馬として[`combine`][nom-crate-combine-crate]というクレートがある。
-`nom v5`はこのクレートに比べて
+対抗馬として[combine][nom-crate-combine-crate]というクレートがある。
+nom v5はこのクレートに比べて
 
 - 4倍以上の総DL数
 - 型が簡略化されている。`combine`はメソッドチェーン1つごとに型がラップされていくので型合わせが失敗するとエラーメッセージがわからなくなる
@@ -1379,7 +1371,7 @@ assert_eq!(s, "abCde\n");
 assert_eq!(s.trim_end(), "abCde");
 ```
 
-TODO: 実際に嬉しい例が見つからない!
+TODO: 実際に嬉しい例があるはずだが見つからない!
 
 [ascii-crate-latest]:            https://crates.io/crates/ascii
 [ascii-crate-docs]:              https://docs.rs/ascii
@@ -2889,6 +2881,7 @@ C++の[`boost::container::small_vector`][smallvec-crate-boost-small-vector]の�
 可変長が必要だが大半は要素数1か2、という場合に便利。
 
 [`boost::container::static_vector`][smallvec-crate-boost-static-vector]のようなものを提供する[`arrayvec`][smallvec-crate-arrayvec-crate]というクレートがあり、こちらもPlaygroundで使用可能であるが`smallvec`で代用できると判断したため提案からは外してある。
+こちらの用途としては要素数が高々定数個だがそれ未満の場合が普通にあるという場合に使える。
 
 ###### Examples
 
