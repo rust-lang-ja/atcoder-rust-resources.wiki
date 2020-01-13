@@ -2473,7 +2473,7 @@ proconio, text\_io, whitereadの3つのクレートを提案します。
 [![badge][proconio-crate-badge-stars]][proconio-crate-stars]
 [![badge][proconio-crate-badge-open-issues]][proconio-crate-open-issues]
 
-`input!`と`println!`の自動バッファリング
+改良`input!`と`println!`を自動バッファリングにするattribute macro
 
 ###### Version
 
@@ -2485,11 +2485,11 @@ v0.3.4
 
 ###### Details
 
-[`input!`][proconio-crate-input]と[`fastout!`][proconio-crate-fastout]を提供。
+[`input!`][proconio-crate-input]と[`#[fastout]`][proconio-crate-fastout]を提供。
 
 tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-crate-qiita-tanakh-read-macros]を参考に作られている。
 なお氏の`input!`マクロは[現在Mit Licenseで公開されている][proconio-crate-tanakh-competitive-rs]。
-`proconio::input!`はオリジナルの`input!`に加え以下の特長を持つ。
+`proconio::input!`はオリジナルの`input!`に以下の機能を追加したもの。
 
 - 入力を[行ごとに][proconio-crate-line-source]読むのか[EOFまで一度に][proconio-crate-once-source]読むのかを選べる。
 
@@ -2497,7 +2497,7 @@ tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-cr
 
 - 読む入力を`str`や`File`に替えることができる。
 
-    人によっては[`oj`][proconio-crate-oj]のようなツールを使っていてこの機能の出番は無いかもしれないが、LLDB等のデバッガが使いやすくなる。
+    LLDB等のデバッガが使いやすくなるが、人によっては[`oj`][proconio-crate-oj]のようなツールのみを使っていてこの機能の出番は無いかもしれない。
 
     ```rust
     use proconio::input;
@@ -2542,8 +2542,62 @@ tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-cr
     assert_eq!(g, &[1, 0, 1]);
     ```
 
-また`fastout!`は[Rustで高速な標準出力 - κeenのHappy Hacκing Blog][proconio-crate-rustdekousokunahyoujunshutsuryoku]で紹介されているような`BufWriter`を使う方法を自動でやるようにできるマクロ。
+また`#[fastout]`は[Rustで高速な標準出力 - κeenのHappy Hacκing Blog][proconio-crate-rustdekousokunahyoujunshutsuryoku]で紹介されているような`BufWriter`を使う方法を自動でやるようにできるマクロ。
 関数内の`print!`と`println!`を置き換える。
+
+`println!`は遅いので10^5個程の要素を出力しようとすると150msくらい持っていかれる。
+致命的ではないものの精神的に良くないので大抵は`BufWriter`を使う。
+ただこれはほんの少しだけ面倒。
+
+```rust
+fn main() {
+    let ans: Vec<i64> = todo!();
+
+    let stdout = io::stdout();
+    let mut stdout = BufWriter::new(stdout.lock());
+
+    for ans in ans {
+        // 間違えて`println!`を使わないように注意
+        writeln!(stdout, "{}", ans).unwrap();
+    }
+    stdout.flush().unwrap();
+}
+```
+
+```rust
+// あるいは
+fn main() {
+    let ans: Vec<i64> = todo!();
+
+    let stdout = io::stdout();
+    let mut stdout = BufWriter::new(stdout.lock());
+    // `std::println!`を置き換える
+    // `main`の外には置けない
+    macro_rules! println {
+        ($($tt:tt)*) => {
+            writeln!(stdout, $($tt)*).unwrap()
+        };
+    }
+
+    for ans in ans {
+        println!("{}", ans);
+    }
+    stdout.flush().unwrap();
+}
+```
+
+proconioなら`main()`に`#[proconio::fastout]`を付けるだけでいい。
+
+```rust
+#[proconio::fastout]
+fn main() {
+    let ans: Vec<i64> = todo!();
+
+    for ans in ans {
+        println!("{}", ans);
+    }
+}
+```
 
 ###### Examples
 
@@ -2625,7 +2679,9 @@ v0.1.7
     | cstdio            | C++ (g++ 9.2.0 with `-std=c++17 -O2`)の`cstdio`          |        3.223 |
 
     また`read!()`は[実装上も単なる`read!("{}")`のエイリアス][text-io-crate-src]であり、パフォーマンスのための特殊化はされていない。
+
 - 使うには`#[macro_use] extern crate text_io;`とするかglob importするか下のように`try_read, try_scan`ごと`use`する必要がある
+
 - [Clippy][text-io-crate-clippy]のwarningを踏む。黙らせるには下のように`#allow(clippy::try_err)`とする必要がある
 
 というのがあり、下2つは筆者(@qryxip)がこれらを解決するPull Requestを出してマージされたがおそらく[これ][text-io-crate-license-change]に反応があるまでversion bumpは行なわれないと思われる。
