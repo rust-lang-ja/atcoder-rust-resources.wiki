@@ -887,8 +887,7 @@ v1.3.3
 
 `str`用の[`regex::Regex`][regex-crate-regex-regex]と`[u8]`用の[`regex::bytes::Regex`][regex-crate-regex-regex-bytes-regex]を提供する。
 
-通常のコーディングでは下記の`lazy_static`(あるいは[`once_cell`][regex-crate-once-cell-crate])を用いるのが一般的。
-別にそのままコンストラクトしてもClippyに怒られたりはしないが。
+通常のコーディングでは[lazy\_static](#lazy_static)(あるいは[once\_cell][regex-crate-once-cell-crate])を用いるのが一般的。
 
 ###### Examples
 
