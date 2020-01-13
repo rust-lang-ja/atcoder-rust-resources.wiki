@@ -199,7 +199,7 @@ Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g.
 num-traitsはこれらをトレイトで統一して扱えるようにする。
 さらにトレイトを『まとめる』トレイト（e.g. `+-*/%`に対応するトレイトをまとめる[`NumOps`][num-crate-num-traits-crate-num-ops]）を提供する。
 
-このうちnum-traitsとnum-iterコンテスト中の利用というよりは**AtCoderだけで使う**競プロライブラリを整備する際の利用が想定される。
+このうちnum-traitsとnum-iterはコンテスト中の利用というよりは**AtCoderだけで使う**競プロライブラリを整備する際の利用が想定される。
 当然可搬性は無いのでCodeforces等に参加する人はまず利用しないと考えられる。
 （CodinGameのようにクレートを導入しているところが増えればそうでもなくなるかもしれない。）
 そのため多くの人が直接利用するかどうかには疑問も残る。
@@ -397,7 +397,7 @@ v0.19.0
 
 ###### Sub-crates
 
-- [`alga v0.9.2`][nalgebra-crate-alga-crate-current] [![badge][nalgebra-crate-alga-crate-badge-v]][nalgebra-crate-alga-crate-latest] [![badge][nalgebra-crate-alga-crate-badge-d]][nalgebra-crate-alga-crate-latest]
+- alga v0.9.2 [![badge][nalgebra-crate-alga-crate-badge-v]][nalgebra-crate-alga-crate-latest] [![badge][nalgebra-crate-alga-crate-badge-d]][nalgebra-crate-alga-crate-latest]
 
 ###### How popular
 
@@ -405,7 +405,7 @@ v0.19.0
 
 ###### Details
 
-(競プロにおいては)`ndarray`ほどの手軽さは無いが`ndarray`が提供していないような関数が多数ある。
+(競プロにおいては)[ndarray](#ndarray)ほどの手軽さは無いがNumPyが提供しているものでndarrayには無いような関数がいくつかある。
 
 [nalgebra-crate-latest]:            https://crates.io/crates/nalgebra
 [nalgebra-crate-docs]:              https://docs.rs/nalgebra
@@ -418,7 +418,6 @@ v0.19.0
 [nalgebra-crate-badge-stars]:       https://img.shields.io/github/stars/rustsim/nalgebra?style=social
 [nalgebra-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rustsim/nalgebra?style=social
 
-[nalgebra-crate-alga-crate-current]: https://crates.io/crates/alga/0.9.2
 [nalgebra-crate-alga-crate-latest]:  https://crates.io/crates/alga
 [nalgebra-crate-alga-crate-badge-v]: https://img.shields.io/crates/v/alga?label=latest
 [nalgebra-crate-alga-crate-badge-d]: https://img.shields.io/crates/d/alga
