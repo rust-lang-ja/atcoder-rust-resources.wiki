@@ -914,17 +914,14 @@ v5.0.1
 
 ###### Details
 
+Rustにはパーサーコンビネータのライブラリがいくつかあるがその中でのデファクトスタンダード。
+
 v5より前はマクロによるDSLで記述する形だったがv5から関数で構成する形になった。
+ググるときは注意。
 
-対抗馬として[combine][nom-crate-combine-crate]というクレートがある。
-nom v5はこのクレートに比べて
+[AtCoder上の構文解析問題リスト - Qiita](https://qiita.com/phocom/items/d7fdf6b885ac9cb7734a)
 
-- 4倍以上の総DL数
-- 型が簡略化されている。`combine`はメソッドチェーン1つごとに型がラップされていくので型合わせが失敗するとエラーメッセージがわからなくなる
-- ↑によりコンパイルの負担が小さい
-- 無理にパーサーをコンビネートしなくても途中から手続き型のように書ける
-
-という利点がある。
+[Rustのパーサコンビネータライブラリnom 5.0を使ってみた - Qiita](https://qiita.com/dalance/items/7e6a5ea3befb8e0cec5e)
 
 ###### Examples
 
@@ -940,8 +937,6 @@ nom v5はこのクレートに比べて
 [nom-crate-badge-d]:           https://img.shields.io/crates/d/nom
 [nom-crate-badge-stars]:       https://img.shields.io/github/stars/Geal/nom?style=social
 [nom-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/Geal/nom?style=social
-
-[nom-crate-combine-crate]: https://crates.io/crates/combine
 
 ##### aho-corasick
 
