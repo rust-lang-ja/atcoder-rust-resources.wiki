@@ -182,23 +182,24 @@ v0.2.1
 [このクレート上で実装されているものは無い][num-crate-lib-rs]。
 以下sub crateについて説明する。
 
-`num-bigint`は多倍長整数のサポート。[`BigInt`][num-crate-num-bigint-crate-big-int], [`BigUint`][num-crate-num-bigint-crate-big-uint]と、それらの型の乱数を生成するのに利用する[`RandomBits`][num-crate-num-bigint-crate-random-bits]を提供する。
+num-bigintは多倍長整数のサポート。[`BigInt`][num-crate-num-bigint-crate-big-int], [`BigUint`][num-crate-num-bigint-crate-big-uint]と、それらの型の乱数を生成するのに利用する[`RandomBits`][num-crate-num-bigint-crate-random-bits]を提供する。
 
-`num-complex`は複素数型のサポート。[`Complex<_>`][num-crate-num-complex-crate-complex], [`ComplexDistribution<_, _>`][num-crate-num-complex-crate-complex-distribution]を提供する。
+num-complexは複素数型のサポート。[`Complex<_>`][num-crate-num-complex-crate-complex], [`ComplexDistribution<_, _>`][num-crate-num-complex-crate-complex-distribution]を提供する。
 
-`num-integer`は整数関連のサポートの強化。整数を拡張するトレイト[`Integer`][num-crate-num-integer-crate-integer], [`Roots`][num-crate-num-integer-crate-roots]の他、これらを使った関数 (`gcd`, `sqrt`, [`binomial`][num-crate-num-integer-crate-binomial]等) を提供する。
+num-integerは整数関連のサポートの強化。整数を拡張するトレイト[`Integer`][num-crate-num-integer-crate-integer], [`Roots`][num-crate-num-integer-crate-roots]の他、これらを使った関数 (`gcd`, `sqrt`, [`binomial`][num-crate-num-integer-crate-binomial]等) を提供する。
 
-`num-iter`は`Add<Output = Self> + PartialOrd + Clone + ToPrimitive`を実装するようなgenericな整数型やカスタム整数型へのイテレータのサポート。[`Range`][num-crate-num-iter-crate-num-iter-range], [`RangeInclusive`][num-crate-num-iter-crate-num-iter-range-inclusive], [`Step`][num-crate-num-iter-crate-num-iter-step], [`StepInclusive`][num-crate-num-iter-crate-num-iter-step-inclusive]とこれらを使った関数`range`, `range_inclusive`, `step`, `step_inclusive`を提供する。
+num-iterは`Add<Output = Self> + PartialOrd + Clone + ToPrimitive`を実装するようなgenericな整数型やカスタム整数型へのイテレータのサポート。[`Range`][num-crate-num-iter-crate-num-iter-range], [`RangeInclusive`][num-crate-num-iter-crate-num-iter-range-inclusive], [`Step`][num-crate-num-iter-crate-num-iter-step], [`StepInclusive`][num-crate-num-iter-crate-num-iter-step-inclusive]とこれらを使った関数`range`, `range_inclusive`, `step`, `step_inclusive`を提供する。
 [`std::iter::Step`][num-crate-num-iter-crate-std-iter-step]がunstableなので`a: T, b: T where T: PrimInt`のような`a`, `b`に対して`a..b`(`: std::ops::Range<T>`)のように書いても[`Iterator`][num-crate-num-iter-crate-std-iter-iterator]にはならないが、これらの関数なら代用になる。
 
-`num-rational`は有理数型のサポート。[`Ratio`][num-crate-num-rational-crate-ratio]を提供する。
+num-rationalは有理数型のサポート。[`Ratio`][num-crate-num-rational-crate-ratio]を提供する。
 
-`num-traits`は[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のトレイトを提供する。
+num-traitsは[`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int]をはじめとした多数のトレイトを提供する。
 Rustの整数型, 浮動小数点数型には多くの同名のメソッド(e.g. `{min, max}_value`, `count_{zeros, ones}`, `pow`)があるがそれらは現在のところ、トレイトによる抽象化はされていない。
 また数値型を（雑に）キャストするのに使う[`as`][num-crate-num-traits-crate-as]もトレイトで定義されていない。
-`num-traits`はこれらをトレイトで統一して扱えるようにする。
+num-traitsはこれらをトレイトで統一して扱えるようにする。
 さらにトレイトを『まとめる』トレイト（e.g. `+-*/%`に対応するトレイトをまとめる[`NumOps`][num-crate-num-traits-crate-num-ops]）を提供する。
-コンテスト中の利用というよりは**AtCoderだけで使う**競プロライブラリを整備する際の利用が想定される。
+
+このうちnum-traitsとnum-iterコンテスト中の利用というよりは**AtCoderだけで使う**競プロライブラリを整備する際の利用が想定される。
 当然可搬性は無いのでCodeforces等に参加する人はまず利用しないと考えられる。
 （CodinGameのようにクレートを導入しているところが増えればそうでもなくなるかもしれない。）
 そのため多くの人が直接利用するかどうかには疑問も残る。
