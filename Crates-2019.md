@@ -812,17 +812,9 @@ v1.3.0
 
 ###### Details
 
-[`IndexMap`][indexmap-crate-index-map], [`IndexSet`][indexmap-crate-index-set]とそれらの[`maplit`](#maplit)風のコンストラクタ用マクロ[`indexmap!`][indexmap-crate-indexmap], [`indexset!`][indexmap-crate-indexset]を提供する。
+[`IndexMap`][indexmap-crate-index-map], [`IndexSet`][indexmap-crate-index-set]とそれらの[maplit](#maplit)風のコンストラクタ用マクロ[`indexmap!`][indexmap-crate-indexmap], [`indexset!`][indexmap-crate-indexset]を提供する。
 
 C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-index-containers] (を使ったもの)やJavaの[`java.util.LinkedHashMap`][indexmap-crate-java-linked-hash-map]、C#の[`System.Collections.Specialized.OrderedDictionary`][indexmap-crate-csharp-ordered-dictionary]、Pythonの[`collections.OrderedDict`][indexmap-crate-python-ordered-dict]のようなもの。
-
-特徴は["Feature Highlight"][indexmap-crate-feature-highlights]より
-
-- 挿入順を保持する
-- `.sort()`や`.pop()`ができる
-- [`Equivalent`][indexmap-crate-equivalent]というtraitでgetがやりやすくなる
-- [`MutableKeys`][indexmap-crate-mutable-keys]というtraitでkeyとvalueの`&mut`が取れる。ただしkeyの`hash`や`equivalent`の結果を変えるような変更をした場合動作は保証されない
-  (unsoundではないが)
 
 前は[ordermap][indexmap-crate-ordermap-crate]という名前のクレートだった。~~こちらも2019-12-15+09:00現在、Playgroundで利用可能である。~~
 
@@ -847,9 +839,6 @@ C++の[`boost::multi_index::multi_index_container`][indexmap-crate-boost-multi-i
 [indexmap-crate-java-linked-hash-map]:         https://docs.oracle.com/javase/8/docs/api/java/util/LinkedHashMap.html
 [indexmap-crate-csharp-ordered-dictionary]:    https://docs.microsoft.com/en-us/dotnet/api/system.collections.specialized.ordereddictionary?view=netframework-4.8
 [indexmap-crate-python-ordered-dict]:          https://docs.python.org/3.8/library/collections.html#collections.OrderedDict
-[indexmap-crate-feature-highlights]:           https://docs.rs/indexmap/1.3.0/indexmap/#feature-highlights
-[indexmap-crate-equivalent]:                   https://docs.rs/indexmap/1/indexmap/trait.Equivalent.html
-[indexmap-crate-mutable-keys]:                 https://docs.rs/indexmap/1/indexmap/map/trait.MutableKeys.html
 [indexmap-crate-ordermap-crate]:               https://crates.io/crates/ordermap
 
 ##### regex
