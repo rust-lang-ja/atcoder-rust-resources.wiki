@@ -1121,7 +1121,13 @@ v1.4.0
 [`lazy_static!`][lazy-static-crate-lazy-static]を提供する。
 
 Rustではthread safetyとmutabilityの制限が厳しいので他の言語のような感覚で使えるグローバル変数というのは無い。
-Rust入門者にとっては`static mut`がそれのように見えるかもしれないが[2018 editionで『デフォルトでエラー』を越えて構文ごと削除しようと提案された][lazy-static-crate-rust-issue-53639]程度には危険かつ嬉しくないものと見做されている。
+Rust入門者にとっては`static mut`がそれのように見えるかもしれないが[2018 editionで『デフォルトでエラー』を越えて機能ごと削除しようと提案された][lazy-static-crate-rust-issue-53639]程度には危険かつ嬉しくないものと見做されている。
+
+[競技プログラミングにてミュータブルなグローバル変数を使ってみたら書くスピードが上がりそう - Qiita](https://qiita.com/Cassin01/items/a2b67e200e87b61f41fa)
+
+↓
+
+[static mutの危険性 - Qiita](https://qiita.com/qnighy/items/46dbf8d2aff7c2531f4e) ※ [Rust 1.39で`const_vec_new`は安定化された][lazy-static-crate-playground]
 
 では入門者ではない人はどうなのかというとプログラミングコンテストでもそれ以外でも**基本的には**グローバルな状態を避け、明示的に引数で引き回す傾向にある。
 なのでグローバル変数のようなものは他の言語と比べれば見る機会はそう多くはない。
@@ -1144,35 +1150,26 @@ Rust入門者にとっては`static mut`がそれのように見えるかもし�
 組み込み`static`は`std::sync::atomic::Atomic*`くらいしか使えない。
 
 `thread_local!`は良さそうだが`LocalKey<RefCell<_>>`は中身を1つ呼ぶごとにネストを一段深くする必要がある。
-なぜならthread localなオブジェクトはスレッドの終了時にデストラクトされる**かもしれず**、`&'static _`の形で持ち出せると困るからである。
+なぜならthread localなオブジェクトはスレッドの終了時にデストラクトされる**かもしれず**、`&'static _`の形で持ち出せると危険であるため。
+逆に(`lazy_static!`と比較しての)メリットとしてはパフォーマンスの向上とデッドロック (TLE)がパニック (RE)になることである。
+
 ネストを生じない方法でやる方法はあるにはあり、`RefCell`のようなインターフェイスを提供する[`ref_thread_local`][lazy-static-crate-ref-thread-local-crate]というクレートがあるが以下の理由により提案に入れていない。
 
 - `v0.0.0`である。補足すると`cargo new`で作られるパッケージのデフォルトのバージョンは`0.1.0`でありわざわざ下げている。インパクトが強く使う側の不安を誘いそう
 - デザイン自体は安全そうに見えるが実装が本当に完全にsoundかどうか判断がつかない
 - 総DL数が[![badge][lazy-static-crate-ref-thread-local-crate-badge-d]][lazy-static-crate-ref-thread-local-crate]でreverse dependenciesは2。低くはないものの上2つを考えると微妙
 
-逆に(`lazy_static!`と比較しての)メリットとしてはパフォーマンスの向上とデッドロック (TLE)がパニック (RE)になることである。
+`scoped_thread_local!`は(TODO: 多分不要)
 
-`scoped_thread_local!`.は(TODO: 不要な気はする)
+そして最後に`lazy_static!`だが他の3つのようなデメリットが無く、また(競プロ以外で)Rustを使っている人にとっては馴染み深い。
+lazy\_staticクレートを導入することでユーザに選択肢を与えることができる。
 
-そして最後に`lazy_static!`.だが他の3つのようなデメリットが無く、また(競プロ以外で)Rustを使っている人にとってはより馴染み深い方ではある。
-`lazy_static`クレートを導入することでユーザに選択肢を与えることができる。
-
-ちなみに[`regex`](#regex)では[`lazy_static!`の上で`Regex`のコンパイルを行なうことを推奨][lazy-static-crate-regex-crate-example]している。
+ちなみに[regex](#regex)では[`lazy_static!`の上で`Regex`のコンパイルを行なうことを推奨][lazy-static-crate-regex-crate-example]している。
 人によってはこれをスニペットにしているかもしれない。
-(TODO: rustup component化以前のclippyの`perf`あたりにこれ関連のルールがあったような.. 記憶違い? `regex!`のと混同してる?)
 
-同様な機能を提供するクレートとして[`once_cell`][lazy-static-crate-once-cell-crate]というのもある。
+同様な機能を提供するクレートとして[once\_cell][lazy-static-crate-once-cell-crate]というのもある。
 
 参考:
-
-<https://github.com/rust-lang/rust/issues/53639#issuecomment-543305790>
-
-[競技プログラミングにてミュータブルなグローバル変数を使ってみたら書くスピードが上がりそう][lazy-static-crate-qiita-happy-static-mut]
-
-↓
-
-[static mutの危険性][lazy-static-crate-qiita-static-mut-is-dangerous] ※ [Rust 1.39で`const_vec_new`は安定化された][lazy-static-crate-playground]
 
 ###### Examples
 
@@ -1226,8 +1223,6 @@ assert_eq!(&*values, &[1, 2, 3, 4]);
 [lazy-static-crate-ref-thread-local-crate-badge-d]: https://img.shields.io/crates/d/ref_thread_local?label=
 [lazy-static-crate-once-cell-crate]:                https://crates.io/crates/once_cell
 [lazy-static-crate-regex-crate-example]:            https://docs.rs/regex/1.3.1/regex/#example-avoid-compiling-the-same-regex-in-a-loop
-[lazy-static-crate-qiita-happy-static-mut]:         https://qiita.com/Cassin01/items/a2b67e200e87b61f41fa
-[lazy-static-crate-qiita-static-mut-is-dangerous]:  https://qiita.com/qnighy/items/46dbf8d2aff7c2531f4e
 [lazy-static-crate-playground]:                     https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=12711de332c244afba865e04b7e8b89e
 
 ##### approx
