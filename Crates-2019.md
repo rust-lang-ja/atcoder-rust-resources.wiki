@@ -294,7 +294,9 @@ v0.3.0
 
 ###### Details
 
-基本的なNum系トレイトを自動実装できるようになる。Rustでは実質的に同じ型の値を持つ型であっても型システム上で区別するために新しい構造体を作る、いわゆるNewTypeパターンが広く利用されている (例:グラフ構造の頂点番号と重みに専用の`Index`型や`Weight`型を用意する) 。この型への演算子を中身の整数同士の演算として定義するのはひたすらに面倒な作業だが、これを次のように自動実装させることができる。
+基本的なNum系トレイトを自動実装できるようになる。
+Rustでは実質的に同じ型の値を持つ型であっても型システム上で区別するために新しい構造体を作る、いわゆるNewTypeパターンが広く利用されている (例:グラフ構造の頂点番号と重みに専用の`Index`型や`Weight`型を用意する) 。
+この型への演算子を中身の整数同士の演算として定義するのはひたすらに面倒な作業だが、これを次のように自動実装させることができる。
 
 ```rust
 use num_derive::{FromPrimitive, Num, NumCast, NumOps, One, ToPrimitive, Zero};
@@ -322,6 +324,78 @@ fn main() {
 }
 ```
 
+条件付きのnewtypeにも`Zero`と`One`の実装には使える。
+
+```diff
+ use derive_more::Deref;
+ use ndarray::{array, Array2};
+-use num::{One, Zero};
++use num_derive::{One, Zero};
+
+ use std::ops::{Add, Mul};
+
+-#[derive(Debug, Deref, Clone, Copy, PartialEq)]
++#[derive(Zero, One, Debug, Deref, Clone, Copy, PartialEq)]
+ struct Z(u64);
+
+ impl Z {
+     fn new(val: u64) -> Self {
+         Self(val % 1_000_000_007)
+     }
+ }
+
+-impl Zero for Z {
+-    fn zero() -> Self {
+-        Self(0)
+-    }
+-
+-    fn is_zero(&self) -> bool {
+-        **self == 0
+-    }
+-}
+-
+-impl One for Z {
+-    fn one() -> Self {
+-        Self(1)
+-    }
+-}
+-
+ #[rustfmt::skip] impl Add for Z { type Output = Self; fn add(self, rhs: Self) -> Self { Self(*self + *rhs) } }
+ #[rustfmt::skip] impl Mul for Z { type Output = Self; fn mul(self, rhs: Self) -> Self { Self(*self * *rhs) } }
+
+ assert_eq!(
+     Array2::<Z>::eye(3),
+     array![
+         [Z::new(1), Z::new(0), Z::new(0)],
+         [Z::new(0), Z::new(1), Z::new(0)],
+         [Z::new(0), Z::new(0), Z::new(1)],
+     ],
+ );
+```
+
+またunit variantのみからなる`enum`に対して[`FromPrimitive`][num-derive-crate-from-primitive]と[`ToPrimitive`][num-derive-crate-to-primitive]を実装できる。
+
+```rust
+use num::{FromPrimitive as _, ToPrimitive as _};
+use num_derive::{FromPrimitive, ToPrimitive};
+
+#[derive(Debug, PartialEq, FromPrimitive, ToPrimitive)]
+enum Color {
+    Red,
+    Blue,
+    Green,
+}
+
+assert_eq!(Color::from_u32(0), Some(Color::Red));
+assert_eq!(Color::from_u32(1), Some(Color::Blue));
+assert_eq!(Color::from_u32(2), Some(Color::Green));
+assert_eq!(Color::from_u32(3), None);
+
+assert_eq!(Color::Red.to_u32(), Some(0));
+assert_eq!(Color::Blue.to_u32(), Some(1));
+assert_eq!(Color::Green.to_u32(), Some(2));
+```
+
 [`num`](#num)には含まれていない。
 
 ###### Examples
@@ -339,8 +413,10 @@ fn main() {
 [num-derive-crate-badge-stars]:       https://img.shields.io/github/stars/rust-num/num-derive?style=social
 [num-derive-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-num/num-derive?style=social
 
-[num-derive-crate-issue-34]: https://github.com/rust-num/num-derive/issues/34
-[num-derive-crate-pull-35]:  https://github.com/rust-num/num-derive/pull/35
+[num-derive-crate-issue-34]:       https://github.com/rust-num/num-derive/issues/34
+[num-derive-crate-pull-35]:        https://github.com/rust-num/num-derive/pull/35
+[num-derive-crate-from-primitive]: https://docs.rs/num-traits/0.2/num_traits/cast/trait.FromPrimitive.html
+[num-derive-crate-to-primitive]:   https://docs.rs/num-traits/0.2/num_traits/cast/trait.ToPrimitive.html
 
 ##### ndarray
 
