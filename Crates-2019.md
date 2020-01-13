@@ -2598,8 +2598,10 @@ tanakh氏の[競プロの入力をスッキリ記述するマクロ][proconio-cr
 ただこれはほんの少しだけ面倒。
 
 ```rust
+use std::io::{self, BufWriter, Write as _};
+
 fn main() {
-    let ans: Vec<i64> = todo!();
+    let ans: Vec<i64> = unimplemented!();
 
     let stdout = io::stdout();
     let mut stdout = BufWriter::new(stdout.lock());
@@ -2614,22 +2616,23 @@ fn main() {
 
 ```rust
 // あるいは
-fn main() {
-    let ans: Vec<i64> = todo!();
+use std::io::{self, BufWriter, StdoutLock, Write as _};
 
+fn main() {
+    let ans: Vec<i64> = unimplemented!();
+
+    buf_print(|stdout| {
+        macro_rules! println { ($($tt:tt)*) => { writeln!(stdout, $($tt)*).unwrap() }; }
+        for ans in ans {
+            println!("{}", ans);
+        }
+    });
+}
+
+fn buf_print(f: impl FnOnce(&mut BufWriter<StdoutLock>)) {
     let stdout = io::stdout();
     let mut stdout = BufWriter::new(stdout.lock());
-    // `std::println!`を置き換える
-    // `main`の外には置けない
-    macro_rules! println {
-        ($($tt:tt)*) => {
-            writeln!(stdout, $($tt)*).unwrap()
-        };
-    }
-
-    for ans in ans {
-        println!("{}", ans);
-    }
+    f(&mut stdout);
     stdout.flush().unwrap();
 }
 ```
@@ -2639,7 +2642,7 @@ proconioなら`main()`に`#[proconio::fastout]`を付けるだけでいい。
 ```rust
 #[proconio::fastout]
 fn main() {
-    let ans: Vec<i64> = todo!();
+    let ans: Vec<i64> = unimplemented!();
 
     for ans in ans {
         println!("{}", ans);
