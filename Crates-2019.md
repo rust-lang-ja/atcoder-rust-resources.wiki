@@ -2028,27 +2028,63 @@ v0.99.2
 
 ###### Details
 
-structやenumに`From`, `Into`, `Index`, `Deref`等`std`のトレイトをderiveする数多くのderive macroを提供する。
-`Add-like`等の四則演算を実装するものもある。
+structやenumに`From`, `Index`, `Deref`, `Add`, `IntoIterator`等`std`のトレイトの内derive macroが用意されていないものに対するderive macroを提供する。
 
 バージョンが0.15から0.99に飛んでいるがこれはAPIにbreaking changeを入れる予定はもう無いがdependencyに0未満のものが含まれているからだと思われる。
 (TODO: この慣習どこ由来?)
 
+`Display`以外実装のカスタマイズはできないので条件付きのnewtypeには使えなさそうに見えるが、`Into`や`Deref`, `Index`等カスタマイズの必要性の無いものは普通に使える。
+
 ###### Examples
 
 ```diff
--use std::fmt;
-+use derive_more::Display;
+-use std::fmt::Display;
+-use std::iter::Sum;
+-use std::ops::{Add, AddAssign, Sub, SubAssign};
++use derive_more::{Add, AddAssign, Display, Sub, SubAssign, Sum};
 
-+#[derive(Display)]
-+#[display(fmt = "({}, {})", _0, _1)]
- struct Point2(f64, f64);
++#[derive(Display, Clone, Copy, Add, AddAssign, Sub, SubAssign, Sum)]
++#[display(fmt = "{} {}", _0, _1)]
+ struct Vector2(f64, f64);
 -
--impl fmt::Display for Point2 {
+-// 略
+```
+
+```diff
+-use std::fmt;
+-use std::ops::Deref;
++use derive_more::{Deref, Display};
+
+-#[derive(Clone, Copy)]
++#[derive(Display, Deref, Clone, Copy)]
+ struct Z {
+     repr: u64,
+ }
+
+-impl fmt::Display for Z {
 -    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
--        write!(fmt, "({}, {})", self.0, self.1)
+-        fmt::Display::fmt(&**self, fmt)
 -    }
 -}
+-
+-impl Deref for Z {
+-    type Target = u64;
+-
+-    fn deref(&self) -> &u64 {
+-        &self.repr
+-    }
+-}
+-
+ impl Z {
+     fn new(val: u64) -> Self {
+         let repr = val % 1_000_000_007;
+         Self { repr }
+     }
+ }
+
+ let x = Z::new(1_000_000_008);
+ let _: u64 = *x;
+ println!("{}", x);
 ```
 
 - [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
