@@ -2023,6 +2023,7 @@ structやenumに`From`, `Index`, `Deref`, `Add`, `IntoIterator`等`std`のトレ
 -use std::ops::{Add, AddAssign, Sub, SubAssign};
 +use derive_more::{Add, AddAssign, Display, Sub, SubAssign, Sum};
 
+-#[derive(Clone, Copy)]
 +#[derive(Display, Clone, Copy, Add, AddAssign, Sub, SubAssign, Sum)]
 +#[display(fmt = "{} {}", _0, _1)]
  struct Vector2(f64, f64);
