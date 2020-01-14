@@ -2167,25 +2167,24 @@ v0.5.8
 
 ###### Details
 
-`#[derive(derive_new::new)]`でメソッド`new`が生える。`#[derive(Default)]`とは違いカスタマイズできる。
+`#[derive(derive_new::new)]`でメソッド`new`が生える。`#[derive(Default)]`や`#[derive(derive_more::Constructor)]`とは違いある程度のカスタマイズが可能。
 
 ###### Examples
 
 ```diff
--use derive_new::new;
-
++use derive_new::new;
++
 +#[derive(new)]
  struct Item {
-     param: u64,
+     param1: i32,
+     param2: Vec<i32>,
  }
 
--impl Item {
--    fn new(param: u64) -> Self {
--        Self { param }
--    }
--}
--
- let item = Item::new(42);
+-let item = Item {
+-    param1: 42,
+-    param2: vec![1, 2, 3],
+-};
++let item = Item::new(42, vec![1, 2, 3]);
 ```
 
 [derive-new-crate-latest]:            https://crates.io/crates/derive-new
