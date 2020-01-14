@@ -2089,7 +2089,7 @@ structやenumに`From`, `Index`, `Deref`, `Add`, `IntoIterator`等`std`のトレ
 ###### Examples
 
 ```diff
--use std::fmt::Display;
+-use std::fmt::{self, Display};
 -use std::iter::Sum;
 -use std::ops::{Add, AddAssign, Sub, SubAssign};
 +use derive_more::{Add, AddAssign, Display, Sub, SubAssign, Sum};
@@ -2099,11 +2099,16 @@ structやenumに`From`, `Index`, `Deref`, `Add`, `IntoIterator`等`std`のトレ
 +#[display(fmt = "{} {}", _0, _1)]
  struct Vector2(f64, f64);
 -
--// 略
+-#[rustfmt::skip] impl Display for Vector2 { fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { write!(fmt, "{} {}", self.0, self.1) } }
+-#[rustfmt::skip] impl Add for Vector2 { type Output = Self; fn add(self, rhs: Self) -> Self { Self(self.0 + rhs.0, self.1 + rhs.1) } }
+-#[rustfmt::skip] impl Sub for Vector2 { type Output = Self; fn sub(self, rhs: Self) -> Self { Self(self.0 - rhs.0, self.1 - rhs.1) } }
+-#[rustfmt::skip] impl AddAssign for Vector2 { fn add_assign(&mut self, rhs: Self) { *self = *self + rhs; } }
+-#[rustfmt::skip] impl SubAssign for Vector2 { fn sub_assign(&mut self, rhs: Self) { *self = *self - rhs; } }
+-#[rustfmt::skip] impl Sum for Vector2 { fn sum<I: Iterator<Item = Self>>(iter: I) -> Self { iter.fold(Self(0.0, 0.0), Add::add) } }
 ```
 
 ```diff
--use std::fmt;
+-use std::fmt::{self, Display};
 -use std::ops::Deref;
 +use derive_more::{Deref, Display};
 
@@ -2113,20 +2118,6 @@ structやenumに`From`, `Index`, `Deref`, `Add`, `IntoIterator`等`std`のトレ
      repr: u64,
  }
 
--impl fmt::Display for Z {
--    fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
--        fmt::Display::fmt(&**self, fmt)
--    }
--}
--
--impl Deref for Z {
--    type Target = u64;
--
--    fn deref(&self) -> &u64 {
--        &self.repr
--    }
--}
--
  impl Z {
      fn new(val: u64) -> Self {
          let repr = val % 1_000_000_007;
@@ -2134,6 +2125,9 @@ structやenumに`From`, `Index`, `Deref`, `Add`, `IntoIterator`等`std`のトレ
      }
  }
 
+-#[rustfmt::skip] impl Display for Z { fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result { Display::fmt(&**self, fmt) } }
+-#[rustfmt::skip] impl Deref for Z { type Target = u64; fn deref(&self) -> &u64 { &self.repr } }
+-
  let x = Z::new(1_000_000_008);
  let _: u64 = *x;
  println!("{}", x);
