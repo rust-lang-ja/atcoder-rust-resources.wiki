@@ -1792,11 +1792,11 @@ v0.2.1
 
 マクロを生み出すマクロ[`defmac!`][defmac-crate-defmac]を提供する。
 
-このマクロにより[rustfmt][defmac-crate-rustfmt]下で最低5行を要する`macro_rules`を1行で記述し、視認性を高めることが可能になる。
+このマクロにより[rustfmt][defmac-crate-rustfmt]下で（いくつかの場合を除き）最低5行を要する`macro_rules`を1行で記述し、視認性を高めることが可能になる。
 また[パターン][defmac-crate-rust-book-ch-18]で引数を与えることもできる。
 (`match (..) { (..) => .. }`と展開するマクロになる)
 
-Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャはその対象を専有できる必要があるが`macro_rules`を使った場合はそうではないため、競技プログラミングに限らずともclosureの代用としてよく使われる。
+Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャはその対象を専有する必要があるが、`macro_rules!`の場合名前さえ見えていれば良いので競技プログラミングに限らずともクロージャの代用としてよく使われる。（[例][defmac-crate-termcolor-impl]）
 
 ###### Examples
 
@@ -1818,7 +1818,6 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
 - [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
 - [`examples/abc142-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc142-d.rs)
 - [`examples/abc144-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc144-d.rs)
-- [`examples/abc151-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc151-d.rs)
 - [`examples/atc002-b.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/atc002-b.rs)
 - [`examples/sumitrust2019-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/sumitrust2019-c.rs)
 
@@ -1838,6 +1837,7 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
 [defmac-crate-rustfmt]:         https://github.com/rust-lang/rustfmt
 [defmac-crate-rust-book-ch-18]: https://doc.rust-lang.org/book/ch18-00-patterns.html
 [defmac-crate-rust-book-ch-13]: https://doc.rust-lang.org/book/ch13-01-closures.html#capturing-the-environment-with-closures
+[defmac-crate-termcolor-impl]:  https://docs.rs/termcolor/1.1.0/src/termcolor/lib.rs.html#1340-1448
 
 ##### matches
 
