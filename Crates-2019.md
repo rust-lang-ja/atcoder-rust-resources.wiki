@@ -1490,8 +1490,6 @@ let mut values = [1, 2, 3];
 permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 ```
 
-- [`examples/abc054-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc054-c.rs)
-
 [permutohedron-crate-latest]:            https://crates.io/crates/permutohedron
 [permutohedron-crate-docs]:              https://docs.rs/permutohedron
 [permutohedron-crate-stars]:             https://github.com/bluss/permutohedron/stargazers
@@ -1617,6 +1615,7 @@ Rustならではの[`coalesce`][itertools-crate-itertools-coalesce], [`set_from`
 
 ###### Examples
 
+- [`examples/abc054-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc054-c.rs)
 - [`examples/abc150-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc150-d.rs)
 - [`examples/apg4b-ex25.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex25.rs)
 - [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
@@ -2503,6 +2502,11 @@ proconio, text\_io, whitereadの3つのクレートを提案します。
     - [`examples/abc121-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-proconio.rs)
     - [`examples/abc121-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-text-io.rs)
     - [`examples/abc121-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-whiteread.rs)
+- [practice contest: A - Welcome to AtCoder](https://atcoder.jp/contests/practice/tasks/practice_1)
+    - [`examples/practice-a-naive.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-naive.rs)
+    - [`examples/practice-a-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-proconio.rs)
+    - [`examples/practice-a-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-text-io.rs)
+    - [`examples/practice-a-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-whiteread.rs)
 
 また他の候補としては[scan-rules][crates-that-handle-stdin-scan-rules-crate], [scanlex][crates-that-handle-stdin-scanlex-crate], [scanner-rust][crates-that-handle-stdin-scanner-rust-crate]がありました。
 
@@ -2654,6 +2658,7 @@ fn main() {
 - [`examples/abc118-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-proconio.rs)
 - [`examples/abc121-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-proconio.rs)
 - [`examples/abc141-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc141-c.rs)
+- [`examples/practice-a-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-proconio.rs)
 
 [proconio-crate-latest]:            https://crates.io/crates/proconio
 [proconio-crate-docs]:              https://docs.rs/proconio
@@ -2741,6 +2746,7 @@ v0.1.7
 - [`examples/abc057-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc057-b-text-io.rs)
 - [`examples/abc118-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-text-io.rs)
 - [`examples/abc121-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-text-io.rs)
+- [`examples/practice-a-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-text-io.rs)
 
 [text-io-crate-latest]:            https://crates.io/crates/text_io
 [text-io-crate-docs]:              https://docs.rs/text_io
@@ -2791,6 +2797,7 @@ MSRV (Minimal supported Rust version)が~~1.15~~ 1.20 (v0.5.0で)であり、`wh
 - [`examples/abc057-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc057-b-whiteread.rs)
 - [`examples/abc118-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-whiteread.rs)
 - [`examples/abc121-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-whiteread.rs)
+- [`examples/practice-a-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-whiteread.rs)
 
 [whiteread-crate-latest]:            https://crates.io/crates/whiteread
 [whiteread-crate-docs]:              https://docs.rs/whiteread
