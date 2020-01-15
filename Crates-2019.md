@@ -1792,7 +1792,23 @@ v0.2.1
 
 マクロを生み出すマクロ[`defmac!`][defmac-crate-defmac]を提供する。
 
-このマクロにより[rustfmt][defmac-crate-rustfmt]下で（いくつかの場合を除き）最低5行を要する`macro_rules`を1行で記述し、視認性を高めることが可能になる。
+~~このマクロにより[rustfmt][defmac-crate-rustfmt]下で（いくつかの場合を除き）最低5行を要する`macro_rules`を1行で記述し、視認性を高めることが可能になる。~~
+rustfmtは _MacroTranscriber_ が`{..}`以外の場合`macro_rules`のフォーマットを行なわない。
+
+```console
+$ echo 'macro_rules! hello{() => (println!("Hello!"))}' | rustfmt
+macro_rules! hello {
+    () => {
+        println!("Hello!")
+    };
+}
+$
+$ echo 'macro_rules! hello(() => (println!("Hello!")));' | rustfmt
+macro_rules! hello(() => (println!("Hello!")));
+```
+
+[Macros By Example - The Rust Reference](https://doc.rust-lang.org/stable/reference/macros-by-example.html)
+
 また[パターン][defmac-crate-rust-book-ch-18]で引数を与えることもできる。
 (`match (..) { (..) => .. }`と展開するマクロになる)
 
@@ -1803,23 +1819,12 @@ Rustでは`&mut _`を[巻き込む][defmac-crate-rust-book-ch-13]クロージャ
 ```diff
 +use defmac::defmac;
 +
- let mut st = 0;
--macro_rules! incr {
--    ($n:expr) => {
--        st += $n;
--    };
--}
+-macro_rules! incr(($n:expr) => (st += $n));
 +defmac!(incr n => st += n);
 
  incr!(1);
  assert_eq!(st, 1);
 ```
-
-- [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
-- [`examples/abc142-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc142-d.rs)
-- [`examples/abc144-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc144-d.rs)
-- [`examples/atc002-b.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/atc002-b.rs)
-- [`examples/sumitrust2019-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/sumitrust2019-c.rs)
 
 [defmac-crate-latest]:            https://crates.io/crates/defmac
 [defmac-crate-docs]:              https://docs.rs/defmac
