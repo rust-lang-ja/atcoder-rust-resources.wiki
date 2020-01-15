@@ -715,8 +715,9 @@ TODO: BoostやNetworkXとの比較
 
 ###### Examples
 
-- [`examples/atc001-b.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/atc001-b.rs)
 - [`examples/abc054-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc054-c.rs)
+- [`examples/abc073-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc073-d.rs)
+- [`examples/atc001-b.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/atc001-b.rs)
 
 [petgraph-crate-latest]:            https://crates.io/crates/petgraph
 [petgraph-crate-docs]:              https://docs.rs/petgraph
@@ -1556,6 +1557,7 @@ v1.0.0
 ###### Examples
 
 - [`examples/arc084-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/arc084-c.rs)
+- [`examples/abc142-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc142-c.rs)
 
 [superslice-crate-latest]:            https://crates.io/crates/superslice
 [superslice-crate-docs]:              https://docs.rs/superslice
@@ -1616,6 +1618,8 @@ Rustならではの[`coalesce`][itertools-crate-itertools-coalesce], [`set_from`
 ###### Examples
 
 - [`examples/abc054-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc054-c.rs)
+- [`examples/abc073-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc073-d.rs)
+- [`examples/abc142-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc142-c.rs)
 - [`examples/abc150-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc150-d.rs)
 - [`examples/apg4b-ex25.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex25.rs)
 - [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
