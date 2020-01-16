@@ -446,6 +446,8 @@ Pythonの`numpy.ndarray`のような多次元配列を提供する。
 ndarrayが提供する多次元配列はNumPyのものと同じく形状変更やスライス、多次元配列同士の演算などの様々な機能を持つ。
 もちろん行列の演算にも用いることができる。
 
+See also: [`ndarray::doc::ndarray_for_numpy_users`](https://docs.rs/ndarray/0.13/ndarray/doc/ndarray_for_numpy_users/index.html)
+
 ###### Examples
 
 - [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
@@ -487,7 +489,11 @@ v0.19.0
 
 ###### Details
 
-(競プロにおいては)[ndarray](#ndarray)ほどの手軽さは無いがNumPyが提供しているものでndarrayには無いような関数がいくつかある。
+多次元配列ではなく行列を扱う。ndarrayと使い勝手は異なってくる。例えば`*`と`dot`が行なう演算がndarray（とNumPy）とは逆。
+
+競プロにおいては[ndarray](#ndarray)ほどの手軽さは無いがNumPyが提供しているものでndarrayには無いような関数がいくつかある。
+
+TODO: そういえば`Point2`とか`Vector2`とかあったし使えないか
 
 [nalgebra-crate-latest]:            https://crates.io/crates/nalgebra
 [nalgebra-crate-docs]:              https://docs.rs/nalgebra
@@ -1624,6 +1630,10 @@ Rustならではの[`coalesce`][itertools-crate-itertools-coalesce], [`set_from`
 - [`examples/abc151-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc151-d.rs)
 - [`examples/apg4b-ex25.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex25.rs)
 - [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
+- [`examples/practice-b-naive.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-naive.rs)
+- [`examples/practice-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-proconio.rs)
+- [`examples/practice-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-text-io.rs)
+- [`examples/practice-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-whiteread.rs)
 
 [itertools-crate-latest]:            https://crates.io/crates/itertools
 [itertools-crate-docs]:              https://docs.rs/itertools
@@ -2048,9 +2058,11 @@ pre 1.0時代からあって現在もcloseされていない。もしかした�
 +);
 ```
 
-###### Examples
-
 - [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
+- [`examples/practice-b-naive.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-naive.rs)
+- [`examples/practice-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-proconio.rs)
+- [`examples/practice-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-text-io.rs)
+- [`examples/practice-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-whiteread.rs)
 
 [maplit-crate-latest]:            https://crates.io/crates/maplit
 [maplit-crate-docs]:              https://docs.rs/maplit
@@ -2507,11 +2519,16 @@ proconio, text\_io, whitereadの3つのクレートを提案します。
     - [`examples/abc121-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-proconio.rs)
     - [`examples/abc121-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-text-io.rs)
     - [`examples/abc121-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-whiteread.rs)
-- [practice contest: A - Welcome to AtCoder](https://atcoder.jp/contests/practice/tasks/practice_1)
+- [practice contest: A - Welcome to AtCoder](https://atcoder.jp/contests/practice/tasks/practice_1) （ログインが必要）
     - [`examples/practice-a-naive.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-naive.rs)
     - [`examples/practice-a-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-proconio.rs)
     - [`examples/practice-a-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-text-io.rs)
     - [`examples/practice-a-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-whiteread.rs)
+- [practice contest: B - Interactive Sorting](https://atcoder.jp/contests/practice/tasks/practice_1) （ログインが必要）
+    - [`examples/practice-b-naive.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-naive.rs)
+    - [`examples/practice-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-proconio.rs)
+    - [`examples/practice-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-text-io.rs)
+    - [`examples/practice-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-whiteread.rs)
 
 また他の候補としては[scan-rules][crates-that-handle-stdin-scan-rules-crate], [scanlex][crates-that-handle-stdin-scanlex-crate], [scanner-rust][crates-that-handle-stdin-scanner-rust-crate]がありました。
 
@@ -2664,6 +2681,7 @@ fn main() {
 - [`examples/abc121-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-proconio.rs)
 - [`examples/abc141-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc141-c.rs)
 - [`examples/practice-a-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-proconio.rs)
+- [`examples/practice-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-proconio.rs)
 
 [proconio-crate-latest]:            https://crates.io/crates/proconio
 [proconio-crate-docs]:              https://docs.rs/proconio
@@ -2752,6 +2770,7 @@ v0.1.7
 - [`examples/abc118-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-text-io.rs)
 - [`examples/abc121-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-text-io.rs)
 - [`examples/practice-a-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-text-io.rs)
+- [`examples/practice-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-text-io.rs)
 
 [text-io-crate-latest]:            https://crates.io/crates/text_io
 [text-io-crate-docs]:              https://docs.rs/text_io
@@ -2803,6 +2822,7 @@ MSRV (Minimal supported Rust version)が~~1.15~~ 1.20 (v0.5.0で)であり、`wh
 - [`examples/abc118-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-whiteread.rs)
 - [`examples/abc121-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-whiteread.rs)
 - [`examples/practice-a-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-whiteread.rs)
+- [`examples/practice-b-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-whiteread.rs)
 
 [whiteread-crate-latest]:            https://crates.io/crates/whiteread
 [whiteread-crate-docs]:              https://docs.rs/whiteread
