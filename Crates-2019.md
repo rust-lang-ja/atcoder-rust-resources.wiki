@@ -2524,7 +2524,7 @@ proconio, text\_io, whitereadの3つのクレートを提案します。
     - [`examples/practice-a-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-proconio.rs)
     - [`examples/practice-a-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-text-io.rs)
     - [`examples/practice-a-whiteread.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-whiteread.rs)
-- [practice contest: B - Interactive Sorting](https://atcoder.jp/contests/practice/tasks/practice_1) （ログインが必要）
+- [practice contest: B - Interactive Sorting](https://atcoder.jp/contests/practice/tasks/practice_2) （ログインが必要）
     - [`examples/practice-b-naive.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-naive.rs)
     - [`examples/practice-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-proconio.rs)
     - [`examples/practice-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-text-io.rs)
