@@ -208,7 +208,6 @@ num-traitsはこれらをトレイトで統一して扱えるようにする。
 ###### Examples
 
 - [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
-- [`examples/abc142-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc142-d.rs)
 - [`examples/abc150-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc150-d.rs)
 - [`examples/atc002-b.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/atc002-b.rs)
 
@@ -830,9 +829,6 @@ itertools::assert_equal(sieve.primes_from(10).take(3), vec![11, 13, 17]);
 assert_eq!(sieve.factor(991 << 54), Ok(vec![(2, 54), (991, 1)]));
 ```
 
-- [`examples/abc084-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc084-d.rs)
-- [`examples/abc142-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc142-d.rs)
-
 [primal-crate-latest]:            https://crates.io/crates/primal
 [primal-crate-docs]:              https://docs.rs/primal
 [primal-crate-stars]:             https://github.com/huonw/primal/stargazers
@@ -1007,8 +1003,6 @@ v5より前はマクロによるDSLで記述する形だったがv5から関数�
 [Rustのパーサコンビネータライブラリnom 5.0を使ってみた - Qiita](https://qiita.com/dalance/items/7e6a5ea3befb8e0cec5e)
 
 ###### Examples
-
-- [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
 
 [nom-crate-latest]:            https://crates.io/crates/nom
 [nom-crate-docs]:              https://docs.rs/nom
@@ -1629,7 +1623,6 @@ Rustならではの[`coalesce`][itertools-crate-itertools-coalesce], [`set_from`
 - [`examples/abc150-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc150-d.rs)
 - [`examples/abc151-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc151-d.rs)
 - [`examples/apg4b-ex25.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex25.rs)
-- [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
 - [`examples/practice-b-naive.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-naive.rs)
 - [`examples/practice-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-proconio.rs)
 - [`examples/practice-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-text-io.rs)
@@ -1719,8 +1712,6 @@ v0.1.3
 +let linspace = itertools_num::linspace(START, STOP, NUM).collect::<Vec<_>>();
  assert_eq!(linspace, &[2.0, 2.25, 2.5, 2.75, 3.0]);
 ```
-
-- [`examples/abc084-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc084-d.rs)
 
 [itertools-num-crate-latest]:            https://crates.io/crates/itertools-num
 [itertools-num-crate-docs]:              https://docs.rs/itertools-num
@@ -1916,8 +1907,6 @@ let p = matches!(x, $pat);
 +let p = matches::matches!(c, 'a'..='z' | '0'..='9' | '-' | '_');
 ```
 
-- [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
-
 [matches-crate-latest]:            https://crates.io/crates/matches
 [matches-crate-docs]:              https://docs.rs/matches
 [matches-crate-stars]:             https://github.com/SimonSapin/rust-std-candidates/stargazers
@@ -2058,7 +2047,6 @@ pre 1.0時代からあって現在もcloseされていない。もしかした�
 +);
 ```
 
-- [`examples/apg4b-ex26.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex26.rs)
 - [`examples/practice-b-naive.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-naive.rs)
 - [`examples/practice-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-proconio.rs)
 - [`examples/practice-b-text-io.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-text-io.rs)
@@ -2468,10 +2456,6 @@ v0.3.2
 [union-find][union-find-crate-union-find]として[`QuickFindUf`][union-find-crate-quick-find-uf]と[`QuickUnionUf`][union-find-crate-quick-union-uf]、[各unionの表現][union-find-crate-union]として[`UnionByRank`][union-find-crate-union-by-rank]と[`UnionByRankSize`][union-find-crate-union-by-rank-size], [`UnionBySize`][union-find-crate-union-by-size], [`UnionBySizeRank`][union-find-crate-union-by-size-rank]を提供する。
 
 [`petgraph`の`UnionFind`][union-find-crate-petgraph-unionfind-union-find]と違い実装を2×4通りから選べる上、各unionのサイズを取得できる（`UnionByRank`以外なら）。
-
-###### Examples
-
-- [`examples/abc120-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc120-d.rs)
 
 [union-find-crate-latest]:            https://crates.io/crates/union-find
 [union-find-crate-docs]:              https://docs.rs/union-find
