@@ -207,6 +207,7 @@ num-traitsはこれらをトレイトで統一して扱えるようにする。
 
 ###### Examples
 
+- [`examples/abc073-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc073-d.rs)
 - [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
 - [`examples/abc150-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc150-d.rs)
 - [`examples/atc002-b.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/atc002-b.rs)
@@ -2660,12 +2661,25 @@ fn main() {
 
 ###### Examples
 
+- [`examples/abc054-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc054-c.rs)
 - [`examples/abc057-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc057-b-proconio.rs)
+- [`examples/abc073-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc073-d.rs)
 - [`examples/abc118-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc118-b-proconio.rs)
 - [`examples/abc121-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc121-b-proconio.rs)
+- [`examples/abc129-f.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc129-f.rs)
 - [`examples/abc141-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc141-c.rs)
+- [`examples/abc142-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc142-c.rs)
+- [`examples/abc144-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc144-d.rs)
+- [`examples/abc150-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc150-d.rs)
+- [`examples/abc151-d.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/abc151-d.rs)
+- [`examples/apg4b-ex25.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/apg4b-ex25.rs)
+- [`examples/arc065-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/arc065-c.rs)
+- [`examples/arc084-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/arc084-c.rs)
+- [`examples/atc001-b.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/atc001-b.rs)
+- [`examples/atc002-b.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/atc002-b.rs)
 - [`examples/practice-a-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-a-proconio.rs)
 - [`examples/practice-b-proconio.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/practice-b-proconio.rs)
+- [`examples/sumitrust2019-c.rs`](https://github.com/qryxip/atcoder-rust-base/blob/ja-all-enabled-more-tests/examples/sumitrust2019-c.rs)
 
 [proconio-crate-latest]:            https://crates.io/crates/proconio
 [proconio-crate-docs]:              https://docs.rs/proconio
