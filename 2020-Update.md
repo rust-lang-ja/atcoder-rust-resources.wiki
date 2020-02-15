@@ -1078,7 +1078,7 @@ v0.8.2
 [![badge][itertools-num-crate-badge-stars]][itertools-num-crate-stars]
 [![badge][itertools-num-crate-badge-open-issues]][itertools-num-crate-open-issues]
 
-イテレータに便利な関数を追加します。
+cumsumとlinspace
 
 ###### Version
 
@@ -1086,9 +1086,9 @@ v0.1.3
 
 ###### Details
 
-部分和を計算する [`ItertoolsNum::cumsum`][itertools-num-crate-itertools-num-cumsum], 等間隔な数列を生成する [`linspace`][itertools-num-crate-linspace] の2つを提供します。
-
-###### Examples
+一次元累積和のイテレータを生成する[`ItertoolsNum::cumsum`][itertools-num-crate-itertools-num-cumsum]と等間隔な浮動小数点数のイテレータを生成する [`linspace`][itertools-num-crate-linspace]の2つを提供します。
+提供するのはこの2つのみです。
+そして累積和やlinspaceは用意に手で書くことができます。
 
 ```diff
 +use itertools_num::ItertoolsNum as _;
@@ -1112,6 +1112,75 @@ v0.1.3
 -    .collect::<Vec<_>>();
 +let linspace = itertools_num::linspace(START, STOP, NUM).collect::<Vec<_>>();
  assert_eq!(linspace, &[2.0, 2.25, 2.5, 2.75, 3.0]);
+```
+
+ただし`cumsum`の使い道は結構多いです。
+オーソドックスに先頭に`0`を入れた上で`Vec`にして部分和を取るのに使っても良し、
+
+```rust
+use itertools_num::ItertoolsNum as _;
+
+use std::iter;
+
+static XS: &[u64] = &[0, 0, 1, 1, 2, 2, 2, 2, 4, 4, 5, 5, 6, 7, 8, 9];
+
+let cumsum = iter::once(&0).chain(XS).cumsum().collect::<Vec<u64>>();
+assert_eq!((5..=10).map(|i| XS[i]).sum::<u64>(), cumsum[11] - cumsum[5]);
+```
+
+そのままfor文に突っ込んでも良し、
+
+```diff
+-let mut sum = 0;
+-for x in &xs {
+-    sum += x;
++for sum in xs.iter().cumsum() {
+     todo!();
+ }
+```
+
+2次元累積和の構築や2次元いもす法の展開で使っても良しです。
+
+```rust
+// TODO: 何かの問題で使って`examples`に入れる
+
+use itertools::Itertools as _;
+use itertools_num::ItertoolsNum as _;
+
+// https://imoz.jp/algorithms/imos_method.html
+
+let mut imos = [[0; 7]; 7];
+
+for &(i1, j1, i2, j2) in &[(0, 0, 3, 3), (2, 2, 5, 5), (3, 1, 4, 2)] {
+    imos[i1][j1] += 1;
+    imos[i1][j2 + 1] -= 1;
+    imos[i2 + 1][j1] -= 1;
+    imos[i2 + 1][j2 + 1] += 1;
+}
+
+let cumsum = imos
+    .iter()
+    .scan(vec![0; imos[0].len()], |prev, cur| {
+        // ここで使う
+        for (prev, sum) in prev.iter_mut().zip_eq(cur.iter().cumsum::<i32>()) {
+            *prev += sum;
+        }
+        Some(prev.clone())
+    })
+    .collect::<Vec<_>>();
+
+assert_eq!(
+    cumsum,
+    [
+        [1, 1, 1, 1, 0, 0, 0],
+        [1, 1, 1, 1, 0, 0, 0],
+        [1, 1, 2, 2, 1, 1, 0],
+        [1, 2, 3, 2, 1, 1, 0],
+        [0, 1, 2, 1, 1, 1, 0],
+        [0, 0, 1, 1, 1, 1, 0],
+        [0, 0, 0, 0, 0, 0, 0],
+    ],
+);
 ```
 
 [itertools-num-crate-latest]:            https://crates.io/crates/itertools-num
