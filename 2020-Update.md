@@ -742,14 +742,49 @@ Rust では、等値比較のために [`Eq`][ordered-float-crate-eq] と [`Part
 
 `Ord` と `PartialOrd` の区別がある理由も同様です。 `a < b`, `a == b`, `a > b` のいずれも成り立たないような `a`, `b` が存在する型があるからです。例えば浮動小数点数においては `NaN < NaN`, `NaN == NaN`, `NaN > NaN` はいずれも `false` となります。しかし、それをもって浮動小数点数には `<` や `>` 演算子を定義できないとするのはいささか極端です。したがって、比較演算子は反射律を要求しない `PartialOrd` を利用します。
 
-一方で、厳密に順序が定まってほしい状況もあります。例えば値を昇順に並べるソート関数に `NaN` を含むような浮動小数点数列を渡せてしまうと、 `NaN` をどの位置に配置するのかが決定できないため問題になります。こういった、必ず順序の定まる型だけを扱いたい場合のために `Ord` が用意されています。 `Eq` も同様の理由で用意されています。
+一方で、厳密に順序が定まってほしい状況もあります。例えば**ジェネリックな**ソート関数において`NaN`が混じっていると非常に困ります。Rustに限らず他の言語においてもその結果は保証されません。[C++に至っては鼻から悪魔が出てきます][ordered-float-crate-qnighys-blog]。 Rustでは全順序でないと困る関数やデータ構造で`Eq`や`Ord`を要求することで意図しない変な結果になるのを防止しています。(ただしその実装で嘘をつくと当然変な結果になります)
 
-非常に Rust らしく厳格な仕組みですが、このままではソートや `BinaryHeap` (優先度付きキュー) などの `Eq` や `Ord` を要求する場所で浮動小数点数を利用できません。このような事情を鑑み、扱う浮動小数点数にさらにルールを課して `Eq`, `Ord` の要件を満たすようにするラッパーを提供するのが `ordered-float` です。
+非常に Rust らしく厳格な仕組みですが、実際に`Eq`または`Ord`が要求される場所では浮動小数点数をそのままで利用することができないという問題があります。
 
-`ordered-float` の提供する型は、主に次の2つです。
+このうち関数については`.foo()`に対して大抵`.foo_by(impl FnMut(..) -> std::cmp::Ordering)`のようなものが共に用意されているのでこれを使えばどうにかすることができます。例えばソートについては以下のように雑にできます。この場合`NaN`が混じっていると`.unwrap()`の部分でpanicします。
+
+```rust
+let mut xs = vec![2.0, 1.0, 0.0];
+xs.sort_unstable_by(|a, b| a.partial_cmp(b).unwrap());
+```
+
+`max`や`min`も同様に[`Iterator::max_by`][ordered-float-iterator-max-by]を使うかあるいは`f64::max`で[`fold`][ordered-float-iterator-fold]すれば良いです。
+
+```rust
+use std::f64;
+
+static XS: &[f64] = &[0.0, 1.0, 2.0];
+
+let max = XS.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+```
+
+しかし`BTreeMap<_>` (B木のマップ)や`BinaryHeap<_>` (優先度付きキュー)等のデータ構造になるとこうはいきません。
+`Ord`を実装する`f64`/`f32`のラッパーが必要になります。
+
+```rust
+use std::collections::BinaryHeap;
+
+let mut queue = BinaryHeap::<f64>::new();
+
+// error[E0599]: no function or associated item named `new` found for type `std::collections::BinaryHeap<f64>` in the current scope
+//  --> src/lib.rs:6:36
+//   |
+// 5 | let mut queue = BinaryHeap::<f64>::new();
+//   |                                    ^^^ function or associated item not found in `std::collections::BinaryHeap<f64>`
+//   |
+//   = note: the method `new` exists but the following trait bounds were not satisfied:
+//           `f64 : std::cmp::Ord`
+```
+
+`ordered-float`はそのようなラッパーを2種類提供します。
 
 - [`NotNan`][ordered-float-not-nan]  
-    中身として `NaN` が含まれないことを保証します。 `NotNan::new()` に対して `NaN` を渡すと panic し、計算過程で `NaN` となってしまった場合も panic します。浮動小数点数は `NaN` を除けば `Ord` と `Eq` の要件を満たすため、 `NotNan` は `Ord` と `Eq` を実装することができます。
+    中身として `NaN` が含まれないことを保証します。 `NotNan::new`の返り値は`Result`で`NaN`を渡すと`Err`になります。 また計算過程で `NaN` となってしまった場合も整数型のように panic します。 ただしこちらはrelease build時でもチェックされます。 浮動小数点数は `NaN` を除けば `Ord` と `Eq` の要件を満たすため、 `NotNan` は `Ord` と `Eq` を実装することができます。
 - [`OrderedFloat`][ordered-float-ordered-float]  
     `NaN` を「その浮動小数点数型の中で最大の値で `NaN == NaN` となる値」と定義する方法です。これは IEEE による国際的な標準規格には反するものの、 `Ord` と `Eq` の要件を満たすようになります。
 
@@ -791,13 +826,17 @@ use ordered_float::NotNan;
 
 use std::collections::BTreeSet;
 
+macro_rules! notnan(($value:literal) => (NotNan::new($value).unwrap()));
+
 let mut set = BTreeSet::new();
-set.insert(NotNan::new(10.0).unwrap() + 1.1);
-set.insert(NotNan::new(30.0).unwrap() + 3.3);
-set.insert(NotNan::new(20.0).unwrap() + 2.2);
+set.insert(notnan!(10.0) + 1.1);
+set.insert(notnan!(30.0) + 3.3);
+set.insert(notnan!(20.0) + 2.2);
 
 assert_eq!(set.iter().join(" "), "11.1 22.2 33.3");
 ```
+
+TODO: 浮動小数点数をpriority queueとかに突っ込まなければならない問題がAtCoder上にないか
 
 [ordered-float-crate-latest]:            https://crates.io/crates/ordered-float
 [ordered-float-crate-docs]:              https://docs.rs/ordered-float
@@ -816,6 +855,8 @@ assert_eq!(set.iter().join(" "), "11.1 22.2 33.3");
 [ordered-float-crate-partial-ord]:  https://doc.rust-lang.org/stable/std/cmp/trait.PartialOrd.html
 [ordered-float-crate-eq]:           https://doc.rust-lang.org/stable/std/cmp/trait.Eq.html
 [ordered-float-crate-ord]:          https://doc.rust-lang.org/stable/std/cmp/trait.Ord.html
+[ordered-float-iterator-max-by]:    https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html#method.max_by
+[ordered-float-iterator-fold]:      https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html#method.fold
 [ordered-float-crate-qnighys-blog]: https://qnighy.hatenablog.com/entry/20100715/1279160054
 [ordered-float-b-tree-map]:         https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html
 [ordered-float-binary-heap]:        https://doc.rust-lang.org/stable/std/collections/struct.BinaryHeap.html
