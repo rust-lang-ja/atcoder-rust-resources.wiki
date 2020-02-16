@@ -360,9 +360,20 @@ v0.2.1
 
 ###### Details
 
-Rust 側にも数学関数は用意されていますし、通常はそちらを使えば良いと思います。ただ、このクレートは関数名や呼び出し方が C/C++ の `math.h` (⊊ `cmath`) とほぼ一致するので、特に Rust に慣れていないだけの経験者には使いやすいかもしれません。
+`core` (⊂ `std`)の浮動小数点数の関数は[LLVMの実装によるものが多い][libm-crate-rust-issue-60468]ですが、このクレートは基本的にplatform independentな結果を返すので[特に浮動小数点数を扱うライブラリによく使われています][libm-crate-rev-deps]。
+
+しかしAtCoderにおいては他に気にするべき点が無数にありますし、実装の違いはさほど重要ではないので`std`の関数をそのまま使うのが良いでしょう。
+
+ただ`std`でカバーされていない関数もいくつか存在します。
+また関数名や呼び出し方が `math.h` (⊊ `cmath`) とほぼ一致するので、特に Rust に慣れていないだけの経験者には使いやすいかもしれません。
 
 ###### Examples
+
+```diff
+-let val = 10f64.powf(-9.0); // 実はプラットフォーム毎に微妙に挙動が違う
++let val = libm::pow(10.0, -9.0);
+ assert_eq!(error.to_string(), "0.000000001");
+```
 
 - [`examples/abc144-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc144-d.rs) (`atan2`)
 
