@@ -1066,8 +1066,66 @@ v0.8.2
 
 [`Iterator`][itertools-crate-iterator] を拡張する [`Itertools`][itertools-crate-itertools] とその他の便利な関数やマクロを提供します。 Python の [more-itertools][itertools-crate-python-more-itertools] と似ていますが、単純に対応するものではなく、互いに存在しないものや対応していても名前が違う場合があります。
 
-イテレータをソート済みにする[`sorted`][itertools-crate-itertools-sorted], 2つのイテレータをマージする [`merge`][itertools-crate-itertools-merge], イテレータの要素から `k` 個取り出す順列をすべて生成する [`permutations`][itertools-crate-itertools-permutations] の他、 [`combinations`][itertools-crate-itertools-combinations],  [`zip_longest`][itertools-crate-itertools-zip-longest], [`chunks`][itertools-crate-itertools-chunks], [`intersperse`][itertools-crate-itertools-intersperse], [`pad_using`][itertools-crate-itertools-pad-using], [`interleave`][itertools-crate-itertools-interleave],
-[`coalesce`][itertools-crate-itertools-coalesce], [`set_from`][itertools-crate-itertools-set-from], [`collect_vec`][itertools-crate-itertools-collect-vec]など、挙げればキリがないような様々なメソッドが使えるようになります。かなり多種多彩で便利なので、一度ドキュメントを読んでどのようなメソッドがあるのかを知っておくと役立つこともあると思います。
+提供するものの例を挙げると、
+
+- [`all_equal`][itertools-crate-itertools-all-equal]
+
+```diff
+-if xs.iter().all(|x| x % 2 == 0) || xs.iter().all(|x| x % 2 == 1) {
++if xs.iter().map(|x| x % 2).all_equal() {
+     todo!();
+ }
+```
+
+- [`tuple_combinations`][itertools-crate-itertools-tuple-combinations]
+
+```diff
+-for i in 0..xs.len() {
+-    for j in 1 + 1..xs.len() {
+-        todo!();
+-    }
++for (i, j) in (0..xs.len()).tuple_combinations() {
++    todo!();
+ }
+```
+
+```diff
+ let ans = (0..xs.len())
+-    .flat_map(|i| (i + 1..xs.len()).map(move |j| (i, j)))
++    .tuple_combinations()
+     .map(|(i, j)| f(&xs[i..=j]))
+     .sum::<i32>();
+```
+
+- [`join`][itertools-crate-itertools-join], [`format`][itertools-crate-itertools-format], [`tuple_windows`][itertools-crate-itertools-tuple-windows], ..
+
+```diff
+ let ans = xs
+     .into_iter()
+     .map(f)
+-    .collect::<Vec<_>>()
+-    .windows(2)
+-    .map(|w| g(w[0], w[1]))
++    .tuple_windows()
++    .map(|(a, b)| g(a, b))
+     .max()
+     .unwrap();
+```
+
+```diff
+ let ans = [1u32, 2, 3, 4, 5]
+     .iter()
+     .filter(|&&n| n % 2 == 0)
+-    .map(|n| (10 * n).to_string())
+-    .collect::<Vec<_>>()
++    .map(|n| 10 * n)
+     .join(" ");
+```
+
+その他イテレータをソート済みにする[`sorted`][itertools-crate-itertools-sorted], 2つのイテレータをマージする [`merge`][itertools-crate-itertools-merge], イテレータの要素から `k` 個取り出す順列をすべて生成する [`permutations`][itertools-crate-itertools-permutations] の他、 [`combinations`][itertools-crate-itertools-combinations],  [`zip_longest`][itertools-crate-itertools-zip-longest], [`chunks`][itertools-crate-itertools-chunks], [`intersperse`][itertools-crate-itertools-intersperse], [`pad_using`][itertools-crate-itertools-pad-using], [`interleave`][itertools-crate-itertools-interleave],
+[`coalesce`][itertools-crate-itertools-coalesce], [`set_from`][itertools-crate-itertools-set-from]など、挙げればキリがないような様々なメソッドが使えるようになります。かなり多種多彩で便利なので、一度ドキュメントを読んでどのようなメソッドがあるのかを知っておくと役立つこともあると思います。
+
+See also:
 
 - [itertoolsの紹介 - κeenのHappy Hacκing Blog](https://keens.github.io/blog/2019/12/06/itertoolsnoshoukai/)
 - [Pythonで競プロをやる時にそこそこ使う書き方（itertools編） - Qiita](https://qiita.com/uni745e/items/9823ce5cd9c279a12d8a)
@@ -1115,11 +1173,16 @@ v0.8.2
 [itertools-crate-itertools-pad-using]:               https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.pad_using
 [itertools-crate-more-itertools-interleave]:         https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.interleave
 [itertools-crate-more-itertools-interleave-longest]: https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.interleave_longest
+
+[itertools-crate-itertools-join]:                    https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.join
+[itertools-crate-itertools-format]:                  https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.format
+[itertools-crate-itertools-all-equal]:               https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.all_equal
+[itertools-crate-itertools-tuple-combinations]:      https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.tuple_combinations
+[itertools-crate-itertools-tuple-windows]:      https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.tuple_windows
 [itertools-crate-itertools-interleave-shortest]:     https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.interleave_shortest
 [itertools-crate-itertools-interleave]:              https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.interleave
 [itertools-crate-itertools-set-from]:                https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.set_from
 [itertools-crate-itertools-coalesce]:                https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.coalesce
-[itertools-crate-itertools-collect-vec]:             https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.collect_vec
 
 ##### itertools-num
 
