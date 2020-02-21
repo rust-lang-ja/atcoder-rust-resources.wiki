@@ -753,7 +753,7 @@ Rust では、等値比較のために [`Eq`][ordered-float-crate-eq] と [`Part
 
 `Ord` と `PartialOrd` の区別がある理由も同様です。 `a < b`, `a == b`, `a > b` のいずれも成り立たないような `a`, `b` が存在する型があるからです。例えば浮動小数点数においては `NaN < NaN`, `NaN == NaN`, `NaN > NaN` はいずれも `false` となります。しかし、それをもって浮動小数点数には `<` や `>` 演算子を定義できないとするのはいささか極端です。したがって、比較演算子は反射律を要求しない `PartialOrd` を利用します。
 
-一方で、厳密に順序が定まってほしい状況もあります。例えば**ジェネリックな**ソート関数において`NaN`が混じっていると非常に困ります。Rustに限らず他の言語においてもその結果は保証されません。[C++に至っては鼻から悪魔が出てきます][ordered-float-crate-qnighys-blog]。 Rustでは全順序でないと困る関数やデータ構造で`Eq`や`Ord`を要求することで意図しない変な結果になるのを防止しています。(ただしその実装で嘘をつくと当然変な結果になります)
+一方で、厳密に順序が定まってほしい状況もあります。例えば**ジェネリックな**ソート関数において`NaN`のような値が混じっていると非常に困ります。他の言語だと対象の型には全順序であることを期待し、そうではない場合結果は保証されません。[C++に至っては鼻から悪魔が出てきます][ordered-float-crate-qnighys-blog]。 Rustでは対象が全順序でないと困る関数やデータ構造で`Eq`や`Ord`を要求することで意図しない変な結果になるのを防止しています。(ただしその実装で嘘をつくと当然変な結果になります)
 
 非常に Rust らしく厳格な仕組みですが、実際に`Eq`または`Ord`が要求される場所では浮動小数点数をそのままで利用することができないという問題があります。
 
@@ -794,57 +794,122 @@ let mut queue = BinaryHeap::<f64>::new();
 
 `ordered-float`はそのようなラッパーを2種類提供します。
 
-- [`NotNan`][ordered-float-not-nan]  
+- [`NotNan<_>`][ordered-float-not-nan]
+
     中身として `NaN` が含まれないことを保証します。 `NotNan::new`の返り値は`Result`で`NaN`を渡すと`Err`になります。 また計算過程で `NaN` となってしまった場合も整数型のように panic します。 ただしこちらはrelease build時でもチェックされます。 浮動小数点数は `NaN` を除けば `Ord` と `Eq` の要件を満たすため、 `NotNan` は `Ord` と `Eq` を実装することができます。
-- [`OrderedFloat`][ordered-float-ordered-float]  
-    `NaN` を「その浮動小数点数型の中で最大の値で `NaN == NaN` となる値」と定義する方法です。これは IEEE による国際的な標準規格には反するものの、 `Ord` と `Eq` の要件を満たすようになります。
+
+    実際に使う際ですが、`f64`から`NotNan<f64>`に変換するには`NotNan::new(x).unwrap()`とする必要があります。
+    これは少々冗長です。
+    ただ`NotNan<f64>`は`FromStr`を実装しているので標準入力からそのまま得ることができ、また四則演算の右辺には中身の型が許されているので`1.0`等のリテラルをどうするかについても困ることはそう無いはずです。
+
+    ```rust
+    use ordered_float::NotNan;
+
+    let x = "42.0".parse::<NotNan<_>>().unwrap(); // `proconio`等で読む。
+    let half: NotNan<_> = x / 2.0;
+    let plus_one: NotNan<_> = x + 1.0;
+    ```
+
+    それでも`NotNan`のリテラルが必要になる場合にはマクロを一行用意すると良いでしょう。
+
+    ```rust
+    macro_rules! notnan(($lit:literal) => (NotNan::new($lit).unwrap()));
+
+    let y = if p(x) { x } else { notnan!(1.0) };
+    ```
+
+- [`OrderedFloat<_>`][ordered-float-ordered-float]
+
+    `NaN` を「その浮動小数点数型の中で最大の値で `NaN == NaN` となる値」と定義する方法です。
+
+    こちらは`f64`からの変換は容易ですが`NotNan`と違い四則演算自体ができません。[`std::cmp::Reverse`][ordered-float-crate-std-cmp-reverse]のようなものだと思いましょう。
+
+    ```rust
+    use ordered_float::OrderedFloat;
+
+    let x = "42.0".parse::<OrderedFloat<f64>>().unwrap();
+
+    // Error
+    //let half: OrderedFloat<f64> = x / 2.0;
+    //let half: OrderedFloat<f64> = x / OrderedFloat(2.0);
+    let half: f64 = *x / 2.0;
+    let half: OrderedFloat<f64> = OrderedFloat(half);
+
+    // Error
+    //let plus_one: OrderedFloat<f64> = x + 1.0;
+    //let plus_one: OrderedFloat<f64> = x + OrderedFloat(1.0);
+    let plus_one: f64 = *x + 1.0;
+    let plus_one: OrderedFloat<f64> = OrderedFloat(plus_one);
+    ```
 
 ###### Examples
 
-Before:
+```diff
+ use itertools::Itertools as _;
++use ordered_float::OrderedFloat;
 
-```rust
-use itertools::Itertools as _;
+-use std::cmp;
+ use std::collections::BTreeSet;
 
-use std::cmp;
-use std::collections::BTreeSet;
+-#[derive(PartialEq, PartialOrd, Debug)]
+-struct DirtyOrd(f64);
+-
+-// The inner value cannot be `NaN`... probably!
+-impl Eq for DirtyOrd {}
+-
+-impl Ord for DirtyOrd {
+-    fn cmp(&self, rhs: &Self) -> cmp::Ordering {
+-        self.partial_cmp(rhs).unwrap()
+-    }
+-}
+-
+ let mut input = "10.0 30.0 20.0".split_whitespace();
+ macro_rules! read(($ty:ty) => (input.next().unwrap().parse::<$ty>().unwrap()));
 
-#[derive(PartialEq, PartialOrd, Debug)]
-struct DirtyOrd(f64);
+ let mut set = BTreeSet::new();
+-set.insert(DirtyOrd(read!(f64) + 1.1));
+-set.insert(DirtyOrd(read!(f64) + 3.3));
+-set.insert(DirtyOrd(read!(f64) + 2.2));
++set.insert(OrderedFloat(read!(f64) + 1.1));
++set.insert(OrderedFloat(read!(f64) + 3.3));
++set.insert(OrderedFloat(read!(f64) + 2.2));
 
-// The inner value cannot be `NaN`... probably!
-impl Eq for DirtyOrd {}
-
-impl Ord for DirtyOrd {
-    fn cmp(&self, rhs: &Self) -> cmp::Ordering {
-        self.partial_cmp(rhs).unwrap()
-    }
-}
-
-let mut set = BTreeSet::new();
-set.insert(DirtyOrd(10.0 + 1.1));
-set.insert(DirtyOrd(30.0 + 3.3));
-set.insert(DirtyOrd(20.0 + 2.2));
-
-assert_eq!(set.iter().map(|DirtyOrd(x)| x).join(" "), "11.1 22.2 33.3");
+-assert_eq!(set.iter().map(|DirtyOrd(x)| x).join(" "), "11.1 22.2 33.3");
++assert_eq!(set.iter().join(" "), "11.1 22.2 33.3");
 ```
 
-After:
+```diff
+ use itertools::Itertools as _;
++use ordered_float::NotNan;
 
-```rust
-use itertools::Itertools as _;
-use ordered_float::NotNan;
+-use std::cmp;
+ use std::collections::BTreeSet;
 
-use std::collections::BTreeSet;
+-#[derive(PartialEq, PartialOrd, Debug)]
+-struct DirtyOrd(f64);
+-
+-// The inner value cannot be `NaN`... probably!
+-impl Eq for DirtyOrd {}
+-
+-impl Ord for DirtyOrd {
+-    fn cmp(&self, rhs: &Self) -> cmp::Ordering {
+-        self.partial_cmp(rhs).unwrap()
+-    }
+-}
+-
+ let mut input = "10.0 30.0 20.0".split_whitespace();
+ macro_rules! read(($ty:ty) => (input.next().unwrap().parse::<$ty>().unwrap()));
 
-macro_rules! notnan(($value:literal) => (NotNan::new($value).unwrap()));
+ let mut set = BTreeSet::new();
+-set.insert(DirtyOrd(read!(f64) + 1.1));
+-set.insert(DirtyOrd(read!(f64) + 3.3));
+-set.insert(DirtyOrd(read!(f64) + 2.2));
++set.insert(read!(NotNan<_>) + 1.1);
++set.insert(read!(NotNan<_>) + 3.3);
++set.insert(read!(NotNan<_>) + 2.2);
 
-let mut set = BTreeSet::new();
-set.insert(notnan!(10.0) + 1.1);
-set.insert(notnan!(30.0) + 3.3);
-set.insert(notnan!(20.0) + 2.2);
-
-assert_eq!(set.iter().join(" "), "11.1 22.2 33.3");
+-assert_eq!(set.iter().map(|DirtyOrd(x)| x).join(" "), "11.1 22.2 33.3");
++assert_eq!(set.iter().join(" "), "11.1 22.2 33.3");
 ```
 
 TODO: 浮動小数点数をpriority queueとかに突っ込まなければならない問題がAtCoder上にないか
@@ -860,17 +925,18 @@ TODO: 浮動小数点数をpriority queueとかに突っ込まなければなら
 [ordered-float-crate-badge-stars]:       https://img.shields.io/github/stars/reem/rust-ordered-float?style=social
 [ordered-float-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/reem/rust-ordered-float?style=social
 
-[ordered-float-not-nan]:            https://docs.rs/ordered-float/1/ordered_float/struct.NotNan.html
-[ordered-float-ordered-float]:      https://docs.rs/ordered-float/1/ordered_float/struct.OrderedFloat.html
-[ordered-float-crate-partial-eq]:   https://doc.rust-lang.org/stable/std/cmp/trait.PartialEq.html
-[ordered-float-crate-partial-ord]:  https://doc.rust-lang.org/stable/std/cmp/trait.PartialOrd.html
-[ordered-float-crate-eq]:           https://doc.rust-lang.org/stable/std/cmp/trait.Eq.html
-[ordered-float-crate-ord]:          https://doc.rust-lang.org/stable/std/cmp/trait.Ord.html
-[ordered-float-iterator-max-by]:    https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html#method.max_by
-[ordered-float-iterator-fold]:      https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html#method.fold
-[ordered-float-crate-qnighys-blog]: https://qnighy.hatenablog.com/entry/20100715/1279160054
-[ordered-float-b-tree-map]:         https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html
-[ordered-float-binary-heap]:        https://doc.rust-lang.org/stable/std/collections/struct.BinaryHeap.html
+[ordered-float-not-nan]:               https://docs.rs/ordered-float/1/ordered_float/struct.NotNan.html
+[ordered-float-ordered-float]:         https://docs.rs/ordered-float/1/ordered_float/struct.OrderedFloat.html
+[ordered-float-crate-partial-eq]:      https://doc.rust-lang.org/stable/std/cmp/trait.PartialEq.html
+[ordered-float-crate-partial-ord]:     https://doc.rust-lang.org/stable/std/cmp/trait.PartialOrd.html
+[ordered-float-crate-eq]:              https://doc.rust-lang.org/stable/std/cmp/trait.Eq.html
+[ordered-float-crate-ord]:             https://doc.rust-lang.org/stable/std/cmp/trait.Ord.html
+[ordered-float-iterator-max-by]:       https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html#method.max_by
+[ordered-float-iterator-fold]:         https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html#method.fold
+[ordered-float-crate-qnighys-blog]:    https://qnighy.hatenablog.com/entry/20100715/1279160054
+[ordered-float-b-tree-map]:            https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html
+[ordered-float-binary-heap]:           https://doc.rust-lang.org/stable/std/collections/struct.BinaryHeap.html
+[ordered-float-crate-std-cmp-reverse]: https://doc.rust-lang.org/stable/std/cmp/struct.Reverse.html
 
 ##### ascii
 
