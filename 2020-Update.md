@@ -91,22 +91,79 @@ v0.2.1
 
 ###### Details
 
-`num` それ自体は何かを実装しているわけではなく、上にあげた6つのサブクレートをまとめて再公開しているクレートです。例えば多倍長整数は実際には  `num_bigint` クレート内で実装されていますが、直接このクレートを依存関係に追加しなくても `num::bigint` としてアクセスすることができるようになっています。さらによく使われる一部のアイテム、例えば `num_bigint::BigInt` などは `num` 直下でも再公開されており、 `num::BigInt` として使うことができます。
+`num` それ自体は上にあげた6つのサブクレートをまとめて再公開しているクレートです。今現在 `num` 上で実装されている関数や構造体はありません。 例えば多倍長整数は実際には  `num_bigint` クレート内で実装されていますが、直接このクレートを依存関係に追加しなくても `num::bigint` としてアクセスすることができるようになっています。さらによく使われる一部のアイテム、例えば `num_bigint::BigInt` などは `num` 直下でも再公開されており、 `num::BigInt` として使うことができます。
 
 各サブクレートを簡単に紹介します。
 
-- `num-bigint`  
-    多倍長整数、すなわち巨大な整数のサポートです。通常の Rust で利用できる型のうち最大の整数を扱える型は `u128` ですが、場合によってはそれよりも大きな数を扱いたいことがあります。そういったニーズに答える [`BigInt`][num-crate-num-bigint-crate-big-int], [`BigUint`][num-crate-num-bigint-crate-big-uint] と、それらの型の乱数を生成するのに利用する [`RandomBits`][num-crate-num-bigint-crate-random-bits] を提供しています。
-- `num-complex`  
-    複素数型のサポートです。[`Complex<_>`][num-crate-num-complex-crate-complex], [`ComplexDistribution<_, _>`][num-crate-num-complex-crate-complex-distribution] を提供します。
-- `num-integer`  
-    整数関連のサポートを強化します。`u16`, `i32` などの基本的な整数型と `BigInt` などのカスタム整数型を統一的に取り扱うのに便利なトレイト [`Integer`][num-crate-num-integer-crate-integer] や [`Roots`][num-crate-num-integer-crate-roots] の他、これらを使った関数 (`gcd`, `sqrt`, [`binomial`][num-crate-num-integer-crate-binomial] など) を提供します。
-- `num-iter`  
-    整数型やカスタム整数型へのイテレータのサポートを追加します。イテレータ [`Range`][num-crate-num-iter-crate-num-iter-range], [`RangeInclusive`][num-crate-num-iter-crate-num-iter-range-inclusive], [`Step`][num-crate-num-iter-crate-num-iter-step], [`StepInclusive`][num-crate-num-iter-crate-num-iter-step-inclusive] と、これらを生成する関数 `range`, `range_inclusive`, `step`, `step_inclusive` を提供します。安定版 Rust 1.40.0 では、 `BigInt` などのカスタム整数型に対しては `a..b` と書いてもイテレータにはなりません。そのような場合の代替としてこれらの関数を利用することができます。
-- `num-rational`  
-    有理数型、すなわち分数のサポートです。[`Ratio`][num-crate-num-rational-crate-ratio] を提供します。分数や小数を扱うときは通常 `f64` などの浮動小数点数を用いますが、これにはどうしても精度にまつわる問題がついて回ります。ただし、通常はこの型が必要になるほどの精度を (想定解で) 求められることはありません。
-- `num-traits`  
-    [`Num`][num-crate-num-traits-crate-num], [`Float`][num-crate-num-traits-crate-float], [`PrimInt`][num-crate-num-traits-crate-prim-int] をはじめとした多数のトレイトを提供します。 Rust の整数型や浮動小数点数型には多くの同名のメソッド (例えば `min_value`, `count_zeros`, `pow` など) が用意されていますが、それらをトレイトにまとめる抽象化はなされていません。また、数値型の間をキャストするのに使う演算子 [`as`][num-crate-num-traits-crate-as] をオーバーライドすることもできません。これらの抽象化を提供することで、多くの数値型に対してジェネリックに使える関数などを定義しやすくするのが `num-traits` です。また、個別に指定すると面倒になりがちな複数のトレイトをまとめたトレイト（例えば `+-*/%` をすべて実装していることを表す[`NumOps`][num-crate-num-traits-crate-num-ops] など）を提供します。特にライブラリを丁寧に整備したい向けのトレイトです。
+- `num-traits`
+
+    組み込み数値型を統一的に扱えるトレイトを提供します。
+
+    順番（アルファベット順）を前後してこちらから紹介します。
+    Rustの整数型や浮動小数点数型には多くの同名のメソッド（例えば `{min, max}_value`, `{leading, trailing}_zeros`, `pow` など）が用意されていますが、それらをトレイトにまとめる抽象化はなされていません。
+    また、数値型の間をキャストするのに使う演算子 [`as`][num-crate-num-traits-crate-as] をオーバーライドすることもできません。
+    これらの抽象化を提供することで、多くの数値型に対してジェネリックに使える関数などを定義しやすくするのが `num-traits` です。
+
+    `num-traits`は[`PrimInt`][num-crate-num-traits-crate-prim-int], [`Float`][num-crate-num-traits-crate-float]をはじめとした多数のトレイトを提供します。
+    また、個別に指定すると面倒になりがちな複数のトレイトをまとめたトレイト（例えば`+-*/%`をすべて実装していることを表す[`NumOps`][num-crate-num-traits-crate-num-ops] など）を提供します。
+
+    また数値型の抽象化の他にも[`pow`][num-crate-num-traits-crate-num-pow]や[`Float::integer_decode`][num-crate-num-traits-crate-num-float]といった関数が新たに定義, 実装されています。
+
+    TODO: `pow`、`ndarray::Array2`や`nalgebra::Matrix`は無理だけどmodintには使えるのでは?
+
+    `num-traits`による抽象化は良くできていて、競技プログラミングのライブラリ整備においても有用です。
+    現状AtCoderの他においては使えませんが、**必要なものに絞れば**各トレイトの模倣は簡単です。
+    例えば上記の`NumOps`の定義は[これ][num-crate-num-traits-crate-num-ops-src]なのでこれを真似れば`T: Add<Output = T> + Sub<Output = T> + Mul<Output = T> + ..`とする必要はなくなります。
+    ボイラープレートが嵩むなら、Rustのプログラミング全般に言えますが`macro_rules!`が有用です。
+    AtCoder以外のコンテストに参加する方もライブラリを整備するときに参考にしてみてはいかかでしょうか。
+
+- `num-iter`
+
+    ジェネリックな整数型やカスタム整数型へのイテレータのサポートを追加します。
+
+    プリミティブの整数型には[`std::iter::Step`][num-crate-num-iter-crate-std-iter-step]が実装されています。
+    これはインクリメント等の操作を定義したトレイトです。
+    これにより整数型の範囲（`a..b`や`a..=b`）はイテレータになり、for文で回せるようになります。
+    しかしリンク先を見ていただけるとわかりますが`std::iter::Step`はまだunstableです。
+    つまりカスタム整数型やジェネリック整数型に対して`a..b`等をイテレータにすることはできません。
+
+    このクレートは代替として`std::cmp::PartialOrd` (大小比較)と`std::ops::Add` (加法)と `num_traits::One` (乗法単位元 = `1`)を使って範囲を示すイテレータを生成する関数を提供します。
+
+    TODO: パフォーマンスは?
+
+- `num-bigint`
+
+    多倍長整数、すなわち巨大な整数のサポートです。
+
+    通常のRustで利用できる型のうち最大の整数を扱える型は`u128`ですが、場合によってはそれよりも大きな数を扱いたいことがあります。
+    そういったニーズに答える [`BigInt`][num-crate-num-bigint-crate-big-int], [`BigUint`][num-crate-num-bigint-crate-big-uint] と、それらの型の乱数を生成するのに利用する [`RandomBits`][num-crate-num-bigint-crate-random-bits] を提供しています。
+
+- `num-complex`
+
+    複素数型のサポートです。
+
+    [`Complex<_>`][num-crate-num-complex-crate-complex], [`ComplexDistribution<_, _>`][num-crate-num-complex-crate-complex-distribution] を提供します。
+
+- `num-integer`
+
+    整数関連のサポートを強化します。
+
+    `u16`, `i32`などの組み込み整数型と`BigInt`などのカスタム整数型を拡張する[`Integer`][num-crate-num-integer-crate-integer], [`Roots`][num-crate-num-integer-crate-roots]と、これらを使った関数 (`gcd`, `sqrt`, [`binomial`][num-crate-num-integer-crate-binomial] など) を提供します。
+
+- `num-rational`
+
+    有理数型、すなわち分数のサポートです。
+
+    有理数を扱うときには通常浮動小数点数が用いられますが、大抵の場合誤差と戦う必要が出てます。
+
+    このクレートは[`Ratio<_>`][num-crate-num-rational-crate-ratio]を提供します。
+    これは以下の場合に有用です。
+
+    1. 64-bit/64-bit、または128-bit/128-bitの分数で表現できる（一応`BigInt`や`BigUint`も使えますが..）
+    2. 浮動小数点数だと苦しい（苦しくないのなら`f64`を使うべきです）
+    3. 大小比較が必要（等値比較のみで良いのならいくつかのpに対してℤ/pℤ上で計算すれば良いです）
+
+    See also: [誤差と戦う小手先のテク - みさわめも](https://misawa.github.io/others/avoid_errors/techniques_to_avoid_errors.html)
 
 ###### Examples
 
@@ -148,6 +205,20 @@ v0.2.1
 [num-crate-rust-issue]:                              https://github.com/rust-lang/rust/issues/17580
 [num-crate-slack-comment]:                           https://rust-jp.slack.com/archives/CQ7TLGCGN/p1573002139007600
 [num-crate-lib-rs]:                                  https://docs.rs/num/0.2/src/num/lib.rs.html
+[num-crate-num-traits-crate-num]:                    https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
+[num-crate-num-traits-crate-float]:                  https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
+[num-crate-num-traits-crate-prim-int]:               https://docs.rs/num-traits/0.2/num_traits/int/trait.PrimInt.html
+[num-crate-num-traits-crate-as]:                     https://doc.rust-lang.org/stable/std/keyword.as.html
+[num-crate-num-traits-crate-num-ops]:                https://docs.rs/num-traits/0.2/num_traits/trait.NumOps.html
+[num-crate-num-traits-crate-num-ops-src]:            https://docs.rs/num-traits/0.2.11/src/num_traits/lib.rs.html#87-103
+[num-crate-num-traits-crate-num-pow]:                https://docs.rs/num-traits/0.2/num_traits/pow/fn.pow.html
+[num-crate-num-traits-crate-num-float]:              https://docs.rs/num-traits/0.2/num_traits/float/trait.Float.html#tymethod.integer_decode
+[num-crate-num-iter-crate-num-iter-range]:           https://docs.rs/num-iter/0.1/num_iter/struct.Range.html
+[num-crate-num-iter-crate-num-iter-range-inclusive]: https://docs.rs/num-iter/0.1/num_iter/struct.RangeInclusive.html
+[num-crate-num-iter-crate-num-iter-step]:            https://docs.rs/num-iter/0.1/num_iter/struct.RangeStep.html
+[num-crate-num-iter-crate-num-iter-step-inclusive]:  https://docs.rs/num-iter/0.1/num_iter/struct.RangeStepInclusive.html
+[num-crate-num-iter-crate-std-iter-step]:            https://doc.rust-lang.org/stable/std/iter/trait.Step.html
+[num-crate-num-iter-crate-std-iter-iterator]:        https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
 [num-crate-num-bigint-crate-big-int]:                https://docs.rs/num-bigint/0.2/num_bigint/struct.BigInt.html
 [num-crate-num-bigint-crate-big-uint]:               https://docs.rs/num-bigint/0.2/num_bigint/struct.BigUint.html
 [num-crate-num-bigint-crate-random-bits]:            https://docs.rs/num-bigint/0.2/num_bigint/struct.RandomBits.html
@@ -156,19 +227,7 @@ v0.2.1
 [num-crate-num-integer-crate-integer]:               https://docs.rs/num-integer/0.1/num_integer/trait.Integer.html
 [num-crate-num-integer-crate-roots]:                 https://docs.rs/num-integer/0.1/num_integer/trait.Roots.html
 [num-crate-num-integer-crate-binomial]:              https://docs.rs/num-integer/0.1/num_integer/fn.binomial.html
-[num-crate-num-iter-crate-num-iter-range]:           https://docs.rs/num-iter/0.1/num_iter/struct.Range.html
-[num-crate-num-iter-crate-num-iter-range-inclusive]: https://docs.rs/num-iter/0.1/num_iter/struct.RangeInclusive.html
-[num-crate-num-iter-crate-num-iter-step]:            https://docs.rs/num-iter/0.1/num_iter/struct.RangeStep.html
-[num-crate-num-iter-crate-num-iter-step-inclusive]:  https://docs.rs/num-iter/0.1/num_iter/struct.RangeStepInclusive.html
-[num-crate-num-iter-crate-std-iter-step]:            https://doc.rust-lang.org/stable/std/iter/trait.Step.html
-[num-crate-num-iter-crate-std-iter-iterator]:        https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
 [num-crate-num-rational-crate-ratio]:                https://docs.rs/num-rational/0.2/num_rational/struct.Ratio.html
-[num-crate-num-traits-crate-num]:                    https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
-[num-crate-num-traits-crate-float]:                  https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
-[num-crate-num-traits-crate-prim-int]:               https://docs.rs/num-traits/0.2/num_traits/int/trait.PrimInt.html
-[num-crate-num-traits-crate-as]:                     https://doc.rust-lang.org/stable/std/keyword.as.html
-[num-crate-num-traits-crate-num-ops]:                https://docs.rs/num-traits/0.2/num_traits/trait.NumOps.html
-[num-crate-num-traits-crate-num-ops-src]:            https://docs.rs/num-traits/0.2.9/src/num_traits/lib.rs.html#84-103
 
 ##### num-derive
 
