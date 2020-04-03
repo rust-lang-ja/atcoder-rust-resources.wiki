@@ -4,10 +4,10 @@ AtCoder の2020年言語アップデート以降で利用できるようにな�
 
 ### Rust
 
-- Rust 1.41.0 stable
-- 2018 edition
+- Rust 1.42.0 stable (2018 edition)
 - cargo によるビルド
-    ビルドコマンドは `cargo build --release --offline --quiet`
+    - ビルドコマンドは `cargo build --release --offline --quiet`
+    - ワークスペースは`/imojudge/rust`
 
 ### クレート
 
