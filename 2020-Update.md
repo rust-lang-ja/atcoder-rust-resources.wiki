@@ -1611,7 +1611,7 @@ v14.3.0
 [![badge][fixedbitset-crate-badge-stars]][fixedbitset-crate-stars]
 [![badge][fixedbitset-crate-badge-open-issues]][fixedbitset-crate-open-issues]
 
-可変長の bitset を提供します。
+可変長の bitset を提供します。 (その1)
 
 ##### Version
 
@@ -1672,7 +1672,7 @@ let mut ps = FixedBitSet::with_capacity(10000);
 [![badge][bitset-fixed-crate-badge-stars]][bitset-fixed-crate-stars]
 [![badge][bitset-fixed-crate-badge-open-issues]][bitset-fixed-crate-open-issues]
 
-可変長の bitset を提供します。
+可変長の bitset を提供します。 (その2)
 
 ##### Version
 
@@ -1680,7 +1680,9 @@ v0.1.0
 
 ##### Details
 
-TODO
+[`BitSet`][bitset-fixed-crate-bit-set]を提供します。
+
+機能は`fixedbitset`のものと比べて控え目ですがこちらはビットシフトが可能です。
 
 [bitset-fixed-crate-latest]:            https://crates.io/crates/bitset-fixed
 [bitset-fixed-crate-docs]:              https://docs.rs/bitset-fixed
@@ -1692,6 +1694,32 @@ TODO
 [bitset-fixed-crate-badge-d]:           https://img.shields.io/crates/d/bitset-fixed
 [bitset-fixed-crate-badge-stars]:       https://img.shields.io/github/stars/hatoo/bitset-fixed?style=social
 [bitset-fixed-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/hatoo/bitset-fixed?style=social
+
+[bitset-fixed-crate-bit-set]:           https://docs.rs/bitset-fixed/0.1/bitset_fixed/struct.BitSet.html
+
+##### Examples
+
+```rust
+use bitset_fixed::BitSet;
+
+fn main() {
+    let mut bitset = BitSet::new(64);
+
+    bitset.set(0, true);
+    bitset.set(1, true);
+    bitset.set(2, true);
+    assert_eq!(bitset.buffer(), &[0b111]);
+
+    bitset <<= 1;
+    assert_eq!(bitset.buffer(), &[0b1110]);
+
+    bitset >>= 2;
+    assert_eq!(bitset.buffer(), &[0b11]);
+
+    bitset <<= 64;
+    assert_eq!(bitset.buffer(), &[0b0]);
+}
+```
 
 #### proconio
 
