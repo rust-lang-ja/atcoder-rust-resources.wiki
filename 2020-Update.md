@@ -375,6 +375,11 @@ v0.20.0
 
 [`ndarray`](#ndarray) ほどの手軽さはないかもしれませんが、 NumPy が提供しているもので `ndarray` には無いような関数もいくつかあります。
 
+`alga`は抽象化のためのトレイトを提供します。
+代数構造を扱う[`alga::general`][nalgebra-crate-general]と線形代数を扱う[`alga::linear`][nalgebra-crate-linear]からなります。
+
+See also: [データ構造と代数構造 - koba-e964の日記](https://koba-e964.hatenablog.com/entry/2016/12/14/214132)
+
 [nalgebra-crate-latest]:            https://crates.io/crates/nalgebra
 [nalgebra-crate-docs]:              https://docs.rs/nalgebra
 [nalgebra-crate-stars]:             https://github.com/rustsim/nalgebra/stargazers
@@ -389,6 +394,8 @@ v0.20.0
 [nalgebra-crate-alga-crate-latest]:  https://crates.io/crates/alga
 [nalgebra-crate-alga-crate-badge-v]: https://img.shields.io/crates/v/alga?label=latest
 [nalgebra-crate-alga-crate-badge-d]: https://img.shields.io/crates/d/alga
+[nalgebra-crate-general]:            https://docs.rs/alga/0.9/alga/general/index.html
+[nalgebra-crate-linear]:             https://docs.rs/alga/0.9/alga/linear/index.html
 
 #### libm
 
