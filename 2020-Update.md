@@ -82,11 +82,11 @@ v0.2.1
 
 ###### Sub-crates
 
-- num-bigint v0.2.5   [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
+- num-bigint v0.2.6   [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
 - num-complex v0.2.4  [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate-latest]    [![badge][num-crate-num-complex-crate-badge-d]][num-crate-num-complex-crate-latest]
 - num-integer v0.1.42 [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate-latest]    [![badge][num-crate-num-integer-crate-badge-d]][num-crate-num-integer-crate-latest]
 - num-iter v0.1.40    [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate-latest]          [![badge][num-crate-num-iter-crate-badge-d]][num-crate-num-iter-crate-latest]
-- num-rational v0.2.3 [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate-latest]  [![badge][num-crate-num-rational-crate-badge-d]][num-crate-num-rational-crate-latest]
+- num-rational v0.2.4 [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate-latest]  [![badge][num-crate-num-rational-crate-badge-d]][num-crate-num-rational-crate-latest]
 - num-traits v0.2.11  [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate-latest]      [![badge][num-crate-num-traits-crate-badge-d]][num-crate-num-traits-crate-latest]
 
 ###### Details
@@ -375,11 +375,11 @@ Python の `numpy.ndarray` のような多次元配列を提供します。
 
 ###### Version
 
-v0.19.0
+v0.20.0
 
 ###### Sub-crates
 
-- alga v0.9.2 [![badge][nalgebra-crate-alga-crate-badge-v]][nalgebra-crate-alga-crate-latest] [![badge][nalgebra-crate-alga-crate-badge-d]][nalgebra-crate-alga-crate-latest]
+- alga v0.9.3 [![badge][nalgebra-crate-alga-crate-badge-v]][nalgebra-crate-alga-crate-latest] [![badge][nalgebra-crate-alga-crate-badge-d]][nalgebra-crate-alga-crate-latest]
 
 ###### Details
 
@@ -470,8 +470,8 @@ v0.7.3
 
 ###### Sub-crates
 
-- getrandom v0.1.13  [![badge][rand-crate-getrandom-crate-badge-v]][rand-crate-getrandom-crate-latest]     [![badge][rand-crate-getrandom-crate-badge-d]][rand-crate-getrandom-crate-latest]
-- rand_chacha v0.2.1 [![badge][rand-crate-rand-chacha-crate-badge-v]][rand-crate-rand-chacha-crate-latest] [![badge][rand-crate-rand-chacha-crate-badge-d]][rand-crate-rand-chacha-crate-latest]
+- getrandom v0.1.14  [![badge][rand-crate-getrandom-crate-badge-v]][rand-crate-getrandom-crate-latest]     [![badge][rand-crate-getrandom-crate-badge-d]][rand-crate-getrandom-crate-latest]
+- rand_chacha v0.2.2 [![badge][rand-crate-rand-chacha-crate-badge-v]][rand-crate-rand-chacha-crate-latest] [![badge][rand-crate-rand-chacha-crate-badge-d]][rand-crate-rand-chacha-crate-latest]
 - rand_core v0.5.1   [![badge][rand-crate-rand-core-crate-badge-v]][rand-crate-rand-core-crate-latest]     [![badge][rand-crate-rand-core-crate-badge-d]][rand-crate-rand-core-crate-latest]
 - rand_hc v0.2.0     [![badge][rand-crate-rand-hc-crate-badge-v]][rand-crate-rand-hc-crate-latest]         [![badge][rand-crate-rand-hc-crate-badge-d]][rand-crate-rand-hc-crate-latest]
 - rand_pcg v0.2.1    [![badge][rand-crate-rand-pcg-crate-badge-v]][rand-crate-rand-pcg-crate-latest]       [![badge][rand-crate-rand-pcg-crate-badge-d]][rand-crate-rand-pcg-crate-latest]
@@ -631,7 +631,7 @@ TODO: Boost や NetworkX との比較
 
 ###### Version
 
-v1.3.0
+v1.3.2
 
 ###### Details
 
@@ -673,7 +673,7 @@ v1.3.0
 
 ###### Version
 
-v1.3.3
+v1.3.6
 
 ###### Details
 
@@ -1185,7 +1185,7 @@ v1.0.0
 
 ###### Version
 
-v0.8.2
+v0.9.0
 
 ###### Details
 
@@ -1564,7 +1564,7 @@ Rust でさっと使える2バリアントの enum としては `Result<T, E>` �
 
 ###### Version
 
-v14.1.0
+v14.3.0
 
 ###### Details
 
@@ -1744,7 +1744,7 @@ TODO
 
 ###### Version
 
-v0.3.4
+v0.3.6
 
 ###### Details
 
@@ -1915,7 +1915,7 @@ fn main() {
 
 ###### Version
 
-v0.1.7
+v0.1.8
 
 ###### Details
 
@@ -1923,7 +1923,8 @@ v0.1.7
 
 ただし、問題点もあります。
 
-- 高速でない。  
+- 高速でない。
+
     [Rustの競プロ向け入力関数やマクロを高速化できるかやってみた][text-io-crate-tatsuya6502s-qiita-article]という記事と同様の方法で性能評価するとこうなった。
 
     | プログラム        | 内容                                                      | 所要時間(秒) |
@@ -1942,9 +1943,6 @@ v0.1.7
     | whiteread         | `whiteread` クレート                                      |        2.523 |
     | iostream          | C++ (g++ 9.2.0 with `-std=c++17 -O2`) の `iostream`       |        3.791 |
     | cstdio            | C++ (g++ 9.2.0 with `-std=c++17 -O2`) の `cstdio`         |        3.223 |
-- 使うのに `#[macro_use] extern crate text_io;` とする必要がある。
-- [Clippy][text-io-crate-clippy]の警告を踏む。  
-    気になる場合、必要に応じて `#allow(clippy::try_err)` を付ける必要があります。
 
 ###### Examples
 
@@ -2032,7 +2030,7 @@ v0.5.0
 
 ###### Version
 
-v1.0.1
+v1.1.0
 
 ###### Details
 
@@ -2100,7 +2098,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 12 measured; 0 filtered out
 
 ###### Version
 
-v1.1.0
+v1.2.0
 
 ###### Details
 
