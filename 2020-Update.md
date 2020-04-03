@@ -1730,7 +1730,7 @@ fn main() {
 [![badge][proconio-crate-badge-stars]][proconio-crate-stars]
 [![badge][proconio-crate-badge-open-issues]][proconio-crate-open-issues]
 
-標準入力を取りやすくします。また、標準出力を高速化します。
+標準入力ヘルパーその1です。また高速な標準出力を提供します。
 
 ##### Version
 
@@ -1773,6 +1773,7 @@ v0.3.6
 - 入力を[行ごとに読む][proconio-crate-line-source]のか [EOF まで一度に読む][proconio-crate-once-source]のかを選べます。
 
     [デフォルトでは、デバッグビルド時はデバッグに便利な行ごとのモード、リリースビルド時にはより高速な一気読みのモードを利用します][proconio-crate-auto]。
+    また行ごとのモードでも記事にあるような重大なオーバーヘッドはありません。
 
 - 読む入力を `str` や `File` に替えることができます。
 
@@ -1789,14 +1790,15 @@ v0.3.6
     assert_eq!(k, 42);
     ```
 
-- 変数に `mut` を付けられます。
+- 変数に `mut` を付けられます。また使わない値を`_`でスキップできます。
 
     ```rust
     use proconio::input;
     use proconio::source::once::OnceSource;
 
     input! {
-        from OnceSource::from("42"),
+        from OnceSource::from("57 42"),
+        _: u32,
         mut k: u32,
     }
     assert_eq!(k, 42);
@@ -1822,7 +1824,8 @@ v0.3.6
 
 また `#[fastout]` は、標準出力を [Rustで高速な標準出力 - κeenのHappy Hacκing Blog][proconio-crate-rustdekousokunahyoujunshutsuryoku] で紹介されている方法で自動的に高速化します。
 
-実際は標準入力が致命的になることはほとんどありません。しかし、 10^5 個程度の要素を出力しようとすると  `println!` では 150 ms くらいかかることがあります。このようなときは `println!` を使わず、 `BufWriter` と `writeln!` を使ってまとめて書き込むということがなされます。
+Rustでは`std::println!`で10^5個程度の要素を出力しようとすると150 msくらいかかることがあります。
+これは致命的ではないものの気分が良いものではないのでこのようなときは`println!`を使わず、`BufWriter`と`writeln!`を使ってまとめて書き込むということがなされます。
 
 ```rust
 use std::io::{self, BufWriter, Write as _};
@@ -1865,6 +1868,7 @@ fn buf_print(f: impl FnOnce(&mut BufWriter<StdoutLock>)) {
 ```
 
 このような変更を自動的に行うのが `#[fastout]` です。
+新たに`print!`と`println!`をシャドーイングする形で定義して元のブロックをそのまま包み込みます。
 
 ```rust
 #[proconio::fastout]
@@ -1931,7 +1935,7 @@ fn main() {
 [![badge][text-io-crate-badge-stars]][text-io-crate-stars]
 [![badge][text-io-crate-badge-open-issues]][text-io-crate-open-issues]
 
-[`read!`][text-io-crate-read]マクロを提供します。
+標準入力ヘルパーその2です。
 
 ##### Version
 
@@ -1939,30 +1943,31 @@ v0.1.8
 
 ##### Details
 
+[`read!`][text-io-crate-read]マクロを提供します。
+
 `read!()` とするだけで空白区切りの値を1つずつ読むことができます。 [`FromStr`][text-io-crate-from-str] を実装している型を読むことができます。競技プログラミングではあまり使う機会はないかもしれませんが、C言語の `scanf` のように、もう少し柔軟に使うこともできます。
 
-ただし、問題点もあります。
+1つずつしか読めないので[`proconio`](#proconio)や[`whiteread`](#whiteread)のように複数の値を`Vec<_>`で取るといったことは苦手です。
 
-- 高速でない。
+また、`read!()` (引数無し)は`read!("{}")`のエイリアスであり特殊化は行なわれておらずその仕組み上あまり高速ではありません。
+[Rustの競プロ向け入力関数やマクロを高速化できるかやってみた][text-io-crate-tatsuya6502s-qiita-article]という記事と同様の方法で性能評価すると以下のようになります。
 
-    [Rustの競プロ向け入力関数やマクロを高速化できるかやってみた][text-io-crate-tatsuya6502s-qiita-article]という記事と同様の方法で性能評価するとこうなった。
-
-    | プログラム        | 内容                                                      | 所要時間(秒) |
-    |-------------------|-----------------------------------------------------------|-------------:|
-    | main1a            | (記事本編) `read()` 関数                                  |        7.751 |
-    | main1b            | (記事本編) 改良版 `reads()`, `readl()` メソッド           |        2.308 |
-    | main1b 改         | (記事本編) `main1b` で `str::from_utf8_unchecked()`を使用 |        1.953 |
-    | main2a            | (記事本編) `get!()` マクロ                                |        2.550 |
-    | main2b            | (記事本編) 改良版 `get!()` マクロ                         |        2.127 |
-    | main3a            | (コメント欄) `InputScanner<R: BufRead>`                   |        1.895 |
-    | main3b            | (コメント欄) `InputScanOnce`                              |        1.658 |
-    | tanakh-input-once | @tanakh氏のオリジナルの `input!` (EOFまで一度に)          |        2.021 |
-    | tanakh-input-line | @tanakh氏のオリジナルの `input!` (行ごと)                 |        5.996 |
-    | proconio          | `proconio` クレート                                       |        2.039 |
-    | text-io           | `text_io` クレート                                        |       14.544 |
-    | whiteread         | `whiteread` クレート                                      |        2.523 |
-    | iostream          | C++ (g++ 9.2.0 with `-std=c++17 -O2`) の `iostream`       |        3.791 |
-    | cstdio            | C++ (g++ 9.2.0 with `-std=c++17 -O2`) の `cstdio`         |        3.223 |
+| プログラム        | 内容                                                      | 所要時間(秒) |
+|-------------------|-----------------------------------------------------------|-------------:|
+| main1a            | (記事本編) `read()` 関数                                  |        7.751 |
+| main1b            | (記事本編) 改良版 `reads()`, `readl()` メソッド           |        2.308 |
+| main1b 改         | (記事本編) `main1b` で `str::from_utf8_unchecked()`を使用 |        1.953 |
+| main2a            | (記事本編) `get!()` マクロ                                |        2.550 |
+| main2b            | (記事本編) 改良版 `get!()` マクロ                         |        2.127 |
+| main3a            | (コメント欄) `InputScanner<R: BufRead>`                   |        1.895 |
+| main3b            | (コメント欄) `InputScanOnce`                              |        1.658 |
+| tanakh-input-once | @tanakh氏のオリジナルの `input!` (EOFまで一度に)          |        2.021 |
+| tanakh-input-line | @tanakh氏のオリジナルの `input!` (行ごと)                 |        5.996 |
+| proconio          | `proconio` クレート                                       |        2.039 |
+| text-io           | `text_io` クレート                                        |       14.544 |
+| whiteread         | `whiteread` クレート                                      |        2.523 |
+| iostream          | C++ (g++ 9.2.0 with `-std=c++17 -O2`) の `iostream`       |        3.791 |
+| cstdio            | C++ (g++ 9.2.0 with `-std=c++17 -O2`) の `cstdio`         |        3.223 |
 
 ##### Examples
 
@@ -2000,7 +2005,7 @@ v0.1.8
 [![badge][whiteread-crate-badge-stars]][whiteread-crate-stars]
 [![badge][whiteread-crate-badge-open-issues]][whiteread-crate-open-issues]
 
-`std::cin` の使い勝手を再現した、競技プログラミング向けの入力クレートです。
+標準入力ヘルパーその3です。
 
 ##### Version
 
@@ -2008,7 +2013,9 @@ v0.5.0
 
 ##### Details
 
-競技プログラミングに特化したインターフェースで簡単に入力を取ることができます。
+`std::cin` の使い勝手を再現したようです。
+
+3つの標準入力ヘルパーのうち唯一`' '`と`'\n'`を区別することができます。
 
 ##### Examples
 
