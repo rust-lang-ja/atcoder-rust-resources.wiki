@@ -2094,7 +2094,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 12 measured; 0 filtered out
 [![badge][smallvec-crate-badge-stars]][smallvec-crate-stars]
 [![badge][smallvec-crate-badge-open-issues]][smallvec-crate-open-issues]
 
-ある長さまでは要素を直接スタック領域に持ち、残りをヒープアロケートする可変長配列です。
+ある長さになるまで要素を「<ruby>直に<rt>inline</rt></ruby>」持ち、超えた場合ヒープアロケーションに切り替える可変長配列です。
 
 ###### Version
 
