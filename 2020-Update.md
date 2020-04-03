@@ -13,59 +13,47 @@ AtCoder の2020年言語アップデート以降で利用できるようにな�
 
 最終的には次のクレートが導入される予定です。
 
-- [標準ライブラリを補完するもの / Rust 的な普段通りのコーディングで利用するもの](#標準ライブラリを補完するもの--rust的な普段通りのコーディングで利用するもの)
-    - [num](#num)
-        - num-bigint
-        - num-complex
-        - num-integer
-        - num-iter
-        - num-rational
-        - num-traits
-    - [num-derive](#num-derive)
-    - [ndarray](#ndarray)
-    - [nalgebra](#nalgebra)
-        - alga
-    - [libm](#libm)
-    - [rand](#rand)
-        - getrandom
-        - rand\_chacha
-        - rand\_core
-        - rand\_hc
-        - rand\_pcg
-    - [rand\_distr](#rand_distr)
-    - [petgraph](#petgraph)
-    - [indexmap](#indexmap)
-    - [regex](#regex)
-    - [lazy\_static](#lazy_static)
-    - [ordered-float](#ordered-float)
-    - [ascii](#ascii)
-    - [permutohedron](#permutohedron)
-    - [superslice](#superslice)
-    - [itertools](#itertools)
-    - [itertools-num](#itertools-num)
-    - [maplit](#maplit)
-    - [either](#either)
-    - [im-rc](#im-rc)
-    - [fixedbitset](#fixedbitset)
-    - [bitset-fixed](#bitset-fixed)
-- [標準入力を扱うもの](#標準入力を扱うもの)
-    - [proconio](#proconio)
-    - [text\_io](#text_io)
-    - [whiteread](#whiteread)
-- [高速化するもの](#高速化するもの)
-    - [rustc-hash](#rustc-hash)
-    - [smallvec](#smallvec)
+- [num](#num)
+    - num-bigint
+    - num-complex
+    - num-integer
+    - num-iter
+    - num-rational
+    - num-traits
+- [num-derive](#num-derive)
+- [ndarray](#ndarray)
+- [nalgebra](#nalgebra)
+    - alga
+- [libm](#libm)
+- [rand](#rand)
+    - getrandom
+    - rand\_chacha
+    - rand\_core
+    - rand\_hc
+    - rand\_pcg
+- [rand\_distr](#rand_distr)
+- [petgraph](#petgraph)
+- [indexmap](#indexmap)
+- [regex](#regex)
+- [lazy\_static](#lazy_static)
+- [ordered-float](#ordered-float)
+- [ascii](#ascii)
+- [permutohedron](#permutohedron)
+- [superslice](#superslice)
+- [itertools](#itertools)
+- [itertools-num](#itertools-num)
+- [maplit](#maplit)
+- [either](#either)
+- [im-rc](#im-rc)
+- [fixedbitset](#fixedbitset)
+- [bitset-fixed](#bitset-fixed)
+- [proconio](#proconio)
+- [text\_io](#text_io)
+- [whiteread](#whiteread)
+- [rustc-hash](#rustc-hash)
+- [smallvec](#smallvec)
 
-
-#### 標準ライブラリを補完するもの / Rust 的な普段通りのコーディングで利用するもの
-
-このカテゴリに該当するクレートは次のいずれかにあたるものです。
-
-- 他のいくつかの言語では標準の機能となっている。
-- 普段のコーディングで利用されており、 Rust らしいコードを書くのに利用している。
-- boost や numpy などに同等のものが存在する。
-
-##### num
+#### num
 
 [![badge][num-crate-badge-v]][num-crate-latest]
 [![badge][num-crate-badge-docs]][num-crate-docs]
@@ -76,11 +64,11 @@ AtCoder の2020年言語アップデート以降で利用できるようにな�
 
 数値型に対するサポートを充実させるクレートです。
 
-###### Version
+##### Version
 
 v0.2.1
 
-###### Sub-crates
+##### Sub-crates
 
 - num-bigint v0.2.6   [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
 - num-complex v0.2.4  [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate-latest]    [![badge][num-crate-num-complex-crate-badge-d]][num-crate-num-complex-crate-latest]
@@ -89,7 +77,7 @@ v0.2.1
 - num-rational v0.2.4 [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate-latest]  [![badge][num-crate-num-rational-crate-badge-d]][num-crate-num-rational-crate-latest]
 - num-traits v0.2.11  [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate-latest]      [![badge][num-crate-num-traits-crate-badge-d]][num-crate-num-traits-crate-latest]
 
-###### Details
+##### Details
 
 `num` それ自体は上にあげた6つのサブクレートをまとめて再公開しているクレートです。今現在 `num` 上で実装されている関数や構造体はありません。 例えば多倍長整数は実際には  `num_bigint` クレート内で実装されていますが、直接このクレートを依存関係に追加しなくても `num::bigint` としてアクセスすることができるようになっています。さらによく使われる一部のアイテム、例えば `num_bigint::BigInt` などは `num` 直下でも再公開されており、 `num::BigInt` として使うことができます。
 
@@ -165,7 +153,7 @@ v0.2.1
 
     See also: [誤差と戦う小手先のテク - みさわめも](https://misawa.github.io/others/avoid_errors/techniques_to_avoid_errors.html)
 
-###### Examples
+##### Examples
 
 - [`examples/abc073-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc073-d.rs) (`num_traits::One`)
 - [`examples/abc129-f.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc129-f.rs) (`num_traits::{PrimInt, Unsigned}`)
@@ -229,7 +217,7 @@ v0.2.1
 [num-crate-num-integer-crate-binomial]:              https://docs.rs/num-integer/0.1/num_integer/fn.binomial.html
 [num-crate-num-rational-crate-ratio]:                https://docs.rs/num-rational/0.2/num_rational/struct.Ratio.html
 
-##### num-derive
+#### num-derive
 
 [![badge][num-derive-crate-badge-v]][num-derive-crate-latest]
 [![badge][num-derive-crate-badge-docs]][num-derive-crate-docs]
@@ -240,11 +228,11 @@ v0.2.1
 
 自分で新しく作った newtype に、 `num` で定義されるトレイトを自動実装する機能を追加するクレートです。
 
-###### Version
+##### Version
 
 v0.3.0
 
-###### Details
+##### Details
 
 先に挙げられた `Float` や `Num` といったトレイトを、新しく定義した newtype に `#[derive(Num)]` などを利用して自動実装できるようになります。
 
@@ -301,7 +289,7 @@ assert_eq!(Color::Blue.to_u32(), Some(1));
 assert_eq!(Color::Green.to_u32(), Some(2));
 ```
 
-###### Examples
+##### Examples
 
 - [`examples/abc129-f.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc129-f.rs) (`One`, `Zero`)
 
@@ -321,7 +309,7 @@ assert_eq!(Color::Green.to_u32(), Some(2));
 [num-derive-crate-from-primitive]: https://docs.rs/num-traits/0.2/num_traits/cast/trait.FromPrimitive.html
 [num-derive-crate-to-primitive]:   https://docs.rs/num-traits/0.2/num_traits/cast/trait.ToPrimitive.html
 
-##### ndarray
+#### ndarray
 
 [![badge][ndarray-crate-badge-v]][ndarray-crate-latest]
 [![badge][ndarray-crate-badge-docs]][ndarray-crate-docs]
@@ -332,11 +320,11 @@ assert_eq!(Color::Green.to_u32(), Some(2));
 
 多次元配列のサポートです。
 
-###### Version
+##### Version
 
 v0.13.0
 
-###### Details
+##### Details
 
 Python の `numpy.ndarray` のような多次元配列を提供します。
 
@@ -346,7 +334,7 @@ Python の `numpy.ndarray` のような多次元配列を提供します。
 
 使い方について、 NumPy ユーザー向けのドキュメントが [`ndarray::doc::ndarray_for_numpy_users`](https://docs.rs/ndarray/0.13/ndarray/doc/ndarray_for_numpy_users/index.html) に用意されています。ここでは `ndarray` の使い方が NumPy で同等のことをするコードと対比する形で解説されています。
 
-###### Examples
+##### Examples
 
 - [`examples/abc129-f.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc129-f.rs) (行列の積)
 - [`examples/abc151-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc151-d.rs) (迷路を`Array2<bool>`で表現)
@@ -362,7 +350,7 @@ Python の `numpy.ndarray` のような多次元配列を提供します。
 [ndarray-crate-badge-stars]:       https://img.shields.io/github/stars/rust-ndarray/ndarray?style=social
 [ndarray-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-ndarray/ndarray?style=social
 
-##### nalgebra
+#### nalgebra
 
 [![badge][nalgebra-crate-badge-v]][nalgebra-crate-latest]
 [![badge][nalgebra-crate-badge-docs]][nalgebra-crate-docs]
@@ -373,15 +361,15 @@ Python の `numpy.ndarray` のような多次元配列を提供します。
 
 線形代数に特化したクレートです。
 
-###### Version
+##### Version
 
 v0.20.0
 
-###### Sub-crates
+##### Sub-crates
 
 - alga v0.9.3 [![badge][nalgebra-crate-alga-crate-badge-v]][nalgebra-crate-alga-crate-latest] [![badge][nalgebra-crate-alga-crate-badge-d]][nalgebra-crate-alga-crate-latest]
 
-###### Details
+##### Details
 
 線形代数、特に行列に対する演算 (例えば、通常の和・積、アフィン変換、あるいはLU分解など) を扱うクレートです。一部では `ndarray` と似た部分もありますが、より行列に特化しています。また、少し使い勝手の異なる部分もあります。(例えば `*` と `dot()` が行なう演算が `ndarray`（や NumPy）とは逆になっています。)
 
@@ -402,7 +390,7 @@ v0.20.0
 [nalgebra-crate-alga-crate-badge-v]: https://img.shields.io/crates/v/alga?label=latest
 [nalgebra-crate-alga-crate-badge-d]: https://img.shields.io/crates/d/alga
 
-##### libm
+#### libm
 
 [![badge][libm-crate-badge-v]][libm-crate-latest]
 [![badge][libm-crate-badge-docs]][libm-crate-docs]
@@ -413,11 +401,11 @@ v0.20.0
 
 C言語で馴染み深い数学ライブラリ、 libm の pure Rust による実装です。
 
-###### Version
+##### Version
 
 v0.2.1
 
-###### Details
+##### Details
 
 `core` (⊂ `std`)の浮動小数点数の関数は[LLVMの実装によるものが多い][libm-crate-rust-issue-60468]ですが、このクレートは基本的にplatform independentな結果を返すので[特に浮動小数点数を扱うライブラリによく使われています][libm-crate-rev-deps]。
 
@@ -426,7 +414,7 @@ v0.2.1
 ただ`std`でカバーされていない関数もいくつか存在します。
 また関数名や呼び出し方が `math.h` (⊊ `cmath`) とほぼ一致するので、特に Rust に慣れていないだけの経験者には使いやすいかもしれません。
 
-###### Examples
+##### Examples
 
 ```diff
 -let val = 10f64.powf(-9.0); // 実はプラットフォーム毎に微妙に挙動が違う
@@ -453,7 +441,7 @@ v0.2.1
 [libm-crate-rev-deps]:            https://crates.io/crates/libm/reverse_dependencies
 [libm-crate-issue-195-508161017]: https://github.com/rust-lang/libm/issues/195#issuecomment-508161017
 
-##### rand
+#### rand
 
 [![badge][rand-crate-badge-v]][rand-crate-latest]
 [![badge][rand-crate-badge-docs]][rand-crate-docs]
@@ -464,11 +452,11 @@ v0.2.1
 
 擬似乱数ライブラリです。
 
-###### Version
+##### Version
 
 v0.7.3
 
-###### Sub-crates
+##### Sub-crates
 
 - getrandom v0.1.14  [![badge][rand-crate-getrandom-crate-badge-v]][rand-crate-getrandom-crate-latest]     [![badge][rand-crate-getrandom-crate-badge-d]][rand-crate-getrandom-crate-latest]
 - rand_chacha v0.2.2 [![badge][rand-crate-rand-chacha-crate-badge-v]][rand-crate-rand-chacha-crate-latest] [![badge][rand-crate-rand-chacha-crate-badge-d]][rand-crate-rand-chacha-crate-latest]
@@ -476,7 +464,7 @@ v0.7.3
 - rand_hc v0.2.0     [![badge][rand-crate-rand-hc-crate-badge-v]][rand-crate-rand-hc-crate-latest]         [![badge][rand-crate-rand-hc-crate-badge-d]][rand-crate-rand-hc-crate-latest]
 - rand_pcg v0.2.1    [![badge][rand-crate-rand-pcg-crate-badge-v]][rand-crate-rand-pcg-crate-latest]       [![badge][rand-crate-rand-pcg-crate-badge-d]][rand-crate-rand-pcg-crate-latest]
 
-###### Details
+##### Details
 
 Rust には標準で疑似乱数を生成する機能がないため、乱数を利用するにはこのクレートを使う必要があります。このクレートは、例えば次のような擬似乱数生成器を提供します。
 
@@ -530,7 +518,7 @@ Rust には標準で疑似乱数を生成する機能がないため、乱数を
 [rand-crate-step-rng]:         https://docs.rs/rand/0.7/rand/rngs/mock/struct.StepRng.html
 [rand-crate-rev-deps]:         https://crates.io/crates/rand/reverse_dependencies
 
-##### rand\_distr
+#### rand\_distr
 
 [![badge][rand-distr-crate-badge-v]][rand-distr-crate-latest]
 [![badge][rand-distr-crate-badge-docs]][rand-distr-crate-docs]
@@ -541,11 +529,11 @@ Rust には標準で疑似乱数を生成する機能がないため、乱数を
 
 より多くの種類の乱数の分布を提供します。
 
-###### Version
+##### Version
 
 v0.2.2
 
-###### Details
+##### Details
 
 [`rand::distribution`][rand-distr-crate-rand-distributions]を拡張するものです。さらにいくつかの分布が追加されます。
 
@@ -562,7 +550,7 @@ v0.2.2
 
 [rand-distr-crate-rand-distributions]: https://docs.rs/rand/0.7/rand/distributions/index.html
 
-##### petgraph
+#### petgraph
 
 [![badge][petgraph-crate-badge-v]][petgraph-crate-latest]
 [![badge][petgraph-crate-badge-docs]][petgraph-crate-docs]
@@ -573,11 +561,11 @@ v0.2.2
 
 グラフアルゴリズムを提供します。
 
-###### Version
+##### Version
 
 v0.5.0
 
-###### Details
+##### Details
 
 - [`Graph`][petgraph-crate-graph] : 隣接リスト形式のグラフです。
 - [`StableGraph`][petgraph-crate-stable-graph] : `Graph` と同様ですが、頂点削除時の挙動が異なります。
@@ -590,7 +578,7 @@ v0.5.0
 
 TODO: Boost や NetworkX との比較
 
-###### Examples
+##### Examples
 
 - [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs) (`Graph::node_indices`)
 - [`examples/abc073-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc073-d.rs) (`dijkstra`)
@@ -618,7 +606,7 @@ TODO: Boost や NetworkX との比較
 [petgraph-crate-networkx]:     https://networkx.github.io/documentation/stable/
 [petgraph-crate-dot]:          https://docs.rs/petgraph/0.5/petgraph/dot/struct.Dot.html
 
-##### indexmap
+#### indexmap
 
 [![badge][indexmap-crate-badge-v]][indexmap-crate-latest]
 [![badge][indexmap-crate-badge-docs]][indexmap-crate-docs]
@@ -629,11 +617,11 @@ TODO: Boost や NetworkX との比較
 
 挿入順を保つ `HashMap` を提供します。
 
-###### Version
+##### Version
 
 v1.3.2
 
-###### Details
+##### Details
 
 [`IndexMap`][indexmap-crate-index-map], [`IndexSet`][indexmap-crate-index-set] と、それらの [maplit](#maplit) 風のコンストラクタ用マクロ [`indexmap!`][indexmap-crate-indexmap], [`indexset!`][indexmap-crate-indexset] を提供します。基本的には機能・インターフェース共に `HashMap`, `HashSet` と同様ですが、 `iter()` や `keys()` などで得られるイテレータが要素を挿入した順に返すことを保証しています。
 
@@ -660,7 +648,7 @@ v1.3.2
 [indexmap-crate-python-ordered-dict]:          https://docs.python.org/3.8/library/collections.html#collections.OrderedDict
 [indexmap-crate-ordermap-crate]:               https://crates.io/crates/ordermap
 
-##### regex
+#### regex
 
 [![badge][regex-crate-badge-v]][regex-crate-latest]
 [![badge][regex-crate-badge-docs]][regex-crate-docs]
@@ -671,11 +659,11 @@ v1.3.2
 
 正規表現を提供します。
 
-###### Version
+##### Version
 
 v1.3.6
 
-###### Details
+##### Details
 
 Rust には標準で正規表現を扱う機能がないため、このクレートを利用する必要があります。 `str` 用の [`regex::Regex`][regex-crate-regex-regex] と `[u8]` 用の [`regex::bytes::Regex`][regex-crate-regex-regex-bytes-regex] が提供されます。
 
@@ -689,7 +677,7 @@ lazy_static! {
 
 なお、正規表現にはバックスラッシュ (`\`) など通常の文字列では特別な意味を持つ文字が出現する機会も多いので、こういった場合は生文字列リテラルと言われる `r#"..."#` を使うことも手です。 `r#"` と `"#` で囲まれた部分は、ダブルクオート (`"`) やバックスラッシュ (`\`) であっても通常の文字とみなされます。
 
-###### Examples
+##### Examples
 
 - [`examples/arc065-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/arc065-c.rs) (`regex::bytes::Regex`)
 
@@ -712,7 +700,7 @@ lazy_static! {
 [regex-crate-regex-regex]:             https://docs.rs/regex/1/regex/struct.Regex.html
 [regex-crate-regex-regex-bytes-regex]: https://docs.rs/regex/1/regex/bytes/index.html
 
-##### lazy\_static
+#### lazy\_static
 
 [![badge][lazy-static-crate-badge-v]][lazy-static-crate-latest]
 [![badge][lazy-static-crate-badge-docs]][lazy-static-crate-docs]
@@ -723,11 +711,11 @@ lazy_static! {
 
 遅延初期化されるグローバル変数を提供します。
 
-###### Version
+##### Version
 
 v1.4.0
 
-###### Details
+##### Details
 
 グローバル変数が存在するとスレッド安全性と可変参照の排他性を保つことが非常に困難となるため、 Rust ではグローバル変数、特にミュータブルなものはできるだけ使わせないよう設計されています。 ([言語からの削除すら検討されています。][lazy-static-crate-rust-issue-53639]) 例えば、ミュータブルなグローバル変数へのすべてのアクセスは unsafe です。また、必ずコンパイル時に値が定まるものしか置くことができません。Rust のグローバル変数 (static 変数) については [Rustのstaticいろいろ - 簡潔なQ][lazy-static-crate-hatenablog-static-items] といったページも参考になります。
 
@@ -735,7 +723,7 @@ v1.4.0
 
 一方、こうした制約はあまりにも不便でもあります。特に必ずコンパイル時に値が定まっていなければいけないため、要素をもつ `Vec` や `HashMap` 、あるいはコンパイル済み正規表現を持たせることもできません。そこで、最初のアクセスまで値の初期化を遅延するグローバル変数が考えられました。 `lazy_static` は、それを簡単に定義するためのマクロ [`lazy_static!`][lazy-static-crate-lazy-static] を提供しています。また、ミュータブルなグローバル変数が必要な場合も、これと `Mutex` などの適切なロックを組み合わせることで安全に定義することができます。
 
-###### Examples
+##### Examples
 
 Before:
 
@@ -789,7 +777,7 @@ assert_eq!(&*values, &[1, 2, 3, 4]);
 [lazy-static-crate-regex-crate-example]:            https://docs.rs/regex/1.3.1/regex/#example-avoid-compiling-the-same-regex-in-a-loop
 [lazy-static-crate-playground]:                     https://play.rust-lang.org/?version=stable&mode=debug&edition=2018&gist=12711de332c244afba865e04b7e8b89e
 
-##### ordered-float
+#### ordered-float
 
 [![badge][ordered-float-crate-badge-v]][ordered-float-crate-latest]
 [![badge][ordered-float-crate-badge-docs]][ordered-float-crate-docs]
@@ -800,11 +788,11 @@ assert_eq!(&*values, &[1, 2, 3, 4]);
 
 浮動小数点数に `Ord`/`Eq` を実装するためのラッパー [`NotNan<f64>`][ordered-float-not-nan], [`OrderedFloat<f64>`][ordered-float-ordered-float] を提供します。
 
-###### Version
+##### Version
 
 v1.0.2
 
-###### Details
+##### Details
 
 Rust では、等値比較のために [`Eq`][ordered-float-crate-eq] と [`PartialEq`][ordered-float-crate-partial-eq] が、順序比較のために [`Ord`][ordered-float-crate-ord] と [`PartialOrd`][ordered-float-crate-partial-ord] が用意されています。それぞれ2つずつあるのは前者と後者で満たすべき制約が異なるからです。詳しくはリンク先を参照していただけれると分かりますが、 `Eq` のほうが `PartialEq` よりも制約が強く、 `Ord` のほうが `PartialOrd` よりも制約が強くなっています。比較演算子は `PartialEq` と `PartialOrd` が実装されている型で利用できます。
 
@@ -901,7 +889,7 @@ let mut queue = BinaryHeap::<f64>::new();
     let plus_one: OrderedFloat<f64> = OrderedFloat(plus_one);
     ```
 
-###### Examples
+##### Examples
 
 ```diff
  use itertools::Itertools as _;
@@ -997,7 +985,7 @@ TODO: 浮動小数点数をpriority queueとかに突っ込まなければなら
 [ordered-float-binary-heap]:           https://doc.rust-lang.org/stable/std/collections/struct.BinaryHeap.html
 [ordered-float-crate-std-cmp-reverse]: https://doc.rust-lang.org/stable/std/cmp/struct.Reverse.html
 
-##### ascii
+#### ascii
 
 [![badge][ascii-crate-badge-v]][ascii-crate-latest]
 [![badge][ascii-crate-badge-docs]][ascii-crate-docs]
@@ -1008,17 +996,17 @@ TODO: 浮動小数点数をpriority queueとかに突っ込まなければなら
 
 ASCII 文字列をより扱いやすくするクレートです。
 
-###### Version
+##### Version
 
 v1.0.0
 
-###### Details
+##### Details
 
 Rust の組み込みの文字列型 `&str` は UTF-8 文字列であり、1 文字が 1 バイトで表されるとは限らないため、文字列に対するインデックスアクセスができないようになっています。したがって、文字単位のランダムアクセスをするためには毎回 `.as_bytes()[i]` とするか、一度 `Vec<u8>` や `Vec<char>` に変換してから扱うこととなります。ランダムアクセスをできるようにする代わりに `str` にある (`replace` などの) 便利なメソッド類を諦めることになります。
 
 しかし、競技プログラミングの世界で扱う文字列は基本的にはアルファベットのみなのでインデックスアクセスに何の問題もありません。 `ascii` はこういった需要に答え、 ASCII 文字のみを含むような文字列をもう少し扱いやすくするクレートです。 [`AsciiChar`][ascii-crate-ascii-char], [`AsciiStr`][ascii-crate-ascii-str], [`AsciiString`][ascii-crate-ascii-string] を提供します。それぞれの内部表現は`u8`, `[u8]`, `Vec<u8>`であり、インデックスアクセスにオーバーヘッドは生じません。
 
-###### Example
+##### Example
 
 ```rust
 use ascii::{AsciiChar, AsciiStr};
@@ -1048,7 +1036,7 @@ TODO: 実際に嬉しい例があるはずだが見つからない!
 [ascii-crate-ascii-string]: https://docs.rs/ascii/1/ascii/enum.AsciiString.html
 [ascii-crate-str]:          https://doc.rust-lang.org/stable/std/primitive.str.html
 
-##### permutohedron
+#### permutohedron
 
 [![badge][permutohedron-crate-badge-v]][permutohedron-crate-latest]
 [![badge][permutohedron-crate-badge-docs]][permutohedron-crate-docs]
@@ -1059,17 +1047,17 @@ TODO: 実際に嬉しい例があるはずだが見つからない!
 
 順列を生成します。
 
-###### Version
+##### Version
 
 v0.2.4
 
-###### Details
+##### Details
 
 `Ord` を実装するような型 `T` のスライス `[T]` の拡張メソッドとして `prev_permutation`, `next_permutation` を提供します。また、順に順列を返していくイテレータ `Heap` や、少しだけ高速に順列を列挙できる関数 [`heap_recursive`][permutohedron-crate-heap-recursive] を提供します。
 
 `heap_recursive` は Heap のアルゴリズムを使うもので、順に数列を生成していく場合は `next_permutation` を繰り返し利用するよりも少しだけパフォーマンスがよいようです。また、値の順序を要求しないため浮動小数点数でもそのまま使えます (順序について詳しくは [`ordered-float` の項](#ordered-float)も参照ください) 。
 
-###### Examples
+##### Examples
 
 ```rust
 use permutohedron::LexicalPermutation as _;
@@ -1116,7 +1104,7 @@ permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 [permutohedron-crate-bluss]:          https://github.com/bluss
 [permutohedron-crate-heap-recursive]: https://docs.rs/permutohedron/0.2/permutohedron/fn.heap_recursive.html
 
-##### superslice
+#### superslice
 
 [![badge][superslice-crate-badge-v]][superslice-crate-latest]
 [![badge][superslice-crate-badge-docs]][superslice-crate-docs]
@@ -1127,11 +1115,11 @@ permutohedron::heap_recursive(&mut values, |values| eprintln!("{:?}", values));
 
 スライスの扱いを強化します。
 
-###### Version
+##### Version
 
 v1.0.0
 
-###### Details
+##### Details
 
 スライスに対して [`Ext`][superslice-crate-ext] トレイトと[`Ext2`][superslice-crate-ext2]トレイトにより以下の拡張メソッドを提供します。
 
@@ -1150,7 +1138,7 @@ v1.0.0
 - `apply_inverse_permutation`  
     `apply_permutation` と同様ですが、与えられた配列による置換の逆を適用します。つまり、元の列を `before` 、適用後の列を `after` 、指定された順列を `perm` とすれば、 `after[perm[i]] == before[i]` となります。
 
-###### Examples
+##### Examples
 
 - [`examples/arc084-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/arc084-c.rs) (`{lower, upper}_bound`)
 - [`examples/abc142-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc142-c.rs) (`invert_permutation`)
@@ -1172,7 +1160,7 @@ v1.0.0
 [superslice-crate-ordslice-crate]:         https://crates.io/crates/ordslice
 [superslice-crate-ordslice-crate-badge-d]: https://img.shields.io/crates/d/ordslice?label=
 
-##### itertools
+#### itertools
 
 [![badge][itertools-crate-badge-v]][itertools-crate-latest]
 [![badge][itertools-crate-badge-docs]][itertools-crate-docs]
@@ -1183,11 +1171,11 @@ v1.0.0
 
 イテレータをさらに強力にするクレートです。
 
-###### Version
+##### Version
 
 v0.9.0
 
-###### Details
+##### Details
 
 [`Iterator`][itertools-crate-iterator] を拡張する [`Itertools`][itertools-crate-itertools] とその他の便利な関数やマクロを提供します。 Python の [more-itertools][itertools-crate-python-more-itertools] と似ていますが、単純に対応するものではなく、互いに存在しないものや対応していても名前が違う場合があります。
 
@@ -1255,7 +1243,7 @@ See also:
 - [itertoolsの紹介 - κeenのHappy Hacκing Blog](https://keens.github.io/blog/2019/12/06/itertoolsnoshoukai/)
 - [Pythonで競プロをやる時にそこそこ使う書き方（itertools編） - Qiita](https://qiita.com/uni745e/items/9823ce5cd9c279a12d8a)
 
-###### Examples
+##### Examples
 
 - [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs) (`Itertools::permutations`)
 - [`examples/abc073-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc073-d.rs) (`Itertools::permutations`)
@@ -1309,7 +1297,7 @@ See also:
 [itertools-crate-itertools-set-from]:                https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.set_from
 [itertools-crate-itertools-coalesce]:                https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.coalesce
 
-##### itertools-num
+#### itertools-num
 
 [![badge][itertools-num-crate-badge-v]][itertools-num-crate-latest]
 [![badge][itertools-num-crate-badge-docs]][itertools-num-crate-docs]
@@ -1320,11 +1308,11 @@ See also:
 
 cumsumとlinspace
 
-###### Version
+##### Version
 
 v0.1.3
 
-###### Details
+##### Details
 
 一次元累積和のイテレータを生成する[`ItertoolsNum::cumsum`][itertools-num-crate-itertools-num-cumsum]と等間隔な浮動小数点数のイテレータを生成する [`linspace`][itertools-num-crate-linspace]の2つを提供します。
 提供するのはこの2つのみです。
@@ -1441,7 +1429,7 @@ assert_eq!(
 [itertools-num-crate-python-numpy-cumsum]:         https://numpy.org/doc/1.17/reference/generated/numpy.cumsum.html
 [itertools-num-crate-python-numpy-linspace]:       https://numpy.org/doc/1.17/reference/generated/numpy.linspace.html
 
-##### maplit
+#### maplit
 
 [![badge][maplit-crate-badge-v]][maplit-crate-latest]
 [![badge][maplit-crate-badge-docs]][maplit-crate-docs]
@@ -1452,11 +1440,11 @@ assert_eq!(
 
 `BTreeMap`, `BTreeSet`, `HashMap`, `HashSet` を生成するためのマクロを提供します。
 
-###### Version
+##### Version
 
 v1.0.2
 
-###### Details
+##### Details
 
 `Vec` には `vec![a, b, c]` のようなマクロが提供されていますが、標準ライブラリでは `Vec` 以外のコレクションに対してそのようなマクロを提供していません。このクレートは `vec!` と同様に、各コレクションを簡単に生成するマクロとして `btreemap!`, `btreeset!`, `hashmap!`, `hashset!` を提供します。また、マクロに渡したキーや値を追加する前に指定の関数に通すようにするマクロ [`convert_args!`][maplit-crate-convert-args] も提供されます。このマクロを使うと、例えば `String` を要素にもつコレクションを生成するときに `&str` で初期値を与えるといったことができます。
 
@@ -1469,7 +1457,7 @@ let map2 = convert_args!(keys=String::from, hashmap!(
 ));
 ```
 
-###### Examples
+##### Examples
 
 ```diff
 -use std::collections::HashMap;
@@ -1506,7 +1494,7 @@ let map2 = convert_args!(keys=String::from, hashmap!(
 [maplit-crate-convert-args]: https://docs.rs/maplit/1/maplit/macro.convert_args.html
 [maplit-crate-rfcs]:         https://github.com/rust-lang/rfcs/issues/542
 
-##### either
+#### either
 
 [![badge][either-crate-badge-v]][either-crate-latest]
 [![badge][either-crate-badge-docs]][either-crate-docs]
@@ -1517,15 +1505,15 @@ let map2 = convert_args!(keys=String::from, hashmap!(
 
 汎用的に使える2バリアントの enum を提供します。
 
-###### Version
+##### Version
 
 v1.5.3
 
-###### Details
+##### Details
 
 Rust でさっと使える2バリアントの enum としては `Result<T, E>` がありますが、これはもともとエラー処理のための型なので、バリアントに `Ok` と `Err` という強い意味を持つ名前がつけられています。もちろん汎用的な enum として使えないことはありませんが、取りうる値に特に成功/失敗の関係がない場合、ミスリーディングにもなりえます。そういった事情もあり、特に意味のないバリアントとして `Left`, `Right` を持つような [`Either<L, R>`][either-crate-either] を提供します。
 
-###### Examples
+##### Examples
 
 ```diff
 -enum Either<L, R> {
@@ -1551,7 +1539,7 @@ Rust でさっと使える2バリアントの enum としては `Result<T, E>` �
 
 [either-crate-rfc]: https://github.com/rust-lang/rfcs/issues/2414
 
-##### im-rc
+#### im-rc
 
 [![badge][im-rc-crate-badge-v]][im-rc-crate-latest]
 [![badge][im-rc-crate-badge-docs]][im-rc-crate-docs]
@@ -1562,15 +1550,15 @@ Rust でさっと使える2バリアントの enum としては `Result<T, E>` �
 
 永続データ構造を提供します。
 
-###### Version
+##### Version
 
 v14.3.0
 
-###### Details
+##### Details
 
 永続データ構造とは、通常のデータ構造と異なり、 `update()` 時に元の要素を直接書き換えるのではなく書き換わった後の構造を持つ新しいコレクションを返します。ナイーブな方法としてはコレクションを `clone()` してから書き換えることで達成できますが、それでは全要素の `clone()` が必要になりますので、そのコストが大きすぎるときに利用することができます。標準ライブラリの [`HashMap`][im-rc-crate-std-collections-hash-map], [`HashSet`][im-rc-crate-std-collections-hash-set], [`BTreeMap`][im-rc-crate-std-collections-b-tree-map], [`BTreeSet`][im-rc-crate-std-collections-b-tree-set], [`Vec`][im-rc-crate-std-vec-vec] に対応する永続データ構造として、それぞれ [`HashMap`][im-rc-crate-im-rc-hash-map], [`HashSet`][im-rc-crate-im-rc-hash-set], [`OrdMap`][im-rc-crate-im-rc-ord-map], [`OrdSet`][im-rc-crate-im-rc-ord-set], [`Vector`][im-rc-crate-im-rc-vector] を提供します。
 
-###### Examples
+##### Examples
 
 ```diff
 -let mut map = maplit::hashmap!();
@@ -1607,7 +1595,7 @@ v14.3.0
 [im-rc-crate-std-marker-sync]:            https://doc.rust-lang.org/stable/std/marker/trait.Sync.html
 [im-rc-crate-std-marker-send]:            https://doc.rust-lang.org/stable/std/marker/trait.Send.html
 
-##### fixedbitset
+#### fixedbitset
 
 [![badge][fixedbitset-crate-badge-v]][fixedbitset-crate-latest]
 [![badge][fixedbitset-crate-badge-docs]][fixedbitset-crate-docs]
@@ -1618,17 +1606,17 @@ v14.3.0
 
 可変長の bitset を提供します。
 
-###### Version
+##### Version
 
 v0.2.0
 
-###### Details
+##### Details
 
 [`FixedBitSet`][fixedbitset-crate-fixed-bit-set] を提供します。基本的な使い方などは `HashSet<usize>` と同様ですが、要素があるかないかをビットで管理する点が異なります。より省スペースで、高速な集合の演算が可能です。
 
 TODO: `bit-vec`, `bitvec`との違い
 
-###### Examples
+##### Examples
 
 Before:
 
@@ -1668,7 +1656,7 @@ let mut ps = FixedBitSet::with_capacity(10000);
 [fixedbitset-crate-bit-vec-crate]:        https://crates.io/crates/bit-vec
 [fixedbitset-crate-bitvec-crate]:         https://crates.io/crates/bitvec
 
-##### bitset-fixed
+#### bitset-fixed
 
 [![badge][bitset-fixed-crate-badge-v]][bitset-fixed-crate-latest]
 [![badge][bitset-fixed-crate-badge-docs]][bitset-fixed-crate-docs]
@@ -1679,11 +1667,11 @@ let mut ps = FixedBitSet::with_capacity(10000);
 
 可変長の bitset を提供します。
 
-###### Version
+##### Version
 
 v0.1.0
 
-###### Details
+##### Details
 
 TODO
 
@@ -1698,9 +1686,24 @@ TODO
 [bitset-fixed-crate-badge-stars]:       https://img.shields.io/github/stars/hatoo/bitset-fixed?style=social
 [bitset-fixed-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/hatoo/bitset-fixed?style=social
 
-#### 標準入力を扱うもの
+#### proconio
 
-このカテゴリに該当するクレートは標準入出力を改善するものです。 `proconio`, `text_io`, `whiteread` が利用できます。
+[![badge][proconio-crate-badge-v]][proconio-crate-latest]
+[![badge][proconio-crate-badge-docs]][proconio-crate-docs]
+[![badge][proconio-crate-badge-l]][proconio-crate-latest]
+[![badge][proconio-crate-badge-d]][proconio-crate-latest]
+[![badge][proconio-crate-badge-stars]][proconio-crate-stars]
+[![badge][proconio-crate-badge-open-issues]][proconio-crate-open-issues]
+
+標準入力を取りやすくします。また、標準出力を高速化します。
+
+##### Version
+
+v0.3.6
+
+##### Details
+
+標準入力のヘルパーとして`proconio`, `text_io`, `whiteread` が利用できます。
 
 これらを使った例を載せておきます。 (`-naive` は比較の為のクレートを使わない例です)
 
@@ -1730,25 +1733,7 @@ TODO
     - [`examples/practice-b-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-text-io.rs)
     - [`examples/practice-b-whiteread.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-whiteread.rs)
 
-##### proconio
-
-[![badge][proconio-crate-badge-v]][proconio-crate-latest]
-[![badge][proconio-crate-badge-docs]][proconio-crate-docs]
-[![badge][proconio-crate-badge-l]][proconio-crate-latest]
-[![badge][proconio-crate-badge-d]][proconio-crate-latest]
-[![badge][proconio-crate-badge-stars]][proconio-crate-stars]
-[![badge][proconio-crate-badge-open-issues]][proconio-crate-open-issues]
-
-標準入力を取りやすくします。また、標準出力を高速化します。
-
-
-###### Version
-
-v0.3.6
-
-###### Details
-
-[tanakh さんのマクロ][proconio-crate-qiita-tanakh-read-macros]を参考にして改良されたマクロ [`input!`][proconio-crate-input] と、 `println!` を自動的に高速化するマクロ [`#[fastout]`][proconio-crate-fastout] を提供します。なお、元となった tanakh さんのマクロは[現在Mit Licenseで公開されています][proconio-crate-tanakh-competitive-rs]。 `proconio::input!` はオリジナルの `input!` に以下の機能を追加したものです。
+`proconio` は[tanakh さんのマクロ][proconio-crate-qiita-tanakh-read-macros]を参考にして改良されたマクロ [`input!`][proconio-crate-input] と、 `println!` を自動的に高速化するマクロ [`#[fastout]`][proconio-crate-fastout] を提供します。なお、元となった tanakh さんのマクロは[現在Mit Licenseで公開されています][proconio-crate-tanakh-competitive-rs]。 `proconio::input!` はオリジナルの `input!` に以下の機能を追加したものです。
 
 - 入力を[行ごとに読む][proconio-crate-line-source]のか [EOF まで一度に読む][proconio-crate-once-source]のかを選べます。
 
@@ -1857,7 +1842,7 @@ fn main() {
 }
 ```
 
-###### Examples
+##### Examples
 
 - [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs)
 - [`examples/abc057-b-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc057-b-proconio.rs)
@@ -1902,7 +1887,7 @@ fn main() {
 [proconio-crate-from-str]:                          https://doc.rust-lang.org/stable/std/str/trait.FromStr.html
 [proconio-crate-rustdekousokunahyoujunshutsuryoku]: https://keens.github.io/blog/2017/10/05/rustdekousokunahyoujunshutsuryoku
 
-##### text\_io
+#### text\_io
 
 [![badge][text-io-crate-badge-v]][text-io-crate-latest]
 [![badge][text-io-crate-badge-docs]][text-io-crate-docs]
@@ -1913,11 +1898,11 @@ fn main() {
 
 [`read!`][text-io-crate-read]マクロを提供します。
 
-###### Version
+##### Version
 
 v0.1.8
 
-###### Details
+##### Details
 
 `read!()` とするだけで空白区切りの値を1つずつ読むことができます。 [`FromStr`][text-io-crate-from-str] を実装している型を読むことができます。競技プログラミングではあまり使う機会はないかもしれませんが、C言語の `scanf` のように、もう少し柔軟に使うこともできます。
 
@@ -1944,7 +1929,7 @@ v0.1.8
     | iostream          | C++ (g++ 9.2.0 with `-std=c++17 -O2`) の `iostream`       |        3.791 |
     | cstdio            | C++ (g++ 9.2.0 with `-std=c++17 -O2`) の `cstdio`         |        3.223 |
 
-###### Examples
+##### Examples
 
 - [`examples/abc057-b-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc057-b-text-io.rs)
 - [`examples/abc118-b-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc118-b-text-io.rs)
@@ -1971,7 +1956,7 @@ v0.1.8
 [text-io-crate-clippy]:                     https://github.com/rust-lang/rust-clippy
 [text-io-crate-license-change]:             https://github.com/nakeep/rust-si/pull/1
 
-##### whiteread
+#### whiteread
 
 [![badge][whiteread-crate-badge-v]][whiteread-crate-latest]
 [![badge][whiteread-crate-badge-docs]][whiteread-crate-docs]
@@ -1982,15 +1967,15 @@ v0.1.8
 
 `std::cin` の使い勝手を再現した、競技プログラミング向けの入力クレートです。
 
-###### Version
+##### Version
 
 v0.5.0
 
-###### Details
+##### Details
 
 競技プログラミングに特化したインターフェースで簡単に入力を取ることができます。
 
-###### Examples
+##### Examples
 
 - [`examples/abc057-b-whiteread.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc057-b-whiteread.rs)
 - [`examples/abc118-b-whiteread.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc118-b-whiteread.rs)
@@ -2009,15 +1994,7 @@ v0.5.0
 [whiteread-crate-badge-stars]:       https://img.shields.io/github/stars/krdln/whiteread?style=social
 [whiteread-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/krdln/whiteread?style=social
 
-#### 主に競技プログラミング用を想定したもの
-
-このカテゴリに該当するクレートは、上の二つと後述する高速化に当てはまらないものです。利用範囲が主には競技プログラミングに限られるものの、競技プログラミングの面白さを損なわない範囲（ズルにならない範囲）で便利になるものになります。
-
-#### 高速化するもの
-
-このカテゴリに該当するクレートは、Rustに標準で同等の機能をもつものが存在してもセキュリティなどの理由から高速性が犠牲になっている機能を置き換えるものです。
-
-##### rustc-hash
+#### rustc-hash
 
 [![badge][rustc-hash-crate-badge-v]][rustc-hash-crate-latest]
 [![badge][rustc-hash-crate-badge-docs]][rustc-hash-crate-docs]
@@ -2028,11 +2005,11 @@ v0.5.0
 
 高速なハッシュ関数を提供します。
 
-###### Version
+##### Version
 
 v1.1.0
 
-###### Details
+##### Details
 
 Rust コンパイラの `rustc` や Firefox でも使われているハッシュ関数です。かなり高速なようです。（[hatooさんのツイート][rustc-hash-crate-twitter-rustc-hash-perf]）
 
@@ -2059,7 +2036,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 12 measured; 0 filtered out
 
 ```
 
-###### Examples
+##### Examples
 
 ```diff
 -use std::collections::HashMap;
@@ -2085,7 +2062,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 12 measured; 0 filtered out
 [rustc-hash-crate-fnv-crate]:               https://crates.io/crates/fnv
 [rustc-hash-crate-twitter-rustc-hash-perf]: https://twitter.com/hatookov/status/1133744614412652545
 
-##### smallvec
+#### smallvec
 
 [![badge][smallvec-crate-badge-v]][smallvec-crate-latest]
 [![badge][smallvec-crate-badge-docs]][smallvec-crate-docs]
@@ -2096,15 +2073,15 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 12 measured; 0 filtered out
 
 ある長さになるまで要素を「<ruby>直に<rt>inline</rt></ruby>」持ち、超えた場合ヒープアロケーションに切り替える可変長配列です。
 
-###### Version
+##### Version
 
 v1.2.0
 
-###### Details
+##### Details
 
 一般にヒープアロケーションは低速なので、可変長が必要でも大半は要素数 1 か 2 、という場合に `Vec` を使うよりも高速になることが期待できます。C++ の [`boost::container::small_vector`][smallvec-crate-boost-small-vector] に相当します。
 
-###### Examples
+##### Examples
 
 ```diff
 +use smallvec::SmallVec;
