@@ -1232,7 +1232,7 @@ v0.9.0
 
 ##### Details
 
-[`Iterator`][itertools-crate-iterator] を拡張する [`Itertools`][itertools-crate-itertools] とその他の便利な関数やマクロを提供します。 Python の [more-itertools][itertools-crate-python-more-itertools] と似ていますが、単純に対応するものではなく、互いに存在しないものや対応していても名前が違う場合があります。
+[`Iterator`][itertools-crate-iterator] を拡張する [`Itertools`][itertools-crate-itertools] とその他の便利な関数やマクロを提供します。 Python の [more-itertools][itertools-crate-python-more-itertools] のような位置付けですが、単純に対応するものではなく、互いに存在しないものや対応していても名前が違う場合があります。
 
 提供するものの例を挙げると、
 
@@ -1265,7 +1265,27 @@ v0.9.0
      .sum::<i32>();
 ```
 
-- [`join`][itertools-crate-itertools-join], [`format`][itertools-crate-itertools-format], [`tuple_windows`][itertools-crate-itertools-tuple-windows], ..
+- [`iproduct!`][itertools-crate-itertools-iproduct]
+
+```diff
+-for i in 0..xs.len() {
+-    for j in 0..ys.len() {
+-        todo!();
+-    }
++for (i, j) in iproduct!(0..xs.len(), 0..ys.len()) {
++    todo!();
+ }
+```
+
+```diff
+-let ans = (0..xs.len())
+-    .flat_map(|i| (0..ys.len()).map(move |j| (i, j)))
++let ans = iproduct!(0..xs.len(), 0..ys.len())
+     .map(|(i, j)| f(i, j))
+     .sum::<i32>();
+```
+
+- [`chunks`][itertools-crate-itertools-chunks], [`join`][itertools-crate-itertools-join], [`tuple_windows`][itertools-crate-itertools-tuple-windows], ..
 
 ```diff
  let ans = xs
@@ -1283,15 +1303,18 @@ v0.9.0
 ```diff
  let ans = [1u32, 2, 3, 4, 5]
      .iter()
-     .filter(|&&n| n % 2 == 0)
--    .map(|n| (10 * n).to_string())
+     .filter(|&x| x % 2 == 0)
+-    .map(|x| (10 * x).to_string())
 -    .collect::<Vec<_>>()
-+    .map(|n| 10 * n)
-     .join(" ");
++    .map(|x| 10 * x)
+     .join(" "); // `<[_]>::join` → `Itertools::join`
 ```
 
-その他イテレータをソート済みにする[`sorted`][itertools-crate-itertools-sorted], 2つのイテレータをマージする [`merge`][itertools-crate-itertools-merge], イテレータの要素から `k` 個取り出す順列をすべて生成する [`permutations`][itertools-crate-itertools-permutations] の他、 [`combinations`][itertools-crate-itertools-combinations],  [`zip_longest`][itertools-crate-itertools-zip-longest], [`chunks`][itertools-crate-itertools-chunks], [`intersperse`][itertools-crate-itertools-intersperse], [`pad_using`][itertools-crate-itertools-pad-using], [`interleave`][itertools-crate-itertools-interleave],
-[`coalesce`][itertools-crate-itertools-coalesce], [`set_from`][itertools-crate-itertools-set-from]など、挙げればキリがないような様々なメソッドが使えるようになります。かなり多種多彩で便利なので、一度ドキュメントを読んでどのようなメソッドがあるのかを知っておくと役立つこともあると思います。
+その他イテレータをソート済みにする[`sorted`][itertools-crate-itertools-sorted], 2つのイテレータをマージする [`merge`][itertools-crate-itertools-merge], イテレータの要素から `k` 個取り出す順列をすべて生成する [`permutations`][itertools-crate-itertools-permutations] の他、 [`combinations`][itertools-crate-itertools-combinations],  [`zip_longest`][itertools-crate-itertools-zip-longest], [`intersperse`][itertools-crate-itertools-intersperse], [`pad_using`][itertools-crate-itertools-pad-using], [`interleave`][itertools-crate-itertools-interleave],
+[`coalesce`][itertools-crate-itertools-coalesce], [`set_from`][itertools-crate-itertools-set-from]など、挙げればキリがないような様々なメソッドが使えるようになります。
+
+かなり多種多彩で便利なので、一度ドキュメントを読んでどのようなメソッドがあるのかを知っておくと役立つこともあると思います。
+メソッドチェーン一本で解決できる問題が増えます。
 
 See also:
 
@@ -1328,29 +1351,30 @@ See also:
 [itertools-crate-iterator]:                          https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
 [itertools-crate-itertools]:                         https://docs.rs/itertools/0.8/itertools/trait.Itertools.html
 [itertools-crate-python-more-itertools]:             https://pypi.org/project/more-itertools
-[itertools-crate-itertools-sorted]:                  https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.sorted
-[itertools-crate-itertools-merge]:                   https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.merge
-[itertools-crate-itertools-permutations]:            https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.permutations
-[itertools-crate-itertools-combinations]:            https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.combinations
-[itertools-crate-itertools-zip-longest]:             https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.zip_longest
+[itertools-crate-itertools-sorted]:                  https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.sorted
+[itertools-crate-itertools-merge]:                   https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.merge
+[itertools-crate-itertools-permutations]:            https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.permutations
+[itertools-crate-itertools-combinations]:            https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.combinations
+[itertools-crate-itertools-zip-longest]:             https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.zip_longest
 [itertools-crate-more-itertools-ichunked]:           https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.ichunked
-[itertools-crate-itertools-chunks]:                  https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.chunks
+[itertools-crate-itertools-chunks]:                  https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.chunks
 [itertools-crate-more-itertools-intersperse]:        https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.intersperse
-[itertools-crate-itertools-intersperse]:             https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.intersperse
+[itertools-crate-itertools-intersperse]:             https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.intersperse
 [itertools-crate-more-itertools-padded]:             https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.padded
-[itertools-crate-itertools-pad-using]:               https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.pad_using
+[itertools-crate-itertools-pad-using]:               https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.pad_using
 [itertools-crate-more-itertools-interleave]:         https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.interleave
 [itertools-crate-more-itertools-interleave-longest]: https://more-itertools.readthedocs.io/en/stable/api.html#more_itertools.interleave_longest
 
-[itertools-crate-itertools-join]:                    https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.join
-[itertools-crate-itertools-format]:                  https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.format
-[itertools-crate-itertools-all-equal]:               https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.all_equal
-[itertools-crate-itertools-tuple-combinations]:      https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.tuple_combinations
-[itertools-crate-itertools-tuple-windows]:      https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.tuple_windows
-[itertools-crate-itertools-interleave-shortest]:     https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.interleave_shortest
-[itertools-crate-itertools-interleave]:              https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.interleave
-[itertools-crate-itertools-set-from]:                https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.set_from
-[itertools-crate-itertools-coalesce]:                https://docs.rs/itertools/0.8/itertools/trait.Itertools.html#method.coalesce
+[itertools-crate-itertools-join]:                    https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.join
+[itertools-crate-itertools-format]:                  https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.format
+[itertools-crate-itertools-all-equal]:               https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.all_equal
+[itertools-crate-itertools-tuple-combinations]:      https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.tuple_combinations
+[itertools-crate-itertools-iproduct]:                https://docs.rs/itertools/0.9/itertools/macro.iproduct.html
+[itertools-crate-itertools-tuple-windows]:           https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.tuple_windows
+[itertools-crate-itertools-interleave-shortest]:     https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.interleave_shortest
+[itertools-crate-itertools-interleave]:              https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.interleave
+[itertools-crate-itertools-set-from]:                https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.set_from
+[itertools-crate-itertools-coalesce]:                https://docs.rs/itertools/0.9/itertools/trait.Itertools.html#method.coalesce
 
 #### itertools-num
 
