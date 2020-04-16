@@ -95,15 +95,61 @@ v0.2.1
     `num-traits`は[`PrimInt`][num-crate-num-traits-crate-prim-int], [`Float`][num-crate-num-traits-crate-float]をはじめとした多数のトレイトを提供します。
     また、個別に指定すると面倒になりがちな複数のトレイトをまとめたトレイト（例えば`+-*/%`をすべて実装していることを表す[`NumOps`][num-crate-num-traits-crate-num-ops] など）を提供します。
 
-    また数値型の抽象化の他にも[`pow`][num-crate-num-traits-crate-num-pow]や[`Float::integer_decode`][num-crate-num-traits-crate-num-float]といった関数が新たに定義, 実装されています。
-
-    TODO: `pow`、`ndarray::Array2`や`nalgebra::Matrix`は無理だけどmodintには使えるのでは?
+    また数値型の抽象化の他にも`One`と`Mul`でべき乗を計算する[`pow`][num-crate-num-traits-crate-num-pow]や[`Float::integer_decode`][num-crate-num-traits-crate-num-float]といった関数が新たに定義, 実装されています。
+    これらも地味ながら有用です。
 
     `num-traits`による抽象化は良くできていて、競技プログラミングのライブラリ整備においても有用です。
     現状AtCoderの他においては使えませんが、**必要なものに絞れば**各トレイトの模倣は簡単です。
     例えば上記の`NumOps`の定義は[これ][num-crate-num-traits-crate-num-ops-src]なのでこれを真似れば`T: Add<Output = T> + Sub<Output = T> + Mul<Output = T> + ..`とする必要はなくなります。
     ボイラープレートが嵩むなら、Rustのプログラミング全般に言えますが`macro_rules!`が有用です。
     AtCoder以外のコンテストに参加する方もライブラリを整備するときに参考にしてみてはいかかでしょうか。
+
+    あるいはまずはお試しで`num-traits`を活用してライブラリを組むという手もあります。
+    クレート依存を絶ちたくなった場合、例として`PrimInt`はこのようにすれば簡易的なものが手に入ります。
+
+    ```rust
+    use std::ops::{Add, Div, Mul, Rem, Sub};
+
+    // 必要な分だけ
+    pub trait PrimInt:
+        Copy
+        + Ord
+        + Add<Output = Self>
+        + Sub<Output = Self>
+        + Mul<Output = Self>
+        + Div<Output = Self>
+        + Rem<Output = Self>
+    {
+        fn zero(self) -> Self;
+        fn one(self) -> Self;
+        fn trailing_zeros(self) -> u32;
+        fn pow(self, exp: u32) -> Self;
+    }
+
+    macro_rules! impl_prim_int(($($ty:ty),*) => {
+        $(
+            impl PrimInt for $ty {
+                fn zero(self) -> Self {
+                    0
+                }
+
+                fn one(self) -> Self {
+                    1
+                }
+
+                fn trailing_zeros(self) -> u32 {
+                    self.trailing_zeros()
+                }
+
+                fn pow(self, exp: u32) -> Self {
+                    self.pow(exp)
+                }
+            }
+        )*
+    });
+
+    impl_prim_int!(u8, u16, u32, u64, u128, usize, i8, i16, i32, i64, i128, isize);
+    ```
 
 - `num-iter`
 
@@ -116,6 +162,9 @@ v0.2.1
     つまりカスタム整数型やジェネリック整数型に対して`a..b`等をイテレータにすることはできません。
 
     このクレートは代替として`std::cmp::PartialOrd` (大小比較)と`std::ops::Add` (加法)と `num_traits::One` (乗法単位元 = `1`)を使って範囲を示すイテレータを生成する関数を提供します。
+
+    また、[`range_step`][num-crate-num-iter-crate-std-iter-step], [`range_step_inclusive`][num-crate-num-iter-crate-num-iter-step-inclusive]という`1`以外のステップを設定できるものもあります。
+    ただRust 1.28で[`Iterator::step_by`][num-crate-num-iter-crate-std-iter-iterator-step-by]が安定化されたので具体的な整数型に対して使うことは無いでしょう。
 
     TODO: パフォーマンスは?
 
@@ -190,32 +239,31 @@ v0.2.1
 [num-crate-num-rational-crate-badge-d]: https://img.shields.io/crates/d/num-rational
 [num-crate-num-traits-crate-badge-d]:   https://img.shields.io/crates/d/num-traits
 
-[num-crate-rust-issue]:                              https://github.com/rust-lang/rust/issues/17580
-[num-crate-slack-comment]:                           https://rust-jp.slack.com/archives/CQ7TLGCGN/p1573002139007600
-[num-crate-lib-rs]:                                  https://docs.rs/num/0.2/src/num/lib.rs.html
-[num-crate-num-traits-crate-num]:                    https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
-[num-crate-num-traits-crate-float]:                  https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
-[num-crate-num-traits-crate-prim-int]:               https://docs.rs/num-traits/0.2/num_traits/int/trait.PrimInt.html
-[num-crate-num-traits-crate-as]:                     https://doc.rust-lang.org/stable/std/keyword.as.html
-[num-crate-num-traits-crate-num-ops]:                https://docs.rs/num-traits/0.2/num_traits/trait.NumOps.html
-[num-crate-num-traits-crate-num-ops-src]:            https://docs.rs/num-traits/0.2.11/src/num_traits/lib.rs.html#87-103
-[num-crate-num-traits-crate-num-pow]:                https://docs.rs/num-traits/0.2/num_traits/pow/fn.pow.html
-[num-crate-num-traits-crate-num-float]:              https://docs.rs/num-traits/0.2/num_traits/float/trait.Float.html#tymethod.integer_decode
-[num-crate-num-iter-crate-num-iter-range]:           https://docs.rs/num-iter/0.1/num_iter/struct.Range.html
-[num-crate-num-iter-crate-num-iter-range-inclusive]: https://docs.rs/num-iter/0.1/num_iter/struct.RangeInclusive.html
-[num-crate-num-iter-crate-num-iter-step]:            https://docs.rs/num-iter/0.1/num_iter/struct.RangeStep.html
-[num-crate-num-iter-crate-num-iter-step-inclusive]:  https://docs.rs/num-iter/0.1/num_iter/struct.RangeStepInclusive.html
-[num-crate-num-iter-crate-std-iter-step]:            https://doc.rust-lang.org/stable/std/iter/trait.Step.html
-[num-crate-num-iter-crate-std-iter-iterator]:        https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
-[num-crate-num-bigint-crate-big-int]:                https://docs.rs/num-bigint/0.2/num_bigint/struct.BigInt.html
-[num-crate-num-bigint-crate-big-uint]:               https://docs.rs/num-bigint/0.2/num_bigint/struct.BigUint.html
-[num-crate-num-bigint-crate-random-bits]:            https://docs.rs/num-bigint/0.2/num_bigint/struct.RandomBits.html
-[num-crate-num-complex-crate-complex]:               https://docs.rs/num-complex/0.2/num_complex/struct.Complex.html
-[num-crate-num-complex-crate-complex-distribution]:  https://docs.rs/num-complex/0.2/num_complex/struct.ComplexDistribution.html
-[num-crate-num-integer-crate-integer]:               https://docs.rs/num-integer/0.1/num_integer/trait.Integer.html
-[num-crate-num-integer-crate-roots]:                 https://docs.rs/num-integer/0.1/num_integer/trait.Roots.html
-[num-crate-num-integer-crate-binomial]:              https://docs.rs/num-integer/0.1/num_integer/fn.binomial.html
-[num-crate-num-rational-crate-ratio]:                https://docs.rs/num-rational/0.2/num_rational/struct.Ratio.html
+[num-crate-rust-issue]:                               https://github.com/rust-lang/rust/issues/17580
+[num-crate-slack-comment]:                            https://rust-jp.slack.com/archives/CQ7TLGCGN/p1573002139007600
+[num-crate-lib-rs]:                                   https://docs.rs/num/0.2/src/num/lib.rs.html
+[num-crate-num-traits-crate-num]:                     https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
+[num-crate-num-traits-crate-float]:                   https://docs.rs/num-traits/0.2/num_traits/trait.Num.html
+[num-crate-num-traits-crate-prim-int]:                https://docs.rs/num-traits/0.2/num_traits/int/trait.PrimInt.html
+[num-crate-num-traits-crate-as]:                      https://doc.rust-lang.org/stable/std/keyword.as.html
+[num-crate-num-traits-crate-num-ops]:                 https://docs.rs/num-traits/0.2/num_traits/trait.NumOps.html
+[num-crate-num-traits-crate-num-ops-src]:             https://docs.rs/num-traits/0.2.11/src/num_traits/lib.rs.html#87-103
+[num-crate-num-traits-crate-num-pow]:                 https://docs.rs/num-traits/0.2/num_traits/pow/fn.pow.html
+[num-crate-num-traits-crate-num-float]:               https://docs.rs/num-traits/0.2/num_traits/float/trait.Float.html#tymethod.integer_decode
+[num-crate-num-iter-crate-num-iter-step]:             https://docs.rs/num-iter/0.1/num_iter/struct.RangeStep.html
+[num-crate-num-iter-crate-num-iter-step-inclusive]:   https://docs.rs/num-iter/0.1/num_iter/struct.RangeStepInclusive.html
+[num-crate-num-iter-crate-std-iter-step]:             https://doc.rust-lang.org/stable/std/iter/trait.Step.html
+[num-crate-num-iter-crate-std-iter-iterator]:         https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
+[num-crate-num-iter-crate-std-iter-iterator-step-by]: https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html#method.step_by
+[num-crate-num-bigint-crate-big-int]:                 https://docs.rs/num-bigint/0.2/num_bigint/struct.BigInt.html
+[num-crate-num-bigint-crate-big-uint]:                https://docs.rs/num-bigint/0.2/num_bigint/struct.BigUint.html
+[num-crate-num-bigint-crate-random-bits]:             https://docs.rs/num-bigint/0.2/num_bigint/struct.RandomBits.html
+[num-crate-num-complex-crate-complex]:                https://docs.rs/num-complex/0.2/num_complex/struct.Complex.html
+[num-crate-num-complex-crate-complex-distribution]:   https://docs.rs/num-complex/0.2/num_complex/struct.ComplexDistribution.html
+[num-crate-num-integer-crate-integer]:                https://docs.rs/num-integer/0.1/num_integer/trait.Integer.html
+[num-crate-num-integer-crate-roots]:                  https://docs.rs/num-integer/0.1/num_integer/trait.Roots.html
+[num-crate-num-integer-crate-binomial]:               https://docs.rs/num-integer/0.1/num_integer/fn.binomial.html
+[num-crate-num-rational-crate-ratio]:                 https://docs.rs/num-rational/0.2/num_rational/struct.Ratio.html
 
 #### num-derive
 
