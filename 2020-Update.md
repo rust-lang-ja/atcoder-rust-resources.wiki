@@ -1635,7 +1635,13 @@ v14.3.0
 
 ##### Details
 
-永続データ構造とは、通常のデータ構造と異なり、 `update()` 時に元の要素を直接書き換えるのではなく書き換わった後の構造を持つ新しいコレクションを返します。ナイーブな方法としてはコレクションを `clone()` してから書き換えることで達成できますが、それでは全要素の `clone()` が必要になりますので、そのコストが大きすぎるときに利用することができます。標準ライブラリの [`HashMap`][im-rc-crate-std-collections-hash-map], [`HashSet`][im-rc-crate-std-collections-hash-set], [`BTreeMap`][im-rc-crate-std-collections-b-tree-map], [`BTreeSet`][im-rc-crate-std-collections-b-tree-set], [`Vec`][im-rc-crate-std-vec-vec] に対応する永続データ構造として、それぞれ [`HashMap`][im-rc-crate-im-rc-hash-map], [`HashSet`][im-rc-crate-im-rc-hash-set], [`OrdMap`][im-rc-crate-im-rc-ord-map], [`OrdSet`][im-rc-crate-im-rc-ord-set], [`Vector`][im-rc-crate-im-rc-vector] を提供します。
+永続データ構造とは、端的に言えば更新したときに更新前の状態を保存するデータ構造のことです。
+
+標準ライブラリの[`HashMap`][im-rc-crate-std-collections-hash-map], [`HashSet`][im-rc-crate-std-collections-hash-set], [`BTreeMap`][im-rc-crate-std-collections-b-tree-map], [`BTreeSet`][im-rc-crate-std-collections-b-tree-set], [`Vec`][im-rc-crate-std-vec-vec] に対応する永続データ構造として、それぞれ [`HashMap`][im-rc-crate-im-rc-hash-map], [`HashSet`][im-rc-crate-im-rc-hash-set], [`OrdMap`][im-rc-crate-im-rc-ord-map], [`OrdSet`][im-rc-crate-im-rc-ord-set], [`Vector`][im-rc-crate-im-rc-vector]を提供します。
+
+ただし`(&self, ..) -> Self`のシグネチャを持つメソッドは多くありません。
+`mut`で宣言して`(&mut self, ..) -> _`の形で操作することになります。
+これはREADMEにあるように(TODO)という方針だからです。
 
 ##### Examples
 
@@ -1645,6 +1651,8 @@ v14.3.0
 +let map = im::hashmap!();
 +let map = map.update("foo", 42);
 ```
+
+(TODO: `Vector`、すごい遅い気がする..)
 
 [im-rc-crate-latest]:            https://crates.io/crates/im-rc
 [im-rc-crate-docs]:              https://docs.rs/im-rc
