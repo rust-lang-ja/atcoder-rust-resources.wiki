@@ -1848,20 +1848,51 @@ v0.3.6
     - [`examples/practice-b-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-text-io.rs)
     - [`examples/practice-b-whiteread.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-whiteread.rs)
 
-`proconio` は[tanakh さんのマクロ][proconio-crate-qiita-tanakh-read-macros]を参考にして改良されたマクロ [`input!`][proconio-crate-input] と、 `println!` を自動的に高速化するマクロ [`#[fastout]`][proconio-crate-fastout] を提供します。なお、元となった tanakh さんのマクロは[現在Mit Licenseで公開されています][proconio-crate-tanakh-competitive-rs]。 `proconio::input!` はオリジナルの `input!` に以下の機能を追加したものです。
+`proconio` は[tanakh さんのマクロ][proconio-crate-qiita-tanakh-read-macros]を参考にして改良されたマクロ [`input!`][proconio-crate-input] と、 `println!` を自動的に高速化するマクロ [`#[fastout]`][proconio-crate-fastout] を提供します。
+
+~~なお、元となった tanakh さんのマクロは[現在Mit Licenseで公開されています][proconio-crate-tanakh-competitive-rs]。~~
+[AtCoderバイナリ提出専用になったようで`input!`が消え、`pub use proconio::input`になってました](https://github.com/tanakh/competitive-rs/commit/380433a072ef007268750dcf3be4ec8f8813ea19#diff-a7dd294c4d03f040db2403cd577865d7)...
+[消える直前のライブラリ版](https://github.com/tanakh/competitive-rs/blob/d5f51f01a6f85ddbebec4cfcb601746bee727181/src/lib.rs#L1-L92)はマーカーとして`bytes`が追加されているだけなので以下Qiita版の方を「オリジナル」と呼びます。
+
+`proconio::input!` はオリジナルの `input!` に以下の機能を追加したものです。
 
 - 入力を[行ごとに読む][proconio-crate-line-source]のか [EOF まで一度に読む][proconio-crate-once-source]のかを選べます。
 
     [デフォルトでは、デバッグビルド時はデバッグに便利な行ごとのモード、リリースビルド時にはより高速な一気読みのモードを利用します][proconio-crate-auto]。
     また行ごとのモードでも記事にあるような重大なオーバーヘッドはありません。
 
+- 同じプログラムで2回以上使えます。
+
+    `proconio::input!`のデフォルトの[source](https://docs.rs/proconio/0.3.6/proconio/source/index.html)は`lazy_static`で宣言されていて、読み込んだ標準入力の内容をしっかりと保存しています。
+
+    一回の`input!`で読むことが難しい入力にも対処できます。
+
+    ```rust
+    use proconio::input;
+
+    input!(q: usize);
+    for _ in 0..q {
+        input!(kind: u32);
+        match kind {
+            1 => {
+                input!(xs: [i64]);
+                todo!();
+            }
+            2 => {
+                input!(i: usize);
+                todo!();
+            }
+            _ => unreachable!(),
+        }
+    }
+    ```
+
 - 読む入力を `str` や `File` に替えることができます。
 
     テストを言語に組み込みの `#[test]` を使って行う場合、標準入力ではなくファイルや文字列リテラルから読み込みたい場合があるかもしれません。そのような場合に備え、読み込み元を変更することができます。
 
     ```rust
-    use proconio::input;
-    use proconio::source::once::OnceSource;
+    use proconio::{input, source::once::OnceSource};
 
     input! {
         from OnceSource::from("42"),
@@ -1872,9 +1903,10 @@ v0.3.6
 
 - 変数に `mut` を付けられます。また使わない値を`_`でスキップできます。
 
+    `$(mut)? $tt`に該当するパターンで変数を取れます。
+
     ```rust
-    use proconio::input;
-    use proconio::source::once::OnceSource;
+    use proconio::{input, source::once::OnceSource};
 
     input! {
         from OnceSource::from("57 42"),
@@ -1886,14 +1918,26 @@ v0.3.6
     assert_eq!(k, 41);
     ```
 
+- `n: usize, xs: [T; n]`を`xs: [T]`と書けます。
+
+    入れ子にしたときに役立ちます。
+    例えば[ABC166-B](https://atcoder.jp/contests/abc166/tasks/abc166_b)の入力はこのように取れます。
+
+    ```rust
+    use proconio::{input, marker::Usize1};
+
+    input! {
+        n: usize,
+        ass: [[Usize1]],
+    }
+    ```
+
 - [`Readable`][proconio-crate-readable] というトレイトで読み込み方をカスタマイズできます。
 
     `proconio` では値の読み方を `Readable` というトレイトを通して制御します。これを用いると読み方を特別に定義するマーカーを作ることができます。たとえば文字列を `Vec<u8>` として受けとる `Bytes`, `Vec<char>` として受けとる `Chars`, 整数値を `-1` して読み込む `Usize1`, `Isize1` が用意されています。
 
     ```rust
-    use proconio::input;
-    use proconio::marker::Usize1;
-    use proconio::source::once::OnceSource;
+    use proconio::{input, marker::Usize1, source::once::OnceSource};
 
     input! {
         from OnceSource::from("3\n2 1 2"),
