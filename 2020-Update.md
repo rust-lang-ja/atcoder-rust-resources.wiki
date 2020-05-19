@@ -207,7 +207,14 @@ v0.2.1
 - [`examples/abc073-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc073-d.rs) (`num_traits::One`)
 - [`examples/abc129-f.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc129-f.rs) (`num_traits::{PrimInt, Unsigned}`)
 - [`examples/abc150-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc150-d.rs) (`num_integer::lcm`)
+- [`examples/abc154-e.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc154-e.rs) (`num_integer::binomial`)
+- [`examples/abc162-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc162-c.rs) (`num_integer::gcd`)
+- [`examples/abc168-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc168-c.rs) (`num_complex::Complex`)
+- [`examples/abc168-e.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc168-e.rs) (`num_rational::Ratio`, `num_traits::pow`)
+- [`examples/agc026-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/agc026-c.rs) (`num_traits::pow`)
 - [`examples/atc002-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc002-b.rs) (`num_bigint::BigUint::modpow`)
+- [`examples/judge-update-202004-a.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/judge-update-202004-a.rs) (`num_traits::clamp`)
+- [`examples/judge-update-202004-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/judge-update-202004-d.rs) (`num_integer::gcd`)
 
 [num-crate-latest]:            https://crates.io/crates/num
 [num-crate-docs]:              https://docs.rs/num
@@ -428,6 +435,14 @@ v0.20.0
 
 See also: [データ構造と代数構造 - koba-e964の日記](https://koba-e964.hatenablog.com/entry/2016/12/14/214132)
 
+##### Examples
+
+- [`examples/abc145-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc145-c.rs) (`Point2`, `distance`)
+- [`examples/abc157-e-naive.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc157-e-naive.rs) (`alga::general`)
+- [`examples/abc157-e-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc157-e-proconio.rs) (`alga::general`)
+- [`examples/abc157-e-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc157-e-text-io.rs) (`alga::general`)
+- [`examples/abc157-e-whiteread.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc157-e-whiteread.rs) (`alga::general`)
+
 [nalgebra-crate-latest]:            https://crates.io/crates/nalgebra
 [nalgebra-crate-docs]:              https://docs.rs/nalgebra
 [nalgebra-crate-stars]:             https://github.com/rustsim/nalgebra/stargazers
@@ -637,6 +652,7 @@ TODO: Boost や NetworkX との比較
 
 - [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs) (`Graph::node_indices`)
 - [`examples/abc073-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc073-d.rs) (`dijkstra`)
+- [`examples/abc157-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc157-d.rs) (`GraphMap`, `UnionFind`)
 - [`examples/atc001-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc001-b.rs) (`UnionFind`)
 
 [petgraph-crate-latest]:            https://crates.io/crates/petgraph
@@ -1014,6 +1030,8 @@ let mut queue = BinaryHeap::<f64>::new();
 +assert_eq!(set.iter().join(" "), "11.1 22.2 33.3");
 ```
 
+- [`examples/abc154-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc154-d.rs)
+
 TODO: 浮動小数点数をpriority queueとかに突っ込まなければならない問題がAtCoder上にないか
 
 [ordered-float-crate-latest]:            https://crates.io/crates/ordered-float
@@ -1071,6 +1089,8 @@ s[2] = AsciiChar::C;
 assert_eq!(s, "abCde\n");
 assert_eq!(s.trim_end(), "abCde");
 ```
+
+- [`examples/abc168-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc168-b.rs) (`AsciiString::truncate`)
 
 TODO: 実際に嬉しい例があるはずだが見つからない!
 
@@ -1197,6 +1217,8 @@ v1.0.0
 
 - [`examples/arc084-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/arc084-c.rs) (`{lower, upper}_bound`)
 - [`examples/abc142-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc142-c.rs) (`invert_permutation`)
+- [`examples/abc143-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc143-d.rs) (`upper_bound`)
+- [`examples/judge-update-202004-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/judge-update-202004-d.rs) (`lower_bound_by`)
 
 [superslice-crate-latest]:            https://crates.io/crates/superslice
 [superslice-crate-docs]:              https://docs.rs/superslice
@@ -1326,9 +1348,20 @@ See also:
 - [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs) (`Itertools::permutations`)
 - [`examples/abc073-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc073-d.rs) (`Itertools::permutations`)
 - [`examples/abc142-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc142-c.rs) (`Itertools::format`)
+- [`examples/abc143-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc143-d.rs) (`Itertools::tuple_combinations`)
+- [`examples/abc145-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc145-c.rs) (`Itertools::tuple_combinations`)
 - [`examples/abc150-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc150-d.rs) (`Itertools::all_equal`)
 - [`examples/abc151-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc151-d.rs) (`Itertools::concat`)
+- [`examples/abc157-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc157-d.rs) (`Itertools::format`)
+- [`examples/abc160-e.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc160-e.rs) (`Itertools::kmerge_by`)
+- [`examples/abc162-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc162-c.rs) (`iproduct!`)
+- [`examples/abc165-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc165-b.rs) (`iterate`)
+- [`examples/abc165-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc165-c.rs) (`Itertools::combinations_with_replacement`)
+- [`examples/abc166-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc166-b.rs) (`Itertools::unique`)
+- [`examples/agc026-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/agc026-c.rs) (`Itertools::{collect_vec, partition_map}`)
 - [`examples/apg4b-ex25.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex25.rs) (`Itertools::format`)
+- [`examples/judge-update-202004-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/judge-update-202004-b.rs) (`Itertools::sorted_by_key`)
+- [`examples/judge-update-202004-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/judge-update-202004-c.rs) (`iproduct!`, `Itertools::permutations`)
 - [`examples/practice-b-naive.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-naive.rs) (`Itertools::{concat, permutations}`)
 - [`examples/practice-b-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-proconio.rs) (`Itertools::{concat, permutations}`)
 - [`examples/practice-b-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-text-io.rs) (`Itertools::{concat, permutations}`)
@@ -1490,6 +1523,13 @@ assert_eq!(
 );
 ```
 
+##### Examples
+
+- [`examples/abc122-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc122-c.rs)
+- [`examples/abc154-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc154-d.rs)
+- [`examples/agc023-a.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/agc023-a.rs)
+- [`examples/judge-update-202004-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/judge-update-202004-c.rs)
+
 [itertools-num-crate-latest]:            https://crates.io/crates/itertools-num
 [itertools-num-crate-docs]:              https://docs.rs/itertools-num
 [itertools-num-crate-stars]:             https://github.com/bluss/itertools-num/stargazers
@@ -1553,6 +1593,8 @@ let map2 = convert_args!(keys=String::from, hashmap!(
 +);
 ```
 
+- [`examples/abc168-e.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc168-e.rs) (`hashmap!`)
+- [`examples/agc023-a.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/agc023-a.rs) (`hashmap!`)
 - [`examples/practice-b-naive.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-naive.rs) (`hashset!`)
 - [`examples/practice-b-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-proconio.rs) (`hashset!`)
 - [`examples/practice-b-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-text-io.rs) (`hashset!`)
@@ -1601,6 +1643,8 @@ Rust でさっと使える2バリアントの enum としては `Result<T, E>` �
 -}
 +use either::Either;
 ```
+
+- [`examples/agc026-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/agc026-c.rs)
 
 [either-crate-latest]:            https://crates.io/crates/either
 [either-crate-docs]:              https://docs.rs/either
@@ -1801,6 +1845,8 @@ fn main() {
 }
 ```
 
+- [`examples/agc020-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/agc020-c.rs) (ビットシフト)
+
 #### proconio
 
 [![badge][proconio-crate-badge-v]][proconio-crate-latest]
@@ -1837,12 +1883,22 @@ v0.3.6
     - [`examples/abc121-b-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc121-b-proconio.rs)
     - [`examples/abc121-b-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc121-b-text-io.rs)
     - [`examples/abc121-b-whiteread.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc121-b-whiteread.rs)
-- [practice contest: A - Welcome to AtCoder](https://atcoder.jp/contests/practice/tasks/practice_1) （ログインが必要）
+- [ABC157: E - Simple String Queries](https://atcoder.jp/contests/abc157/tasks/abc157_e)
+    - [`examples/abc157-e-naive.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc157-e-naive.rs)
+    - [`examples/abc157-e-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc157-e-proconio.rs)
+    - [`examples/abc157-e-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc157-e-text-io.rs)
+    - [`examples/abc157-e-whiteread.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc157-e-whiteread.rs)
+- [APC001: C - Vacant Seat](https://atcoder.jp/contests/apc001/tasks/apc001_c)
+    - [`examples/apc001-c-naive.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apc001-c-naive.rs)
+    - [`examples/apc001-c-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apc001-c-proconio.rs)
+    - [`examples/apc001-c-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apc001-c-text-io.rs)
+    - [`examples/apc001-c-whiteread.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apc001-c-whiteread.rs)
+- [practice contest: A - Welcome to AtCoder](https://atcoder.jp/contests/practice/tasks/practice_1) （[ログイン不要版](https://atcoder.jp/contests/language-test-202001/tasks/practice_1)）
     - [`examples/practice-a-naive.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-a-naive.rs)
     - [`examples/practice-a-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-a-proconio.rs)
     - [`examples/practice-a-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-a-text-io.rs)
     - [`examples/practice-a-whiteread.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-a-whiteread.rs)
-- [practice contest: B - Interactive Sorting](https://atcoder.jp/contests/practice/tasks/practice_2) （ログインが必要）
+- [practice contest: B - Interactive Sorting](https://atcoder.jp/contests/practice/tasks/practice_2) （[ログイン不要版](https://atcoder.jp/contests/language-test-202001/tasks/practice_2)）
     - [`examples/practice-b-naive.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-naive.rs)
     - [`examples/practice-b-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-proconio.rs)
     - [`examples/practice-b-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-text-io.rs)
@@ -2007,25 +2063,7 @@ fn main() {
 
 ##### Examples
 
-- [`examples/abc054-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc054-c.rs)
-- [`examples/abc057-b-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc057-b-proconio.rs)
-- [`examples/abc073-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc073-d.rs)
-- [`examples/abc118-b-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc118-b-proconio.rs)
-- [`examples/abc121-b-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc121-b-proconio.rs)
-- [`examples/abc129-f.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc129-f.rs)
-- [`examples/abc141-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc141-c.rs)
-- [`examples/abc142-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc142-c.rs)
-- [`examples/abc144-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc144-d.rs)
-- [`examples/abc150-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc150-d.rs)
-- [`examples/abc151-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc151-d.rs)
-- [`examples/apg4b-ex25.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/apg4b-ex25.rs)
-- [`examples/arc065-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/arc065-c.rs)
-- [`examples/arc084-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/arc084-c.rs)
-- [`examples/atc001-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc001-b.rs)
-- [`examples/atc002-b.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/atc002-b.rs)
-- [`examples/practice-a-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-a-proconio.rs)
-- [`examples/practice-b-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-proconio.rs)
-- [`examples/sumitrust2019-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/sumitrust2019-c.rs)
+- [`examples`](https://github.com/rust-lang-ja/atcoder-rust-base/tree/ja-all-enabled/examples)の大半
 
 [proconio-crate-latest]:            https://crates.io/crates/proconio
 [proconio-crate-docs]:              https://docs.rs/proconio
@@ -2212,6 +2250,8 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 12 measured; 0 filtered out
 +let mut map = FxHashMap::default();
 ```
 
+- [`examples/agc026-c.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/agc026-c.rs)
+
 [rustc-hash-crate-latest]:            https://crates.io/crates/rustc-hash
 [rustc-hash-crate-docs]:              https://docs.rs/rustc-hash
 [rustc-hash-crate-stars]:             https://github.com/rust-lang-nursery/rustc-hash/stargazers
@@ -2261,6 +2301,7 @@ v1.2.0
 ```
 
 - [`examples/abc151-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/abc151-d.rs) (迷路の各マスの遷移先は高々4つ)
+- [`examples/panasonic2020-d.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/panasonic2020-d.rs) (大きさが高々10のASCII文字列)
 
 [smallvec-crate-latest]:            https://crates.io/crates/smallvec
 [smallvec-crate-docs]:              https://docs.rs/smallvec
