@@ -1864,7 +1864,140 @@ v0.3.6
 
 ##### Details
 
-標準入力のヘルパーとして`proconio`, `text_io`, `whiteread` が利用できます。
+[practice contestのA問題](https://atcoder.jp/contests/practice/tasks/practice_1) ([ログイン不要版](https://atcoder.jp/contests/language-test-202001/tasks/practice_1))を解きたいとしましょう。
+この問題においては`(a, b, c, s): (u32, u32, u32, String)`さえ得られれば`println!("{} {}", a + b + c, s);`として正答できます。
+
+さて、Rustの標準入力についてGoogle検索等で適当に調べると
+
+- `Stdin::read_line`で一行読むことができる。
+- `str`は`str::split`, `str::split_whitespace`, `str::split_ascii_whtiespace`を使うことでスペースで分割できる。
+
+ということがわかると思います。
+これらを使って書いてみましょう。
+
+```rust
+use std::io;
+
+fn main() {
+    let line = getline();
+    let mut split = line.split_ascii_whitespace();
+    let a = split.next().unwrap().parse::<u32>().unwrap();
+
+    let line = getline();
+    let mut split = line.split_ascii_whitespace();
+    let b = split.next().unwrap().parse::<u32>().unwrap();
+    let c = split.next().unwrap().parse::<u32>().unwrap();
+
+    let line = getline();
+    let mut split = line.split_ascii_whitespace();
+    let s = split.next().unwrap().parse::<String>().unwrap();
+
+    println!("{} {}", a + b + c, s);
+}
+
+fn getline() -> String {
+    let mut buf = "".to_owned();
+    io::stdin().read_line(&mut buf).unwrap();
+    buf
+}
+```
+
+何だか冗長ですね。
+
+ところでインタラクティブ問題でもない限り、一行一行ではなく一度に全体を読み込んでしまってもよいはずです。
+`Read::read_to_string`で書き直してみましょう。
+
+```rust
+use std::io::{self, Read as _};
+
+fn main() {
+    let mut input = "".to_owned();
+    io::stdin().read_to_string(&mut input).unwrap();
+    let mut input = input.split_ascii_whitespace();
+
+    let a = input.next().unwrap().parse::<u32>().unwrap();
+    let b = input.next().unwrap().parse::<u32>().unwrap();
+    let c = input.next().unwrap().parse::<u32>().unwrap();
+    let s = input.next().unwrap().parse::<String>().unwrap();
+
+    println!("{} {}", a + b + c, s);
+}
+```
+
+まだ`_.next().unwrap().parse::<_>().unwrap()`という表現が何度も出て来てます。
+これを切り出してみましょう。
+`input`をキャプチャした[クロージャ](https://doc.rust-lang.org/book/ch13-01-closures.html#capturing-the-environment-with-closures)を使ってみます。
+
+```rust
+// error[E0282]: type annotations needed for the closure `fn() -> _`
+let mut read = || input.next().unwrap().parse().unwrap();
+```
+
+はい。残念ながら現在のRustでも多相なクロージャは書けません。
+
+しかしRustには[マクロ](https://doc.rust-lang.org/stable/reference/macros.html)があります。
+マクロでは定義する場所から見える場合のみ外部のローカル変数を使うことができます。
+
+```rust
+macro_rules! read(($ty:ty) => (input.next().unwrap().parse::<$ty>().unwrap()));
+```
+
+この`read!`を使うとこのように最初のコードよりもずっとシンプルになりました。
+
+```rust
+use std::io::{self, Read as _};
+
+fn main() {
+    let mut input = "".to_owned();
+    io::stdin().read_to_string(&mut input).unwrap();
+    let mut input = input.split_ascii_whitespace();
+    macro_rules! read(($ty:ty) => (input.next().unwrap().parse::<$ty>().unwrap()));
+
+    let a = read!(u32);
+    let b = read!(u32);
+    let c = read!(u32);
+    let s = read!(String);
+
+    println!("{} {}", a + b + c, s);
+}
+```
+
+なお、インタラクティブ問題で一行ずつ読まなければならない場合でもRust 1.42ならこのようにすれば良いです。
+
+```rust
+use std::io;
+
+fn main() {
+    let mut input = "".split_ascii_whitespace();
+    let mut read = || loop {
+        if let Some(word) = input.next() {
+            break word;
+        }
+        input = {
+            let mut input = "".to_owned();
+            io::stdin().read_line(&mut input).unwrap();
+            if input.is_empty() {
+                panic!("reached EOF");
+            }
+            Box::leak(input.into_boxed_str()).split_ascii_whitespace()
+        };
+    };
+    macro_rules! read(($ty:ty) => (read().parse::<$ty>().unwrap()));
+
+    let a = read!(u32);
+    let b = read!(u32);
+    let c = read!(u32);
+    let s = read!(String);
+
+    println!("{} {}", a + b + c, s);
+}
+```
+
+しかしシンプルになったと言ってもC++やJava, Pythonと比べればどうでしょうか?
+C++には`std::cin`、Javaには`java.util.Scanner`、Pythonには`__builtin__.input`があります。
+もっとコード量を減らしたくはならないでしょうか?
+
+そこでrust-lang-jaとしては今回のアップデートにおいて`proconio`, `text_io`, `whiteread`の3つのクレートを提案しました。
 
 これらを使った例を載せておきます。 (`-naive` は比較の為のクレートを使わない例です)
 
@@ -1903,6 +2036,8 @@ v0.3.6
     - [`examples/practice-b-proconio.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-proconio.rs)
     - [`examples/practice-b-text-io.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-text-io.rs)
     - [`examples/practice-b-whiteread.rs`](https://github.com/rust-lang-ja/atcoder-rust-base/blob/ja-all-enabled/examples/practice-b-whiteread.rs)
+
+前置きが長くなりましたが`proconio`の解説に入ります。
 
 `proconio` は[tanakh さんのマクロ][proconio-crate-qiita-tanakh-read-macros]を参考にして改良されたマクロ [`input!`][proconio-crate-input] と、 `println!` を自動的に高速化するマクロ [`#[fastout]`][proconio-crate-fastout] を提供します。
 
