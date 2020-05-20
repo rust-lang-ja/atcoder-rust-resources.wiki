@@ -1079,7 +1079,7 @@ Rust の組み込みの文字列型 `&str` は UTF-8 文字列であり、1 文�
 
 しかし、競技プログラミングの世界で扱う文字列は基本的にはアルファベットのみなのでインデックスアクセスに何の問題もありません。 `ascii` はこういった需要に答え、 ASCII 文字のみを含むような文字列をもう少し扱いやすくするクレートです。 [`AsciiChar`][ascii-crate-ascii-char], [`AsciiStr`][ascii-crate-ascii-str], [`AsciiString`][ascii-crate-ascii-string] を提供します。それぞれの内部表現は`u8`, `[u8]`, `Vec<u8>`であり、インデックスアクセスにオーバーヘッドは生じません。
 
-##### Example
+##### Examples
 
 ```rust
 use ascii::{AsciiChar, AsciiStr};
