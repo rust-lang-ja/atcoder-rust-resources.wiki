@@ -1639,7 +1639,7 @@ Rust でさっと使える2バリアントの enum としては `Result<T, E>` �
 ```diff
 -enum Either<L, R> {
 -    Left(L),
--    Right(L),
+-    Right(R),
 -}
 +use either::Either;
 ```
