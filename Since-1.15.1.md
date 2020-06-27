@@ -22,14 +22,23 @@ Rustについて何かを調べたいときはまずはこちらから:
 
 `fn main() { let dyn = 42; }`や`fn main() { let _ = matches!(1, 1); }`等のコードを提出することでversionとeditionを割り出しています。
 
-| プラットフォーム   | `version`                                            | `edition`              | `opt-level`                                                                                                               | 外部クレート                                            |
-| :----------------- | :--------------------------------------------------- | :--------------------- | :------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------ |
-| AtCoder 2020年環境 | `1.42.0`                                             | `2018`                 | [`3`](https://atcoder.jp/contests/language-test-202001)                                                                   | [39個](https://atcoder.jp/contests/language-test-202001)|
-| Codeforces         | `1.42.0`                                             | `2018`                 | ?                                                                                                                         | 0個                                                     |
-| CodinGame          | [`1.38.0`](https://www.codingame.com/faq)            | `2018`                 | ?                                                                                                                         | [6個](https://www.codingame.com/faq)                    |
-| Library-Checker    | [`1.41.0`](https://packages.ubuntu.com/bionic/rustc) | **`2015`**             | [`2`](https://github.com/yosupo06/library-checker-judge/blob/b1ba4f8eadcb727902280bd5b16018fc5eac91a8/api/langs.toml#L24) | 0個                                                     |
-| yukicoder          | `1.42.0`                                             | **`2015`**             | [`2`](https://yukicoder.me/help/environments)                                                                             | 0個                                                     |
-| TODO: AOJとか      |                                                      |                        |                                                                                                                           |                                                         |
+| プラットフォーム                   | バイナリ提出                                                   | `version`    | `edition`  | `opt-level` | `target_arch` | 外部クレート | これら(←)の情報が載っているページ                                                                                          | 調べた日   |
+| :--------------------------------- | :------------------------------------------------------------- | :----------- | :--------- | :---------- | :------------ | :------------| :------------------------------------------------------------------------------------------------------------------------- | :--------- |
+| AIZU ONLINE JUDGE                  | ?                                                              | **`1.17.0`** | **`2015`** | ?           | `x86_64`      | 0個          | [あり](http://judge.u-aizu.ac.jp/onlinejudge/status_note.jsp?tab=2)                                                        | 2020-06-27 |
+| AtCoder                            | [容認?](https://twitter.com/tanakh/status/1218970721411461121) | `1.42.0`     | `2018`     | `3`         | `x86_64`      | 39個         | [あり](https://atcoder.jp/contests/language-test-202001)                                                                   | 2020-06-03 |
+| Codeforces                         | 不可                                                           | `1.42.0`     | `2018`     | ?           | **`x86`**     | 0個          | なし                                                                                                                       | 2020-06-03 |
+| CodinGame                          | ?                                                              | `1.38.0`     | `2018`     | ?           | `x86_64`      | 6個          | [あり](https://www.codingame.com/faq)                                                                                      | 2020-06-03 |
+| Library-Checker                    | ?                                                              | `1.41.0`     | **`2015`** | `2`         | `x86_64`      | 0個          | [あり](https://github.com/yosupo06/library-checker-judge/blob/b1ba4f8eadcb727902280bd5b16018fc5eac91a8/api/langs.toml#L24) | 2020-06-03 |
+| yukicoder                          | ?                                                              | `1.42.0`     | **`2015`** | `2`         | `x86_64`      | 0個          | [あり]((https://yukicoder.me/help/environments))                                                                           | 2020-06-03 |
+| TODO: HackerRank, CS Academyその他 |                                                                |              |            |             |               |              |                                                                                                                            |            |
+
+#### 2015 editionであることによる不利益
+
+TODO
+
+- 1.36以降なら2015でもNLLが使える
+- モジュールシステムの違いで2018を前提にしたライブラリが持ち込めない可能性がある
+    - 少なくとも`uniform_path`は使えない
 
 ### この記事で紹介しない機能
 
