@@ -18,8 +18,6 @@ Rustについて何かを調べたいときはまずはこちらから:
 
 ### 現在の各プラットフォームで使えるRust
 
-2020-06-03時点のものです。
-
 `fn main() { let dyn = 42; }`や`fn main() { let _ = matches!(1, 1); }`等のコードを提出することでversionとeditionを割り出しています。
 
 | プラットフォーム                   | バイナリ提出                                                   | `version`    | `edition`  | `opt-level` | `target_arch` | 外部クレート | これら(←)の情報が載っているページ                                                                                          | 調べた日   |
@@ -29,7 +27,7 @@ Rustについて何かを調べたいときはまずはこちらから:
 | Codeforces                         | 不可                                                           | `1.42.0`     | `2018`     | ?           | **`x86`**     | 0個          | なし                                                                                                                       | 2020-06-03 |
 | CodinGame                          | ?                                                              | `1.38.0`     | `2018`     | ?           | `x86_64`      | 6個          | [あり](https://www.codingame.com/faq)                                                                                      | 2020-06-03 |
 | Library-Checker                    | ?                                                              | `1.41.0`     | **`2015`** | `2`         | `x86_64`      | 0個          | [あり](https://github.com/yosupo06/library-checker-judge/blob/b1ba4f8eadcb727902280bd5b16018fc5eac91a8/api/langs.toml#L24) | 2020-06-03 |
-| yukicoder                          | ?                                                              | `1.42.0`     | **`2015`** | `2`         | `x86_64`      | 0個          | [あり]((https://yukicoder.me/help/environments))                                                                           | 2020-06-03 |
+| yukicoder                          | 無理 ([64KiB制限](https://yukicoder.me/help))                  | `1.44.1`     | **`2015`** | `2`         | `x86_64`      | 0個          | [あり](https://yukicoder.me/help/environments)                                                                             | 2020-07-01 |
 | TODO: HackerRank, CS Academyその他 |                                                                |              |            |             |               |              |                                                                                                                            |            |
 
 #### 2015 editionであることによる不利益
@@ -39,6 +37,62 @@ TODO
 - 1.36以降なら2015でもNLLが使える
 - モジュールシステムの違いで2018を前提にしたライブラリが持ち込めない可能性がある
     - 少なくとも`uniform_path`は使えない
+
+#### 以上の情報を割り出す方法
+
+- `version`
+
+    このページにある機能を使ってみる。
+
+    ```rust
+    fn main() {
+        matches!((), ()); // 1.42で追加
+    }
+    ```
+
+- `edition`
+
+    2018 editionのみ強キーワードである単語がいくつかあるので、それを使う。
+
+    ```rust
+    fn main() {
+        // 2018 editionでは`dyn`は強キーワードであるため、コンパイルエラー
+        let dyn = 42;
+    }
+    ```
+
+- `opt-level`
+
+    コードの実行だけで割り出すのは多分辛い。
+    コンパイルオプションがそのまま公開されているならそれを読む。
+
+    少なくとも`2`はあると思われる。
+
+- `target_arch`
+
+    [`cfg` attribute](https://doc.rust-lang.org/reference/conditional-compilation.html)を使う。
+
+    ```rust
+    // 違う場合は`main`が消滅し、コンパイルエラー
+    #[cfg(target_arch = "期待するtarget_arch")]
+    fn main() {}
+    ```
+
+    単に`usize`のサイズを調べる場合は
+
+    ```rust
+    use std::mem;
+
+    fn main() {
+        // `size_of::<usize>()`が8より大きくても小さくてもコンパイルエラー
+        const _: () = [()][mem::size_of::<usize>() - 8];
+
+        // バージョンが古い場合:
+        //if mem::size_of::<usize>() != 8 {
+        //    panic!();
+        //}
+    }
+    ```
 
 ### この記事で紹介しない機能
 
