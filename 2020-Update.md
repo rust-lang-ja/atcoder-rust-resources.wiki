@@ -2183,7 +2183,7 @@ fn buf_print(f: impl FnOnce(&mut BufWriter<StdoutLock>)) {
 ```
 
 このような変更を自動的に行うのが `#[fastout]` です。
-新たに`print!`と`println!`をシャドーイングする形で定義して元のブロックをそのまま包み込みます。
+関数内の`print!`と`println!`を発見して置き換えます。
 
 ```rust
 #[proconio::fastout]
@@ -2195,6 +2195,17 @@ fn main() {
     }
 }
 ```
+
+##### Known issues
+
+[statiolake/proconio-rs#8](https://github.com/statiolake/proconio-rs/issues/8)
+
+現行のAtCoderでの`#[proconio::fastout]`はmatch armの`println!`を置き換えません。
+**これを踏んだ場合、標準出力の順番が変わります。**
+
+[気づいたあとすぐに修正した](https://github.com/statiolake/proconio-rs/pull/9)のですが、アップデートにギリギリ間に合いませんでした。(2020-04-01)
+
+最新の`proconio`では、新たに`print!`と`println!`をシャドーイングする形で定義して元のブロックをそのまま包み込みます。(`fastout`実装当時のstableのRustでは不可能でした)
 
 ##### Examples
 
