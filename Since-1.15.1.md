@@ -20,23 +20,25 @@ Rustについて何かを調べたいときはまずはこちらから:
 
 `fn main() { let dyn = 42; }`や`fn main() { let _ = matches!(1, 1); }`等のコードを提出することでversionとeditionを割り出しています。
 
-| プラットフォーム                   | バイナリ提出                                                   | `version`    | `edition`  | `opt-level` | `target_arch` | 外部クレート | これら(←)の情報が載っているページ                                                                                          | 調べた日   |
-| :--------------------------------- | :------------------------------------------------------------- | :----------- | :--------- | :---------- | :------------ | :------------| :------------------------------------------------------------------------------------------------------------------------- | :--------- |
-| AIZU ONLINE JUDGE                  | ?                                                              | **`1.17.0`** | **`2015`** | ?           | `x86_64`      | 0個          | [あり](http://judge.u-aizu.ac.jp/onlinejudge/status_note.jsp?tab=2)                                                        | 2020-06-27 |
-| AtCoder                            | [容認?](https://twitter.com/tanakh/status/1218970721411461121) | `1.42.0`     | `2018`     | `3`         | `x86_64`      | 39個         | [あり](https://atcoder.jp/contests/language-test-202001)                                                                   | 2020-06-03 |
-| Codeforces                         | 不可                                                           | `1.42.0`     | `2018`     | ?           | **`x86`**     | 0個          | なし                                                                                                                       | 2020-06-03 |
-| CodinGame                          | ?                                                              | `1.38.0`     | `2018`     | ?           | `x86_64`      | 6個          | [あり](https://www.codingame.com/faq)                                                                                      | 2020-06-03 |
-| Library-Checker                    | ?                                                              | `1.41.0`     | **`2015`** | `2`         | `x86_64`      | 0個          | [あり](https://github.com/yosupo06/library-checker-judge/blob/b1ba4f8eadcb727902280bd5b16018fc5eac91a8/api/langs.toml#L24) | 2020-06-03 |
-| yukicoder                          | 無理 ([64KiB制限](https://yukicoder.me/help))                  | `1.44.1`     | **`2015`** | `2`         | `x86_64`      | 0個          | [あり](https://yukicoder.me/help/environments)                                                                             | 2020-07-01 |
-| TODO: HackerRank, CS Academyその他 |                                                                |              |            |             |               |              |                                                                                                                            |            |
+| プラットフォーム                   | `version`    | `edition`  | `opt-level` | `target_pointer_width` | 外部クレート | これら(←)の情報が載っているページ                                                                                          | 調べた日   |
+| :--------------------------------- | :----------- | :--------- | :---------- | :--------------------- | :------------| :------------------------------------------------------------------------------------------------------------------------- | :--------- |
+| AIZU ONLINE JUDGE                  | `1.41.1`     | **`2015`** | ?           | `64`                   | 0個          | [あり](http://judge.u-aizu.ac.jp/onlinejudge/status_note.jsp?tab=2)                                                        | 2020-10-03 |
+| AtCoder                            | `1.42.0`     | `2018`     | `3`         | `64`                   | 39個         | [あり](https://atcoder.jp/contests/language-test-202001)                                                                   | 2020-10-03 |
+| Codeforces                         | `1.42.0`     | `2018`     | ?           | **`32`**               | 0個          | なし                                                                                                                       | 2020-10-03 |
+| CodinGame                          | `1.38.0`     | `2018`     | ?           | `64`                   | 6個          | [あり](https://www.codingame.com/faq)                                                                                      | 2020-10-03 |
+| Library-Checker                    | `1.43.0`     | **`2015`** | `2`         | `64`                   | 0個          | [あり](https://github.com/yosupo06/library-checker-judge/blob/b1ba4f8eadcb727902280bd5b16018fc5eac91a8/api/langs.toml#L24) | 2020-10-03 |
+| yukicoder                          | `1.44.1`     | **`2015`** | `2`         | `64`                   | 0個          | [あり](https://yukicoder.me/help/environments)                                                                             | 2020-10-03 |
+| TODO: HackerRank, CS Academyその他 |              |            |             |                        |              |                                                                                                                            |            |
 
 #### 2015 editionであることによる不利益
 
-TODO
-
 - 1.36以降なら2015でもNLLが使える
-- モジュールシステムの違いで2018を前提にしたライブラリが持ち込めない可能性がある
-    - 少なくとも`uniform_path`は使えない
+- モジュールシステムの違いで2018を前提にしたライブラリが持ち込めない~~可能性がある~~2018感覚で書くと割と引っ掛る
+    - ざっと見ただけでも:
+    - [Submission #24610 - Library-Checker](https://judge.yosupo.jp/submission/24610)
+    - [Submission #25319 - Library-Checker](https://judge.yosupo.jp/submission/25319)
+    - [Submission #25470 - Library-Checker](https://judge.yosupo.jp/submission/25470)
+    - `uniform_path`も使えない
 
 #### 以上の情報を割り出す方法
 
@@ -68,30 +70,21 @@ TODO
 
     少なくとも`2`はあると思われる。
 
-- `target_arch`
+- `target_pointer_width`
 
     [`cfg` attribute](https://doc.rust-lang.org/reference/conditional-compilation.html)を使う。
 
     ```rust
     // 違う場合は`main`が消滅し、コンパイルエラー
-    #[cfg(target_arch = "期待するtarget_arch")]
+    #[cfg(target_pointer_width = "期待するtarget_pointer_width")]
     fn main() {}
     ```
 
-    単に`usize`のサイズを調べる場合は
+- `target_arch`
 
     ```rust
-    use std::mem;
-
-    fn main() {
-        // `size_of::<usize>()`が8より大きくても小さくてもコンパイルエラー
-        const _: () = [()][mem::size_of::<usize>() - 8];
-
-        // バージョンが古い場合:
-        //if mem::size_of::<usize>() != 8 {
-        //    panic!();
-        //}
-    }
+    #[cfg(target_arch = "期待するtarget_arch")]
+    fn main() {}
     ```
 
 ### この記事で紹介しない機能
