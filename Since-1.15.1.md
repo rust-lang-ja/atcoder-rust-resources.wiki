@@ -20,25 +20,25 @@ Rustについて何かを調べたいときはまずはこちらから:
 
 `fn main() { let dyn = 42; }`や`fn main() { let _ = matches!(1, 1); }`等のコードを提出することでversionとeditionを割り出しています。
 
-| プラットフォーム                   | `version`    | `edition`  | `opt-level` | `target_pointer_width` | 外部クレート | これら(←)の情報が載っているページ                                                                                          | 調べた日   |
-| :--------------------------------- | :----------- | :--------- | :---------- | :--------------------- | :------------| :------------------------------------------------------------------------------------------------------------------------- | :--------- |
-| AIZU ONLINE JUDGE                  | `1.41.1`     | **`2015`** | ?           | `64`                   | 0個          | [あり](http://judge.u-aizu.ac.jp/onlinejudge/status_note.jsp?tab=2)                                                        | 2020-10-03 |
-| AtCoder                            | `1.42.0`     | `2018`     | `3`         | `64`                   | 39個         | [あり](https://atcoder.jp/contests/language-test-202001)                                                                   | 2020-10-03 |
-| Codeforces                         | `1.42.0`     | `2018`     | ?           | **`32`**               | 0個          | なし                                                                                                                       | 2020-10-03 |
-| CodinGame                          | `1.38.0`     | `2018`     | ?           | `64`                   | 6個          | [あり](https://www.codingame.com/faq)                                                                                      | 2020-10-03 |
-| Library-Checker                    | `1.43.0`     | **`2015`** | `2`         | `64`                   | 0個          | [あり](https://github.com/yosupo06/library-checker-judge/blob/b1ba4f8eadcb727902280bd5b16018fc5eac91a8/api/langs.toml#L24) | 2020-10-03 |
-| yukicoder                          | `1.44.1`     | **`2015`** | `2`         | `64`                   | 0個          | [あり](https://yukicoder.me/help/environments)                                                                             | 2020-10-03 |
-| TODO: HackerRank, CS Academyその他 |              |            |             |                        |              |                                                                                                                            |            |
+| プラットフォーム                   | `version`    | `edition`  | `opt-level` | `target_pointer_width` | 外部クレート | これら(←)の情報が載っているページ                                                                                              | 調べた日   |
+| :--------------------------------- | :----------- | :--------- | :---------- | :--------------------- | :------------| :----------------------------------------------------------------------------------------------------------------------------- | :--------- |
+| AIZU ONLINE JUDGE                  | `1.41.1`     | **`2015`** | ?           | `64`                   | 0個          | [あり](http://judge.u-aizu.ac.jp/onlinejudge/status_note.jsp?tab=2)                                                            | 2020-10-03 |
+| AtCoder                            | `1.42.0`     | `2018`     | `3`         | `64`                   | 39個         | [あり](https://atcoder.jp/contests/language-test-202001)                                                                       | 2020-10-03 |
+| Codeforces                         | `1.42.0`     | `2018`     | ?           | **`32`**               | 0個          | なし                                                                                                                           | 2020-10-03 |
+| CodinGame                          | `1.38.0`     | `2018`     | ?           | `64`                   | 6個          | [あり](https://www.codingame.com/faq)                                                                                          | 2020-10-03 |
+| Library-Checker                    | `1.43.0`     | `2018`     | `2`         | `64`                   | 0個          | [あり](https://github.com/yosupo06/library-checker-judge/blob/ede0863bc3d8f7f76ec8346f573800b446e8b9cd/api/langs.toml#L26-L32) | 2020-10-13 |
+| yukicoder                          | `1.44.1`     | **`2015`** | `2`         | `64`                   | 0個          | [あり](https://yukicoder.me/help/environments)                                                                                 | 2020-10-03 |
+| TODO: HackerRank, CS Academyその他 |              |            |             |                        |              |                                                                                                                                |            |
 
 #### 2015 editionであることによる不利益
 
 - 1.36以降なら2015でもNLLが使える
 - モジュールシステムの違いで2018を前提にしたライブラリが持ち込めない~~可能性がある~~2018感覚で書くと割と引っ掛る
     - ざっと見ただけでも:
-    - [Submission #24610 - Library-Checker](https://judge.yosupo.jp/submission/24610)
+    - [Submission #24610 - Library-Checker](https://judge.yosupo.jp/submission/24610) ([yosupo06/library-checker-judge#145](https://github.com/yosupo06/library-checker-judge/pull/145)のあとにrejudgeで通った)
     - [Submission #25319 - Library-Checker](https://judge.yosupo.jp/submission/25319)
     - [Submission #25470 - Library-Checker](https://judge.yosupo.jp/submission/25470)
-    - `uniform_path`も使えない
+    - [`uniform_path`](#2018-edition-only-uniform_paths)も使えない
 
 #### 以上の情報を割り出す方法
 
