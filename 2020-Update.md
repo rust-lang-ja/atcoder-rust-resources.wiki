@@ -4,10 +4,26 @@ AtCoder の2020年言語アップデート以降で利用できるようにな�
 
 ### Rust
 
-- Rust 1.42.0 stable (2018 edition)
-- cargo によるビルド
-    - ビルドコマンドは `cargo build --release --offline --quiet`
+- [version](https://github.com/rust-lang/rust/blob/master/RELEASES.md)は1.42.0
+- [edition](https://doc.rust-lang.org/edition-guide/editions/index.html)は`2018`
+- [target](https://doc.rust-lang.org/stable/rustc/platform-support.html)は`x86_64-unknown-linux-gnu`
+- 直のrustcではなくCargoによるビルド
+    - コマンドは`cargo build --release --offline --quiet` ([Language Test 202001](https://atcoder.jp/contests/language-test-202001))
     - ワークスペースは`/imojudge/rust`
+    - `Cargo.toml`には[`profile`](https://doc.rust-lang.org/cargo/reference/profiles.html)の設定はされていない
+    - `Cargo.toml`の[`dependencies`](https://doc.rust-lang.org/cargo/guide/dependencies.html): [1](https://github.com/rust-lang-ja/atcoder-rust-base/blob/c61d275ff82a40951e64c771d1680da515b9f421/Cargo.toml#L15-L114) [2](https://github.com/qryxip/cargo-compete/blob/e49d29fcd243bfb34e51469a68abf82868cefb5f/resources/atcoder-deps.toml)
+    - [`Cargo.lock`](https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html): [1](https://github.com/rust-lang-ja/atcoder-rust-base/blob/c61d275ff82a40951e64c771d1680da515b9f421/Cargo.lock) [2](https://github.com/qryxip/cargo-compete/blob/e49d29fcd243bfb34e51469a68abf82868cefb5f/resources/atcoder-cargo-lock.toml)
+
+情報を割り出すのには各コンテストの「コードテスト」("Custom Test")を使うといいです。
+
+ただ2KiB (一時期は1KiBだった)の出力の制限があります。
+[atcoder-rust-base](https://github.com/rust-lang-ja/atcoder-rust-base/tree/ja-all-enabled)を用意するにあたってはこのようなツールを作ってファイルを`cat`しました。
+
+[bash-on-atcoder](https://crates.io/crates/bash-on-atcoder) (Crates.ioには最近上げた)
+
+See also:
+
+<https://github.com/rust-lang-ja/atcoder-rust-resources/wiki/Since-1.15.1#以上の情報を割り出す方法>
 
 ### クレート
 
