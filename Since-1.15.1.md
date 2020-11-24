@@ -22,12 +22,12 @@ Rustについて何かを調べたいときはまずはこちらから:
 
 | プラットフォーム                   | `version`    | `edition`  | `opt-level` | `target_pointer_width` | 外部クレート | これら(←)の情報が載っているページ                                                                                              | 調べた日   |
 | :--------------------------------- | :----------- | :--------- | :---------- | :--------------------- | :------------| :----------------------------------------------------------------------------------------------------------------------------- | :--------- |
-| AIZU ONLINE JUDGE                  | `1.41.1`     | **`2015`** | ?           | `64`                   | 0個          | [あり](http://judge.u-aizu.ac.jp/onlinejudge/status_note.jsp?tab=2)                                                            | 2020-10-03 |
+| AIZU ONLINE JUDGE                  | `1.41.1`     | **`2015`** | ?           | `64`                   | 0個          | [あり](http://judge.u-aizu.ac.jp/onlinejudge/status_note.jsp?tab=2)                                                            | 2020-11-24 |
 | AtCoder                            | `1.42.0`     | `2018`     | `3`         | `64`                   | 39個         | [あり](https://atcoder.jp/contests/language-test-202001)                                                                       | 2020-10-03 |
-| Codeforces                         | `1.42.0`     | `2018`     | ?           | **`32`**               | 0個          | なし                                                                                                                           | 2020-10-03 |
+| Codeforces                         | `1.42.0`     | `2018`     | ?           | **`32`**               | 0個          | なし                                                                                                                           | 2020-11-24 |
 | CodinGame                          | `1.38.0`     | `2018`     | ?           | `64`                   | 6個          | [あり](https://www.codingame.com/faq)                                                                                          | 2020-10-03 |
 | Library-Checker                    | `1.43.0`     | `2018`     | `2`         | `64`                   | 0個          | [あり](https://github.com/yosupo06/library-checker-judge/blob/ede0863bc3d8f7f76ec8346f573800b446e8b9cd/api/langs.toml#L26-L32) | 2020-10-13 |
-| yukicoder                          | `1.44.1`     | **`2015`** | `2`         | `64`                   | 0個          | [あり](https://yukicoder.me/help/environments)                                                                                 | 2020-10-03 |
+| yukicoder                          | `1.48.0`     | **`2015`** | `2`         | `64`                   | 0個          | [あり](https://yukicoder.me/help/environments)                                                                                 | 2020-11-24 |
 | TODO: HackerRank, CS Academyその他 |              |            |             |                        |              |                                                                                                                                |            |
 
 #### 2015 editionであることによる不利益
