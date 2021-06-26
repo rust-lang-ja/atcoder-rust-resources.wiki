@@ -20,15 +20,15 @@ Rustについて何かを調べたいときはまずはこちらから:
 
 `fn main() { let dyn = 42; }`や`fn main() { let _ = matches!(1, 1); }`等のコードを提出することでversionとeditionを割り出しています。
 
-| プラットフォーム                   | `version`    | `edition`  | `opt-level` | `target_pointer_width` | 外部クレート | これら(←)の情報が載っているページ                                                                                              | 調べた日   |
-| :--------------------------------- | :----------- | :--------- | :---------- | :--------------------- | :------------| :----------------------------------------------------------------------------------------------------------------------------- | :--------- |
-| AIZU ONLINE JUDGE                  | `1.41.1`     | **`2015`** | ?           | `64`                   | 0個          | [あり](http://judge.u-aizu.ac.jp/onlinejudge/status_note.jsp?tab=2)                                                            | 2021-03-28 |
-| AtCoder                            | `1.42.0`     | `2018`     | `3`         | `64`                   | 39個         | [あり](https://atcoder.jp/contests/language-test-202001)                                                                       | 2020-10-03 |
-| Codeforces                         | `1.49.0`     | `2018`     | ?           | **`32`**               | 0個          | なし                                                                                                                           | 2020-03-28 |
-| CodinGame                          | `1.38.0`     | `2018`     | ?           | `64`                   | 6個          | [あり](https://www.codingame.com/faq)                                                                                          | 2020-03-28 |
-| Library-Checker                    | `1.47.0`     | `2018`     | `2`         | `64`                   | 0個          | [あり](https://github.com/yosupo06/library-checker-judge/blob/403cc289d7a67937078c5c73da0575a4fb45f775/api/langs.toml#L26-L32) | 2020-03-28 |
-| yukicoder                          | `1.50.0`     | `2018`     | `2`         | `64`                   | 0個          | [あり](https://yukicoder.me/help/environments)                                                                                 | 2020-03-28 |
-| TODO: HackerRank, CS Academyその他 |              |            |             |                        |              |                                                                                                                                |            |
+| プラットフォーム                   | `version`    | `edition`  | `opt-level` | `target_pointer_width` | 外部クレート | これら(←)の情報が載っているページ                                                                                              | 最後に調べた日 |
+| :--------------------------------- | :----------- | :--------- | :---------- | :--------------------- | :------------| :----------------------------------------------------------------------------------------------------------------------------- | :------------- |
+| AIZU ONLINE JUDGE                  | `1.41.1`     | **`2015`** | ?           | `64`                   | 0個          | [あり](http://judge.u-aizu.ac.jp/onlinejudge/status_note.jsp?tab=2)                                                            | 2021-06-26     |
+| AtCoder                            | `1.42.0`     | `2018`     | `3`         | `64`                   | 39個         | [あり](https://atcoder.jp/contests/language-test-202001)                                                                       | 2021-06-26     |
+| Codeforces                         | `1.49.0`     | `2018`     | ?           | **`32`**               | 0個          | なし                                                                                                                           | 2021-06-26     |
+| CodinGame                          | `1.51.0`     | `2018`     | ?           | `64`                   | 6個          | [あり](https://www.codingame.com/faq)                                                                                          | 2021-06-26     |
+| Library-Checker                    | `1.47.0`     | `2018`     | `2`         | `64`                   | 0個          | [あり](https://github.com/yosupo06/library-checker-judge/blob/a3d082cec4ae3d0e589e1c48582764c2f3262fb6/api/langs.toml#L26-L32) | 2021-06-26     |
+| yukicoder                          | `1.50.0`     | `2018`     | `2`         | `64`                   | 0個          | [あり](https://yukicoder.me/help/environments)                                                                                 | 2021-06-26     |
+| TODO: HackerRank, CS Academyその他 |              |            |             |                        |              |                                                                                                                                |                |
 
 #### 2015 editionであることによる不利益
 
