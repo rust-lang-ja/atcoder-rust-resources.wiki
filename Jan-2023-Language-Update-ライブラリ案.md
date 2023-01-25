@@ -49,6 +49,7 @@
     - [whiteread](#whiteread)
     - [rustc-hash](#rustc-hash)
     - [smallvec](#smallvec)
+- [ライセンスまとめ](#ライセンスまとめ)
 
 ## 2023年環境に要望するクレート
 
@@ -1000,3 +1001,23 @@ v1.1.0 → **v1**
 v1.2.0 → **v1**
 
 ##### Comments
+
+## ライセンスまとめ
+
+クレートの依存クレートや依存クレートの依存クレートなども含めると次のようになるらしい。
+
+```
+(MIT OR Apache-2.0) AND Unicode-DFS-2016 (1): unicode-ident
+0BSD (1): vec_mut_scan
+Apache-2.0 (6): alga, approx, approx, nalgebra-macros, simba, superslice
+Apache-2.0 OR Apache-2.0 WITH LLVM-exception OR MIT (1): wasi
+Apache-2.0 OR MIT (69): anyhow, arbitrary, ascii, autocfg, cfg-if, either, fixedbitset, getrandom, hashbrown, indexmap, itertools, itertools-num, itoa, lazy_static, leb128, libc, libm, log, maplit, matrixmultiply, ndarray, num, num-bigint, num-complex, num-complex, num-derive, num-integer, num-iter, num-rational, num-traits, once_cell, partial_ref, partial_ref_derive, paste, permutohedron, petgraph, ppv-lite86, proc-macro2, proconio, proconio-derive, quote, rand, rand_chacha, rand_core, rand_distr, rand_hc, rand_pcg, rand_xoshiro, rawpointer, regex, regex-syntax, rustc-hash, serde, serde_derive, smallvec, static_assertions, syn, text_io, thiserror, thiserror-impl, typenum, unicode-xid, varisat, varisat-checker, varisat-dimacs, varisat-formula, varisat-internal-macros, varisat-internal-proof, version_check
+Apache-2.0 OR MIT OR Zlib (3): bytemuck, safe_arch, wide
+BSD-3-Clause (2): memoise, nalgebra
+CC0-1.0 (1): ac-library-rs
+MIT (7): argio, argio-macro, bitset-fixed, ordered-float, ordered-float, synstructure, whiteread
+MIT OR Unlicense (2): aho-corasick, memchr
+MPL-2.0+ (3): bitmaps, im-rc, sized-chunks
+```
+
+提案されているクレートをすべて含むプロジェクトを作って [cargo-license](https://crates.io/crates/cargo-license) というツールを使うことで取得できます。
