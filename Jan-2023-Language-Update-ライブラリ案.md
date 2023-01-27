@@ -9,6 +9,7 @@
     - [memoise](#memoise)
     - [static\_assertions](#static_assertions)
     - [argio](#argio)
+    - [bitvec](#bitvec)
 - [2020年環境のクレート](#2020年環境のクレート)
     - [num](#num)
         - num-bigint
@@ -215,6 +216,32 @@ Crates.ioにまだアップロードしていない
 [argio-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/tanakh/argio?style=social
 
 [argio-crate-qiita]: https://qiita.com/tanakh/items/73114d3c8402e90912b4
+
+### bitvec
+
+[![badge][bitvec-crate-badge-docs]][bitvec-crate-docs]
+[![badge][bitvec-crate-badge-l]][bitvec-crate-latest]
+[![badge][bitvec-crate-badge-d]][bitvec-crate-latest]
+[![badge][bitvec-crate-badge-stars]][bitvec-crate-stars]
+[![badge][bitvec-crate-badge-open-issues]][bitvec-crate-open-issues]
+
+##### Version
+
+[![badge][bitvec-crate-badge-v]][bitvec-crate-latest]
+
+##### Comments
+- [fixedbitset](#fixedbitset)や[bitset-fixed](#bitset-fixed)と比べてGitHubのStarが多く、機能も充実している。(@falrnd)
+
+[bitvec-crate-latest]:            https://crates.io/crates/bitvec
+[bitvec-crate-docs]:              https://docs.rs/bitvec
+[bitvec-crate-stars]:             https://github.com/ferrilab/bitvec/stargazers
+[bitvec-crate-open-issues]:       https://github.com/ferrilab/bitvec/issues
+[bitvec-crate-badge-v]:           https://img.shields.io/crates/v/bitvec?label=latest
+[bitvec-crate-badge-docs]:        https://docs.rs/bitvec/badge.svg
+[bitvec-crate-badge-l]:           https://img.shields.io/crates/l/bitvec
+[bitvec-crate-badge-d]:           https://img.shields.io/crates/d/bitvec
+[bitvec-crate-badge-stars]:       https://img.shields.io/github/stars/ferrilab/bitvec?style=social
+[bitvec-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/ferrilab/bitvec?style=social
 
 ## 2020年環境のクレート
 
@@ -1016,7 +1043,7 @@ v1.2.0 → **v1**
 |Apache-2.0 OR MIT OR Zlib| bytemuck, safe_arch, wide|
 |BSD-3-Clause| memoise, nalgebra|
 |CC0-1.0| ac-library-rs|
-|MIT| argio, argio-macro, bitset-fixed, ordered-float, ordered-float, synstructure, whiteread|
+|MIT| argio, argio-macro, bitset-fixed, bitvec, ordered-float, ordered-float, synstructure, whiteread|
 |MIT OR Unlicense| aho-corasick, memchr|
 |MPL-2.0+| bitmaps, im-rc, sized-chunks|
 
