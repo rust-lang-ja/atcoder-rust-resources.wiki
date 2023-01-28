@@ -1043,7 +1043,7 @@ v1.2.0 → **v1**
 |Apache-2.0 OR MIT OR Zlib| bytemuck, safe_arch, wide|
 |BSD-3-Clause| memoise, nalgebra|
 |CC0-1.0| ac-library-rs|
-|MIT| argio, argio-macro, bitset-fixed, bitvec, ordered-float, ordered-float, synstructure, whiteread|
+|MIT| argio, argio-macro, bitset-fixed, bitvec, funty, ordered-float, ordered-float, radium, synstructure, tap, whiteread, wyz|
 |MIT OR Unlicense| aho-corasick, memchr|
 |MPL-2.0+| bitmaps, im-rc, sized-chunks|
 
