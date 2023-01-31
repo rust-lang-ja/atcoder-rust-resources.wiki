@@ -230,7 +230,7 @@ Crates.ioにまだアップロードしていない
 
 ##### Comments
 - [fixedbitset](#fixedbitset)や[bitset-fixed](#bitset-fixed)と比べてGitHubのStarが多く、機能も充実している。(@falrnd)
-- fixedbitsetを置き換えるものではないと思う。bitvecは`[bool]`のように振る舞い、fixedbitsetは`Set<bool>`のように振る舞う。(@qryxip)
+- fixedbitsetを置き換えるものではないと思う。bitvecは`Vec<bool>`のように振る舞い、fixedbitsetは`Set<bool>`のように振る舞う。(@qryxip)
 
 [bitvec-crate-latest]:            https://crates.io/crates/bitvec
 [bitvec-crate-docs]:              https://docs.rs/bitvec
