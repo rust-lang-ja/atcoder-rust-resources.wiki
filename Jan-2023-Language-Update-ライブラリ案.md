@@ -1,5 +1,18 @@
 **このページは誰でも編集できます。**
 
+FIXME: これらについて書く
+
+- counter
+- hashbag
+- pathfinding
+- recur-fn
+- indexing
+- index_vec
+- with_locals
+- amplify
+- ouroboros
+- easy-ext
+
 ## 目次
 
 - [2023年環境に要望するクレート](#2023年環境に要望するクレート)
