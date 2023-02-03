@@ -17,10 +17,10 @@ FIXME: これらについて書く。追加した@qryxipが書くつもりです
 
 - [2023年環境に要望するクレート](#2023年環境に要望するクレート)
     - [ac-library-rs](#ac-library-rs)
-    - [varisat](#varisat)
     - [once\_cell](#once_cell)
-    - [memoise](#memoise)
     - [static\_assertions](#static_assertions)
+    - [varisat](#varisat)
+    - [memoise](#memoise)
     - [argio](#argio)
     - [bitvec](#bitvec)
 - [2020年環境のクレート](#2020年環境のクレート)
@@ -86,34 +86,6 @@ FIXME: これらについて書く。追加した@qryxipが書くつもりです
 [ac-library-rs-crate-badge-stars]:       https://img.shields.io/github/stars/rust-lang-ja/ac-library-rs?style=social
 [ac-library-rs-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang-ja/ac-library-rs?style=social
 
-### varisat
-
-[![badge][varisat-crate-badge-v]][varisat-crate-latest]
-[![badge][varisat-crate-badge-docs]][varisat-crate-docs]
-[![badge][varisat-crate-badge-l]][varisat-crate-latest]
-[![badge][varisat-crate-badge-d]][varisat-crate-latest]
-[![badge][varisat-crate-badge-stars]][varisat-crate-stars]
-[![badge][varisat-crate-badge-open-issues]][varisat-crate-open-issues]
-
-##### Version
-
-v0.2.2
-
-##### Comment
-
-- まあ一応提案するだけした方がいいかもしれない? (@qryxip)
-
-[varisat-crate-latest]:            https://crates.io/crates/varisat
-[varisat-crate-docs]:              https://docs.rs/varisat
-[varisat-crate-stars]:             https://github.com/jix/varisat/stargazers
-[varisat-crate-open-issues]:       https://github.com/jix/varisat/issues
-[varisat-crate-badge-v]:           https://img.shields.io/crates/v/varisat?label=latest
-[varisat-crate-badge-docs]:        https://docs.rs/varisat/badge.svg
-[varisat-crate-badge-l]:           https://img.shields.io/crates/l/varisat
-[varisat-crate-badge-d]:           https://img.shields.io/crates/d/varisat
-[varisat-crate-badge-stars]:       https://img.shields.io/github/stars/jix/varisat?style=social
-[varisat-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/jix/varisat?style=social
-
 ### once\_cell
 
 [![badge][once-cell-crate-badge-v]][once-cell-crate-latest]
@@ -141,6 +113,62 @@ v1.17.0
 [once-cell-crate-badge-d]:           https://img.shields.io/crates/d/once_cell
 [once-cell-crate-badge-stars]:       https://img.shields.io/github/stars/matklad/once_cell?style=social
 [once-cell-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/matklad/once_cell?style=social
+
+### static\_assertions
+
+[![badge][static-assertions-crate-badge-v]][static-assertions-crate-latest]
+[![badge][static-assertions-crate-badge-docs]][static-assertions-crate-docs]
+[![badge][static-assertions-crate-badge-l]][static-assertions-crate-latest]
+[![badge][static-assertions-crate-badge-d]][static-assertions-crate-latest]
+[![badge][static-assertions-crate-badge-stars]][static-assertions-crate-stars]
+[![badge][static-assertions-crate-badge-open-issues]][static-assertions-crate-open-issues]
+
+##### Version
+
+v1.1.0
+
+##### Comment
+
+- 実行時には何もしないライブラリであるためコンテスト中の利用用途が思い浮かびにくいが、まあ何かを確認したくなったときに手元ですぐに動くと便利かもしれない。 (@qryxip)
+
+[static-assertions-crate-latest]:            https://crates.io/crates/static_assertions
+[static-assertions-crate-docs]:              https://docs.rs/static_assertions
+[static-assertions-crate-stars]:             https://github.com/nvzqz/static-assertions-rs/stargazers
+[static-assertions-crate-open-issues]:       https://github.com/nvzqz/static-assertions-rs/issues
+[static-assertions-crate-badge-v]:           https://img.shields.io/crates/v/static_assertions?label=latest
+[static-assertions-crate-badge-docs]:        https://docs.rs/static_assertions/badge.svg
+[static-assertions-crate-badge-l]:           https://img.shields.io/crates/l/static_assertions
+[static-assertions-crate-badge-d]:           https://img.shields.io/crates/d/static_assertions
+[static-assertions-crate-badge-stars]:       https://img.shields.io/github/stars/nvzqz/static-assertions-rs?style=social
+[static-assertions-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/nvzqz/static-assertions-rs?style=social
+
+### varisat
+
+[![badge][varisat-crate-badge-v]][varisat-crate-latest]
+[![badge][varisat-crate-badge-docs]][varisat-crate-docs]
+[![badge][varisat-crate-badge-l]][varisat-crate-latest]
+[![badge][varisat-crate-badge-d]][varisat-crate-latest]
+[![badge][varisat-crate-badge-stars]][varisat-crate-stars]
+[![badge][varisat-crate-badge-open-issues]][varisat-crate-open-issues]
+
+##### Version
+
+v0.2.2
+
+##### Comment
+
+- まあ一応提案するだけした方がいいかもしれない? (@qryxip)
+
+[varisat-crate-latest]:            https://crates.io/crates/varisat
+[varisat-crate-docs]:              https://docs.rs/varisat
+[varisat-crate-stars]:             https://github.com/jix/varisat/stargazers
+[varisat-crate-open-issues]:       https://github.com/jix/varisat/issues
+[varisat-crate-badge-v]:           https://img.shields.io/crates/v/varisat?label=latest
+[varisat-crate-badge-docs]:        https://docs.rs/varisat/badge.svg
+[varisat-crate-badge-l]:           https://img.shields.io/crates/l/varisat
+[varisat-crate-badge-d]:           https://img.shields.io/crates/d/varisat
+[varisat-crate-badge-stars]:       https://img.shields.io/github/stars/jix/varisat?style=social
+[varisat-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/jix/varisat?style=social
 
 ### memoise
 
@@ -174,34 +202,6 @@ v0.3.2
 
 [memoise-crate-hatenablog]: https://tanakh.hatenablog.com/entry/2020/02/01/160442
 [memoise-crate-cached]:     https://docs.rs/crate/cached
-
-### static\_assertions
-
-[![badge][static-assertions-crate-badge-v]][static-assertions-crate-latest]
-[![badge][static-assertions-crate-badge-docs]][static-assertions-crate-docs]
-[![badge][static-assertions-crate-badge-l]][static-assertions-crate-latest]
-[![badge][static-assertions-crate-badge-d]][static-assertions-crate-latest]
-[![badge][static-assertions-crate-badge-stars]][static-assertions-crate-stars]
-[![badge][static-assertions-crate-badge-open-issues]][static-assertions-crate-open-issues]
-
-##### Version
-
-v1.1.0
-
-##### Comment
-
-- 実行時には何もしないライブラリであるためコンテスト中の利用用途が思い浮かびにくいが、まあ何かを確認したくなったときに手元ですぐに動くと便利かもしれない。 (@qryxip)
-
-[static-assertions-crate-latest]:            https://crates.io/crates/static_assertions
-[static-assertions-crate-docs]:              https://docs.rs/static_assertions
-[static-assertions-crate-stars]:             https://github.com/nvzqz/static-assertions-rs/stargazers
-[static-assertions-crate-open-issues]:       https://github.com/nvzqz/static-assertions-rs/issues
-[static-assertions-crate-badge-v]:           https://img.shields.io/crates/v/static_assertions?label=latest
-[static-assertions-crate-badge-docs]:        https://docs.rs/static_assertions/badge.svg
-[static-assertions-crate-badge-l]:           https://img.shields.io/crates/l/static_assertions
-[static-assertions-crate-badge-d]:           https://img.shields.io/crates/d/static_assertions
-[static-assertions-crate-badge-stars]:       https://img.shields.io/github/stars/nvzqz/static-assertions-rs?style=social
-[static-assertions-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/nvzqz/static-assertions-rs?style=social
 
 ### argio
 
