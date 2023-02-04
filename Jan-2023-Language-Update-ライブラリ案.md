@@ -162,14 +162,16 @@ v1.1.0
 - その性質上手元でさえ動けばいいので、AtCoder側に入れなくてもこうすればいいのでは?と思わなくもない。 (@qryxip)
 
     ```rust
-    // コードエディタ側ではエラーがちゃんと出て、かつAtCoder側でcargo buildするときは無視される
+    // 手元のコードエディタではエラーがちゃんと出て、かつAtCoder側でcargo buildするときは無視される
     #[cfg(test)]
     const _: () = {
+        use static_assertions::{assert_impl_all, const_assert_eq};
+
         // u16はusizeに変換可能である
-        static_assertions::assert_impl_all!(u16: Into<usize>);
+        assert_impl_all!(u16: Into<usize>);
 
         // 1+1=2である
-        static_assertions::const_assert_eq!(1 + 1, 2);
+        const_assert_eq!(1 + 1, 2);
     };
     ```
 
@@ -421,7 +423,7 @@ v0.1.10
     bag.insert(b'b');
     ```
 
-- `BTreeMap<T, usize>`などで頑張ることもできるが、結構手間であるためコンテスト後に悲鳴を上げる人を観測した記憶がある。 (@qryxip)
+- `BTreeMap<T, usize>`などで頑張ることもできるが、結構手間であるためコンテスト後によく悲鳴が聞こえた記憶がある。 (@qryxip)
 
 [hashbag-crate-latest]:            https://crates.io/crates/hashbag
 [hashbag-crate-docs]:              https://docs.rs/hashbag
@@ -740,7 +742,7 @@ v0.1.3
 
     そこでこのライブラリを使えばフラットにできる。また`with_modulus`の定義も簡単にできる。
 
-    ```
+    ```rust
     use with_locals::with;
 
     #[with]
@@ -805,14 +807,14 @@ v0.1.3
 
 - 使い所は限られるかもしれない。 (@qryxip)
 
-[with-locals-crate-latest]:            https://crates.io/crates/with-locals
-[with-locals-crate-docs]:              https://docs.rs/with-locals
+[with-locals-crate-latest]:            https://crates.io/crates/with_locals
+[with-locals-crate-docs]:              https://docs.rs/with_locals
 [with-locals-crate-stars]:             https://github.com/danielhenrymantilla/with_locals.rs/stargazers
 [with-locals-crate-open-issues]:       https://github.com/danielhenrymantilla/with_locals.rs/issues
 [with-locals-crate-badge-v]:           https://img.shields.io/crates/v/with-locals?label=latest
 [with-locals-crate-badge-docs]:        https://docs.rs/with-locals/badge.svg
-[with-locals-crate-badge-l]:           https://img.shields.io/crates/l/with-locals
-[with-locals-crate-badge-d]:           https://img.shields.io/crates/d/with-locals
+[with-locals-crate-badge-l]:           https://img.shields.io/crates/l/with_locals
+[with-locals-crate-badge-d]:           https://img.shields.io/crates/d/with_locals
 [with-locals-crate-badge-stars]:       https://img.shields.io/github/stars/danielhenrymantilla/with_locals.rs?style=social
 [with-locals-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/danielhenrymantilla/with_locals.rs?style=social
 
@@ -955,7 +957,7 @@ v1.0.1
 
 ##### Comments
 
-- [extension trait pattern][easy-ext-rfc445]を簡易的に行える。 (@qryxip)
+- [extension trait pattern][easy-ext-rfc445]のショートハンドを提供する。 (@qryxip)
 
     ```rust
     use easy_ext::ext;
