@@ -1,18 +1,5 @@
 **このページは誰でも編集できます。**
 
-FIXME: これらについて書く。追加した@qryxipが書くつもりですが、他の方が書いて下さる分には非常に助かります。
-
-- counter
-- hashbag
-- pathfinding
-- recur-fn
-- indexing
-- index_vec
-- with_locals
-- amplify
-- ouroboros
-- easy-ext
-
 ## 目次
 
 - [2023年環境に要望するクレート](#2023年環境に要望するクレート)
@@ -23,6 +10,16 @@ FIXME: これらについて書く。追加した@qryxipが書くつもりです
     - [memoise](#memoise)
     - [argio](#argio)
     - [bitvec](#bitvec)
+    - [counter](#counter)
+    - [hashbag](#hashbag)
+    - [pathfinding](#pathfinding)
+    - [recur-fn](#recur-fn)
+    - [indexing](#indexing)
+    - [index\_vec](#index_vec)
+    - [with\_locals](#with_locals)
+    - [amplify](#amplify)
+    - [ouroboros](#ouroboros)
+    - [easy-ext](#easy-ext)
 - [2020年環境のクレート](#2020年環境のクレート)
     - [num](#num)
         - num-bigint
@@ -101,7 +98,28 @@ v1.17.0
 
 ##### Comment
 
+- lazy\_staticと同じく、グローバル変数を定義できる。 (@qryxip)
+
+    ```rust
+    use std::{collections::HashSet, sync::Mutex};
+
+    use once_cell::sync::Lazy;
+
+    static SET: Lazy<Mutex<HashSet<i32>>> = Lazy::new(|| Mutex::new([0, 1, 2].into()));
+    ```
+
 - lazy\_staticよりも今はこちらの方が使われているはず。また今標準ライブラリに入りかけている。 (@qryxip)
+
+- とはいえ今は`Mutex`がconst文脈で用意できたりするので、利用する機会は減ってるかもしれない。 (@qryxip)
+
+    ```rust
+    use std::{collections::BTreeSet, sync::Mutex};
+
+    // 中身を入れるのは非const文脈じゃないと無理
+    SET.lock().unwrap().extend([0, 1, 2]);
+
+    static SET: Mutex<BTreeSet<i32>> = Mutex::new(BTreeSet::new());
+    ```
 
 [once-cell-crate-latest]:            https://crates.io/crates/once_cell
 [once-cell-crate-docs]:              https://docs.rs/once_cell
@@ -129,7 +147,31 @@ v1.1.0
 
 ##### Comment
 
-- 実行時には何もしないライブラリであるためコンテスト中の利用用途が思い浮かびにくいが、まあ何かを確認したくなったときに手元ですぐに動くと便利かもしれない。 (@qryxip)
+- 型の性質やconst文脈での真偽値を、コンパイル時にassertできる。 (@qryxip)
+
+    ```rust
+    use static_assertions::{assert_impl_all, const_assert_eq};
+
+    // u16はusizeに変換可能である
+    assert_impl_all!(u16: Into<usize>);
+
+    // 1+1=2である
+    const_assert_eq!(1 + 1, 2);
+    ```
+
+- その性質上手元でさえ動けばいいので、AtCoder側に入れなくてもこうすればいいのでは?と思わなくもない。 (@qryxip)
+
+    ```rust
+    // コードエディタ側ではエラーがちゃんと出て、かつAtCoder側でcargo buildするときは無視される
+    #[cfg(test)]
+    const _: () = {
+        // u16はusizeに変換可能である
+        static_assertions::assert_impl_all!(u16: Into<usize>);
+
+        // 1+1=2である
+        static_assertions::const_assert_eq!(1 + 1, 2);
+    };
+    ```
 
 [static-assertions-crate-latest]:            https://crates.io/crates/static_assertions
 [static-assertions-crate-docs]:              https://docs.rs/static_assertions
@@ -157,6 +199,7 @@ v0.2.2
 
 ##### Comment
 
+- SATソルバー。 (@qryxip)
 - まあ一応提案するだけした方がいいかもしれない? (@qryxip)
 
 [varisat-crate-latest]:            https://crates.io/crates/varisat
@@ -249,8 +292,30 @@ v0.2.0
 v1.0.1
 
 ##### Comments
+
 - [fixedbitset](#fixedbitset)や[bitset-fixed](#bitset-fixed)と比べてGitHubのStarが多く、機能も充実している。(@falrnd)
+
 - fixedbitsetを置き換えるものではないと思う。bitvecは`Vec<bool>`のように振る舞い、fixedbitsetは`BTreeSet<usize>`のように振る舞う。(@qryxip)
+
+- `bool`のスライスや`Vec`のように振る舞う型を提供する。 (@qryxip)
+
+    整数をビット列として挿入することもできる。
+
+    ```rust
+    use bitvec::prelude::*;
+
+    let mut bits = bitvec![u8, Msb0;];
+
+    bits.extend(0b00010101u8.view_bits::<Lsb0>());
+    bits.push(true);
+
+    assert_eq!(
+        bits.into_iter().map(u8::from).collect::<Vec<_>>(),
+        [1, 0, 1, 0, 1, 0, 0, 0, 1],
+    );
+    //   ^^^^^^^^^^^^^^^^^^^^^^  ^
+    //   0b00010101              true
+    ```
 
 [bitvec-crate-latest]:            https://crates.io/crates/bitvec
 [bitvec-crate-docs]:              https://docs.rs/bitvec
@@ -262,6 +327,670 @@ v1.0.1
 [bitvec-crate-badge-d]:           https://img.shields.io/crates/d/bitvec
 [bitvec-crate-badge-stars]:       https://img.shields.io/github/stars/ferrilab/bitvec?style=social
 [bitvec-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/ferrilab/bitvec?style=social
+
+### counter
+
+[![badge][counter-crate-badge-v]][counter-crate-latest]
+[![badge][counter-crate-badge-docs]][counter-crate-docs]
+[![badge][counter-crate-badge-l]][counter-crate-latest]
+[![badge][counter-crate-badge-d]][counter-crate-latest]
+[![badge][counter-crate-badge-stars]][counter-crate-stars]
+[![badge][counter-crate-badge-open-issues]][counter-crate-open-issues]
+
+##### Version
+
+v0.5.7
+
+##### Comments
+
+- Pythonの`collections.Counter`のようなものを提供する。 (@qryxip)
+
+
+    ```rust
+    use counter::Counter;
+
+    let mut counts = Counter::<_>::new();
+
+    counts += *b"abbccc";
+    counts[&b'd'] += 4;
+
+    assert_eq!(counts[&b'a'], 1);
+    assert_eq!(counts[&b'b'], 2);
+    assert_eq!(counts[&b'c'], 3);
+    assert_eq!(counts[&b'd'], 4);
+
+    assert_eq!(
+        counts.most_common_ordered(),
+        [(b'd', 4), (b'c', 3), (b'b', 2), (b'a', 1)],
+    );
+    ```
+
+    ```rust
+    use counter::Counter;
+
+    let counts1 = b"abc".iter().copied().collect::<Counter<_>>();
+    let counts2 = b"cde".iter().copied().collect::<Counter<_>>();
+
+    assert_eq!(
+        (counts1.clone() + counts2.clone()).into_map(),
+        [(b'a', 1), (b'b', 1), (b'c', 2), (b'd', 1), (b'e', 1)].into(),
+    );
+    assert_eq!(
+        (counts1 - counts2).into_map(),
+        [(b'a', 1), (b'b', 1)].into(),
+    );
+    ```
+
+- 2020年の時は`__getitem__`/`__setitem__`にあたる操作ができない、それほど有名ではないという2つの理由で提案から外したが、前者は私が実装し、後者についてはいつの間にかめちゃくちゃ使われるようになっていた。 (@qryxip)
+
+[counter-crate-latest]:            https://crates.io/crates/counter
+[counter-crate-docs]:              https://docs.rs/counter
+[counter-crate-stars]:             https://github.com/coriolinus/counter-rs/stargazers
+[counter-crate-open-issues]:       https://github.com/coriolinus/counter-rs/issues
+[counter-crate-badge-v]:           https://img.shields.io/crates/v/counter?label=latest
+[counter-crate-badge-docs]:        https://docs.rs/counter/badge.svg
+[counter-crate-badge-l]:           https://img.shields.io/crates/l/counter
+[counter-crate-badge-d]:           https://img.shields.io/crates/d/counter
+[counter-crate-badge-stars]:       https://img.shields.io/github/stars/coriolinus/counter-rs?style=social
+[counter-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/coriolinus/counter-rs?style=social
+
+### hashbag
+
+[![badge][hashbag-crate-badge-v]][hashbag-crate-latest]
+[![badge][hashbag-crate-badge-docs]][hashbag-crate-docs]
+[![badge][hashbag-crate-badge-l]][hashbag-crate-latest]
+[![badge][hashbag-crate-badge-d]][hashbag-crate-latest]
+[![badge][hashbag-crate-badge-stars]][hashbag-crate-stars]
+[![badge][hashbag-crate-badge-open-issues]][hashbag-crate-open-issues]
+
+##### Version
+
+v0.1.10
+
+##### Comments
+
+- C++の`std::unordered_multiset`にあたるものを提供する。 (@qryxip)
+
+    ```rust
+    use hashbag::HashBag;
+
+    let mut bag = HashBag::new();
+
+    bag.insert(b'a');
+    bag.insert(b'b');
+    bag.insert(b'b');
+    ```
+
+- `BTreeMap<T, usize>`などで頑張ることもできるが、結構手間であるためコンテスト後に悲鳴を上げる人を観測した記憶がある。 (@qryxip)
+
+[hashbag-crate-latest]:            https://crates.io/crates/hashbag
+[hashbag-crate-docs]:              https://docs.rs/hashbag
+[hashbag-crate-stars]:             https://github.com/jonhoo/hashbag/stargazers
+[hashbag-crate-open-issues]:       https://github.com/jonhoo/hashbag/issues
+[hashbag-crate-badge-v]:           https://img.shields.io/crates/v/hashbag?label=latest
+[hashbag-crate-badge-docs]:        https://docs.rs/hashbag/badge.svg
+[hashbag-crate-badge-l]:           https://img.shields.io/crates/l/hashbag
+[hashbag-crate-badge-d]:           https://img.shields.io/crates/d/hashbag
+[hashbag-crate-badge-stars]:       https://img.shields.io/github/stars/jonhoo/hashbag?style=social
+[hashbag-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/jonhoo/hashbag?style=social
+
+### pathfinding
+
+[![badge][pathfinding-crate-badge-v]][pathfinding-crate-latest]
+[![badge][pathfinding-crate-badge-docs]][pathfinding-crate-docs]
+[![badge][pathfinding-crate-badge-l]][pathfinding-crate-latest]
+[![badge][pathfinding-crate-badge-d]][pathfinding-crate-latest]
+[![badge][pathfinding-crate-badge-stars]][pathfinding-crate-stars]
+[![badge][pathfinding-crate-badge-open-issues]][pathfinding-crate-open-issues]
+
+##### Version
+
+v4.2.1
+
+##### Comments
+
+- グラフ関係のアルゴリズムを提供する。 (@qryxip)
+
+    petgraphと比べてAPIが簡略化されており、こちらであればアルゴリズムコンテストでの利用に耐えるのではないか。
+
+    ```rust
+    #[rustfmt::skip]
+    let maze = [
+        b"...##",
+        b".#...",
+        b".#.##",
+        b".#.##",
+        b".#...",
+    ];
+
+    let h = maze.len();
+    let w = maze[0].len();
+
+    let (path, cost) = pathfinding::directed::dijkstra::dijkstra::<(usize, usize), _, _, _, _>(
+        &(0, 0),
+        |&(i, j)| {
+            [
+                (i.wrapping_sub(1), j),
+                (i + 1, j),
+                (i, j.wrapping_sub(1)),
+                (i, j + 1),
+            ]
+            .into_iter()
+            .filter(|&(i, j)| i < h && j < w && maze[i][j] == b'.')
+            .map(|p| (p, 1))
+        },
+        |&p| p == (h - 1, w - 1),
+    )
+    .unwrap();
+
+    assert_eq!(
+        path,
+        [
+            (0, 0),
+            (0, 1),
+            (0, 2),
+            (1, 2),
+            (2, 2),
+            (3, 2),
+            (4, 2),
+            (4, 3),
+            (4, 4),
+        ],
+    );
+    assert_eq!(path.len() - 1, cost);
+    ```
+
+[pathfinding-crate-latest]:            https://crates.io/crates/pathfinding
+[pathfinding-crate-docs]:              https://docs.rs/pathfinding
+[pathfinding-crate-stars]:             https://github.com/samueltardieu/pathfinding/stargazers
+[pathfinding-crate-open-issues]:       https://github.com/samueltardieu/pathfinding/issues
+[pathfinding-crate-badge-v]:           https://img.shields.io/crates/v/pathfinding?label=latest
+[pathfinding-crate-badge-docs]:        https://docs.rs/pathfinding/badge.svg
+[pathfinding-crate-badge-l]:           https://img.shields.io/crates/l/pathfinding
+[pathfinding-crate-badge-d]:           https://img.shields.io/crates/d/pathfinding
+[pathfinding-crate-badge-stars]:       https://img.shields.io/github/stars/samueltardieu/pathfinding?style=social
+[pathfinding-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/samueltardieu/pathfinding?style=social
+
+### recur-fn
+
+[![badge][recur-fn-crate-badge-v]][recur-fn-crate-latest]
+[![badge][recur-fn-crate-badge-docs]][recur-fn-crate-docs]
+[![badge][recur-fn-crate-badge-l]][recur-fn-crate-latest]
+[![badge][recur-fn-crate-badge-d]][recur-fn-crate-latest]
+[![badge][recur-fn-crate-badge-stars]][recur-fn-crate-stars]
+[![badge][recur-fn-crate-badge-open-issues]][recur-fn-crate-open-issues]
+
+##### Version
+
+v2.2.0
+
+##### Comments
+
+- Rustでは自己再帰するクロージャを書くのに一手間要るが、その一手間をやってくれる。 (@qryxip)
+
+    ```rust
+    use proconio::input;
+    use recur_fn::RecurFn as _;
+
+    input! {
+        f0: u32,
+        f1: u32,
+        n: [u32],
+    }
+
+    let fib = recur_fn::recur_fn(|fib, n| match n {
+        0 => f0,
+        1 => f1,
+        n => fib(n - 2) + fib(n - 1),
+    });
+    let fib = |n| fib.call(n);
+
+    for n in n {
+        println!("{}", fib(n));
+    }
+    ```
+
+- 上記の例を書いているときに気付いたが、rust-analyzerがハングしてしまう。 (@qryxip)
+
+[recur-fn-crate-latest]:            https://crates.io/crates/recur-fn
+[recur-fn-crate-docs]:              https://docs.rs/recur-fn
+[recur-fn-crate-stars]:             https://github.com/Jason5Lee/rust-recur-fn/stargazers
+[recur-fn-crate-open-issues]:       https://github.com/Jason5Lee/rust-recur-fn/issues
+[recur-fn-crate-badge-v]:           https://img.shields.io/crates/v/recur-fn?label=latest
+[recur-fn-crate-badge-docs]:        https://docs.rs/recur-fn/badge.svg
+[recur-fn-crate-badge-l]:           https://img.shields.io/crates/l/recur-fn
+[recur-fn-crate-badge-d]:           https://img.shields.io/crates/d/recur-fn
+[recur-fn-crate-badge-stars]:       https://img.shields.io/github/stars/Jason5Lee/rust-recur-fn?style=social
+[recur-fn-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/Jason5Lee/rust-recur-fn?style=social
+
+### indexing
+
+[![badge][indexing-crate-badge-v]][indexing-crate-latest]
+[![badge][indexing-crate-badge-docs]][indexing-crate-docs]
+[![badge][indexing-crate-badge-l]][indexing-crate-latest]
+[![badge][indexing-crate-badge-d]][indexing-crate-latest]
+[![badge][indexing-crate-badge-stars]][indexing-crate-stars]
+[![badge][indexing-crate-badge-open-issues]][indexing-crate-open-issues]
+
+##### Version
+
+v0.4.1
+
+##### Comments
+
+- [`[T]`][indexing-crate-slice]への境界チェックを先に行うことで、「特定の`[T]`にチェック無しで何度でもアクセスできる添字型/範囲型」を作れる。 (@qryxip)
+
+    `[T]`からは[0, n-1]の範囲の`indexing::Range`が取れ、そこから「より小さな」`indexing::{Index, Range}`が取れる。そこから境界チェック無しのアクセスが何度でもできる。
+
+    ```rust
+    let mut xs = vec![0, 1, 2, 3, 4];
+
+    indexing::scope(&mut xs, |xs| {
+        let range = xs.range();
+
+        // 境界チェックをスキップしてアクセス
+        for &x in &xs[range] {
+            println!("{x}");
+        }
+
+        // 空ではないことをチェック
+        let range = range.nonempty().unwrap();
+
+        // そうすると「最初の要素」と「最後の要素」に境界チェック無しでアクセスできる
+        println!("{}", xs[range.first()]);
+        println!("{}", xs[range.last()]);
+    });
+    ```
+
+    ```rust
+    // これはコンパイルエラーになる
+    fn f(xs: &[i32], ys: &[i32]) {
+        indexing::scope(xs, |xs| {
+            indexing::scope(ys, |ys| {
+                let index_of_xs = xs.vet(0).unwrap();
+                let _ = ys[index_of_xs];
+            });
+        });
+    }
+    ```
+
+- 上記のrecur-fnもそうだが、原理がわかってしまえば手作りできる類のものではある。 (@qryxip)
+
+[indexing-crate-latest]:            https://crates.io/crates/indexing
+[indexing-crate-docs]:              https://docs.rs/indexing
+[indexing-crate-stars]:             https://github.com/bluss/indexing/stargazers
+[indexing-crate-open-issues]:       https://github.com/bluss/indexing/issues
+[indexing-crate-badge-v]:           https://img.shields.io/crates/v/indexing?label=latest
+[indexing-crate-badge-docs]:        https://docs.rs/indexing/badge.svg
+[indexing-crate-badge-l]:           https://img.shields.io/crates/l/indexing
+[indexing-crate-badge-d]:           https://img.shields.io/crates/d/indexing
+[indexing-crate-badge-stars]:       https://img.shields.io/github/stars/bluss/indexing?style=social
+[indexing-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/bluss/indexing?style=social
+
+[indexing-crate-slice]:             https://doc.rust-lang.org/stable/std/primitive.slice.html
+
+### index\_vec
+
+[![badge][index-vec-crate-badge-v]][index-vec-crate-latest]
+[![badge][index-vec-crate-badge-docs]][index-vec-crate-docs]
+[![badge][index-vec-crate-badge-l]][index-vec-crate-latest]
+[![badge][index-vec-crate-badge-d]][index-vec-crate-latest]
+[![badge][index-vec-crate-badge-stars]][index-vec-crate-stars]
+[![badge][index-vec-crate-badge-open-issues]][index-vec-crate-open-issues]
+
+##### Version
+
+v0.1.3
+
+##### Comments
+
+- `[T]`/`Vec<T>`の添字を`usize`以外にできるライブラリ。 (@qryxip)
+
+    ```rust
+    use index_vec::{index_vec, IndexVec};
+
+    index_vec::define_index_type! {
+        pub struct Idx = u8;
+    }
+
+    let items: IndexVec<Idx, u8> = index_vec![b'a', b'b', b'c'];
+
+    let mut i = Idx::new(0);
+    i += 1usize;
+
+    assert_eq!(items[i], b'b');
+    ```
+
+- 冷静に考えるとアルゴリズムコンテストには使いにくい。freezeするからといって入れるべきではなかったかもしれない。 (@qryxip)
+
+[index-vec-crate-latest]:            https://crates.io/crates/index_vec
+[index-vec-crate-docs]:              https://docs.rs/index_vec
+[index-vec-crate-stars]:             https://github.com/thomcc/index_vec/stargazers
+[index-vec-crate-open-issues]:       https://github.com/thomcc/index_vec/issues
+[index-vec-crate-badge-v]:           https://img.shields.io/crates/v/index_vec?label=latest
+[index-vec-crate-badge-docs]:        https://docs.rs/index_vec/badge.svg
+[index-vec-crate-badge-l]:           https://img.shields.io/crates/l/index_vec
+[index-vec-crate-badge-d]:           https://img.shields.io/crates/d/index_vec
+[index-vec-crate-badge-stars]:       https://img.shields.io/github/stars/thomcc/index_vec?style=social
+[index-vec-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/thomcc/index_vec?style=social
+
+### with\_locals
+
+[![badge][with-locals-crate-badge-v]][with-locals-crate-latest]
+[![badge][with-locals-crate-badge-docs]][with-locals-crate-docs]
+[![badge][with-locals-crate-badge-l]][with-locals-crate-latest]
+[![badge][with-locals-crate-badge-d]][with-locals-crate-latest]
+[![badge][with-locals-crate-badge-stars]][with-locals-crate-stars]
+[![badge][with-locals-crate-badge-open-issues]][with-locals-crate-open-issues]
+
+##### Version
+
+v0.1.3
+
+##### Comments
+
+- 参照の継続(名前がわからない)を簡易にする。 (@qryxip)
+
+    次のようなことをやりたいとき`with_modulus`はネストする必要があり、視認性が悪い。
+
+    ```rust
+    use proconio::input;
+
+    fn main() {
+        input! {
+            m1: u32,
+            m2: u32,
+            m3: u32,
+        }
+
+        with_modulus(m1, |m1| {
+            with_modulus(m2, |m2| {
+                with_modulus(m3, |m3| {
+                    let x = m1.mk(0);
+                    let y = m2.mk(0);
+                    let z = m3.mk(0);
+                });
+            });
+        });
+    }
+
+    fn with_modulus<F, O>(modulus: u32, f: F) -> O
+    where
+        F: for<'modulus> FnOnce(&'modulus DynamicModulus) -> O,
+    {
+        f(&DynamicModulus(modulus))
+    }
+
+    struct DynamicModulus(u32);
+
+    impl DynamicModulus {
+        fn mk(&self, value: u32) -> DynamicModInt<'_> {
+            DynamicModInt {
+                value: value % self.0,
+                modulus: &self.0,
+            }
+        }
+    }
+
+    struct DynamicModInt<'modulus> {
+        value: u32,
+        modulus: &'modulus u32,
+    }
+    ```
+
+    そこでこのライブラリを使えばフラットにできる。また`with_modulus`の定義も簡単にできる。
+
+    ```
+    use with_locals::with;
+
+    #[with]
+    fn main() {
+        input! {
+            m1: u32,
+            m2: u32,
+            m3: u32,
+        }
+
+        #[with]
+        let m1 = modulus(m1);
+        #[with]
+        let m2 = modulus(m2);
+        #[with]
+        let m3 = modulus(m3);
+
+        let x = m1.mk(0);
+        let y = m2.mk(0);
+        let z = m3.mk(0);
+    }
+
+    #[with('local)]
+    fn modulus(modulus: u32) -> &'local DynamicModulus {
+        &DynamicModulus(modulus)
+    }
+    ```
+
+    また上記で紹介した[indexing](#indexing)に(無理矢理)使うこともできる。
+
+    ```rust
+    fn f(xs: &[i32], ys: &[i32], zs: &[i32]) {
+        indexing::scope(xs, |xs| {
+            indexing::scope(ys, |ys| {
+                indexing::scope(zs, |zs| {
+                    todo!();
+                })
+            })
+        })
+    }
+    ```
+
+    ↓
+
+    ```rust
+    use with_locals::with;
+
+    #[with]
+    fn f(xs: &[i32], ys: &[i32], zs: &[i32]) {
+        use indexing::scope as with_indexing;
+
+        #[with]
+        let xs = indexing(xs);
+        #[with]
+        let ys = indexing(ys);
+        #[with]
+        let zs = indexing(zs);
+
+        todo!();
+    }
+    ```
+
+- 使い所は限られるかもしれない。 (@qryxip)
+
+[with-locals-crate-latest]:            https://crates.io/crates/with-locals
+[with-locals-crate-docs]:              https://docs.rs/with-locals
+[with-locals-crate-stars]:             https://github.com/danielhenrymantilla/with_locals.rs/stargazers
+[with-locals-crate-open-issues]:       https://github.com/danielhenrymantilla/with_locals.rs/issues
+[with-locals-crate-badge-v]:           https://img.shields.io/crates/v/with-locals?label=latest
+[with-locals-crate-badge-docs]:        https://docs.rs/with-locals/badge.svg
+[with-locals-crate-badge-l]:           https://img.shields.io/crates/l/with-locals
+[with-locals-crate-badge-d]:           https://img.shields.io/crates/d/with-locals
+[with-locals-crate-badge-stars]:       https://img.shields.io/github/stars/danielhenrymantilla/with_locals.rs?style=social
+[with-locals-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/danielhenrymantilla/with_locals.rs?style=social
+
+### amplify
+
+[![badge][amplify-crate-badge-v]][amplify-crate-latest]
+[![badge][amplify-crate-badge-docs]][amplify-crate-docs]
+[![badge][amplify-crate-badge-l]][amplify-crate-latest]
+[![badge][amplify-crate-badge-d]][amplify-crate-latest]
+[![badge][amplify-crate-badge-stars]][amplify-crate-stars]
+[![badge][amplify-crate-badge-open-issues]][amplify-crate-open-issues]
+
+##### Version
+
+v3.13.0
+
+##### Comments
+
+- 手書きで書くにはだるいが、ライブラリとして持つほどでも無いようなショートハンドを多数提供する。 (@qryxip)
+
+    maplit風のマクロや、`i1024`型や`u7`型とかもある。
+
+    ```rust
+    use std::collections::BTreeMap;
+
+    use amplify::{
+        bmap,
+        num::{i1024, u7},
+        s,
+    };
+
+    let _: String = s!("foo");
+    let _: BTreeMap<i32, i32> = bmap!(0 => 1);
+    let _ = u7::try_from(42).unwrap();
+    let _ = i1024::from(1) << 1000;
+    ```
+
+[amplify-crate-latest]:            https://crates.io/crates/amplify
+[amplify-crate-docs]:              https://docs.rs/amplify
+[amplify-crate-stars]:             https://github.com/rust-amplify/rust-amplify/stargazers
+[amplify-crate-open-issues]:       https://github.com/rust-amplify/rust-amplify/issues
+[amplify-crate-badge-v]:           https://img.shields.io/crates/v/amplify?label=latest
+[amplify-crate-badge-docs]:        https://docs.rs/amplify/badge.svg
+[amplify-crate-badge-l]:           https://img.shields.io/crates/l/amplify
+[amplify-crate-badge-d]:           https://img.shields.io/crates/d/amplify
+[amplify-crate-badge-stars]:       https://img.shields.io/github/stars/rust-amplify/rust-amplify?style=social
+[amplify-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-amplify/rust-amplify?style=social
+
+### ouroboros
+
+[![badge][ouroboros-crate-badge-v]][ouroboros-crate-latest]
+[![badge][ouroboros-crate-badge-docs]][ouroboros-crate-docs]
+[![badge][ouroboros-crate-badge-l]][ouroboros-crate-latest]
+[![badge][ouroboros-crate-badge-d]][ouroboros-crate-latest]
+[![badge][ouroboros-crate-badge-stars]][ouroboros-crate-stars]
+[![badge][ouroboros-crate-badge-open-issues]][ouroboros-crate-open-issues]
+
+##### Version
+
+v0.15.5
+
+##### Comments
+
+- 「自己参照」をする構造体を、健全性(soundness)を保ったまま定義する機能を提供する。 (@qryxip)
+
+    [ライブラリの設計をやらかした][ouroboros-crate-zenn]ときに、利用側でリカバリする用途に使える。
+
+    ```rust
+    use std::mem;
+
+    use ouroboros::self_referencing;
+
+    let mut stack = ResettableStack::from([0, 1, 2, 3, 4]);
+    assert_eq!(*stack.borrow_remaining(), [0, 1, 2, 3, 4]);
+
+    assert_eq!(stack.pop(), Some(4));
+    assert_eq!(*stack.borrow_remaining(), [0, 1, 2, 3]);
+
+    stack.reset();
+    assert_eq!(*stack.borrow_remaining(), [0, 1, 2, 3, 4]);
+
+    #[self_referencing]
+    struct ResettableStack {
+        buf: Vec<i32>,
+
+        #[borrows(buf)]
+        remaining: &'this [i32],
+    }
+
+    impl ResettableStack {
+        fn pop(&mut self) -> Option<i32> {
+            self.with_remaining_mut(|remaining| {
+                let popped = remaining.last().copied();
+                *remaining = &remaining[..remaining.len() - 1];
+                popped
+            })
+        }
+
+        fn reset(&mut self) {
+            *self = mem::replace(self, [].into()).into_heads().buf.into()
+        }
+    }
+
+    impl<B: Into<Vec<i32>>> From<B> for ResettableStack {
+        fn from(buf: B) -> Self {
+            ResettableStackBuilder {
+                buf: buf.into(),
+                remaining_builder: |buf| buf,
+            }
+            .build()
+        }
+    }
+    ```
+
+[ouroboros-crate-latest]:            https://crates.io/crates/ouroboros
+[ouroboros-crate-docs]:              https://docs.rs/ouroboros
+[ouroboros-crate-stars]:             https://github.com/joshua-maros/ouroboros/stargazers
+[ouroboros-crate-open-issues]:       https://github.com/joshua-maros/ouroboros/issues
+[ouroboros-crate-badge-v]:           https://img.shields.io/crates/v/ouroboros?label=latest
+[ouroboros-crate-badge-docs]:        https://docs.rs/ouroboros/badge.svg
+[ouroboros-crate-badge-l]:           https://img.shields.io/crates/l/ouroboros
+[ouroboros-crate-badge-d]:           https://img.shields.io/crates/d/ouroboros
+[ouroboros-crate-badge-stars]:       https://img.shields.io/github/stars/joshua-maros/ouroboros?style=social
+[ouroboros-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/joshua-maros/ouroboros?style=social
+
+[ouroboros-crate-zenn]: https://zenn.dev/link/comments/e5047093ec97f6
+
+### easy-ext
+
+[![badge][easy-ext-crate-badge-v]][easy-ext-crate-latest]
+[![badge][easy-ext-crate-badge-docs]][easy-ext-crate-docs]
+[![badge][easy-ext-crate-badge-l]][easy-ext-crate-latest]
+[![badge][easy-ext-crate-badge-d]][easy-ext-crate-latest]
+[![badge][easy-ext-crate-badge-stars]][easy-ext-crate-stars]
+[![badge][easy-ext-crate-badge-open-issues]][easy-ext-crate-open-issues]
+
+##### Version
+
+v1.0.1
+
+##### Comments
+
+- [extension trait pattern][easy-ext-rfc445]を簡易的に行える。 (@qryxip)
+
+    ```rust
+    use easy_ext::ext;
+    use proconio::input;
+
+    input! {
+        n: usize,
+    }
+
+    n.times(|| println!("Yes"));
+
+    #[ext]
+    impl usize {
+        fn times(self, mut f: impl FnMut()) {
+            for _ in 0..self {
+                f();
+            }
+        }
+    }
+    ```
+
+- あまり利用機会は無さそうな上、数行分省略できる程度ではある。 (@qryxip)
+
+[easy-ext-crate-latest]:            https://crates.io/crates/easy-ext
+[easy-ext-crate-docs]:              https://docs.rs/easy-ext
+[easy-ext-crate-stars]:             https://github.com/taiki-e/easy-ext/stargazers
+[easy-ext-crate-open-issues]:       https://github.com/taiki-e/easy-ext/issues
+[easy-ext-crate-badge-v]:           https://img.shields.io/crates/v/easy-ext?label=latest
+[easy-ext-crate-badge-docs]:        https://docs.rs/easy-ext/badge.svg
+[easy-ext-crate-badge-l]:           https://img.shields.io/crates/l/easy-ext
+[easy-ext-crate-badge-d]:           https://img.shields.io/crates/d/easy-ext
+[easy-ext-crate-badge-stars]:       https://img.shields.io/github/stars/taiki-e/easy-ext?style=social
+[easy-ext-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/taiki-e/easy-ext?style=social
+
+[easy-ext-rfc445]: https://github.com/rust-lang/rfcs/blob/HEAD/text/0445-extension-trait-conventions.md
 
 ## 2020年環境のクレート
 
