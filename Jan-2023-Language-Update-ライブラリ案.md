@@ -663,7 +663,7 @@ v0.1.3
     assert_eq!(items[i], b'b');
     ```
 
-- 冷静に考えるとアルゴリズムコンテストには使いにくい。freezeするからといって入れるべきではなかったかもしれない。 (@qryxip)
+- 冷静に考えるとアルゴリズムコンテストには使いにくい。私の提案だが、freezeするからといって入れるべきではなかったかもしれない。 (@qryxip)
 
 [index-vec-crate-latest]:            https://crates.io/crates/index_vec
 [index-vec-crate-docs]:              https://docs.rs/index_vec
@@ -805,7 +805,9 @@ v0.1.3
     }
     ```
 
-- 使い所は限られるかもしれない。 (@qryxip)
+- 多分使い所は限られる。 (@qryxip)
+
+- 私の提案だが、こっちも早まったかもしれない。 (@qryxip)
 
 [with-locals-crate-latest]:            https://crates.io/crates/with_locals
 [with-locals-crate-docs]:              https://docs.rs/with_locals
@@ -929,6 +931,8 @@ v0.15.5
     }
     ```
 
+- 私の提案だが、こっちも早まったかもしれない。 (@qryxip)
+
 [ouroboros-crate-latest]:            https://crates.io/crates/ouroboros
 [ouroboros-crate-docs]:              https://docs.rs/ouroboros
 [ouroboros-crate-stars]:             https://github.com/joshua-maros/ouroboros/stargazers
@@ -980,6 +984,8 @@ v1.0.1
     ```
 
 - あまり利用機会は無さそうな上、数行分省略できる程度ではある。 (@qryxip)
+
+- 私の提案だが、こっちも早まったかもしれない。 (@qryxip)
 
 [easy-ext-crate-latest]:            https://crates.io/crates/easy-ext
 [easy-ext-crate-docs]:              https://docs.rs/easy-ext
