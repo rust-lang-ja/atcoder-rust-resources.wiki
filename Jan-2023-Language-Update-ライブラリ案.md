@@ -1085,6 +1085,8 @@ v1.4.0
 
 ##### Comments
 
+- A string type that is not required to be valid UTF-8.
+
 ### az
 
 [![badge][az-crate-badge-v]][az-crate-latest]
@@ -1110,6 +1112,8 @@ v1.4.0
 v1.2.1
 
 ##### Comments
+
+- Casts and checked casts
 
 ### glidesort
 
@@ -1137,6 +1141,10 @@ v0.1.2
 
 ##### Comments
 
+- Glidesort sorting algorithm
+- [Pattern-defeating quicksort (pdqsort)](https://github.com/orlp/pdqsort) (pdqsortをもとにした実装は、 [Rust 1.20.0 以降の sort_unstable](https://doc.rust-lang.org/1.42.0/std/primitive.slice.html#method.sort_unstable)、 [Go 1.19](https://tip.golang.org/doc/go1.19) など) の作者によって、 [2023-02 の FOSDEM'23 にて発表](https://fosdem.org/2023/schedule/event/rust_glidesort/)された、 安定な比較ソート(stable
+comparison sort)の実装。 (@mizar)
+
 ### tap
 
 [![badge][tap-crate-badge-v]][tap-crate-latest]
@@ -1162,6 +1170,8 @@ v0.1.2
 v1.0.1
 
 ##### Comments
+
+- Generic extensions for tapping values in Rust
 
 ### omniswap
 
@@ -1189,6 +1199,7 @@ v0.1.0
 
 ##### Comments
 
+- swap values between possibly-overlapping references
 
 ## 2020年環境のクレート
 
