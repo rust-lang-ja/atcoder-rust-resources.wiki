@@ -15,11 +15,18 @@
     - [pathfinding](#pathfinding)
     - [recur-fn](#recur-fn)
     - [indexing](#indexing)
-    - [index\_vec](#index_vec)
-    - [with\_locals](#with_locals)
+    - ~~[index\_vec](#index_vec)~~
+    - ~~[with\_locals](#with_locals)~~
     - [amplify](#amplify)
-    - [ouroboros](#ouroboros)
+    - ~~[ouroboros](#ouroboros)~~
     - [easy-ext](#easy-ext)
+    - [multimap](#multimap)
+    - [btreemultimap](#btreemultimap)
+    - [bstr](#bstr)
+    - [az](#az)
+    - [glidesort](#glidesort)
+    - [tap](#tap)
+    - [omniswap](#omniswap)
 - [2020年環境のクレート](#2020年環境のクレート)
     - [num](#num)
         - num-bigint
@@ -57,7 +64,7 @@
     - [bitset-fixed](#bitset-fixed)
     - [proconio](#proconio)
     - [text\_io](#text_io)
-    - [whiteread](#whiteread)
+    - ~~[whiteread](#whiteread)~~
     - [rustc-hash](#rustc-hash)
     - [smallvec](#smallvec)
 
@@ -94,7 +101,7 @@
 
 ##### Version
 
-v1.17.0
+v1.17.1
 
 ##### Comment
 
@@ -407,7 +414,7 @@ v0.5.7
 
 ##### Version
 
-v0.1.10
+v0.1.11
 
 ##### Comments
 
@@ -642,7 +649,7 @@ v0.4.1
 
 ##### Version
 
-v0.1.3
+~~v0.1.3~~
 
 ##### Comments
 
@@ -687,7 +694,7 @@ v0.1.3
 
 ##### Version
 
-v0.1.3
+~~v0.1.3~~
 
 ##### Comments
 
@@ -831,7 +838,7 @@ v0.1.3
 
 ##### Version
 
-v3.13.0
+v3.14.2
 
 ##### Comments
 
@@ -876,7 +883,7 @@ v3.13.0
 
 ##### Version
 
-v0.15.5
+~~v0.15.5~~
 
 ##### Comments
 
@@ -999,6 +1006,189 @@ v1.0.1
 [easy-ext-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/taiki-e/easy-ext?style=social
 
 [easy-ext-rfc445]: https://github.com/rust-lang/rfcs/blob/HEAD/text/0445-extension-trait-conventions.md
+
+### multimap
+
+[![badge][multimap-crate-badge-v]][multimap-crate-latest]
+[![badge][multimap-crate-badge-docs]][multimap-crate-docs]
+[![badge][multimap-crate-badge-l]][multimap-crate-latest]
+[![badge][multimap-crate-badge-d]][multimap-crate-latest]
+[![badge][multimap-crate-badge-stars]][multimap-crate-stars]
+[![badge][multimap-crate-badge-open-issues]][multimap-crate-open-issues]
+
+[multimap-crate-latest]:            https://crates.io/crates/multimap
+[multimap-crate-docs]:              https://docs.rs/multimap
+[multimap-crate-stars]:             https://github.com/havarnov/multimap/stargazers
+[multimap-crate-open-issues]:       https://github.com/havarnov/multimap/issues
+[multimap-crate-badge-v]:           https://img.shields.io/crates/v/multimap?label=latest
+[multimap-crate-badge-docs]:        https://docs.rs/multimap/badge.svg
+[multimap-crate-badge-l]:           https://img.shields.io/crates/l/multimap
+[multimap-crate-badge-d]:           https://img.shields.io/crates/d/multimap
+[multimap-crate-badge-stars]:       https://img.shields.io/github/stars/havarnov/multimap?style=social
+[multimap-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/havarnov/multimap?style=social
+
+##### Version
+
+v0.9.0
+
+##### Comments
+
+### btreemultimap
+
+[![badge][btreemultimap-crate-badge-v]][btreemultimap-crate-latest]
+[![badge][btreemultimap-crate-badge-docs]][btreemultimap-crate-docs]
+[![badge][btreemultimap-crate-badge-l]][btreemultimap-crate-latest]
+[![badge][btreemultimap-crate-badge-d]][btreemultimap-crate-latest]
+[![badge][btreemultimap-crate-badge-stars]][btreemultimap-crate-stars]
+[![badge][btreemultimap-crate-badge-open-issues]][btreemultimap-crate-open-issues]
+
+[btreemultimap-crate-latest]:            https://crates.io/crates/btreemultimap
+[btreemultimap-crate-docs]:              https://docs.rs/btreemultimap
+[btreemultimap-crate-stars]:             https://github.com/john-sharratt/btree-multimap/stargazers
+[btreemultimap-crate-open-issues]:       https://github.com/john-sharratt/btree-multimap/issues
+[btreemultimap-crate-badge-v]:           https://img.shields.io/crates/v/btreemultimap?label=latest
+[btreemultimap-crate-badge-docs]:        https://docs.rs/btreemultimap/badge.svg
+[btreemultimap-crate-badge-l]:           https://img.shields.io/crates/l/btreemultimap
+[btreemultimap-crate-badge-d]:           https://img.shields.io/crates/d/btreemultimap
+[btreemultimap-crate-badge-stars]:       https://img.shields.io/github/stars/john-sharratt/btree-multimap?style=social
+[btreemultimap-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/john-sharratt/btree-multimap?style=social
+
+##### Version
+
+v0.1.1
+
+##### Comments
+
+### bstr
+
+[![badge][bstr-crate-badge-v]][bstr-crate-latest]
+[![badge][bstr-crate-badge-docs]][bstr-crate-docs]
+[![badge][bstr-crate-badge-l]][bstr-crate-latest]
+[![badge][bstr-crate-badge-d]][bstr-crate-latest]
+[![badge][bstr-crate-badge-stars]][bstr-crate-stars]
+[![badge][bstr-crate-badge-open-issues]][bstr-crate-open-issues]
+
+[bstr-crate-latest]:            https://crates.io/crates/bstr
+[bstr-crate-docs]:              https://docs.rs/bstr
+[bstr-crate-stars]:             https://github.com/BurntSushi/bstr/stargazers
+[bstr-crate-open-issues]:       https://github.com/BurntSushi/bstr/issues
+[bstr-crate-badge-v]:           https://img.shields.io/crates/v/bstr?label=latest
+[bstr-crate-badge-docs]:        https://docs.rs/bstr/badge.svg
+[bstr-crate-badge-l]:           https://img.shields.io/crates/l/bstr
+[bstr-crate-badge-d]:           https://img.shields.io/crates/d/bstr
+[bstr-crate-badge-stars]:       https://img.shields.io/github/stars/BurntSushi/bstr?style=social
+[bstr-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/BurntSushi/bstr?style=social
+
+##### Version
+
+v1.4.0
+
+##### Comments
+
+### az
+
+[![badge][az-crate-badge-v]][az-crate-latest]
+[![badge][az-crate-badge-docs]][az-crate-docs]
+[![badge][az-crate-badge-l]][az-crate-latest]
+[![badge][az-crate-badge-d]][az-crate-latest]
+[![badge][az-crate-badge-stars]][az-crate-stars]
+[![badge][az-crate-badge-open-issues]][az-crate-open-issues]
+
+[az-crate-latest]:            https://crates.io/crates/az
+[az-crate-docs]:              https://docs.rs/az
+[az-crate-stars]:             https://gitlab.com/tspiteri/az/stargazers
+[az-crate-open-issues]:       https://gitlab.com/tspiteri/az/-/issues
+[az-crate-badge-v]:           https://img.shields.io/crates/v/az?label=latest
+[az-crate-badge-docs]:        https://docs.rs/az/badge.svg
+[az-crate-badge-l]:           https://img.shields.io/crates/l/az
+[az-crate-badge-d]:           https://img.shields.io/crates/d/az
+[az-crate-badge-stars]:       https://img.shields.io/gitlab/stars/tspiteri/az?style=social
+[az-crate-badge-open-issues]: https://img.shields.io/gitlab/issues/open/tspiteri/az?style=social
+
+##### Version
+
+v1.2.1
+
+##### Comments
+
+### glidesort
+
+[![badge][glidesort-crate-badge-v]][glidesort-crate-latest]
+[![badge][glidesort-crate-badge-docs]][glidesort-crate-docs]
+[![badge][glidesort-crate-badge-l]][glidesort-crate-latest]
+[![badge][glidesort-crate-badge-d]][glidesort-crate-latest]
+[![badge][glidesort-crate-badge-stars]][glidesort-crate-stars]
+[![badge][glidesort-crate-badge-open-issues]][glidesort-crate-open-issues]
+
+[glidesort-crate-latest]:            https://crates.io/crates/glidesort
+[glidesort-crate-docs]:              https://docs.rs/glidesort
+[glidesort-crate-stars]:             https://github.com/orlp/glidesort/stargazers
+[glidesort-crate-open-issues]:       https://github.com/orlp/glidesort/issues
+[glidesort-crate-badge-v]:           https://img.shields.io/crates/v/glidesort?label=latest
+[glidesort-crate-badge-docs]:        https://docs.rs/glidesort/badge.svg
+[glidesort-crate-badge-l]:           https://img.shields.io/crates/l/glidesort
+[glidesort-crate-badge-d]:           https://img.shields.io/crates/d/glidesort
+[glidesort-crate-badge-stars]:       https://img.shields.io/github/stars/orlp/glidesort?style=social
+[glidesort-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/orlp/glidesort?style=social
+
+##### Version
+
+v0.1.2
+
+##### Comments
+
+### tap
+
+[![badge][tap-crate-badge-v]][tap-crate-latest]
+[![badge][tap-crate-badge-docs]][tap-crate-docs]
+[![badge][tap-crate-badge-l]][tap-crate-latest]
+[![badge][tap-crate-badge-d]][tap-crate-latest]
+[![badge][tap-crate-badge-stars]][tap-crate-stars]
+[![badge][tap-crate-badge-open-issues]][tap-crate-open-issues]
+
+[tap-crate-latest]:            https://crates.io/crates/tap
+[tap-crate-docs]:              https://docs.rs/tap
+[tap-crate-stars]:             https://github.com/myrrlyn/tap/stargazers
+[tap-crate-open-issues]:       https://github.com/myrrlyn/tap/issues
+[tap-crate-badge-v]:           https://img.shields.io/crates/v/tap?label=latest
+[tap-crate-badge-docs]:        https://docs.rs/tap/badge.svg
+[tap-crate-badge-l]:           https://img.shields.io/crates/l/tap
+[tap-crate-badge-d]:           https://img.shields.io/crates/d/tap
+[tap-crate-badge-stars]:       https://img.shields.io/github/stars/myrrlyn/tap?style=social
+[tap-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/myrrlyn/tap?style=social
+
+##### Version
+
+v1.0.1
+
+##### Comments
+
+### omniswap
+
+[![badge][omniswap-crate-badge-v]][omniswap-crate-latest]
+[![badge][omniswap-crate-badge-docs]][omniswap-crate-docs]
+[![badge][omniswap-crate-badge-l]][omniswap-crate-latest]
+[![badge][omniswap-crate-badge-d]][omniswap-crate-latest]
+[![badge][omniswap-crate-badge-stars]][omniswap-crate-stars]
+[![badge][omniswap-crate-badge-open-issues]][omniswap-crate-open-issues]
+
+[omniswap-crate-latest]:            https://crates.io/crates/omniswap
+[omniswap-crate-docs]:              https://docs.rs/omniswap
+[omniswap-crate-stars]:             https://github.com/qnighy/omniswap/stargazers
+[omniswap-crate-open-issues]:       https://github.com/qnighy/omniswap/issues
+[omniswap-crate-badge-v]:           https://img.shields.io/crates/v/omniswap?label=latest
+[omniswap-crate-badge-docs]:        https://docs.rs/omniswap/badge.svg
+[omniswap-crate-badge-l]:           https://img.shields.io/crates/l/omniswap
+[omniswap-crate-badge-d]:           https://img.shields.io/crates/d/omniswap
+[omniswap-crate-badge-stars]:       https://img.shields.io/github/stars/qnighy/omniswap?style=social
+[omniswap-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/qnighy/omniswap?style=social
+
+##### Version
+
+v0.1.0
+
+##### Comments
+
 
 ## 2020年環境のクレート
 
@@ -1728,7 +1918,7 @@ v0.1.8 → v0.1.12
 
 ##### Version
 
-v0.5.0 → v0.5.0
+v0.5.0 → ~~v0.5.0~~ 削除
 
 ##### Comments
 
