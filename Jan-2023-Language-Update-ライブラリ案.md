@@ -869,9 +869,8 @@ v0.1.2
 ##### Comments
 
 - Glidesort sorting algorithm
-- [Pattern-defeating quicksort (pdqsort)](https://github.com/orlp/pdqsort) (pdqsortをもとにした実装は、 [Rust 1.20.0 以降の sort_unstable](https://doc.rust-lang.org/1.42.0/std/primitive.slice.html#method.sort_unstable)、 [Go 1.19](https://tip.golang.org/doc/go1.19) など) の作者によって、 [2023-02 の FOSDEM'23 にて発表](https://fosdem.org/2023/schedule/event/rust_glidesort/)された、 安定な比較ソート(stable
+- [Pattern-defeating quicksort (pdqsort)](https://github.com/orlp/pdqsort) (pdqsortをもとにした実装は、 [Rust 1.20.0 以降の sort_unstable](https://doc.rust-lang.org/1.42.0/std/primitive.slice.html#method.sort_unstable)、 [Go 1.19](https://tip.golang.org/doc/go1.19) など) の作者によって、 [2023-02 の FOSDEM'23 にて発表](https://fosdem.org/2023/schedule/event/rust_glidesort/)されたGlidesortは、マージソート・クイックソート・挿入ソート(insertion sort)をハイブリッドした、安定な比較ソート(stable
 comparison sort)の実装。 (@mizar)
-  - Glidesortは、マージソート・クイックソート・挿入ソート(insertion sort)のハイブリッド実装。
 
 ### tap
 
