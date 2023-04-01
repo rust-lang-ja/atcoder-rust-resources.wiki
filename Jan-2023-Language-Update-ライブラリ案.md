@@ -808,7 +808,9 @@ v1.4.0
 
 ##### Comments
 
-- A string type that is not required to be valid UTF-8.
+- `[u8]`/`Vec<u8>`に`find`や`split`や`trim`や`strip`のような文字列操作っぽいメソッドを生やせる。 (@qryxip)
+
+    2020年環境に導入したasciiは使い勝手に難があったが、これなら使いやすいはず。
 
 ### az
 
@@ -836,7 +838,9 @@ v1.2.1
 
 ##### Comments
 
-- Casts and checked casts
+- プリミティブ整数型に`.saturating_as::<_>()`や`.wrapping_as::<_>()`のような形の変換メソッドを生やせる。 (@qryxip)
+
+    符号付き整数`x`から`slice[x.saturating_as::<usize>()]`とか`if let Some(x) = x.checked_as::<usize>()`のようにする使い方ができるかもしれない。
 
 ### glidesort
 
@@ -894,7 +898,13 @@ v1.0.1
 
 ##### Comments
 
-- Generic extensions for tapping values in Rust
+- すべてをメソッドチェーンで書きたい人向けのライブラリ。 (@qryxip)
+
+    大別して次の3種類のメソッド拡張を提供する。
+
+    1. `{ let mut x = ..; modify(&mut x); x }`のシンタックスシュガーとして`x.tap(modify)`や`x.tap_mut(modify)`など
+    2. `f(x)`のシンタックスシュガーとして、ML系言語の`|>`のような`x.pipe(f)`や`x.pipe_ref(f)`など
+    3. `Into::<T>::into(x)`のシンタックスシュガーとして`x.conv::<T>()`など
 
 ### omniswap
 
@@ -922,7 +932,16 @@ v0.1.0
 
 ##### Comments
 
-- swap values between possibly-overlapping references
+- [Rustの「うわ、swapできない」を解消するパッケージを作った](https://zenn.dev/qnighy/articles/a62e5c2a6ba8ef) (@qryxip)
+
+    Rustでは通称shared XOR mutableと呼ばれる原則があるため、重複した領域の`&mut`を取ることができない。そのため「`array[i]`と`array[j]`をスワップしたい」というときに困る。
+
+    このクレートが提供する`swap!`は、次の条件と引き換えに重複した領域のスワップを可能にする。
+
+    1. 片側に書いた式を2回評価する
+    2. 非`Copy`なら`::default()`が使われ、`Default`実装も無ければ`.clone()`される
+
+    また3個以上の引数を取る`rotate!`というものも提供している。
 
 ## 2020年環境のクレート
 
