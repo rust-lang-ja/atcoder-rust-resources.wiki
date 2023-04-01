@@ -74,7 +74,7 @@
 
 ##### Version
 
-[`c03e2cab25a5997ed00674fee5f821e5a5433b42`](https://github.com/rust-lang-ja/ac-library-rs/tree/c03e2cab25a5997ed00674fee5f821e5a5433b42)
+[`d2d82931ab6a553d2293c3eb978152d7fa748e8d`](https://github.com/rust-lang-ja/ac-library-rs/tree/d2d82931ab6a553d2293c3eb978152d7fa748e8d)
 (Crates.ioにまだアップロードしていない)
 
 ##### Comment
@@ -1039,7 +1039,7 @@ v0.13.0 → **v0.15.6**
 
 ##### Version
 
-v0.20.0 → **v0.32.1**
+v0.20.0 → **v0.32.2**
 
 ##### Sub-crates
 
@@ -1186,7 +1186,7 @@ v0.2.2 → **0.4.3**
 
 ##### Version
 
-v0.5.0 → **v0.6.2**
+v0.5.0 → **v0.6.3**
 
 ##### Comments
 
@@ -1214,7 +1214,7 @@ v0.5.0 → **v0.6.2**
 
 ##### Version
 
-v1.3.2 → **v1.9.2**
+v1.3.2 → **v1.9.3**
 
 ##### Comments
 
@@ -1240,7 +1240,7 @@ v1.3.2 → **v1.9.2**
 
 ##### Version
 
-v1.3.6 → **v1.7.1**
+v1.3.6 → **v1.7.3**
 
 ##### Comments
 
@@ -1292,7 +1292,7 @@ v1.4.0 → v1.4.0
 
 ##### Version
 
-v1.0.2 → **v3.4.0**
+v1.0.2 → **v3.6.0**
 
 ##### Comments
 
