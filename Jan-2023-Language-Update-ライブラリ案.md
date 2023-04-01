@@ -475,15 +475,11 @@ v4.2.1
     let (path, cost) = pathfinding::directed::dijkstra::dijkstra::<(usize, usize), _, _, _, _>(
         &(0, 0),
         |&(i, j)| {
-            [
-                (i.wrapping_sub(1), j),
-                (i + 1, j),
-                (i, j.wrapping_sub(1)),
-                (i, j + 1),
-            ]
-            .into_iter()
-            .filter(|&(i, j)| i < h && j < w && maze[i][j] == b'.')
-            .map(|p| (p, 1))
+            [(0, -1), (0, 1), (-1, 0), (1, 0)]
+                .into_iter()
+                .map(move |(di, dj)| (i.wrapping_add_signed(di), j.wrapping_add_signed(dj)))
+                .filter(|&(i, j)| i < h && j < w && maze[i][j] == b'.')
+                .map(|p| (p, 1))
         },
         |&p| p == (h - 1, w - 1),
     )
