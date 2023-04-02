@@ -943,14 +943,103 @@ v0.1.0
 
 - [Rustの「うわ、swapできない」を解消するパッケージを作った](https://zenn.dev/qnighy/articles/a62e5c2a6ba8ef) (@qryxip)
 
-    Rustでは通称shared XOR mutableと呼ばれる原則があるため、重複した領域の`&mut`を取ることができない。そのため「`array[i]`と`array[j]`をスワップしたい」というときに困る。
+    Rustでは通称shared XOR mutableと呼ばれる原則があるため、重複しないことを保証できない場所の`&mut`を同時に取ることができない。例えば次のコードはコンパイルできない。
 
-    このクレートが提供する`swap!`は、次の条件と引き換えに重複した領域のスワップを可能にする。
+    ```rust
+    use std::mem;
 
-    1. 片側に書いた式を2回評価する
-    2. 非`Copy`なら`::default()`が使われ、`Default`実装も無ければ`.clone()`される
+    let mut a: Vec<i32> = ..;
+    let i: usize = ..;
+    let j: usize = ..;
 
-    また3個以上の引数を取る`rotate!`というものも提供している。
+    mem::swap(&mut a[i], &mut a[j]); // i ≠ j を示せない
+    ```
+
+    ```console
+    error[E0499]: cannot borrow `a` as mutable more than once at a time
+      --> src/main.rs:10:31
+       |
+    10 |     mem::swap(&mut a[i], &mut a[j]);
+       |     ---------      -          ^ second mutable borrow occurs here
+       |     |              |
+       |     |              first mutable borrow occurs here
+       |     first borrow later used by call
+
+    For more information about this error, try `rustc --explain E0499`.
+    ```
+
+    大抵の場合型を提供する側に何とかするためのAPIが用意されていたりはする。この場合stdに[`<[_]>::split_at_mut`][omniswap-crate-slice-split-at-mut]というメソッドが用意されている。
+
+    ```rust
+    assert!(i < j && j < a.len());
+
+    let (left, right) = a.split_at_mut(i + 1);
+    mem::swap(&mut left[i], &mut right[j - i - 1]);
+    ```
+
+    [`<[_]>::swap`][omniswap-crate-slice-swap]というメソッドもあるので、直接こう書くこともできる。
+
+    ```rust
+    a.swap(i, j);
+    ```
+
+    しかしコレクションが入れ子になっていたりすると、そのようなAPIは無くなってくる。例えば2次元以上の配列になった時点で直接的にやることは無理になる。
+
+    ```rust
+    let mut a: Vec<Vec<i32>> = ..;
+    let i: usize = ..;
+    let j: usize = ..;
+    let k: usize = ..;
+    let l: usize = ..;
+
+    // ???
+    //mem::swap(&mut a[i][j], &mut a[k][l]);
+    ```
+
+    このクレートが提供する[`swap!`][omniswap-crate-swap]は、次の条件と引き換えに任意の領域のスワップを可能にする。
+
+    1. 片側(第一引数)の式が2回評価される
+    2. スワップ操作の間、次の値が番兵として片側(第一引数)の場所に入る
+        1. [`Copy`][omniswap-crate-std-marker-copy]なら元々の値
+        2. そうでなければ[`Default::default()`][omniswap-crate-std-default-default-default]
+        3. そうでなければ元々の値の[`.clone()`][omniswap-crate-std-clone-clone-clone]
+
+    ```rust
+    use std::collections::HashMap;
+
+    use omniswap::swap;
+
+    let mut map = HashMap::from([(0, vec![10, 20, 30]), (1, vec![40, 50, 60])]);
+
+    swap!(
+        &mut map.get_mut(&0).unwrap()[0],
+        &mut map.get_mut(&1).unwrap()[0],
+    );
+
+    assert_eq!(
+        map,
+        HashMap::from([(0, vec![40, 20, 30]), (1, vec![10, 50, 60])]),
+    );
+    ```
+
+    また3個以上の引数を取る[`rotate!`][omniswap-crate-rotate]というものも提供している。
+
+    ```rust
+    use omniswap::rotate;
+
+    let mut a = [1, 0, 2, 0, 3];
+    rotate!(&mut a[0], &mut a[2], &mut a[4]);
+
+    assert_eq!(a, [3, 0, 1, 0, 2]);
+    ```
+
+[omniswap-crate-slice-split-at-mut]: https://doc.rust-lang.org/stable/std/primitive.slice.html#method.split_at_mut
+[omniswap-crate-slice-swap]: https://doc.rust-lang.org/stable/std/primitive.slice.html#method.swap
+[omniswap-crate-swap]: https://docs.rs/omniswap/0.1/omniswap/macro.swap.html
+[omniswap-crate-std-marker-copy]: https://doc.rust-lang.org/stable/std/marker/trait.Copy.html
+[omniswap-crate-std-default-default-default]: https://doc.rust-lang.org/stable/std/default/trait.Default.html#tymethod.default
+[omniswap-crate-std-clone-clone-clone]: https://doc.rust-lang.org/stable/std/clone/trait.Clone.html#tymethod.clone
+[omniswap-crate-rotate]: https://docs.rs/omniswap/0.1/omniswap/macro.rotate.html
 
 ## 2020年環境のクレート
 
