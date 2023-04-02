@@ -303,7 +303,7 @@ v1.0.1
 
 - fixedbitsetを置き換えるものではないと思う。bitvecは`Vec<bool>`のように振る舞い、fixedbitsetは`BTreeSet<usize>`のように振る舞う。(@qryxip)
 
-- `bool`のスライスや`Vec`のように振る舞う型を提供する。 (@qryxip)
+- `[bool]`/`Vec<bool>`のように振る舞う型を提供する。 (@qryxip)
 
     整数をビット列として挿入することもできる。
 
