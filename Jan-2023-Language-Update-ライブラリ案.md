@@ -758,6 +758,8 @@ v0.9.0
 
 ##### Comments
 
+- `HashMap`ベースのmultimap。 (@qryxip)
+
 ### btreemultimap
 
 [![badge][btreemultimap-crate-badge-v]][btreemultimap-crate-latest]
@@ -783,6 +785,8 @@ v0.9.0
 v0.1.1
 
 ##### Comments
+
+- `BTreeMap`ベースのmultimap。 (@qryxip)
 
 ### bstr
 
