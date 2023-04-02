@@ -760,7 +760,16 @@ v0.9.0
 
 ##### Comments
 
-- `HashMap`ベースのmultimap。 (@qryxip)
+- C++の`std::unordered_multimap`にあたるものを提供する。 (@qryxip)
+
+    ```rust
+    use multimap::MultiMap;
+
+    let mut map = MultiMap::new();
+    map.insert(b'a', 1);
+    map.insert(b'b', 2);
+    map.insert(b'b', 3);
+    ```
 
 ### btreemultimap
 
@@ -788,7 +797,16 @@ v0.1.1
 
 ##### Comments
 
-- `BTreeMap`ベースのmultimap。 (@qryxip)
+- C++の`std::multimap`にあたるものを提供する。 (@qryxip)
+
+    ```rust
+    use btreemultimap::BTreeMultiMap;
+
+    let mut map = BTreeMultiMap::new();
+    map.insert(b'a', 1);
+    map.insert(b'b', 2);
+    map.insert(b'b', 3);
+    ```
 
 ### bstr
 
