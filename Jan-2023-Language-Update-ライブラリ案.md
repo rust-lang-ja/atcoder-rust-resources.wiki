@@ -865,6 +865,8 @@ v1.4.0
 
     assert_eq!(s.drain_bytes(..3).collect::<Vec<_>>(), b"aaa");
     assert_eq!(s, b"Bccc");
+
+    assert_eq!(s.into_string().unwrap(), "Bccc");
     ```
 
 - 2020年環境に導入したasciiは使い勝手に難があったが、これなら使いやすいはず。 (@qryxip)
