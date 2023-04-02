@@ -374,8 +374,8 @@ v0.5.7
     ```rust
     use counter::Counter;
 
-    let counts1 = b"abc".iter().copied().collect::<Counter<_>>();
-    let counts2 = b"cde".iter().copied().collect::<Counter<_>>();
+    let counts1 = (*b"abc").into_iter().collect::<Counter<_>>();
+    let counts2 = (*b"cde").into_iter().collect::<Counter<_>>();
 
     assert_eq!(
         (counts1.clone() + counts2.clone()).into_map(),
