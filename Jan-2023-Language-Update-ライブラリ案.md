@@ -818,7 +818,7 @@ v1.4.0
 
 - `[u8]`/`Vec<u8>`に`find`や`split`や`trim`や`strip`のような文字列操作っぽいメソッドを生やせる。 (@qryxip)
 
-    2020年環境に導入したasciiは使い勝手に難があったが、これなら使いやすいはず。
+- 2020年環境に導入したasciiは使い勝手に難があったが、これなら使いやすいはず。 (@qryxip)
 
 ### az
 
@@ -848,7 +848,7 @@ v1.2.1
 
 - プリミティブ整数型に`.saturating_as::<_>()`や`.wrapping_as::<_>()`のような形の変換メソッドを生やせる。 (@qryxip)
 
-    符号付き整数`x`から`slice[x.saturating_as::<usize>()]`とか`if let Some(x) = x.checked_as::<usize>()`のようにする使い方ができるかもしれない。
+- 符号付き整数`x`から`slice[x.saturating_as::<usize>()]`とか`if let Some(x) = x.checked_as::<usize>()`のようにする使い方ができるかもしれない。 (@qryxip)
 
 ### glidesort
 
