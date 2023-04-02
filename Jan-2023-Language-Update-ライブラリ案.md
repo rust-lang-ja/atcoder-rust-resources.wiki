@@ -464,11 +464,11 @@ v4.2.1
     ```rust
     #[rustfmt::skip]
     let maze = [
-        b"1111111",
+        b"0111111",
         b"1#1###1",
         b"1#1#111",
         b"1#1#1##",
-        b"1#91111",
+        b"1#91110",
     ];
 
     let h = maze.len();
@@ -507,7 +507,7 @@ v4.2.1
             (4, 6),
         ],
     );
-    assert_eq!(path.len() - 1, cost);
+    assert_eq!(cost, 13);
     ```
 
 [pathfinding-crate-latest]:            https://crates.io/crates/pathfinding
