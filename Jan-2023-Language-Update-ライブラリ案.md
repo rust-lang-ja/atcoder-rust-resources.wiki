@@ -886,8 +886,8 @@ v1.4.0
 
 - 2020年環境に導入したasciiは使い勝手に難があったが、これなら使いやすいはず。 (@qryxip)
 
-[bstr-crate-bstr-bstr]: https://docs.rs/bstr/latest/bstr/struct.BStr.html
-[bstr-crate-bstr-bstring]: https://docs.rs/bstr/latest/bstr/struct.BString.html
+[bstr-crate-bstr-bstr]: https://docs.rs/bstr/1/bstr/struct.BStr.html
+[bstr-crate-bstr-bstring]: https://docs.rs/bstr/1/bstr/struct.BString.html
 [bstr-crate-issue-64]: https://github.com/BurntSushi/bstr/issues/64
 [bstr-crate-std-fmt-display]: https://doc.rust-lang.org/stable/std/fmt/trait.Display.html
 
@@ -1054,7 +1054,7 @@ v1.0.1
 
 - stdの`{Read, Write, Iterator}::by_ref`や[itertools](#itertools)の[`Itertools::batching`][tap-crate-itertools-batching]もあるし、Rustらしさから外れた発想ではないと思う。 (@qryxip)
 
-[tap-crate-itertools-batching]: https://docs.rs/itertools/latest/itertools/trait.Itertools.html#method.batching
+[tap-crate-itertools-batching]: https://docs.rs/itertools/0.10/itertools/trait.Itertools.html#method.batching
 
 ### omniswap
 
