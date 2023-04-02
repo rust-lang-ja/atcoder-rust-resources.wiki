@@ -459,8 +459,6 @@ v4.2.1
 
 - グラフ関係のアルゴリズムを提供する。 (@qryxip)
 
-    petgraphと比べてAPIが簡略化されており、こちらであればアルゴリズムコンテストでの利用に耐えるのではないか。
-
     ```rust
     #[rustfmt::skip]
     let maze = [
@@ -509,6 +507,8 @@ v4.2.1
     );
     assert_eq!(cost, 13);
     ```
+
+- petgraphと比べてAPIが簡略化されており、こちらであればアルゴリズムコンテストでの利用に耐えるのではないか。 (@qryxip)
 
 [pathfinding-crate-latest]:            https://crates.io/crates/pathfinding
 [pathfinding-crate-docs]:              https://docs.rs/pathfinding
