@@ -869,7 +869,27 @@ v1.4.0
     assert_eq!(s.into_string().unwrap(), "Bccc");
     ```
 
+    また[`BStr`][bstr-crate-bstr-bstr]と[`BString`][bstr-crate-bstr-bstring]という`[u8]`/`Vec<u8>`のラッパー型も提供している。残念ながら[まだ][bstr-crate-issue-64]`FromStr`ではないため[proconio](#proconio)で直接取れたりはしないが、[`Display`][bstr-crate-std-fmt-display]ではあるため直接`println!`できる。
+
+    ```rust
+    use bstr::BString;
+    use proconio::{input, marker::Bytes};
+
+    input! {
+        s: Bytes,
+    }
+
+    let mut s = BString::new(s);
+    s.sort_unstable();
+    println!("{s}");
+    ```
+
 - 2020年環境に導入したasciiは使い勝手に難があったが、これなら使いやすいはず。 (@qryxip)
+
+[bstr-crate-bstr-bstr]: https://docs.rs/bstr/latest/bstr/struct.BStr.html
+[bstr-crate-bstr-bstring]: https://docs.rs/bstr/latest/bstr/struct.BString.html
+[bstr-crate-issue-64]: https://github.com/BurntSushi/bstr/issues/64
+[bstr-crate-std-fmt-display]: https://doc.rust-lang.org/stable/std/fmt/trait.Display.html
 
 ### az
 
