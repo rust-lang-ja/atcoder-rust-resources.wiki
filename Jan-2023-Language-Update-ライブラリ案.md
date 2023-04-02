@@ -977,14 +977,15 @@ v0.1.2
 - [2023-02-04 の FOSDEM 2023 にて発表](https://fosdem.org/2023/schedule/event/rust_glidesort/)されたGlidesortは、マージソート(mergesort)・クイックソート(quicksort)・ブロック挿入ソート(block insertion sort)をハイブリッドした、安定な比較ソート(stable
 comparison sort)の実装。 (@mizar)
   - [Pattern-defeating quicksort (pdqsort)](https://github.com/orlp/pdqsort) (2015年、pdqsortをもとにした実装は、 [Rust 1.20.0 以降の sort_unstable](https://doc.rust-lang.org/1.42.0/std/primitive.slice.html#method.sort_unstable)、 [Go 1.19](https://tip.golang.org/doc/go1.19) など) の作者による発表。
-  - 「ほぼソート済み」「ユニークな値が少ない（値の種類が要素数に比べて少ない）」入力にも良く適応する。
+  - 「ほぼソート済み」「ユニークな値が少ない（値の種類が要素数に比べて少ない）」入力に良く適応する。
   - $n$ 要素・ $k$ 種類の入力に対する特性:
     - 最善ケース計算量: $n$
     - 平均ケース計算量: $n \log k$
-    - 最悪ケース計算量: $n \log n$
-    - メモリ: $n / 8$
+    - 最悪ケース計算量: $n \log n$ ( $O(1)$ メモリのみが与えられた場合: $O(n (\log n)^2)$ )
+    - メモリ: $n / 8$ 要素 ( 1MB以下の時: $n$ 要素、 1GB未満の時: $n / 2$ 要素 )
     - 安定的: `Yes`
     - 決定論的: `Yes`
+  - 使用法: `a.sort()` としていた部分を `glidesort::sort(&mut a)` のように置き換える。 `sort_by` や `sort_by_key` を使っていた部分も似たような具合に。
 
 ### tap
 
