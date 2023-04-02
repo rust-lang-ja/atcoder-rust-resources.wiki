@@ -947,7 +947,7 @@ v1.0.1
     }
     ```
 
-    stdの`{Read, Write, Iterator}::by_ref`や[itertools](#itertools)の[`Itertools::batching`][tap-crate-itertools-batching]もあるし、Rustらしさから外れた発想ではないと思う。
+- stdの`{Read, Write, Iterator}::by_ref`や[itertools](#itertools)の[`Itertools::batching`][tap-crate-itertools-batching]もあるし、Rustらしさから外れた発想ではないと思う。 (@qryxip)
 
 [tap-crate-itertools-batching]: https://docs.rs/itertools/latest/itertools/trait.Itertools.html#method.batching
 
