@@ -112,7 +112,7 @@ v1.17.1
     static SET: Lazy<Mutex<HashSet<i32>>> = Lazy::new(|| Mutex::new([0, 1, 2].into()));
     ```
 
-- lazy\_staticよりも今はこちらの方が使われているはず。また今標準ライブラリに入りかけている。 (@qryxip)
+- 2020年環境で導入された[lazy\_static](#lazy_static)よりも今はこちらの方が使われているはず。また今標準ライブラリに入りかけている。 (@qryxip)
 
 - とはいえ今は`Mutex`がconst文脈で用意できたりするので、利用する機会は減ってるかもしれない。 (@qryxip)
 
