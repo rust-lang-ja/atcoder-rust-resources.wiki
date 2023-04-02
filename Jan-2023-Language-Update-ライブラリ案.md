@@ -858,7 +858,7 @@ v1.4.0
     assert_eq!(s.split_once_str("bbb"), Some((&b"aaa"[..], &b"ccc"[..])));
     assert_eq!(s.replace("a", "A"), b"AAAbbbccc");
     assert_eq!(s.replacen("a", "A", 2), b"AAabbbccc");
-    assert_eq!(s.to_str(), Ok("aaabbbccc"));
+    assert_eq!(s.to_str().unwrap(), "aaabbbccc");
 
     s.replace_range(3..6, b"B");
     assert_eq!(s, b"aaaBccc");
