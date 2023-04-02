@@ -917,9 +917,35 @@ v1.2.1
 
 ##### Comments
 
-- プリミティブ整数型に`.saturating_as::<_>()`や`.wrapping_as::<_>()`のような形の変換メソッドを生やせる。 (@qryxip)
+- プリミティブ整数型に以下の形の変換メソッドを生やせる。 (@qryxip)
 
-- 符号付き整数`x`から`slice[x.saturating_as::<usize>()]`とか`if let Some(x) = x.checked_as::<usize>()`のようにする使い方ができるかもしれない。 (@qryxip)
+    - [`.checked_as::<_>()`][az-crate-az-checkedas]
+    - [`.overflowing_as::<_>()`][az-crate-az-overflowingas]
+    - [`.saturating_as::<_>()`][az-crate-az-saturatingas]
+    - [`.wrapping_as::<_>()`][az-crate-az-wrappingas]
+
+    ```rust
+    use az::{CheckedAs as _, OverflowingAs as _, SaturatingAs as _, WrappingAs as _};
+
+    assert_eq!(1i32.checked_as::<usize>(), Some(1));
+    assert_eq!((-1i32).checked_as::<usize>(), None);
+
+    assert_eq!(1i32.overflowing_as::<usize>(), (1, false));
+    assert_eq!((-1i32).overflowing_as::<usize>(), (usize::MAX, true));
+
+    assert_eq!(1i32.saturating_as::<usize>(), 1);
+    assert_eq!((-1i32).saturating_as::<usize>(), 0);
+
+    assert_eq!(1i32.wrapping_as::<usize>(), 1);
+    assert_eq!((-1i32).wrapping_as::<usize>(), usize::MAX);
+    ```
+
+- 符号付き整数から`usize`に変換する際、役に立つことがあるはず。 (@qryxip)
+
+[az-crate-az-checkedas]: https://docs.rs/az/1/az/trait.CheckedAs.html
+[az-crate-az-overflowingas]: https://docs.rs/az/1/az/trait.OverflowingAs.html
+[az-crate-az-saturatingas]: https://docs.rs/az/1/az/trait.SaturatingAs.html
+[az-crate-az-wrappingas]: https://docs.rs/az/1/az/trait.WrappingAs.html
 
 ### glidesort
 
