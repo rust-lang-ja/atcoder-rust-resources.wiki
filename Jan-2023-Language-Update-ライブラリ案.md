@@ -909,11 +909,47 @@ v1.0.1
 
 - すべてをメソッドチェーンで書きたい人向けのライブラリ。 (@qryxip)
 
-    大別して次の3種類のメソッド拡張を提供する。
+    大別して次の3種類の拡張メソッドを提供する。
 
     1. `{ let mut x = ..; modify(&mut x); x }`のシンタックスシュガーとして`x.tap(modify)`や`x.tap_mut(modify)`など
-    2. `f(x)`のシンタックスシュガーとして、ML系言語の`|>`のような`x.pipe(f)`や`x.pipe_ref(f)`など
+    2. `f(x)`のシンタックスシュガーとして、ML系言語の`|>`のような`x.pipe(f)`など
     3. `Into::<T>::into(x)`のシンタックスシュガーとして`x.conv::<T>()`など
+
+    ```rust
+    use std::collections::VecDeque;
+
+    use tap::prelude::*;
+
+    let do_sort: bool = ..;
+
+    let q = [1, 2, 3]
+        .into_iter()
+        .scan(0, |acc, x| Some(*acc.tap_mut(|acc| **acc += x))) // [1, 3, 6]
+        .chain([3]) // [1, 3, 6, 3]
+        .collect::<Vec<_>>()
+        .tap_mut(|q| {
+            if do_sort {
+                q.sort_unstable(); // [1, 3, 3, 6]
+            }
+        })
+        .tap_dbg(|q| dbg!(q).pipe(drop))
+        .pipe(rlc)
+        .conv::<VecDeque<_>>();
+
+    if do_sort {
+        assert_eq!(q, [(1, 1), (3, 2), (6, 1)]);
+    } else {
+        assert_eq!(q, [(1, 1), (3, 1), (6, 1), (3, 1)]);
+    }
+
+    fn rlc<T: PartialEq, I: IntoIterator<Item = T>>(items: I) -> Vec<(T, usize)> {
+        ..
+    }
+    ```
+
+    stdの`{Read, Write, Iterator}::by_ref`や[itertools](#itertools)の[`Itertools::batching`][tap-crate-itertools-batching]もあるし、Rustとしては珍しい発想ではないと思う。
+
+[tap-crate-itertools-batching]: https://docs.rs/itertools/latest/itertools/trait.Itertools.html#method.batching
 
 ### omniswap
 
