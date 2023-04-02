@@ -719,10 +719,6 @@ v1.0.1
     }
     ```
 
-- あまり利用機会は無さそうな上、数行分省略できる程度ではある。 (@qryxip)
-
-- 私の提案だが、こっちも早まったかもしれない。 (@qryxip)
-
 [easy-ext-crate-latest]:            https://crates.io/crates/easy-ext
 [easy-ext-crate-docs]:              https://docs.rs/easy-ext
 [easy-ext-crate-stars]:             https://github.com/taiki-e/easy-ext/stargazers
