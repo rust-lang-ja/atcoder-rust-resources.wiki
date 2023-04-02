@@ -834,7 +834,38 @@ v1.4.0
 
 ##### Comments
 
-- `[u8]`/`Vec<u8>`に`find`や`split`や`trim`や`strip`のような文字列操作っぽいメソッドを生やせる。 (@qryxip)
+- `[u8]`/`Vec<u8>`に文字列操作っぽいメソッドを生やせる。 (@qryxip)
+
+    ```rust
+    use bstr::{ByteSlice as _, ByteVec as _};
+
+    let mut s = b"aaabbbccc"[..].to_owned();
+
+    assert!(s.contains_str("aaa"));
+    assert!(!s.contains_str("aaaa"));
+
+    assert_eq!(s.find(b"b"), Some(3));
+    assert_eq!(s.find_byte(b'b'), Some(3));
+    assert_eq!(s.find_byteset(b"bB"), Some(3));
+    assert_eq!(s.find_not_byteset(b"a"), Some(3));
+    assert_eq!(s.rfind(b"b"), Some(5));
+    assert_eq!(s.rfind_byte(b'b'), Some(5));
+    assert_eq!(s.rfind_byteset(b"bB"), Some(5));
+    assert_eq!(s.rfind_not_byteset(b"c"), Some(5));
+    assert_eq!(s.trim_end_with(|c| c == 'c'), b"aaabbb");
+    assert_eq!(s.split_str("bbb").collect::<Vec<_>>(), [b"aaa", b"ccc"]);
+    assert_eq!(s.splitn_str(2, "bbb").collect::<Vec<_>>(), [b"aaa", b"ccc"]);
+    assert_eq!(s.split_once_str("bbb"), Some((&b"aaa"[..], &b"ccc"[..])));
+    assert_eq!(s.replace("a", "A"), b"AAAbbbccc");
+    assert_eq!(s.replacen("a", "A", 2), b"AAabbbccc");
+    assert_eq!(s.to_str(), Ok("aaabbbccc"));
+
+    s.replace_range(3..6, b"B");
+    assert_eq!(s, b"aaaBccc");
+
+    assert_eq!(s.drain_bytes(..3).collect::<Vec<_>>(), b"aaa");
+    assert_eq!(s, b"Bccc");
+    ```
 
 - 2020年環境に導入したasciiは使い勝手に難があったが、これなら使いやすいはず。 (@qryxip)
 
