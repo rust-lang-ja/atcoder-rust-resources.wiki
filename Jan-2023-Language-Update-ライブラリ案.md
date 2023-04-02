@@ -429,6 +429,8 @@ v0.1.11
 
 - `BTreeMap<T, usize>`などで頑張ることもできるが、結構手間であるためコンテスト後によく悲鳴が聞こえた記憶がある。 (@qryxip)
 
+- hashbagと下記の[multimap](#multimap)と[btreemultimap][#btreemultimap]はすべて作者が別。
+
 [hashbag-crate-latest]:            https://crates.io/crates/hashbag
 [hashbag-crate-docs]:              https://docs.rs/hashbag
 [hashbag-crate-stars]:             https://github.com/jonhoo/hashbag/stargazers
