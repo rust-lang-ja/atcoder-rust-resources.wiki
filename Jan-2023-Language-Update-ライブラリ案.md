@@ -1137,13 +1137,13 @@ v0.1.0
     //mem::swap(&mut a[i][j], &mut a[k][l]);
     ```
 
-    このクレートが提供する[`swap!`][omniswap-crate-swap]は、次の条件と引き換えに任意の場所のスワップを可能にする。
+    このクレートが提供する[`swap!`][omniswap-crate-swap]および[`rotate!`][omniswap-crate-rotate]は、次の条件と引き換えに任意の場所のスワップを行う。
 
-    1. 片側(第一引数)の式が2回評価される
-    2. スワップ操作の間、次の値が番兵として片側(第一引数)の場所に入る
-        1. [`Copy`][omniswap-crate-std-marker-copy]なら元々の値
-        2. そうでなければ[`Default::default()`][omniswap-crate-std-default-default-default]
-        3. そうでなければ元々の値の[`.clone()`][omniswap-crate-std-clone-clone-clone]
+    1. 第一引数の式が2回評価される
+    2. スワップ操作の間、次の値が番兵として第一引数の場所に入る
+        1. [`Copy`][omniswap-crate-std-marker-copy]であるなら元々の値
+        2. そうではなく[`Default`][omniswap-crate-std-default-default]であるなら`Default::default()`
+        3. そうではなく[`Clone`][omniswap-crate-std-clone-clone]であるなら元々の値の`.clone()`
 
     ```rust
     use std::collections::HashMap;
@@ -1163,8 +1163,6 @@ v0.1.0
     );
     ```
 
-    また3個以上の引数を取る[`rotate!`][omniswap-crate-rotate]というものも提供している。
-
     ```rust
     use omniswap::rotate;
 
@@ -1177,10 +1175,10 @@ v0.1.0
 [omniswap-crate-slice-split-at-mut]: https://doc.rust-lang.org/stable/std/primitive.slice.html#method.split_at_mut
 [omniswap-crate-slice-swap]: https://doc.rust-lang.org/stable/std/primitive.slice.html#method.swap
 [omniswap-crate-swap]: https://docs.rs/omniswap/0.1/omniswap/macro.swap.html
-[omniswap-crate-std-marker-copy]: https://doc.rust-lang.org/stable/std/marker/trait.Copy.html
-[omniswap-crate-std-default-default-default]: https://doc.rust-lang.org/stable/std/default/trait.Default.html#tymethod.default
-[omniswap-crate-std-clone-clone-clone]: https://doc.rust-lang.org/stable/std/clone/trait.Clone.html#tymethod.clone
 [omniswap-crate-rotate]: https://docs.rs/omniswap/0.1/omniswap/macro.rotate.html
+[omniswap-crate-std-marker-copy]: https://doc.rust-lang.org/stable/std/marker/trait.Copy.html
+[omniswap-crate-std-default-default]: https://doc.rust-lang.org/stable/std/default/trait.Default.html
+[omniswap-crate-std-clone-clone]: https://doc.rust-lang.org/stable/std/clone/trait.Clone.html
 
 ## 2020年環境のクレート
 
