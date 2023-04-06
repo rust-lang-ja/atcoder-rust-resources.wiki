@@ -986,6 +986,16 @@ comparison sort)の実装。 (@mizar)
     - 安定的: `Yes`
     - 決定論的: `Yes`
   - 使用法: `a.sort()` としていた部分を `glidesort::sort(&mut a)` のように置き換える。 `sort_by` や `sort_by_key` を使っていた部分も似たような具合に。
+  - Benchmark: 2021 Apple M1 にて `u64` のさまざまな入力に対する `[T]::sort` や `[T]::sort_unstable` との性能比較
+    ![Performance graph](https://i.imgur.com/8fIACqY.png)
+  - Visualization: (両ビジュアライゼーションともに、技術の動作を示すため、小さなソートのしきい値と補助的なメモリパラメータは異なる値を使っている)
+    - glidesortの高度なマージ技術のデモ:
+
+      https://user-images.githubusercontent.com/202547/216675278-e4c8f15c-e42d-4224-b8c7-fdc67fdc2bde.mp4
+
+    - glidesortが既存のrun(昇順もしくは降順で連続して並んでいる・並べようとしている区間)と同様に、多くの重複した値に対しても適応的(adaptive)である事を示すデモ:
+      
+      https://user-images.githubusercontent.com/202547/216675274-6e61689f-a120-4b7c-b1a7-9b5aa5fd013e.mp4
 
 ### tap
 
