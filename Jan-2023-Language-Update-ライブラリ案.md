@@ -986,7 +986,7 @@ comparison sort)の実装。 (@mizar)
     - 安定的: `Yes`
     - 決定論的: `Yes`
   - 使用法: `a.sort()` としていた部分を `glidesort::sort(&mut a)` のように置き換える。 `sort_by` や `sort_by_key` を使っていた部分も似たような具合に。
-  - Benchmark: 2021 Apple M1 にて `u64` のさまざまな入力に対する `[T]::sort` や `[T]::sort_unstable` との性能比較
+  - Benchmark: 2021 Apple M1 にて `u64` のさまざまな入力に対する [`[T]::sort`](https://doc.rust-lang.org/std/primitive.slice.html#method.sort) や [`[T]::sort_unstable`](https://doc.rust-lang.org/std/primitive.slice.html#method.sort_unstable) との性能比較
     ![Performance graph](https://i.imgur.com/8fIACqY.png)
   - Visualization: (両ビジュアライゼーションともに、技術の動作を示すため、小さなソートのしきい値と補助的なメモリパラメータは異なる値を使っている)
     - glidesortの高度なマージ技術のデモ:
