@@ -974,10 +974,10 @@ v0.1.2
 ##### Comments
 
 - Glidesort sorting algorithm
-- [2023-02-04 の FOSDEM 2023 にて発表](https://fosdem.org/2023/schedule/event/rust_glidesort/)されたGlidesortは、マージソート(mergesort)・クイックソート(quicksort)・ブロック挿入ソート(block insertion sort)をハイブリッドした、安定な比較ソート(stable
+- [2023-02-04 の FOSDEM 2023 にて発表](https://fosdem.org/2023/schedule/event/rust_glidesort/)されたGlidesortは、マージソート(mergesort)・クイックソート(quicksort)・ブロック挿入ソート(block insertion sort)をハイブリッドした、任意の([全順序(total order)な](https://ja.wikipedia.org/wiki/%E5%85%A8%E9%A0%86%E5%BA%8F)) [std::cmp::Ord 比較演算](https://doc.rust-lang.org/std/cmp/trait.Ord.html) をサポートする安定な比較ソート(stable
 comparison sort)の実装。 (@mizar)
   - [Pattern-defeating quicksort (pdqsort)](https://github.com/orlp/pdqsort) (2015年、pdqsortをもとにした実装は、 [Rust 1.20.0 以降の sort_unstable](https://doc.rust-lang.org/1.42.0/std/primitive.slice.html#method.sort_unstable)、 [Go 1.19](https://tip.golang.org/doc/go1.19) など) の作者による発表。
-  - 「ほぼソート済みな入力(pre-sorted data)（Timsort型マージソートが得意とする）」「ユニークな値が少ない入力（値の種類が要素数に比べて少ない）(many duplicates, low-cardinality inputs)（Pattern-defeating quicksortが得意とする）」の双方に良く適応する。
+  - 「ほぼソート済みな入力(pre-sorted data)（Timsort型マージソートが得意とする）」「ユニークな値が少ない入力（値の種類が要素数に比べて少ない）(many duplicates, low-cardinality inputs)（Pattern-defeating quicksortが得意とする）」の双方に良く適応する。また、パターンを持つデータに対する卓越した性能を発揮する一方で、ランダムなデータに対しても非常に高速。
   - $n$ 要素・ $k$ 種類の入力に対する特性:
     - 最善ケース計算量: $n$
     - 平均ケース計算量: $n \log k$
@@ -985,7 +985,7 @@ comparison sort)の実装。 (@mizar)
     - メモリ: $n / 8$ 要素 ( 1MB以下の時: $n$ 要素、 1GB以下の時: $n / 2$ 要素 )
     - 安定的: `Yes`
     - 決定論的: `Yes`
-  - 使用法: `a.sort()` としていた部分を `glidesort::sort(&mut a)` のように置き換える。 `sort_by` や `sort_by_key` を使っていた部分も似たような具合に。
+  - 使用法: [`a.sort()`](https://doc.rust-lang.org/std/primitive.slice.html#method.sort) としていた部分を [`glidesort::sort(&mut a)`](https://docs.rs/glidesort/0.1.2/glidesort/fn.sort.html) のように置き換える。 [`sort_by`](https://doc.rust-lang.org/std/primitive.slice.html#method.sort_by) や [`sort_by_key`](https://doc.rust-lang.org/std/primitive.slice.html#method.sort_by_key) を使っていた部分も似たような具合に。
   - Benchmark: 2021 Apple M1 にて `u64` のさまざまな入力に対する [`[T]::sort`](https://doc.rust-lang.org/std/primitive.slice.html#method.sort) や [`[T]::sort_unstable`](https://doc.rust-lang.org/std/primitive.slice.html#method.sort_unstable) との性能比較
     ![Performance graph](https://i.imgur.com/8fIACqY.png)
   - Visualization: (両ビジュアライゼーションともに、技術の動作を示すため、小さなソートのしきい値と補助的なメモリパラメータは異なる値を使っている)
