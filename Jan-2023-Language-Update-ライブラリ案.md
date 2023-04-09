@@ -24,6 +24,7 @@
     - [glidesort](#glidesort)
     - [tap](#tap)
     - [omniswap](#omniswap)
+    - [multiversion](#multiversion)
 - [2020年環境のクレート](#2020年環境のクレート)
     - [num](#num)
         - num-bigint
@@ -1202,6 +1203,37 @@ v0.1.0
 [omniswap-crate-std-marker-copy]: https://doc.rust-lang.org/stable/std/marker/trait.Copy.html
 [omniswap-crate-std-default-default]: https://doc.rust-lang.org/stable/std/default/trait.Default.html
 [omniswap-crate-std-clone-clone]: https://doc.rust-lang.org/stable/std/clone/trait.Clone.html
+
+### multiversion
+
+[![badge][multiversion-crate-badge-v]][multiversion-crate-latest]
+[![badge][multiversion-crate-badge-docs]][multiversion-crate-docs]
+[![badge][multiversion-crate-badge-l]][multiversion-crate-latest]
+[![badge][multiversion-crate-badge-d]][multiversion-crate-latest]
+[![badge][multiversion-crate-badge-stars]][multiversion-crate-stars]
+[![badge][multiversion-crate-badge-open-issues]][multiversion-crate-open-issues]
+[![badge][multiversion-crate-badge-open-pulls]][multiversion-crate-open-pulls]
+
+##### Version
+
+v0.7.1
+
+##### Comment
+
+- Function multiversioning attribute macros for Rust.
+
+[multiversion-crate-latest]:            https://crates.io/crates/multiversion
+[multiversion-crate-docs]:              https://docs.rs/multiversion
+[multiversion-crate-stars]:             https://github.com/calebzulawski/multiversion/stargazers
+[multiversion-crate-open-issues]:       https://github.com/calebzulawski/multiversion/issues
+[multiversion-crate-open-pulls]:        https://github.com/calebzulawski/multiversion/pulls
+[multiversion-crate-badge-v]:           https://img.shields.io/crates/v/multiversion?label=latest
+[multiversion-crate-badge-docs]:        https://docs.rs/multiversion/badge.svg
+[multiversion-crate-badge-l]:           https://img.shields.io/crates/l/multiversion
+[multiversion-crate-badge-d]:           https://img.shields.io/crates/d/multiversion
+[multiversion-crate-badge-stars]:       https://img.shields.io/github/stars/calebzulawski/multiversion?style=social
+[multiversion-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/calebzulawski/multiversion?style=social
+[multiversion-crate-badge-open-pulls]:  https://img.shields.io/github/issues-pr-raw/calebzulawski/multiversion?style=social
 
 ## 2020年環境のクレート
 
