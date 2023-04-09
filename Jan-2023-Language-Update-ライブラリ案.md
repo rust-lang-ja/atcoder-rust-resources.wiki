@@ -1221,6 +1221,7 @@ v0.7.1
 ##### Comment
 
 - Function multiversioning attribute macros for Rust.
+- AtCoder Jan 2023 環境では [インストール時とそれ以外(提出時のコンパイル・実行)では同一マシンという保証ができない](https://docs.google.com/spreadsheets/d/1HXyOXt5bKwhKWXruzUvfMFHQtBxfZQ0047W7VVObnXI/edit#gid=1835616968&range=I66) 件に対して、ジャッジ環境のビルドオプションから `-Ctarget-cpu=native` を削除した代わりに導入。 (@mizarjp)
 
 [multiversion-crate-latest]:            https://crates.io/crates/multiversion
 [multiversion-crate-docs]:              https://docs.rs/multiversion
