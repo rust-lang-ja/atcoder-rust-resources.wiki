@@ -69,23 +69,33 @@
 
 ### ac-library-rs
 
+[![badge][ac-library-rs-crate-badge-v]][ac-library-rs-crate-latest]
+[![badge][ac-library-rs-crate-badge-docs]][ac-library-rs-crate-docs]
+[![badge][ac-library-rs-crate-badge-l]][ac-library-rs-crate-latest]
+[![badge][ac-library-rs-crate-badge-d]][ac-library-rs-crate-latest]
 [![badge][ac-library-rs-crate-badge-stars]][ac-library-rs-crate-stars]
 [![badge][ac-library-rs-crate-badge-open-issues]][ac-library-rs-crate-open-issues]
 
 ##### Version
 
-[`d2d82931ab6a553d2293c3eb978152d7fa748e8d`](https://github.com/rust-lang-ja/ac-library-rs/tree/d2d82931ab6a553d2293c3eb978152d7fa748e8d)
-(Crates.ioにまだアップロードしていない)
+v0.1.1
 
 ##### Comment
 
 - ac-libraryのRust実装。 (@qryxip)
 - このままでもライブラリとしては機能するとはいえ、Crates.ioへのアップロードを含めまだ色々やることがあるため、急いでやっていく。 (@qryxip)
 
+[ac-library-rs-crate-latest]:            https://crates.io/crates/ac-library-rs
+[ac-library-rs-crate-docs]:              https://docs.rs/ac-library-rs
 [ac-library-rs-crate-stars]:             https://github.com/rust-lang-ja/ac-library-rs/stargazers
 [ac-library-rs-crate-open-issues]:       https://github.com/rust-lang-ja/ac-library-rs/issues
+[ac-library-rs-crate-badge-v]:           https://img.shields.io/crates/v/ac-library-rs?label=latest
+[ac-library-rs-crate-badge-docs]:        https://docs.rs/ac-library-rs/badge.svg
+[ac-library-rs-crate-badge-l]:           https://img.shields.io/crates/l/ac-library-rs
+[ac-library-rs-crate-badge-d]:           https://img.shields.io/crates/d/ac-library-rs
 [ac-library-rs-crate-badge-stars]:       https://img.shields.io/github/stars/rust-lang-ja/ac-library-rs?style=social
 [ac-library-rs-crate-badge-open-issues]: https://img.shields.io/github/issues-raw/rust-lang-ja/ac-library-rs?style=social
+
 
 ### once\_cell
 
