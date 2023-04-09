@@ -75,7 +75,7 @@
 [![badge][ac-library-rs-crate-badge-d]][ac-library-rs-crate-latest]
 [![badge][ac-library-rs-crate-badge-stars]][ac-library-rs-crate-stars]
 [![badge][ac-library-rs-crate-badge-open-issues]][ac-library-rs-crate-open-issues]
-[![badge][ac-library-rs-crate-badge-pull-requests]][ac-library-rs-crate-open-issues]
+[![badge][ac-library-rs-crate-badge-open-pulls]][ac-library-rs-crate-open-pulls]
 
 ##### Version
 
@@ -90,13 +90,14 @@ v0.1.1
 [ac-library-rs-crate-docs]:                https://docs.rs/ac-library-rs
 [ac-library-rs-crate-stars]:               https://github.com/rust-lang-ja/ac-library-rs/stargazers
 [ac-library-rs-crate-open-issues]:         https://github.com/rust-lang-ja/ac-library-rs/issues
+[ac-library-rs-crate-open-pulls]:          https://github.com/rust-lang-ja/ac-library-rs/pulls
 [ac-library-rs-crate-badge-v]:             https://img.shields.io/crates/v/ac-library-rs?label=latest
 [ac-library-rs-crate-badge-docs]:          https://docs.rs/ac-library-rs/badge.svg
 [ac-library-rs-crate-badge-l]:             https://img.shields.io/crates/l/ac-library-rs
 [ac-library-rs-crate-badge-d]:             https://img.shields.io/crates/d/ac-library-rs
 [ac-library-rs-crate-badge-stars]:         https://img.shields.io/github/stars/rust-lang-ja/ac-library-rs?style=social
 [ac-library-rs-crate-badge-open-issues]:   https://img.shields.io/github/issues-raw/rust-lang-ja/ac-library-rs?style=social
-[ac-library-rs-crate-badge-pull-requests]: https://img.shields.io/github/issues-pr-raw/rust-lang-ja/ac-library-rs?style=social
+[ac-library-rs-crate-badge-open-pulls]:    https://img.shields.io/github/issues-pr-raw/rust-lang-ja/ac-library-rs?style=social
 
 ### once\_cell
 
