@@ -16,6 +16,8 @@
     - [recur-fn](#recur-fn)
     - [indexing](#indexing)
     - [amplify](#amplify)
+        - amplify\_derive
+        - amplify\_num
     - [easy-ext](#easy-ext)
     - [multimap](#multimap)
     - [btreemultimap](#btreemultimap)
@@ -664,6 +666,18 @@ v0.4.1
 ##### Version
 
 v3.14.2
+
+##### Sub-crates
+
+- amplify\_derive v2.11.3 [![badge][amplify-crate-amplify-derive-crate-badge-v]][amplify-crate-amplify-derive-crate-latest] [![badge][amplify-crate-amplify-derive-crate-badge-d]][amplify-crate-amplify-derive-crate-latest]
+- amplify\_num v0.4.1     [![badge][amplify-crate-amplify-num-crate-badge-v]][amplify-crate-amplify-num-crate-latest]       [![badge][amplify-crate-amplify-num-crate-badge-d]][amplify-crate-amplify-num-crate-latest]
+
+[amplify-crate-amplify-derive-crate-latest]:    https://crates.io/crates/amplify_derive
+[amplify-crate-amplify-num-crate-latest]:   https://crates.io/crates/amplify_num
+[amplify-crate-amplify-derive-crate-badge-v]:   https://img.shields.io/crates/v/amplify_derive?label=latest
+[amplify-crate-amplify-num-crate-badge-v]:  https://img.shields.io/crates/v/amplify_num?label=latest
+[amplify-crate-amplify-derive-crate-badge-d]:   https://img.shields.io/crates/d/amplify_derive
+[amplify-crate-amplify-num-crate-badge-d]:  https://img.shields.io/crates/d/amplify_num
 
 ##### Comments
 
@@ -1413,7 +1427,7 @@ v0.7.3 → **v0.8.5**
 
 ##### Sub-crates
 
-- getrandom v0.1.14  → **v0.2.8**  [![badge][rand-crate-getrandom-crate-badge-v]][rand-crate-getrandom-crate-latest]     [![badge][rand-crate-getrandom-crate-badge-d]][rand-crate-getrandom-crate-latest]
+- getrandom v0.1.14  → **v0.2.9**  [![badge][rand-crate-getrandom-crate-badge-v]][rand-crate-getrandom-crate-latest]     [![badge][rand-crate-getrandom-crate-badge-d]][rand-crate-getrandom-crate-latest]
 - rand\_chacha v0.2.2 → **v0.3.1** [![badge][rand-crate-rand-chacha-crate-badge-v]][rand-crate-rand-chacha-crate-latest] [![badge][rand-crate-rand-chacha-crate-badge-d]][rand-crate-rand-chacha-crate-latest]
 - rand\_core v0.5.1 → **v0.6.4**   [![badge][rand-crate-rand-core-crate-badge-v]][rand-crate-rand-core-crate-latest]     [![badge][rand-crate-rand-core-crate-badge-d]][rand-crate-rand-core-crate-latest]
 - rand\_hc v0.2.0 → **v0.3.1**     [![badge][rand-crate-rand-hc-crate-badge-v]][rand-crate-rand-hc-crate-latest]         [![badge][rand-crate-rand-hc-crate-badge-d]][rand-crate-rand-hc-crate-latest]
