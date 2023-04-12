@@ -87,7 +87,14 @@ v0.1.1
 ##### Comment
 
 - ac-libraryのRust実装。 (@qryxip)
-- このままでもライブラリとしては機能するとはいえ、Crates.ioへのアップロードを含めまだ色々やることがあるため、急いでやっていく。 (@qryxip)
+
+- [本家ACLへの追従][ac-library-rs-crate-issue-91]、バグ修正、API改善、[ドキュメント整備][ac-library-rs-crate-issue-75]等色々やるべきだったが、全く手が回らずアップデートを迎えてしまった。 (@qryxip)
+
+    これを見ている方は是非手を貸して欲しい... issue作るだけだったりPRに横からapprove出すだけでも十分な助けになる。
+
+- 2021年2月に[#89](https://github.com/rust-lang-ja/ac-library-rs/pull/89)をマージして以降も、破壊的変更も含めて色々変更がある。 (@qryxip)
+
+    例えば"crate name"が`ac_library`になった。後でGitHub ReleasesなりCHANGELOGなりにちゃんと書く。
 
 [ac-library-rs-crate-latest]:              https://crates.io/crates/ac-library-rs
 [ac-library-rs-crate-docs]:                https://docs.rs/ac-library-rs
@@ -101,6 +108,10 @@ v0.1.1
 [ac-library-rs-crate-badge-stars]:         https://img.shields.io/github/stars/rust-lang-ja/ac-library-rs?style=social
 [ac-library-rs-crate-badge-open-issues]:   https://img.shields.io/github/issues-raw/rust-lang-ja/ac-library-rs?style=social
 [ac-library-rs-crate-badge-open-pulls]:    https://img.shields.io/github/issues-pr-raw/rust-lang-ja/ac-library-rs?style=social
+
+[ac-library-rs-crate-issue-91]: https://github.com/rust-lang-ja/ac-library-rs/issues/91
+[ac-library-rs-crate-issue-75]: https://github.com/rust-lang-ja/ac-library-rs/issues/75
+[ac-library-rs-crate-pr-89]:    https://github.com/rust-lang-ja/ac-library-rs/pull/89
 
 ### once\_cell
 
