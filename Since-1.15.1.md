@@ -27,7 +27,7 @@ Rustについて何かを調べたいときはまずはこちらから:
 | Codeforces                         | `1.49.0`     | `2018`     | ?           | **`32`**               | 0個          | なし                                                                                                                           | 2021-06-26     |
 | CodinGame                          | `1.51.0`     | `2018`     | ?           | `64`                   | 6個          | [あり](https://www.codingame.com/faq)                                                                                          | 2021-06-26     |
 | Library-Checker                    | `1.60.0`     | `2018`     | `3`         | `64`                   | 0個          | あり [*1](https://judge.yosupo.jp/help),[*2](https://github.com/yosupo06/library-checker-judge/blob/master/langs/langs.toml#L39-L46),[*3](https://github.com/yosupo06/library-checker-judge/blob/master/langs/Dockerfile.RUST) | 2023-01-16     |
-| yukicoder                          | `1.59.0`     | `2018`     | `2`         | `64`                   | 0個          | [あり](https://yukicoder.me/help/environments)                                                                                 | 2023-01-16     |
+| yukicoder                          | `1.68.1`     | `2018`     | `2`         | `64`                   | 0個          | [あり](https://yukicoder.me/help/environments)                                                                                 | 2023-04-17     |
 | TODO: HackerRank, CS Academyその他 |              |            |             |                        |              |                                                                                                                                |                |
 
 #### 2015 editionであることによる不利益
