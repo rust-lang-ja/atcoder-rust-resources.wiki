@@ -7,3 +7,5 @@
 ** [[提案から外すクレート | 提案から外すクレート]]
 * '''AtCoder言語アップデート (2023年1月)''
 ** [[Jan 2023 Language Update ライブラリ案 | Jan 2023 Language Update ライブラリ案]]
+* '''AtCoder言語アップデート (2024年11月)''
+** [[Nov 2024 Language Update ライブラリ案 | Nov 2024 Language Update ライブラリ案]]
