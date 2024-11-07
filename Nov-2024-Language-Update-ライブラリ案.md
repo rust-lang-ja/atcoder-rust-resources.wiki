@@ -5,6 +5,7 @@
 - [2024-2025年環境に要望するクレート](#2024-2025年環境に要望するクレート)
     - [statrs](#statrs)
     - [rand_xorshift](#rand_xorshift)
+    - [rpds](#rpds)
 - [2023年環境のクレート](#2023年環境のクレート)
     - [ac-library-rs](#ac-library-rs)
     - [once\_cell](#once_cell)
@@ -134,6 +135,38 @@ v0.3.0
 [rand_xorshift-crate-badge-stars]:         https://img.shields.io/github/stars/rust-random/rngs?style=social
 [rand_xorshift-crate-badge-open-issues]:   https://img.shields.io/github/issues-raw/rust-random/rngs?style=social
 [rand_xorshift-crate-badge-open-pulls]:    https://img.shields.io/github/issues-pr-raw/rust-random/rngs?style=social
+
+
+### rpds
+
+[![badge][rpds-crate-badge-v]][rpds-crate-latest]
+[![badge][rpds-crate-badge-docs]][rpds-crate-docs]
+[![badge][rpds-crate-badge-l]][rpds-crate-latest]
+[![badge][rpds-crate-badge-d]][rpds-crate-latest]
+[![badge][rpds-crate-badge-stars]][rpds-crate-stars]
+[![badge][rpds-crate-badge-open-issues]][rpds-crate-open-issues]
+[![badge][rpds-crate-badge-open-pulls]][rpds-crate-open-pulls]
+
+##### Version
+
+v1.1.0
+
+##### Comment
+
+- 永続データ構造のライブラリです AHCで欲しくなったことが数回あります (@White-Green)
+
+[rpds-crate-latest]:              https://crates.io/crates/rpds
+[rpds-crate-docs]:                https://docs.rs/rpds
+[rpds-crate-stars]:               https://github.com/orium/rpds/stargazers
+[rpds-crate-open-issues]:         https://github.com/orium/rpds/issues
+[rpds-crate-open-pulls]:          https://github.com/orium/rpds/pulls
+[rpds-crate-badge-v]:             https://img.shields.io/crates/v/rpds?label=latest
+[rpds-crate-badge-docs]:          https://docs.rs/rpds/badge.svg
+[rpds-crate-badge-l]:             https://img.shields.io/crates/l/rpds
+[rpds-crate-badge-d]:             https://img.shields.io/crates/d/rpds
+[rpds-crate-badge-stars]:         https://img.shields.io/github/stars/orium/rpds?style=social
+[rpds-crate-badge-open-issues]:   https://img.shields.io/github/issues-raw/orium/rpds?style=social
+[rpds-crate-badge-open-pulls]:    https://img.shields.io/github/issues-pr-raw/orium/rpds?style=social
 
 
 ## 2023年環境のクレート
