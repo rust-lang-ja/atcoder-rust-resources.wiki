@@ -1377,7 +1377,7 @@ v0.1.0
 
 ##### Version
 
-v0.7.1
+v0.7.1 -> v0.8.0
 
 ##### Comment
 
@@ -1423,16 +1423,16 @@ v0.7.1
 
 ##### Version
 
-v0.2.1 → **v0.4.0**
+v0.2.1 → v0.4.0 -> **v0.4.3**
 
 ##### Sub-crates
 
-- num-bigint v0.2.6 -> **v0.4.3**    [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
-- num-complex v0.2.4 -> **v0.4.3**   [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate-latest]    [![badge][num-crate-num-complex-crate-badge-d]][num-crate-num-complex-crate-latest]
-- num-integer v0.1.42 -> **v0.1.45** [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate-latest]    [![badge][num-crate-num-integer-crate-badge-d]][num-crate-num-integer-crate-latest]
-- num-iter v0.1.40 -> **v0.1.43**    [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate-latest]          [![badge][num-crate-num-iter-crate-badge-d]][num-crate-num-iter-crate-latest]
-- num-rational v0.2.4 -> **v0.4.1**  [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate-latest]  [![badge][num-crate-num-rational-crate-badge-d]][num-crate-num-rational-crate-latest]
-- num-traits v0.2.11 -> **v0.2.15**  [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate-latest]      [![badge][num-crate-num-traits-crate-badge-d]][num-crate-num-traits-crate-latest]
+- num-bigint v0.2.6 -> v0.4.3 -> **v0.4.6**   [![badge][num-crate-num-bigint-crate-badge-v]][num-crate-num-bigint-crate-latest]      [![badge][num-crate-num-bigint-crate-badge-d]][num-crate-num-bigint-crate-latest]
+- num-complex v0.2.4 -> v0.4.3 -> **v0.4.6**   [![badge][num-crate-num-complex-crate-badge-v]][num-crate-num-complex-crate-latest]    [![badge][num-crate-num-complex-crate-badge-d]][num-crate-num-complex-crate-latest]
+- num-integer v0.1.42 -> v0.1.45 -> **v0.1.46** [![badge][num-crate-num-integer-crate-badge-v]][num-crate-num-integer-crate-latest]    [![badge][num-crate-num-integer-crate-badge-d]][num-crate-num-integer-crate-latest]
+- num-iter v0.1.40 -> v0.1.43 -> **v0.1.45**    [![badge][num-crate-num-iter-crate-badge-v]][num-crate-num-iter-crate-latest]          [![badge][num-crate-num-iter-crate-badge-d]][num-crate-num-iter-crate-latest]
+- num-rational v0.2.4 -> v0.4.1 -> **v0.4.2**  [![badge][num-crate-num-rational-crate-badge-v]][num-crate-num-rational-crate-latest]  [![badge][num-crate-num-rational-crate-badge-d]][num-crate-num-rational-crate-latest]
+- num-traits v0.2.11 -> v0.2.15 -> **v0.2.19**  [![badge][num-crate-num-traits-crate-badge-v]][num-crate-num-traits-crate-latest]      [![badge][num-crate-num-traits-crate-badge-d]][num-crate-num-traits-crate-latest]
 
 [num-crate-num-bigint-crate-latest]:    https://crates.io/crates/num-bigint
 [num-crate-num-complex-crate-latest]:   https://crates.io/crates/num-complex
@@ -1480,7 +1480,7 @@ v0.2.1 → **v0.4.0**
 
 ##### Version
 
-v0.13.0 → **v0.15.6**
+v0.13.0 → v0.15.6 -> **v0.16.1**
 
 ##### Comments
 
@@ -1508,11 +1508,11 @@ v0.13.0 → **v0.15.6**
 
 ##### Version
 
-v0.20.0 → **v0.32.2**
+v0.20.0 → v0.32.2
 
 ##### Sub-crates
 
-- alga v0.9.3 → **v0.9.3** [![badge][nalgebra-crate-alga-crate-badge-v]][nalgebra-crate-alga-crate-latest] [![badge][nalgebra-crate-alga-crate-badge-d]][nalgebra-crate-alga-crate-latest]
+- alga v0.9.3 → v0.9.3 [![badge][nalgebra-crate-alga-crate-badge-v]][nalgebra-crate-alga-crate-latest] [![badge][nalgebra-crate-alga-crate-badge-d]][nalgebra-crate-alga-crate-latest]
 
 [nalgebra-crate-alga-crate-latest]:  https://crates.io/crates/alga
 [nalgebra-crate-alga-crate-badge-v]: https://img.shields.io/crates/v/alga?label=latest
@@ -1544,7 +1544,7 @@ v0.20.0 → **v0.32.2**
 
 ##### Version
 
-v0.2.1 → **v0.2.6**
+v0.2.1 → v0.2.6 -> **v0.2.11**
 
 ##### Comments
 
@@ -1570,15 +1570,15 @@ v0.2.1 → **v0.2.6**
 
 ##### Version
 
-v0.7.3 → **v0.8.5**
+v0.7.3 → v0.8.5 -> **v0.8.5**
 
 ##### Sub-crates
 
-- getrandom v0.1.14  → **v0.2.9**  [![badge][rand-crate-getrandom-crate-badge-v]][rand-crate-getrandom-crate-latest]     [![badge][rand-crate-getrandom-crate-badge-d]][rand-crate-getrandom-crate-latest]
-- rand\_chacha v0.2.2 → **v0.3.1** [![badge][rand-crate-rand-chacha-crate-badge-v]][rand-crate-rand-chacha-crate-latest] [![badge][rand-crate-rand-chacha-crate-badge-d]][rand-crate-rand-chacha-crate-latest]
-- rand\_core v0.5.1 → **v0.6.4**   [![badge][rand-crate-rand-core-crate-badge-v]][rand-crate-rand-core-crate-latest]     [![badge][rand-crate-rand-core-crate-badge-d]][rand-crate-rand-core-crate-latest]
-- rand\_hc v0.2.0 → **v0.3.1**     [![badge][rand-crate-rand-hc-crate-badge-v]][rand-crate-rand-hc-crate-latest]         [![badge][rand-crate-rand-hc-crate-badge-d]][rand-crate-rand-hc-crate-latest]
-- rand\_pcg v0.2.1 → **v0.3.1**    [![badge][rand-crate-rand-pcg-crate-badge-v]][rand-crate-rand-pcg-crate-latest]       [![badge][rand-crate-rand-pcg-crate-badge-d]][rand-crate-rand-pcg-crate-latest]
+- getrandom v0.1.14  → v0.2.9 -> **v.2.15**  [![badge][rand-crate-getrandom-crate-badge-v]][rand-crate-getrandom-crate-latest]     [![badge][rand-crate-getrandom-crate-badge-d]][rand-crate-getrandom-crate-latest]
+- rand\_chacha v0.2.2 → v0.3.1 -> **v0.3.1** [![badge][rand-crate-rand-chacha-crate-badge-v]][rand-crate-rand-chacha-crate-latest] [![badge][rand-crate-rand-chacha-crate-badge-d]][rand-crate-rand-chacha-crate-latest]
+- rand\_core v0.5.1 → v0.6.4 -> **v0.6.4**   [![badge][rand-crate-rand-core-crate-badge-v]][rand-crate-rand-core-crate-latest]     [![badge][rand-crate-rand-core-crate-badge-d]][rand-crate-rand-core-crate-latest]
+- rand\_hc v0.2.0 → v0.3.1 -> **v0.3.1**     [![badge][rand-crate-rand-hc-crate-badge-v]][rand-crate-rand-hc-crate-latest]         [![badge][rand-crate-rand-hc-crate-badge-d]][rand-crate-rand-hc-crate-latest]
+- rand\_pcg v0.2.1 → v0.3.1 -> **v0.3.1**    [![badge][rand-crate-rand-pcg-crate-badge-v]][rand-crate-rand-pcg-crate-latest]       [![badge][rand-crate-rand-pcg-crate-badge-d]][rand-crate-rand-pcg-crate-latest]
 
 [rand-crate-getrandom-current]:         https://crates.io/crates/getrandom/0.1.13
 [rand-crate-rand-chacha-current]:       https://crates.io/crates/rand_chacha/0.2.1
@@ -1627,7 +1627,7 @@ v0.7.3 → **v0.8.5**
 
 ##### Version
 
-v0.2.2 → **0.4.3**
+v0.2.2 → v0.4.3 -> **v0.4.3**
 
 ##### Comments
 
@@ -1655,7 +1655,7 @@ v0.2.2 → **0.4.3**
 
 ##### Version
 
-v0.5.0 → **v0.6.3**
+v0.5.0 → v0.6.3 -> **v0.6.5**
 
 ##### Comments
 
@@ -1683,7 +1683,7 @@ v0.5.0 → **v0.6.3**
 
 ##### Version
 
-v1.3.2 → **v1.9.3**
+v1.3.2 → v1.9.3 -> **v2.7.0**
 
 ##### Comments
 
@@ -1709,7 +1709,7 @@ v1.3.2 → **v1.9.3**
 
 ##### Version
 
-v1.3.6 → **v1.7.3**
+v1.3.6 → v1.7.3 -> **v1.11.1**
 
 ##### Comments
 
@@ -1735,7 +1735,7 @@ v1.3.6 → **v1.7.3**
 
 ##### Version
 
-v1.4.0 → v1.4.0
+v1.4.0 → v1.4.0 -> **v1.5.0**
 
 ##### Comments
 
@@ -1761,7 +1761,7 @@ v1.4.0 → v1.4.0
 
 ##### Version
 
-v1.0.2 → **v3.6.0**
+v1.0.2 → v3.6.0 -> **v4.6.0**
 
 ##### Comments
 
@@ -1789,7 +1789,7 @@ v1.0.2 → **v3.6.0**
 
 ##### Version
 
-v1.0.0 → **v1.1.0**
+v1.0.0 → v1.1.0 -> **v1.1.0**
 
 ##### Comments
 
@@ -1817,7 +1817,7 @@ v1.0.0 → **v1.1.0**
 
 ##### Version
 
-v0.2.4 → v0.2.4
+v0.2.4 → v0.2.4 -> **v0.2.4**
 
 ##### Comments
 
@@ -1843,7 +1843,7 @@ v0.2.4 → v0.2.4
 
 ##### Version
 
-v1.0.0 → v1.0.0
+v1.0.0 → v1.0.0 -> **v1.0.0**
 
 ##### Comments
 
@@ -1869,7 +1869,7 @@ v1.0.0 → v1.0.0
 
 ##### Version
 
-v0.9.0 → **v0.10.5**
+v0.9.0 → v0.10.5 -> **v0.13.0**
 
 ##### Comments
 
@@ -1898,7 +1898,7 @@ v0.9.0 → **v0.10.5**
 
 ##### Version
 
-v0.1.3 → v0.1.3
+v0.1.3 → v0.1.3 -> **v0.1.3**
 
 ##### Comments
 
@@ -1926,7 +1926,7 @@ v0.1.3 → v0.1.3
 
 ##### Version
 
-v1.0.2 → v1.0.2
+v1.0.2 → v1.0.2 -> **v1.0.2**
 
 ##### Comments
 
@@ -1954,7 +1954,7 @@ v1.0.2 → v1.0.2
 
 ##### Version
 
-v1.5.3 → v1.8.1
+v1.5.3 → v1.8.1 -> **v1.13.0**
 
 ##### Comments
 
@@ -1982,7 +1982,7 @@ v1.5.3 → v1.8.1
 
 ##### Version
 
-v14.3.0 → v15.1.0
+v14.3.0 → v15.1.0 -> **v15.1.0**
 
 ##### Comments
 
@@ -2010,7 +2010,7 @@ v14.3.0 → v15.1.0
 
 ##### Version
 
-v0.2.0 → v0.4.2
+v0.2.0 → v0.4.2 -> **v0.5.7**
 
 ##### Comments
 
@@ -2038,7 +2038,7 @@ v0.2.0 → v0.4.2
 
 ##### Version
 
-v0.1.0 → v0.1.0
+v0.1.0 → v0.1.0 -> **v0.1.0**
 
 ##### Comments
 
@@ -2064,7 +2064,7 @@ v0.1.0 → v0.1.0
 
 ##### Version
 
-v0.3.6 → v0.4.3
+v0.3.6 → v0.4.3 -> **v0.5.0**
 
 ##### Comments
 
@@ -2093,7 +2093,7 @@ v0.3.6 → v0.4.3
 
 ##### Version
 
-v0.1.8 → v0.1.12
+v0.1.8 → v0.1.12 -> **v0.1.12**
 
 ##### Comments
 
@@ -2125,7 +2125,7 @@ v0.1.8 → v0.1.12
 
 ##### Version
 
-v0.5.0 → ~~v0.5.0~~ 削除
+v0.5.0 → ~~v0.5.0~~ 削除 -> 削除
 
 ##### Comments
 
@@ -2153,7 +2153,7 @@ v0.5.0 → ~~v0.5.0~~ 削除
 
 ##### Version
 
-v1.1.0 → v1.1.0
+v1.1.0 → v1.1.0 -> **v2.1.0**
 
 ##### Comments
 
@@ -2179,6 +2179,6 @@ v1.1.0 → v1.1.0
 
 ##### Version
 
-v1.2.0 → **v1.10.0**
+v1.2.0 → v1.10.0 -> **v1.13.2**
 
 ##### Comments
