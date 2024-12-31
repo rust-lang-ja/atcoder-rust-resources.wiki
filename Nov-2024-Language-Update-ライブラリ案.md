@@ -217,7 +217,7 @@ v0.6.0
 
 ##### Version
 
-v0.1.1
+v0.1.1 -> **v0.1.1**
 
 ##### Comment
 
@@ -259,7 +259,7 @@ v0.1.1
 
 ##### Version
 
-v1.17.1 -> v1.20.2
+v1.17.1 -> **v1.20.2**
 
 ##### Comment
 
@@ -308,7 +308,7 @@ v1.17.1 -> v1.20.2
 
 ##### Version
 
-v1.1.0
+v1.1.0 -> **v1.1.0**
 
 ##### Comment
 
@@ -362,7 +362,7 @@ v1.1.0
 
 ##### Version
 
-v0.2.2
+v0.2.2 -> **v0.2.2**
 
 ##### Comment
 
@@ -391,7 +391,7 @@ v0.2.2
 
 ##### Version
 
-v0.3.2
+v0.3.2 -> **v0.3.2**
 
 ##### Comment
 
@@ -424,7 +424,7 @@ v0.3.2
 
 ##### Version
 
-v0.2.0
+v0.2.0 -> **v0.2.0**
 
 ##### Comment
 
@@ -456,7 +456,7 @@ v0.2.0
 
 ##### Version
 
-v1.0.1
+v1.0.1 -> **v1.0.1**
 
 ##### Comments
 
@@ -506,7 +506,7 @@ v1.0.1
 
 ##### Version
 
-v0.5.7 -> v0.6.0
+v0.5.7 -> **v0.6.0**
 
 ##### Comments
 
@@ -572,7 +572,7 @@ v0.5.7 -> v0.6.0
 
 ##### Version
 
-v0.1.11 -> v0.1.12
+v0.1.11 -> **v0.1.12**
 
 ##### Comments
 
@@ -614,7 +614,7 @@ v0.1.11 -> v0.1.12
 
 ##### Version
 
-v4.2.1 -> v4.13.0
+v4.2.1 -> **v4.13.0**
 
 ##### Comments
 
@@ -693,7 +693,7 @@ v4.2.1 -> v4.13.0
 
 ##### Version
 
-v2.2.0
+v2.2.0 -> **v2.2.0**
 
 ##### Comments
 
@@ -745,7 +745,7 @@ v2.2.0
 
 ##### Version
 
-v0.4.1
+v0.4.1 -> **v0.4.1**
 
 ##### Comments
 
@@ -811,12 +811,12 @@ v0.4.1
 
 ##### Version
 
-v3.14.2 -> 4.8.0
+v3.14.2 -> **v4.8.0**
 
 ##### Sub-crates
 
-- amplify\_derive v2.11.3 -> v4.0.1 [![badge][amplify-crate-amplify-derive-crate-badge-v]][amplify-crate-amplify-derive-crate-latest] [![badge][amplify-crate-amplify-derive-crate-badge-d]][amplify-crate-amplify-derive-crate-latest]
-- amplify\_num v0.4.1 -> v0.5.3 [![badge][amplify-crate-amplify-num-crate-badge-v]][amplify-crate-amplify-num-crate-latest]       [![badge][amplify-crate-amplify-num-crate-badge-d]][amplify-crate-amplify-num-crate-latest]
+- amplify\_derive v2.11.3 -> **v4.0.1** [![badge][amplify-crate-amplify-derive-crate-badge-v]][amplify-crate-amplify-derive-crate-latest] [![badge][amplify-crate-amplify-derive-crate-badge-d]][amplify-crate-amplify-derive-crate-latest]
+- amplify\_num v0.4.1 -> **v0.5.3** [![badge][amplify-crate-amplify-num-crate-badge-v]][amplify-crate-amplify-num-crate-latest]       [![badge][amplify-crate-amplify-num-crate-badge-d]][amplify-crate-amplify-num-crate-latest]
 
 [amplify-crate-amplify-derive-crate-latest]:    https://crates.io/crates/amplify_derive
 [amplify-crate-amplify-num-crate-latest]:   https://crates.io/crates/amplify_num
@@ -868,7 +868,7 @@ v3.14.2 -> 4.8.0
 
 ##### Version
 
-v1.0.1 -> v1.0.2
+v1.0.1 -> **v1.0.2**
 
 ##### Comments
 
@@ -929,7 +929,7 @@ v1.0.1 -> v1.0.2
 
 ##### Version
 
-v0.9.0 -> v0.10.0
+v0.9.0 -> **v0.10.0**
 
 ##### Comments
 
@@ -966,7 +966,7 @@ v0.9.0 -> v0.10.0
 
 ##### Version
 
-v0.1.1
+v0.1.1 -> **v0.1.1**
 
 ##### Comments
 
@@ -1003,7 +1003,7 @@ v0.1.1
 
 ##### Version
 
-v1.4.0 -> v1.11.1
+v1.4.0 -> **v1.11.1**
 
 ##### Comments
 
@@ -1086,7 +1086,7 @@ v1.4.0 -> v1.11.1
 
 ##### Version
 
-v1.2.1
+v1.2.1 -> **v1.2.1**
 
 ##### Comments
 
@@ -1142,7 +1142,7 @@ v1.2.1
 
 ##### Version
 
-v0.1.2
+v0.1.2 -> **v0.1.2**
 
 ##### Comments
 
@@ -1193,7 +1193,7 @@ comparison sort)の実装。 (@mizar)
 
 ##### Version
 
-v1.0.1
+v1.0.1 -> **v1.0.1**
 
 ##### Comments
 
@@ -1263,7 +1263,7 @@ v1.0.1
 
 ##### Version
 
-v0.1.0
+v0.1.0 -> **v0.1.0**
 
 ##### Comments
 
@@ -1377,7 +1377,7 @@ v0.1.0
 
 ##### Version
 
-v0.7.1 -> v0.8.0
+v0.7.1 -> **v0.8.0**
 
 ##### Comment
 
