@@ -6,6 +6,7 @@
     - [statrs](#statrs)
     - [rand_xorshift](#rand_xorshift)
     - [rpds](#rpds)
+    - [rand_xoshiro](#rand_xoshiro)
 - [2023年環境のクレート](#2023年環境のクレート)
     - [ac-library-rs](#ac-library-rs)
     - [once\_cell](#once_cell)
@@ -168,6 +169,39 @@ v1.1.0
 [rpds-crate-badge-open-issues]:   https://img.shields.io/github/issues-raw/orium/rpds?style=social
 [rpds-crate-badge-open-pulls]:    https://img.shields.io/github/issues-pr-raw/orium/rpds?style=social
 
+
+### rand_xoshiro
+
+[![badge][rand_xoshiro-crate-badge-v]][rand_xoshiro-crate-latest]
+[![badge][rand_xoshiro-crate-badge-docs]][rand_xoshiro-crate-docs]
+[![badge][rand_xoshiro-crate-badge-l]][rand_xoshiro-crate-latest]
+[![badge][rand_xoshiro-crate-badge-d]][rand_xoshiro-crate-latest]
+[![badge][rand_xoshiro-crate-badge-stars]][rand_xoshiro-crate-stars]
+[![badge][rand_xoshiro-crate-badge-open-issues]][rand_xoshiro-crate-open-issues]
+[![badge][rand_xoshiro-crate-badge-open-pulls]][rand_xoshiro-crate-open-pulls]
+
+##### Version
+
+v0.6.0
+
+##### Comment
+
+- `rand_xorshift` と同様に小型の乱数生成器
+- ただし、同じアルゴリズムの乱数生成器は既に `rand::rngs::SmallRng` から利用可能 https://docs.rs/rand/latest/rand/rngs/struct.SmallRng.html
+- 既に`im-rc`から`rand_xoshiro`へのライブラリ依存が存在するため、導入の負担はほぼ無い (@mizar)
+
+[rand_xoshiro-crate-latest]:              https://crates.io/crates/rand_xoshiro
+[rand_xoshiro-crate-docs]:                https://docs.rs/rand_xoshiro
+[rand_xoshiro-crate-stars]:               https://github.com/rust-random/rngs/stargazers
+[rand_xoshiro-crate-open-issues]:         https://github.com/rust-random/rngs/issues
+[rand_xoshiro-crate-open-pulls]:          https://github.com/rust-random/rngs/pulls
+[rand_xoshiro-crate-badge-v]:             https://img.shields.io/crates/v/rand_xoshiro?label=latest
+[rand_xoshiro-crate-badge-docs]:          https://docs.rs/rand_xoshiro/badge.svg
+[rand_xoshiro-crate-badge-l]:             https://img.shields.io/crates/l/rand_xoshiro
+[rand_xoshiro-crate-badge-d]:             https://img.shields.io/crates/d/rand_xoshiro
+[rand_xoshiro-crate-badge-stars]:         https://img.shields.io/github/stars/rust-random/rngs?style=social
+[rand_xoshiro-crate-badge-open-issues]:   https://img.shields.io/github/issues-raw/rust-random/rngs?style=social
+[rand_xoshiro-crate-badge-open-pulls]:    https://img.shields.io/github/issues-pr-raw/rust-random/rngs?style=social
 
 ## 2023年環境のクレート
 
