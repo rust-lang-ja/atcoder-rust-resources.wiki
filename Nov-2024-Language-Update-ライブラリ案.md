@@ -259,7 +259,7 @@ v0.1.1
 
 ##### Version
 
-v1.17.1
+v1.17.1 -> v1.20.2
 
 ##### Comment
 
@@ -506,7 +506,7 @@ v1.0.1
 
 ##### Version
 
-v0.5.7
+v0.5.7 -> v0.6.0
 
 ##### Comments
 
@@ -572,7 +572,7 @@ v0.5.7
 
 ##### Version
 
-v0.1.11
+v0.1.11 -> v0.1.12
 
 ##### Comments
 
@@ -614,7 +614,7 @@ v0.1.11
 
 ##### Version
 
-v4.2.1
+v4.2.1 -> v4.13.0
 
 ##### Comments
 
@@ -811,12 +811,12 @@ v0.4.1
 
 ##### Version
 
-v3.14.2
+v3.14.2 -> 4.8.0
 
 ##### Sub-crates
 
-- amplify\_derive v2.11.3 [![badge][amplify-crate-amplify-derive-crate-badge-v]][amplify-crate-amplify-derive-crate-latest] [![badge][amplify-crate-amplify-derive-crate-badge-d]][amplify-crate-amplify-derive-crate-latest]
-- amplify\_num v0.4.1     [![badge][amplify-crate-amplify-num-crate-badge-v]][amplify-crate-amplify-num-crate-latest]       [![badge][amplify-crate-amplify-num-crate-badge-d]][amplify-crate-amplify-num-crate-latest]
+- amplify\_derive v2.11.3 -> v4.0.1 [![badge][amplify-crate-amplify-derive-crate-badge-v]][amplify-crate-amplify-derive-crate-latest] [![badge][amplify-crate-amplify-derive-crate-badge-d]][amplify-crate-amplify-derive-crate-latest]
+- amplify\_num v0.4.1 -> v0.5.3 [![badge][amplify-crate-amplify-num-crate-badge-v]][amplify-crate-amplify-num-crate-latest]       [![badge][amplify-crate-amplify-num-crate-badge-d]][amplify-crate-amplify-num-crate-latest]
 
 [amplify-crate-amplify-derive-crate-latest]:    https://crates.io/crates/amplify_derive
 [amplify-crate-amplify-num-crate-latest]:   https://crates.io/crates/amplify_num
@@ -868,7 +868,7 @@ v3.14.2
 
 ##### Version
 
-v1.0.1
+v1.0.1 -> v1.0.2
 
 ##### Comments
 
@@ -929,7 +929,7 @@ v1.0.1
 
 ##### Version
 
-v0.9.0
+v0.9.0 -> v0.10.0
 
 ##### Comments
 
@@ -1003,7 +1003,7 @@ v0.1.1
 
 ##### Version
 
-v1.4.0
+v1.4.0 -> v1.11.1
 
 ##### Comments
 
@@ -1169,6 +1169,7 @@ comparison sort)の実装。 (@mizar)
     - glidesortが既存のrun(昇順もしくは降順で連続して並んでいる・並べようとしている区間)と同様に、多くの重複した値に対しても適応的(adaptive)である事を示すデモ:
       
       https://user-images.githubusercontent.com/202547/216675274-6e61689f-a120-4b7c-b1a7-9b5aa5fd013e.mp4
+- Rust 1.81.0 にて、標準のソートアルゴリズムが更新された [Replace sort implementations with stable driftsort and unstable ipnsort.](https://github.com/rust-lang/rust/pull/124032/) ため、このクレートの必要性は下がったと思われる。 (@mizar)
 
 ### tap
 
