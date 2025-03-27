@@ -91,7 +91,7 @@ v0.18.0
 
 ##### Comment
 
-- AHC推定ゲーのためにstatrsをください 分布を自分で実装するの大変・・・ (@toast-uz)
+- 例えば、正規分布に従う乱数を出すのはrandでもできますが、正規分布の確率を求めることはできません。AHC推定ゲーにおいて、必須です。上位陣は自作しています（AHC030-1位解法のコードを読んで確認済）が、このクレートを使うことで簡単に求められるようになります。 (@toast-uz)
 
 [statrs-crate-latest]:              https://crates.io/crates/statrs
 [statrs-crate-docs]:                https://docs.rs/statrs
