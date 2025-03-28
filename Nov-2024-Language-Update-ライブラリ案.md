@@ -93,6 +93,7 @@ v0.18.0
 ##### Comment
 
 - 例えば、正規分布に従う乱数を出すのはrandでもできます。しかしながら、AHC推定ゲーにおいて必須である、正規分布の確率密度関数（PDF）や累積分布関数（CDF）を求めることは、randにはできません。上位陣は自作しています（AHC030-1位解法のコードを読んで確認済）が、このクレートを使うことで簡単に求められるようになります。 (@toast-uz)
+- statrs v0.18.0 時点において、メンテナンス終了が宣言された [paste crate](https://github.com/dtolnay/paste) に依存している問題があります: [RUSTSEC-2024-0436 paste - no longer maintained](https://rustsec.org/advisories/RUSTSEC-2024-0436) (@mizar)
 
 [statrs-crate-latest]:              https://crates.io/crates/statrs
 [statrs-crate-docs]:                https://docs.rs/statrs
@@ -249,7 +250,7 @@ v0.3.3
 
 ##### Version
 
-v0.1.1 -> **v0.1.1**
+v0.1.1 -> **(git)**
 
 ##### Comment
 
@@ -877,6 +878,7 @@ v3.14.2 -> **v4.8.0**
     let _ = u7::try_from(42).unwrap();
     let _ = i1024::from(1) << 1000;
     ```
+- amplify v4.8.0 時点において、メンテナンス終了が宣言された [paste crate](https://github.com/dtolnay/paste) に依存している問題があります: [RUSTSEC-2024-0436 paste - no longer maintained](https://rustsec.org/advisories/RUSTSEC-2024-0436) (@mizar)
 
 [amplify-crate-latest]:            https://crates.io/crates/amplify
 [amplify-crate-docs]:              https://docs.rs/amplify
@@ -1540,7 +1542,7 @@ v0.13.0 → v0.15.6 -> **v0.16.1**
 
 ##### Version
 
-v0.20.0 → v0.32.2
+v0.20.0 → v0.32.3 → **v0.33.2**
 
 ##### Sub-crates
 
@@ -1553,6 +1555,7 @@ v0.20.0 → v0.32.2
 ##### Comments
 
 - 色々機能が追加されたと思うが未調査。(@qryxip)
+- nalgebra v0.33.2 時点において、メンテナンス終了が宣言された [paste crate](https://github.com/dtolnay/paste) に依存している問題があります: [RUSTSEC-2024-0436 paste - no longer maintained](https://rustsec.org/advisories/RUSTSEC-2024-0436) (@mizar)
 
 ### libm
 
