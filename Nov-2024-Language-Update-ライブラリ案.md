@@ -7,6 +7,7 @@
     - [rand_xorshift](#rand_xorshift)
     - [rpds](#rpds)
     - [rand_xoshiro](#rand_xoshiro)
+    - [primal](#primal)
 - [2023年環境のクレート](#2023年環境のクレート)
     - [ac-library-rs](#ac-library-rs)
     - [once\_cell](#once_cell)
@@ -122,7 +123,7 @@ v0.3.0
 
 ##### Comment
 
-- AHCで使いたいです (@NotLeonian)
+- [AHCで使いたいです (@NotLeonian)](https://discord.com/channels/1245258617582653553/1303621018358911076/1303701232388407337)
 
 [rand_xorshift-crate-latest]:              https://crates.io/crates/rand_xorshift
 [rand_xorshift-crate-docs]:                https://docs.rs/rand_xorshift
@@ -154,7 +155,7 @@ v1.1.0
 
 ##### Comment
 
-- 永続データ構造のライブラリです AHCで欲しくなったことが数回あります (@White-Green)
+- [永続データ構造のライブラリです AHCで欲しくなったことが数回あります (@White-Green)](https://discord.com/channels/1245258617582653553/1303621018358911076/1303960412156461086)
 
 [rpds-crate-latest]:              https://crates.io/crates/rpds
 [rpds-crate-docs]:                https://docs.rs/rpds
@@ -202,6 +203,37 @@ v0.6.0
 [rand_xoshiro-crate-badge-stars]:         https://img.shields.io/github/stars/rust-random/rngs?style=social
 [rand_xoshiro-crate-badge-open-issues]:   https://img.shields.io/github/issues-raw/rust-random/rngs?style=social
 [rand_xoshiro-crate-badge-open-pulls]:    https://img.shields.io/github/issues-pr-raw/rust-random/rngs?style=social
+
+### primal
+
+[![badge][primal-crate-badge-v]][primal-crate-latest]
+[![badge][primal-crate-badge-docs]][primal-crate-docs]
+[![badge][primal-crate-badge-l]][primal-crate-latest]
+[![badge][primal-crate-badge-d]][primal-crate-latest]
+[![badge][primal-crate-badge-stars]][primal-crate-stars]
+[![badge][primal-crate-badge-open-issues]][primal-crate-open-issues]
+[![badge][primal-crate-badge-open-pulls]][primal-crate-open-pulls]
+
+##### Version
+
+v0.3.3
+
+##### Comment
+
+- [素数のライブラリが欲しいです (@Nanashi.)](https://discord.com/channels/1245258617582653553/1303621018358911076/1342619542760718367)
+
+[primal-crate-latest]:              https://crates.io/crates/primal
+[primal-crate-docs]:                https://docs.rs/primal
+[primal-crate-stars]:               https://github.com/huonw/primal/stargazers
+[primal-crate-open-issues]:         https://github.com/huonw/primal/issues
+[primal-crate-open-pulls]:          https://github.com/huonw/primal/pulls
+[primal-crate-badge-v]:             https://img.shields.io/crates/v/primal?label=latest
+[primal-crate-badge-docs]:          https://docs.rs/primal/badge.svg
+[primal-crate-badge-l]:             https://img.shields.io/crates/l/primal
+[primal-crate-badge-d]:             https://img.shields.io/crates/d/primal
+[primal-crate-badge-stars]:         https://img.shields.io/github/stars/huonw/primal?style=social
+[primal-crate-badge-open-issues]:   https://img.shields.io/github/issues-raw/huonw/primal?style=social
+[primal-crate-badge-open-pulls]:    https://img.shields.io/github/issues-pr-raw/huonw/primal?style=social
 
 ## 2023年環境のクレート
 
