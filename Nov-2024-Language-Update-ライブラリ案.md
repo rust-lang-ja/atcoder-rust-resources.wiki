@@ -93,7 +93,7 @@ v2.0.12
 
 ##### Comment
 
-- 自作ライブラリやスニペットのエラー処理を簡潔に記述できるようになり、コードの可読性や整備性が向上します。
+- 自作ライブラリやスニペットのエラー処理を適切に実装することは重要です。コードの可読性や整備性の向上に寄与するだけでなく、アルゴリズム・データ構造を見つめ直す機会になるためです。とくにスニペットを提出コードに張り付ける場合、thiserrorによる実装を削除するのは手間です。(@ qdot3)
 
 [thiserror-crate-latest]:              https://crates.io/crates/thiserror
 [thiserror-crate-docs]:                https://docs.rs/thiserror
