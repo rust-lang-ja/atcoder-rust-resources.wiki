@@ -3,6 +3,7 @@
 ## 目次
 
 - [2024-2025年環境に要望するクレート](#2024-2025年環境に要望するクレート)
+    - [thiserror](#thiserror)
     - [statrs](#statrs)
     - [rand_xorshift](#rand_xorshift)
     - [rpds](#rpds)
@@ -75,6 +76,37 @@
     - [smallvec](#smallvec)
 
 ## 2024-2025年環境に要望するクレート
+
+### thiserror
+
+[![badge][thiserror-crate-badge-v]][thiserror-crate-latest]
+[![badge][thiserror-crate-badge-docs]][thiserror-crate-docs]
+[![badge][thiserror-crate-badge-l]][thiserror-crate-latest]
+[![badge][thiserror-crate-badge-d]][thiserror-crate-latest]
+[![badge][thiserror-crate-badge-stars]][thiserror-crate-stars]
+[![badge][thiserror-crate-badge-open-issues]][thiserror-crate-open-issues]
+[![badge][thiserror-crate-badge-open-pulls]][thiserror-crate-open-pulls]
+
+##### Version
+
+v2.0.12
+
+##### Comment
+
+- 自作ライブラリやスニペットのエラー処理を簡潔に記述できるようになり、コードの可読性や整備性が向上します。
+
+[thiserror-crate-latest]:              https://crates.io/crates/thiserror
+[thiserror-crate-docs]:                https://docs.rs/thiserror
+[thiserror-crate-stars]:               https://github.com/dtolnay/thiserror/stargazers
+[thiserror-crate-open-issues]:         https://github.com/dtolnay/thiserror/issues
+[thiserror-crate-open-pulls]:          https://github.com/dtolnay/thiserror/pulls
+[thiserror-crate-badge-v]:             https://img.shields.io/crates/v/thiserror?label=latest
+[thiserror-crate-badge-docs]:          https://docs.rs/thiserror/badge.svg
+[thiserror-crate-badge-l]:             https://img.shields.io/crates/l/thiserror
+[thiserror-crate-badge-d]:             https://img.shields.io/crates/d/thiserror
+[thiserror-crate-badge-stars]:         https://img.shields.io/github/stars/dtolnay/thiserror?style=social
+[thiserror-crate-badge-open-issues]:   https://img.shields.io/github/issues-raw/dtolnay/thiserror?style=social
+[thiserror-crate-badge-open-pulls]:    https://img.shields.io/github/issues-pr-raw/dtolnay/thiserror?style=social
 
 ### statrs
 
